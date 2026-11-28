@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="24">
+<meta name="c75-build" content="25">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -6234,7 +6234,7 @@ const SBNET={open(name){const host=new URL(LB.url).host,key=LB.key,topic='realti
   return{kind:'sb',peer,max:200000,send:o=>{if(joined)out(o);else{q.push(o);if(q.length>400)q.shift()}},on:f=>{fn=f},peers:f=>{peersFn=f},
    up:()=>joined,close:()=>{closed=true;clearInterval(hb);try{raw({topic,event:'phx_leave',payload:{},ref:String(++ref)});ws&&ws.close()}catch(e){}}}}};
 const TRANS={async open(code){const name='c75-'+code.toLowerCase();
-  if(Q.get('net')==='bc'||!window.claude){const bc=new BroadcastChannel(name),peer='bc'+Math.random().toString(36).slice(2,8);const T={kind:'bc',peer,
+  if(Q.get('net')==='bc'){const bc=new BroadcastChannel(name),peer='bc'+Math.random().toString(36).slice(2,8);const T={kind:'bc',peer,
     send:o=>bc.postMessage({data:o,peer}),on:f=>{bc.onmessage=e=>{if(Q.has('drop')&&Math.random()<+Q.get('drop'))return;f({data:e.data.data,peer:e.data.peer,isMe:false})}},close:()=>bc.close()};return T}
   if(!(window.claude&&claude.use)||Q.get('net')==='sb')return SBNET.open(name);
   const room=await claude.use('room');if(!room)throw new Error('Rooms are not available in this view');const r=await room.join(name);
