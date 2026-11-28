@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="21">
+<meta name="c75-build" content="22">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -1295,7 +1295,7 @@ async function useControl(w){if(S.control!==w)return;if(typeof isTrainer==='func
 // swaps those for cheap equivalents. It is the default on Android; Settings can switch either way.
 const GFX={
  auto(){return/Android/i.test(navigator.userAgent||'')},
- lite(){const o=(typeof PROF!=='undefined'&&PROF.d&&PROF.d.opt)||{};return o.gfx?o.gfx==='lite':this.auto()},
+ lite(){if(typeof BAT!=='undefined'&&BAT.saver())return true;const o=(typeof PROF!=='undefined'&&PROF.d&&PROF.d.opt)||{};return o.gfx?o.gfx==='lite':this.auto()},
  apply(){document.documentElement.classList.toggle('lite',this.lite());try{FXE.resize()}catch(e){}}};
 function LITE(){return document.documentElement.classList.contains('lite')}
 // in Smooth mode, animations keep their movement and fades but drop animated CSS filters (blur, glow, brightness)
@@ -4611,10 +4611,10 @@ Object.assign(ENVCDESC,{searchsweep:'compleats sweep a searchlight',brownout:'co
 // one animation loop for every live board canvas (match table + previews), ~30 fps, paused when hidden
 const TBA={cv:[],last:0,t0:performance.now(),
  attach(cv,id){cv.dataset.b=id;cv._st=null;if(!this.cv.includes(cv))this.cv.push(cv);this.go()},
- go(){if(this.raf)return;const step=now=>{this.raf=requestAnimationFrame(step);if(document.hidden||now-this.last<33)return;this.last=now;this.cv=this.cv.filter(c=>c.isConnected);if(!this.cv.length){cancelAnimationFrame(this.raf);this.raf=0;return}
+ go(){if(this.raf)return;const step=now=>{this.raf=requestAnimationFrame(step);if(document.hidden||now-this.last<(document.documentElement.classList.contains('bsave')?66:33))return;this.last=now;this.cv=this.cv.filter(c=>c.isConnected);if(!this.cv.length){cancelAnimationFrame(this.raf);this.raf=0;return}
   const t=this.rm?2.5:(now-this.t0)/1000;for(const cv of this.cv){const B=TB[cv.dataset.b];if(!B||!cv.offsetWidth)continue;const dpr=Math.min(1.5,devicePixelRatio||1),W=Math.round(cv.offsetWidth*dpr),H=Math.round(cv.offsetHeight*dpr);
-   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv._st=null}if(!cv._st)cv._st=B.init(W,H);const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
-   if(cv.classList.contains('tbm')&&$('hub')&&$('hub').classList.contains('on'))continue;try{g.save();B.draw(g,W,H,t,cv._st,W/400);g.restore()}catch(e){}}};this.raf=requestAnimationFrame(step)}};
+   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv._st=null}if(!cv._st)cv._st=B.init(W,H);if(cv.classList.contains('tbm')&&$('hub')&&$('hub').classList.contains('on'))continue;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+   try{g.save();B.draw(g,W,H,t,cv._st,W/400);g.restore()}catch(e){}}};this.raf=requestAnimationFrame(step)}};
 {const ab=applyBoard;applyBoard=function(id){ab(id);const t=$('table');if(!t)return;let cv=t.querySelector('canvas.tbm');const b=BOARDS.find(x=>x.id===id);
  if(b&&TB[b.id]&&!FAST){if(!cv){cv=document.createElement('canvas');cv.className='tbm';t.insertBefore(cv,$('lanes'))}TBA.attach(cv,b.id)}else if(cv)cv.remove()}}
 {const bm=boardMini;boardMini=function(id,w=120){const h=bm(id,w);return TB[id]?h.replace('<div class="tmark"></div>',`<div class="tmark"></div><canvas class="tbp" data-live="${id}"></canvas>`):h}}
@@ -5617,9 +5617,9 @@ const PRG={gen:0,
   $('ptGo').onclick=()=>{unlock();AU.ui();const go=()=>{o.remove();if(OB.st().complete){if(typeof MUS!=='undefined')MUS.play('ambient');HUB.show('home')}else this.resume()};if(this.rm()){go();return}
    o.querySelector('.pt-in').animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'}).onfinish=go}},
  settings(){const d=PROF.d;d.opt=d.opt||{};const o=document.createElement('div');o.className='evm';const draw=()=>{o.innerHTML=`<div class="evm-b"><small>SETTINGS</small><b>Options</b>
-  <button class="ghost2 pro-opt" data-k="snd">SOUND: ${['OFF','EFFECTS ONLY','ALL'][AU.mode]}</button><button class="ghost2 pro-opt" data-k="it">TEXT: ${d.opt.it?'INSTANT':'TYPED'}</button><button class="ghost2 pro-opt" data-k="rm">REDUCED MOTION: ${d.opt.rm?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="gfx">GRAPHICS: ${GFX.lite()?'SMOOTH':'FANCY'}</button><button class="ghost2 pro-opt" data-k="key">OVERRIDE KEY: ${keyOn()?'ON':'OFF'}</button>
+  <button class="ghost2 pro-opt" data-k="snd">SOUND: ${['OFF','EFFECTS ONLY','ALL'][AU.mode]}</button><button class="ghost2 pro-opt" data-k="it">TEXT: ${d.opt.it?'INSTANT':'TYPED'}</button><button class="ghost2 pro-opt" data-k="rm">REDUCED MOTION: ${d.opt.rm?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="gfx">GRAPHICS: ${GFX.lite()?'SMOOTH':'FANCY'}</button><button class="ghost2 pro-opt" data-k="key">OVERRIDE KEY: ${keyOn()?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="bat">BATTERY SAVER: ${{auto:'AUTO',on:'ON',off:'OFF'}[BAT.mode()]}${BAT.mode()==='auto'&&BAT.saver()?' (ON NOW)':''}</button>
   <button class="big-btn wide sm" data-k="x">DONE</button></div>`;o.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k;AU.ui();if(k==='x'){o.remove();return}
-   if(k==='snd'){AU.init();AU.setMode((AU.mode+2)%3);const h=$('hbsnd');if(h)h.textContent=['✕','SFX','♪'][AU.mode]}else{if(k==='key')d.opt.key=keyOn()?0:1;else if(k==='gfx'){d.opt.gfx=GFX.lite()?'full':'lite';GFX.apply()}else d.opt[k]=d.opt[k]?0:1;PROF.save();if(k==='key'&&typeof S!=='undefined'&&S&&!S.winner&&!S.sim&&S.cfg&&S.cfg.mode&&typeof toast2==='function')toast2('Override Key change applies from your next match')}draw()})};draw();$('app').appendChild(o)},
+   if(k==='snd'){AU.init();AU.setMode((AU.mode+2)%3);const h=$('hbsnd');if(h)h.textContent=['✕','SFX','♪'][AU.mode]}else{if(k==='key')d.opt.key=keyOn()?0:1;else if(k==='bat'){const m=BAT.mode();d.opt.bat=m==='auto'?'on':m==='on'?'off':'auto';BAT.apply()}else if(k==='gfx'){d.opt.gfx=GFX.lite()?'full':'lite';GFX.apply()}else d.opt[k]=d.opt[k]?0:1;PROF.save();if(k==='key'&&typeof S!=='undefined'&&S&&!S.winner&&!S.sim&&S.cfg&&S.cfg.mode&&typeof toast2==='function')toast2('Override Key change applies from your next match')}draw()})};draw();$('app').appendChild(o)},
  // resume from the saved checkpoint
  resume(){const s=OB.st();if(typeof MUS!=='undefined'&&MUS.cur)MUS.play('none');
   if(s.complete){HUB.show('home');return}
@@ -6380,7 +6380,7 @@ const PAD={on:false,el:null,ring:null,place:null,ctx:'',rep:{},held:{},swap:fals
   addEventListener('pointerdown',e=>{if(e.isTrusted&&this.on)this.off()},true);
   addEventListener('keydown',e=>this.key(e,true),true);addEventListener('keyup',e=>this.key(e,false),true);
   if(!window.__APK&&navigator.getGamepads)addEventListener('gamepadconnected',()=>this.poll());
-  const loop=()=>{if(this.on)this.tick();requestAnimationFrame(loop)};requestAnimationFrame(loop)},
+  const loop=()=>{if(!this.on){this._lp=0;return}this.tick();requestAnimationFrame(loop)};this._loop=loop;this._lp=0},
  // ---------- inputs ----------
  KEYS:{ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'a',' ':'a',Escape:'b',Backspace:'b',x:'x',X:'x',f:'y',F:'y',y:'y',Y:'y',q:'l1',Q:'l1',e:'r1',E:'r1',Tab:'select',p:'start',P:'start'},
  key(e,down){if(!e.isTrusted)return;const n=this.KEYS[e.key];if(!n)return;const t=e.target;
@@ -8214,10 +8214,141 @@ const RS={b:{},last:{},started:false,
  // title screens: real foley where there is a real-world counterpart
  TTL.rs=function(k,o){try{if(!AU.ctx||AU.ctx.state!=='running'||!SX.ok())return true;return RS.play(k,o)}catch(e){return true}};
  if(AU.ctx)RS.load()})();
+// ===== BATTERY: stop the work nobody is looking at =====
+// When the game is waiting on the player and nobody has touched the screen for a while, everything decorative freezes:
+// frame loops are held, endless CSS animations (dust motes, radar, lamps, glare sweeps, card shimmer) pause, and the
+// audio engine sleeps if no music is playing. The first touch brings it all back exactly where it was.
+// Battery saver (Settings: AUTO / ON / OFF) also switches to Smooth graphics and slower ambient loops; AUTO turns it on
+// at 20% battery or less while unplugged.
+const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false,
+ mode(){const o=(typeof PROF!=='undefined'&&PROF.d&&PROF.d.opt)||{};return o.bat||'auto'},
+ saver(){const m=this.mode();return m==='on'||(m==='auto'&&this.low)},
+ // only idle while the game is waiting on the player or sitting in a menu, never mid-turn or mid-chain
+ waiting(){if(typeof S==='undefined'||!S||S.winner)return true;if(S.sim)return false;const H=$('hub');if(H&&H.classList.contains('on'))return true;return!!((typeof UI!=='undefined'&&UI.req)||(typeof UNDO!=='undefined'&&UNDO._conf))},
+ init(){const wake=()=>{this.last=Date.now();if(this.idle)this.resume()};
+  for(const ev of['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(ev,wake,{capture:true,passive:true});
+  const pad=window.__pad;window.__pad=(n,d)=>{wake();return pad&&pad(n,d)};
+  // hold frame loops while idle; they pick up on the next touch
+  const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);this._raf=raf;
+  // while a title screen is up its loops run at 30 fps: plenty for rain and needles, half the work
+  const map={};let cid=1e9;
+  window.requestAnimationFrame=cb=>{if(this.idle){const id=this.qid--;this.q.push([id,cb]);return id}if(!this.cap)return raf(cb);
+   const id=++cid,t0=performance.now(),f=t=>{if(t-t0<this.cap-4){map[id]=raf(f);return}delete map[id];cb(t)};map[id]=raf(f);return id};
+  window.cancelAnimationFrame=id=>{if(id<0){this.q=this.q.filter(x=>x[0]!==id);return}if(id>1e9){if(map[id])caf(map[id]);delete map[id];return}caf(id)};
+  setInterval(()=>this.check(),2000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){this.sleepAudio(true)}else{this.last=Date.now();this.resume()}});
+  try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{this.low=!b.charging&&b.level<=.2;this.apply()};f();b.addEventListener('levelchange',f);b.addEventListener('chargingchange',f)}).catch(()=>{})}catch(e){}
+  // a sound wakes a sleeping audio engine
+  const ok0=AU.ok.bind(AU);AU.ok=function(){if(BAT.susp&&this.ctx&&this.ctx.state==='suspended'&&!document.hidden){BAT.susp=false;try{this.ctx.resume()}catch(e){}}return ok0()};
+  this.apply()},
+ check(){if(this.idle){this.pauseNew();if(this.saver()&&Date.now()-this.last>90000)this.sleepAudio(true);return}
+  if(!this.waiting()){this.last=Date.now();return}
+  if(Date.now()-this.last>(this.saver()?8000:20000))this.sleep()},
+ KEEP:'.zzkeep,.spin,.spinner,.busy,#padRing',
+ sleep(){this.idle=true;document.documentElement.classList.add('zz');this.pauseNew();this.sleepAudio(false)},
+ pauseNew(){for(const a of document.getAnimations()){try{if(a.playState!=='running')continue;const t=a.effect&&a.effect.getTiming&&a.effect.getTiming(),el=a.effect&&a.effect.target;
+   if(!t||t.iterations!==Infinity||(el&&el.closest&&el.closest(this.KEEP)))continue;a.pause();this.paused.push(a)}catch(e){}}},
+ // the audio engine idles at full power even when silent; let it sleep unless music is playing (or always, when hidden)
+ sleepAudio(force){try{const c=AU.ctx;if(!c||c.state!=='running')return;if(force||AU.mode<2){c.suspend();this.susp=true}}catch(e){}},
+ resume(){this.idle=false;document.documentElement.classList.remove('zz');for(const a of this.paused){try{if(a.playState==='paused')a.play()}catch(e){}}this.paused=[];
+  const q=this.q;this.q=[];for(const[,cb]of q)this._raf(cb);
+  try{const c=AU.ctx;if(c&&c.state==='suspended'&&!document.hidden&&this.susp){this.susp=false;c.resume()}}catch(e){}},
+ apply(){document.documentElement.classList.toggle('bsave',this.saver());if(typeof GFX!=='undefined')GFX.apply()}};
+// the controller loop only runs while a controller is in use
+{const w=PAD.wake.bind(PAD);PAD.wake=function(){const was=this.on;w();if(!was&&this.on&&this._loop&&!this._lp){this._lp=1;requestAnimationFrame(this._loop)}}}
+{const pi=PAD.input.bind(PAD);PAD.input=function(n,d){BAT.last=Date.now();if(BAT.idle)BAT.resume();return pi(n,d)}}
+// the match table's ambience (dust motes, radar, lamp, glare) is hidden behind the home screen: don't animate it there
+{const st=document.createElement('style');st.textContent='.hubon #table .mote,.hubon #table .radar,.hubon #table .lamp,.hubon #table .glare,.hubon #table .h2-radar{animation-play-state:paused!important}';document.head.appendChild(st);
+ const sync=()=>{const h=$('hub'),sp=$('splash');document.documentElement.classList.toggle('hubon',!!((h&&h.classList.contains('on'))||sp))};
+ const watch=()=>{const h=$('hub'),ap=$('app');if(!h||!ap){setTimeout(watch,500);return}const mo=new MutationObserver(sync);mo.observe(h,{attributes:true,attributeFilter:['class']});mo.observe(ap,{childList:true});sync()};watch()}
+// the PLAY button's breathing glow and sheen, rebuilt on opacity and transform only: the old pulse animated a 60px
+// box-shadow and the sheen animated 'left', which repainted the whole button every frame (about 11% CPU on its own)
+{const st=document.createElement('style');st.textContent=`
+.playbtn{animation:none;box-shadow:0 6px 0 #6b4512,0 0 0 2px #000,0 0 50px rgba(242,169,59,.66)}
+.playbtn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,240,190,.42),rgba(255,210,120,.12) 55%,transparent 75%);opacity:0;animation:ppg 2.2s ease-in-out infinite}
+@keyframes ppg{50%{opacity:1}}
+.playbtn::before{left:-60%;animation:sheenp 2.6s ease-in-out infinite;will-change:transform}
+@keyframes sheenp{from{transform:skewX(-20deg) translateX(0)}to{transform:skewX(-20deg) translateX(430%)}}
+.playbtn:active{box-shadow:0 2px 0 #6b4512,0 0 0 2px #000}`;document.head.appendChild(st)}
+{const sh=TTL.show.bind(TTL);TTL.show=async function(...a){BAT.cap=33;const w=()=>{if($('splash')&&$('splash').classList.contains('tt'))setTimeout(w,500);else BAT.cap=0};setTimeout(w,800);return sh(...a)}}
+BAT.init();
+// the moment the game moves on (a prompt is answered, the board redraws) it wakes, whatever answered it
+setTimeout(()=>{try{const f0=UI.finish.bind(UI);UI.finish=function(v){if(BAT.idle){BAT.last=Date.now();BAT.resume()}return f0(v)}}catch(e){}
+ try{const r0=V.render.bind(V);V.render=function(...a){if(BAT.idle){BAT.last=Date.now();BAT.resume()}return r0(...a)}}catch(e){}},0);
+// ===== UNDO: "wait, I take that back" =====
+// The match is snapshotted the moment you commit a move. Until the turn passes you can press UNDO and everything that
+// move set off (your card, its abilities, every trigger it chained into, your choices along the way) is rewound and you
+// choose again. If the move fired any abilities the turn holds at the end with UNDO / END TURN, so there is time to
+// look. Undo locks once the chain shows you something new (you draw, an opponent's face-down card is flipped up, their
+// hand is shown or they discard from it), because taking it back then would let you peek.
+// On in every mode against the computer; off online and in the scripted tutorials.
+const UNDO={E:{undo:1},sn:null,active:false,fired:0,locked:'',aborted:false,abortReq:false,_conf:null,
+ eligible(w){try{return w==='me'&&typeof S!=='undefined'&&S&&!S.sim&&!FAST&&!AUTO&&ctrl('me')==='local'&&S.cfg&&S.cfg.mode!=='net'&&!S.cfg.tut&&!(typeof T3!=='undefined'&&T3.on&&T3.on())}catch(e){return false}},
+ snap(){this.sn={s:cloneS(),log:S.log.slice(),seed,uid:UID}},
+ begin(){this.active=true;this.fired=0;this.locked='';this.aborted=false;this.abortReq=false;this.ui()},
+ lock(why){if(!this.active||this.locked)return;this.locked=why;this.ui()},
+ done(){this.active=false;this.abortReq=false;this.aborted=false;this._conf=null;this.ui()},
+ // UNDO pressed: stop at the chain's next choice (or its end) and rewind
+ req(){if(!this.active||this.locked||this.abortReq)return;this.abortReq=true;try{AU.ui()}catch(e){}
+  if(UI.rej){const j=UI.rej;UI.req=null;UI.res=null;UI.rej=null;UI.clear();j(this.E)}
+  if(this._conf){const c=this._conf;this._conf=null;c('undo')}this.ui()},
+ async restore(){const sn=this.sn;if(!sn)return;for(const id in V.EL)V.EL[id].remove();V.EL={};const cfg=S.cfg;S=cloneS(sn.s);S.cfg=cfg;S.log=sn.log.slice();seed=sn.seed;UID=sn.uid;
+  UI.req=null;UI.res=null;UI.rej=null;UI.clear();try{FXE.ps=[]}catch(e){}this.aborted=false;this.abortReq=false;await V.render({nowait:1});try{V.hud()}catch(e){}toast2('MOVE TAKEN BACK')},
+ confirm(){return new Promise(res=>{this._conf=res;this.ui()})},
+ end(){if(this._conf){const c=this._conf;this._conf=null;try{AU.ui()}catch(e){}c('end')}},
+ // the floating UNDO button while the chain runs, and the hold bar at the end of the turn
+ ui(){let b=$('undoB'),bar=$('undoBar');const host=$('prompt')&&$('prompt').parentElement;if(!host)return;
+  if(!b){b=document.createElement('button');b.id='undoB';b.className='undob';b.onclick=e=>{e.stopPropagation();UNDO.req()};host.appendChild(b)}
+  if(!bar){bar=document.createElement('div');bar.id='undoBar';bar.innerHTML='<span>Abilities fired. Take it back?</span><button class="ub-u">↶ UNDO</button><button class="ub-e">END TURN</button>';
+   bar.querySelector('.ub-u').onclick=e=>{e.stopPropagation();UNDO.req()};bar.querySelector('.ub-e').onclick=e=>{e.stopPropagation();UNDO.end()};host.appendChild(bar)}
+  // sit just above the hand (and above the prompt row when one is up)
+  try{const app=$('app').getBoundingClientRect(),hd=$('hand').getBoundingClientRect(),off=app.bottom-hd.top;b.style.bottom=(off+52)+'px';bar.style.bottom=(off+6)+'px'}catch(e){}
+  const holding=!!this._conf;bar.classList.toggle('on',holding&&this.active&&!this.abortReq);
+  b.classList.toggle('on',this.active&&!holding);b.classList.toggle('lk',!!this.locked);b.classList.toggle('wait',this.abortReq);
+  b.innerHTML=this.abortReq?'TAKING IT BACK…':this.locked?`<s>↶ UNDO</s><small>${{draw:'you drew cards',flip:'a hidden card was shown',reveal:'their hand was shown',discard:'they discarded'}[this.locked]||'new cards seen'}</small>`:'↶ UNDO';
+  if(this.locked&&!this._lt){this._lt=setTimeout(()=>{this._lt=0;if(this.locked)b.classList.remove('on')},1800)}if(!this.locked&&this._lt){clearTimeout(this._lt);this._lt=0}}};
+// ---- wiring (after the whole script has loaded: the prompt system is defined last) ----
+setTimeout(()=>{
+// prompts can be cancelled by UNDO
+{const w0=UI.wait.bind(UI);UI.wait=function(req){if(UNDO.active&&UNDO.abortReq)return Promise.reject(UNDO.E);return new Promise((res,rej)=>{this.rej=rej;w0(req).then(v=>{if(this.rej===rej)this.rej=null;res(v)})})}}
+// snapshot as the move is chosen
+{const a0=ask;ask=async function(who,req){const on=!!(req&&req.kind==='action'&&UNDO.eligible(who));if(on){UNDO.done();UNDO.snap()}const a=await a0(who,req);if(on&&a&&a.type!=='abort')UNDO.begin();return a}}
+// an UNDO mid-chain unwinds to here
+{const d0=doAction;doAction=async function(w,a){try{return await d0(w,a)}catch(e){if(e===UNDO.E&&UNDO.active){UNDO.aborted=true;return}throw e}}}
+{const h0=hook;hook=async function(...a){if(UNDO.active&&(UNDO.aborted||UNDO.abortReq))return;try{return await h0(...a)}catch(e){if(e===UNDO.E&&UNDO.active){UNDO.aborted=true;return}throw e}}}
+// what counts as an ability firing, and what reveals something new
+{const r0=runEffect;runEffect=async function(c,which){if(UNDO.active){const k=c&&c.proto+'-'+c.v;if(EFF[k]&&typeof EFF[k][which]==='function')UNDO.fired++}return r0(c,which)}}
+{const d0=drawCards;drawCards=async function(w,n){const got=await d0(w,n);if(UNDO.active&&w==='me'&&got>0)UNDO.lock('draw');return got}}
+{const f0=flipCard;flipCard=async function(c,by){const was=!!(c&&c.up);if(UNDO.active&&c&&c.owner!=='me'&&!was)UNDO.lock('flip');return f0(c,by)}}
+{const x0=discardCards;discardCards=async function(w,cards){if(UNDO.active&&w!=='me'&&(cards||[]).some(c=>S.p[w].hand.includes(c)))UNDO.lock('discard');return x0(w,cards)}}
+{const v0=V.reveal.bind(V);V.reveal=async function(w,cards){if(UNDO.active&&w!=='me')UNDO.lock('reveal');return v0(w,cards)}}
+// the end of your turn: hold if abilities fired, rewind and replay if UNDO was pressed
+{const f0=finishTurn;finishTurn=async function(w){if(!(w==='me'&&UNDO.active))return f0(w);
+  for(;;){if(!UNDO.aborted&&!UNDO.abortReq){try{await f0(w)}catch(e){if(e!==UNDO.E)throw e;UNDO.aborted=true}}
+   if(UNDO.abortReq)UNDO.aborted=true;
+   if(!UNDO.aborted){if(UNDO.fired>0&&!UNDO.locked&&!S.winner&&UNDO.eligible('me')){const r=await UNDO.confirm();if(r!=='undo'){UNDO.done();return}UNDO.aborted=true}else{UNDO.done();return}}
+   // take it all back, then choose again
+   UNDO.active=false;await UNDO.restore();UNDO.ui();V.setStatus('go');const a=await ask(w,{kind:'action'});V.setStatus('');
+   if(!UNDO.active)UNDO.begin();
+   try{await doAction(w,a);if(!S.winner&&!UNDO.aborted)await hook('postAction',w,a)}catch(e){if(e!==UNDO.E)throw e;UNDO.aborted=true}}}}
+},0);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.undob{position:absolute;right:8px;bottom:260px;z-index:12;display:none;flex-direction:column;align-items:center;gap:1px;padding:8px 14px;border:1px solid #c9a64a;border-radius:20px;background:rgba(18,14,8,.94);color:#f4d98a;font:700 13px var(--disp);letter-spacing:.14em;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.undob.on{display:flex}.undob:active{transform:translateY(2px)}.undob.wait{opacity:.7;pointer-events:none}
+.undob.lk{border-color:#5a5446;color:#8c8473;pointer-events:none}.undob.lk small{font:600 9px var(--type);letter-spacing:.04em;color:#a89f8c}
+#undoBar{position:absolute;left:8px;right:8px;bottom:214px;z-index:13;display:none;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:rgba(36,26,8,.97);border:1px solid #c9a64a;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+#undoBar.on{display:flex}#undoBar span{flex:1;font:600 12px var(--type);color:#f0e2b8}
+#undoBar button{border:none;border-radius:4px;padding:9px 12px;font:700 12px var(--disp);letter-spacing:.12em}
+#undoBar .ub-u{background:#2a2216;color:#f4d98a;border:1px solid #c9a64a}#undoBar .ub-e{background:linear-gradient(#ffd36a,#e0961f);color:#1b1204}
+</style>`);
 // ---------- PATCH NOTES: what changed in each build. Add an entry at the top with every release. ----------
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
+ {b:22,d:'2026-11-28',t:'The Samuel Update',i:[
+  ['NEW','UNDO: changed your mind about a move? Tap UNDO while its abilities play out and the whole chain is rewound so you can choose again. If abilities fired, your turn now waits at the end with UNDO / END TURN so you can see what happened. Undo locks once the chain shows you new cards (a draw, a revealed card or their hand). Works in every mode against the computer.'],
+  ['NEW','Battery Saver in Settings (AUTO turns it on at 20% battery or less while unplugged).'],
+  ['FIX','Much lower battery use: the game stops animating when you put the phone down and nothing is happening, a controller check no longer runs constantly, and the menus redraw far less often.']]},
  {b:21,d:'2026-11-28',t:'Real Sound',i:[
   ['NEW','Recorded sound across the game: typewriter bells, ship\'s bells, levers and relays, vault hatches, breaking glass and a recorded stinger when you win or lose. Every Directive has its own real signature sound.'],
   ['NEW','Titles now show their rarity everywhere, leaderboard included: Common in plain type, Rare in blue, Epic in a violet shimmer, Legendary in moving gold.'],
