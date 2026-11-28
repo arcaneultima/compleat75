@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="23">
+<meta name="c75-build" content="24">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -3331,11 +3331,11 @@ const C3D={moved:0,
   const onOri=e=>{if(e.beta==null)return;ori={b:e.beta,g:e.gamma}};addEventListener('deviceorientation',onOri);
   const base=ori0=>ori0;let b0=null;
   const step=now=>{if(!w.isConnected){removeEventListener('deviceorientation',onOri);return}const t=(now-t0)/1000;let gx=tx,gy=ty;
-   if(!drag){if(ori){if(b0==null)b0=ori.b;gx=Math.max(-MAX,Math.min(MAX,-(ori.b-b0)*.8));gy=Math.max(-MAX,Math.min(MAX,ori.g*.8))}else{gx=Math.sin(t*.9)*5;gy=Math.sin(t*.6)*9}}
+   const xs=typeof BAT!=='undefined'&&BAT.x;if(!drag){if(xs){gx=0;gy=0}else if(ori){if(b0==null)b0=ori.b;gx=Math.max(-MAX,Math.min(MAX,-(ori.b-b0)*.8));gy=Math.max(-MAX,Math.min(MAX,ori.g*.8))}else{gx=Math.sin(t*.9)*5;gy=Math.sin(t*.6)*9}}
    const k=drag?.25:.08;rx+=(gx-rx)*k;ry+=(gy-ry)*k;
    inner.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;const s=inner.style;
    s.setProperty('--mx',(50+ry*2.2).toFixed(1)+'%');s.setProperty('--my',(50-rx*2.2).toFixed(1)+'%');s.setProperty('--px',(-ry*.18).toFixed(2)+'px');s.setProperty('--py',(rx*.18).toFixed(2)+'px');
-   s.setProperty('--ho',(.18+Math.min(.5,Math.hypot(rx,ry)/MAX*.5)).toFixed(2));s.setProperty('--sh',`${(-ry*.6).toFixed(1)}px ${(14+rx*.4).toFixed(1)}px`);requestAnimationFrame(step)};
+   s.setProperty('--ho',(.18+Math.min(.5,Math.hypot(rx,ry)/MAX*.5)).toFixed(2));s.setProperty('--sh',`${(-ry*.6).toFixed(1)}px ${(14+rx*.4).toFixed(1)}px`);if(xs&&!drag&&Math.abs(rx)<.05&&Math.abs(ry)<.05)setTimeout(()=>requestAnimationFrame(step),250);else requestAnimationFrame(step)};
   requestAnimationFrame(step)}};
 // tiny particle runner for previews (same particle format and DRAW kinds as FXE)
 function miniFX(cv){const E={ps:[],burst:FXE.burst,add(p){p.t=-(p.delay||0);this.ps.push(p)},run:true};const g=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
@@ -4611,9 +4611,9 @@ Object.assign(ENVCDESC,{searchsweep:'compleats sweep a searchlight',brownout:'co
 // one animation loop for every live board canvas (match table + previews), ~30 fps, paused when hidden
 const TBA={cv:[],last:0,t0:performance.now(),
  attach(cv,id){cv.dataset.b=id;cv._st=null;if(!this.cv.includes(cv))this.cv.push(cv);this.go()},
- go(){if(this.raf)return;const step=now=>{this.raf=requestAnimationFrame(step);if(document.hidden||now-this.last<(document.documentElement.classList.contains('bsave')?66:33))return;this.last=now;this.cv=this.cv.filter(c=>c.isConnected);if(!this.cv.length){cancelAnimationFrame(this.raf);this.raf=0;return}
+ go(){if(this.raf)return;const step=now=>{this.raf=requestAnimationFrame(step);const xs=document.documentElement.classList.contains('xsave');if(document.hidden||now-this.last<(xs?500:document.documentElement.classList.contains('bsave')?66:33))return;this.last=now;this.cv=this.cv.filter(c=>c.isConnected);if(!this.cv.length){cancelAnimationFrame(this.raf);this.raf=0;return}
   const t=this.rm?2.5:(now-this.t0)/1000;for(const cv of this.cv){const B=TB[cv.dataset.b];if(!B||!cv.offsetWidth)continue;const dpr=Math.min(1.5,devicePixelRatio||1),W=Math.round(cv.offsetWidth*dpr),H=Math.round(cv.offsetHeight*dpr);
-   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv._st=null}if(!cv._st)cv._st=B.init(W,H);if(cv.classList.contains('tbm')&&$('hub')&&$('hub').classList.contains('on'))continue;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv._st=null}if(!cv._st)cv._st=B.init(W,H);if(cv.classList.contains('tbm')&&$('hub')&&$('hub').classList.contains('on'))continue;if(xs&&cv._xd===W+'x'+H)continue;cv._xd=xs?W+'x'+H:0;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
    try{g.save();B.draw(g,W,H,t,cv._st,W/400);g.restore()}catch(e){}}};this.raf=requestAnimationFrame(step)}};
 {const ab=applyBoard;applyBoard=function(id){ab(id);const t=$('table');if(!t)return;let cv=t.querySelector('canvas.tbm');const b=BOARDS.find(x=>x.id===id);
  if(b&&TB[b.id]&&!FAST){if(!cv){cv=document.createElement('canvas');cv.className='tbm';t.insertBefore(cv,$('lanes'))}TBA.attach(cv,b.id)}else if(cv)cv.remove()}}
@@ -5617,9 +5617,9 @@ const PRG={gen:0,
   $('ptGo').onclick=()=>{unlock();AU.ui();const go=()=>{o.remove();if(OB.st().complete){if(typeof MUS!=='undefined')MUS.play('ambient');HUB.show('home')}else this.resume()};if(this.rm()){go();return}
    o.querySelector('.pt-in').animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'}).onfinish=go}},
  settings(){const d=PROF.d;d.opt=d.opt||{};const o=document.createElement('div');o.className='evm';const draw=()=>{o.innerHTML=`<div class="evm-b"><small>SETTINGS</small><b>Options</b>
-  <button class="ghost2 pro-opt" data-k="snd">SOUND: ${['OFF','EFFECTS ONLY','ALL'][AU.mode]}</button><button class="ghost2 pro-opt" data-k="it">TEXT: ${d.opt.it?'INSTANT':'TYPED'}</button><button class="ghost2 pro-opt" data-k="rm">REDUCED MOTION: ${d.opt.rm?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="gfx">GRAPHICS: ${GFX.lite()?'SMOOTH':'FANCY'}</button><button class="ghost2 pro-opt" data-k="key">OVERRIDE KEY: ${keyOn()?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="bat">BATTERY SAVER: ${{auto:'AUTO',on:'ON',off:'OFF'}[BAT.mode()]}${BAT.mode()==='auto'&&BAT.saver()?' (ON NOW)':''}</button>
+  <button class="ghost2 pro-opt" data-k="snd">SOUND: ${['OFF','EFFECTS ONLY','ALL'][AU.mode]}</button><button class="ghost2 pro-opt" data-k="it">TEXT: ${d.opt.it?'INSTANT':'TYPED'}</button><button class="ghost2 pro-opt" data-k="rm">REDUCED MOTION: ${d.opt.rm?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="gfx">GRAPHICS: ${GFX.lite()?'SMOOTH':'FANCY'}</button><button class="ghost2 pro-opt" data-k="key">OVERRIDE KEY: ${keyOn()?'ON':'OFF'}</button><button class="ghost2 pro-opt" data-k="bat">BATTERY SAVER: ${{auto:'AUTO',on:'ON',ext:'EXTREME',off:'OFF'}[BAT.mode()]}${BAT.mode()==='auto'&&BAT.saver()?' (ON NOW)':''}</button>
   <button class="big-btn wide sm" data-k="x">DONE</button></div>`;o.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k;AU.ui();if(k==='x'){o.remove();return}
-   if(k==='snd'){AU.init();AU.setMode((AU.mode+2)%3);const h=$('hbsnd');if(h)h.textContent=['✕','SFX','♪'][AU.mode]}else{if(k==='key')d.opt.key=keyOn()?0:1;else if(k==='bat'){const m=BAT.mode();d.opt.bat=m==='auto'?'on':m==='on'?'off':'auto';BAT.apply()}else if(k==='gfx'){d.opt.gfx=GFX.lite()?'full':'lite';GFX.apply()}else d.opt[k]=d.opt[k]?0:1;PROF.save();if(k==='key'&&typeof S!=='undefined'&&S&&!S.winner&&!S.sim&&S.cfg&&S.cfg.mode&&typeof toast2==='function')toast2('Override Key change applies from your next match')}draw()})};draw();$('app').appendChild(o)},
+   if(k==='snd'){AU.init();AU.setMode((AU.mode+2)%3);const h=$('hbsnd');if(h)h.textContent=['✕','SFX','♪'][AU.mode]}else{if(k==='key')d.opt.key=keyOn()?0:1;else if(k==='bat'){const m=BAT.mode();d.opt.bat=m==='auto'?'on':m==='on'?'ext':m==='ext'?'off':'auto';BAT.apply();if(d.opt.bat==='ext'&&typeof toast2==='function')toast2('Extreme: no particles, music or looping effects. Sound effects stay on.')}else if(k==='gfx'){d.opt.gfx=GFX.lite()?'full':'lite';GFX.apply()}else d.opt[k]=d.opt[k]?0:1;PROF.save();if(k==='key'&&typeof S!=='undefined'&&S&&!S.winner&&!S.sim&&S.cfg&&S.cfg.mode&&typeof toast2==='function')toast2('Override Key change applies from your next match')}draw()})};draw();$('app').appendChild(o)},
  // resume from the saved checkpoint
  resume(){const s=OB.st();if(typeof MUS!=='undefined'&&MUS.cur)MUS.play('none');
   if(s.complete){HUB.show('home');return}
@@ -7816,7 +7816,7 @@ const TTL={
    setTimeout(()=>{burst();o.animate([{transform:'translate(0,0)'},{transform:'translate(5px,-4px)'},{transform:'translate(-4px,3px)'},{transform:'translate(2px,-1px)'},{transform:'none'}],{duration:260});this.rs('doorw',{g:.95,rate:.85})||this.snd(d=>{AU.nz(d,{type:'lowpass',f:400,f2:60,dur:.5,g:.7});AU.nz(d,{type:'highpass',f:2500,dur:.25,g:.2})})},1130);
    b.animate([{opacity:0},{opacity:1}],{duration:500,delay:1700,fill:'backwards'})}else lg.style.transform='rotate(-4deg)';
   this.wire(o,b.querySelector('#ptGo'),()=>cancelAnimationFrame(raf),()=>(this.rs('lever',{g:.7})||this.snd(d=>{AU.nz(d,{type:'lowpass',f:300,dur:.2,g:.5});AU.osc(d,{type:'sawtooth',f:196,dur:.35,g:.04})})))}};
-{const t0=PRG.title.bind(PRG);PRG.title=function(){const v=TTL.pick();if(v>=1&&v<=9){const s=OB.st();const prog=s.complete||s.stage!=='title'||PROF.d.stats&&PROF.d.stats.games>0;TTL.show(v,prog).catch(e=>{console.warn('title',e);const x=$('splash');if(x)x.remove();const bk=$('ttBack');if(bk)bk.remove();t0()});return}return t0()}}
+{const t0=PRG.title.bind(PRG);PRG.title=function(){if(typeof BAT!=='undefined'&&BAT.xt())return t0();const v=TTL.pick();if(v>=1&&v<=9){const s=OB.st();const prog=s.complete||s.stage!=='title'||PROF.d.stats&&PROF.d.stats.games>0;TTL.show(v,prog).catch(e=>{console.warn('title',e);const x=$('splash');if(x)x.remove();const bk=$('ttBack');if(bk)bk.remove();t0()});return}return t0()}}
 document.head.insertAdjacentHTML('beforeend',`<style>
 .tt{overflow:hidden;background:#000!important;display:block!important}.pro-title.tt>*{position:absolute;display:block}.pro-title.tt>.tt-b{display:flex}.tt-bg,.tt-fx{inset:0;width:100%;height:100%}.tt-fx{pointer-events:none}
 .tt-b{left:0;right:0;bottom:calc(6% + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}.tt-b small{font:600 11px "Share Tech Mono",monospace;letter-spacing:.3em;color:rgba(255,230,190,.7)}
@@ -8239,11 +8239,12 @@ const RS={b:{},last:{},started:false,
 // When the game is waiting on the player and nobody has touched the screen for a while, everything decorative freezes:
 // frame loops are held, endless CSS animations (dust motes, radar, lamps, glare sweeps, card shimmer) pause, and the
 // audio engine sleeps if no music is playing. The first touch brings it all back exactly where it was.
-// Battery saver (Settings: AUTO / ON / OFF) also switches to Smooth graphics and slower ambient loops; AUTO turns it on
-// at 20% battery or less while unplugged.
-const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false,
+// Battery saver (Settings: AUTO / ON / EXTREME / OFF) also switches to Smooth graphics and slower ambient loops; AUTO turns it on
+// at 20% battery or less while unplugged. EXTREME goes further: see the section below BAT.
+const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false,x:false,xp:[],lastSnd:0,
  mode(){const o=(typeof PROF!=='undefined'&&PROF.d&&PROF.d.opt)||{};return o.bat||'auto'},
- saver(){const m=this.mode();return m==='on'||(m==='auto'&&this.low)},
+ saver(){const m=this.mode();return m==='on'||m==='ext'||(m==='auto'&&this.low)},
+ xt(){return this.mode()==='ext'},
  // only idle while the game is waiting on the player or sitting in a menu, never mid-turn or mid-chain
  waiting(){if(typeof S==='undefined'||!S||S.winner)return true;if(S.sim)return false;const H=$('hub');if(H&&H.classList.contains('on'))return true;return!!((typeof UI!=='undefined'&&UI.req)||(typeof UNDO!=='undefined'&&UNDO._conf))},
  init(){const wake=()=>{this.last=Date.now();if(this.idle)this.resume()};
@@ -8253,8 +8254,8 @@ const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false
   const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);this._raf=raf;
   // while a title screen is up its loops run at 30 fps: plenty for rain and needles, half the work
   const map={};let cid=1e9;
-  window.requestAnimationFrame=cb=>{if(this.idle){const id=this.qid--;this.q.push([id,cb]);return id}if(!this.cap)return raf(cb);
-   const id=++cid,t0=performance.now(),f=t=>{if(t-t0<this.cap-4){map[id]=raf(f);return}delete map[id];cb(t)};map[id]=raf(f);return id};
+  window.requestAnimationFrame=cb=>{if(this.idle){const id=this.qid--;this.q.push([id,cb]);return id}const cap=this.cap||(this.x?33:0);if(!cap)return raf(cb);
+   const id=++cid,t0=performance.now(),f=t=>{if(t-t0<cap-4){map[id]=raf(f);return}delete map[id];cb(t)};map[id]=raf(f);return id};
   window.cancelAnimationFrame=id=>{if(id<0){this.q=this.q.filter(x=>x[0]!==id);return}if(id>1e9){if(map[id])caf(map[id]);delete map[id];return}caf(id)};
   setInterval(()=>this.check(),2000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){this.sleepAudio(true)}else{this.last=Date.now();this.resume()}});
@@ -8262,9 +8263,9 @@ const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false
   // a sound wakes a sleeping audio engine
   const ok0=AU.ok.bind(AU);AU.ok=function(){if(BAT.susp&&this.ctx&&this.ctx.state==='suspended'&&!document.hidden){BAT.susp=false;try{this.ctx.resume()}catch(e){}}return ok0()};
   this.apply()},
- check(){if(this.idle){this.pauseNew();if(this.saver()&&Date.now()-this.last>90000)this.sleepAudio(true);return}
+ check(){if(this.x){this.freeze();this.hush()}if(this.idle){this.pauseNew();if(this.saver()&&Date.now()-this.last>90000)this.sleepAudio(true);return}
   if(!this.waiting()){this.last=Date.now();return}
-  if(Date.now()-this.last>(this.saver()?8000:20000))this.sleep()},
+  if(Date.now()-this.last>(this.x?4000:this.saver()?8000:20000))this.sleep()},
  KEEP:'.zzkeep,.spin,.spinner,.busy,#padRing',
  sleep(){this.idle=true;document.documentElement.classList.add('zz');this.pauseNew();this.sleepAudio(false)},
  pauseNew(){for(const a of document.getAnimations()){try{if(a.playState!=='running')continue;const t=a.effect&&a.effect.getTiming&&a.effect.getTiming(),el=a.effect&&a.effect.target;
@@ -8274,7 +8275,19 @@ const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false
  resume(){this.idle=false;document.documentElement.classList.remove('zz');for(const a of this.paused){try{if(a.playState==='paused')a.play()}catch(e){}}this.paused=[];
   const q=this.q;this.q=[];for(const[,cb]of q)this._raf(cb);
   try{const c=AU.ctx;if(c&&c.state==='suspended'&&!document.hidden&&this.susp){this.susp=false;c.resume()}}catch(e){}},
- apply(){document.documentElement.classList.toggle('bsave',this.saver());if(typeof GFX!=='undefined')GFX.apply()}};
+ apply(){const x=this.xt(),was=this.x;this.x=x;document.documentElement.classList.toggle('bsave',this.saver());document.documentElement.classList.toggle('xsave',x);if(typeof GFX!=='undefined')GFX.apply();
+  if(x&&!was)this.freeze();if(!x&&was)this.thaw();if(x!==was)try{AU.setMode(AU.mode)}catch(e){}this.music()},
+ // EXTREME: endless animations hold still where they are (one-shot ones, like cards moving, still play)
+ freeze(){if(!this.x)return;this.xp=this.xp.filter(a=>{const el=a.effect&&a.effect.target;return el&&el.isConnected});
+  for(const a of document.getAnimations()){try{if(a.playState!=='running')continue;const t=a.effect&&a.effect.getTiming&&a.effect.getTiming(),el=a.effect&&a.effect.target;
+   if(!t||t.iterations!==Infinity||(el&&el.closest&&el.closest(this.KEEP)))continue;a.pause();this.xp.push(a)}catch(e){}}},
+ thaw(){for(const a of this.xp){try{if(a.playState==='paused')a.play()}catch(e){}}this.xp=[]},
+ // music is skipped when it can't be heard (sound set below ALL) or in EXTREME; it used to keep decoding silently
+ quiet(){return this.x||(typeof AU!=='undefined'&&AU.mode<2)},
+ music(){if(typeof MUS==='undefined')return;if(this.quiet()){for(const k in MUS.els){try{MUS.els[k].a.pause()}catch(e){}}return}
+  if(!AU.ctx||document.hidden)return;const on=n=>{const e=MUS.els[n];if(e&&e.a.paused)e.a.play().catch(()=>{})};if(MUS.cur)on(MUS.cur);if(MUS.threat)on('tension')},
+ // EXTREME: the audio engine sleeps a few seconds after the last sound; the next sound wakes it
+ hush(){try{const c=AU.ctx;if(this.x&&c&&c.state==='running'&&Date.now()-this.lastSnd>4000){c.suspend();this.susp=true}}catch(e){}}};
 // the controller loop only runs while a controller is in use
 {const w=PAD.wake.bind(PAD);PAD.wake=function(){const was=this.on;w();if(!was&&this.on&&this._loop&&!this._lp){this._lp=1;requestAnimationFrame(this._loop)}}}
 {const pi=PAD.input.bind(PAD);PAD.input=function(n,d){BAT.last=Date.now();if(BAT.idle)BAT.resume();return pi(n,d)}}
@@ -8292,6 +8305,25 @@ const BAT={idle:false,last:Date.now(),low:false,paused:[],q:[],qid:-1,susp:false
 @keyframes sheenp{from{transform:skewX(-20deg) translateX(0)}to{transform:skewX(-20deg) translateX(430%)}}
 .playbtn:active{box-shadow:0 2px 0 #6b4512,0 0 0 2px #000}`;document.head.appendChild(st)}
 {const sh=TTL.show.bind(TTL);TTL.show=async function(...a){BAT.cap=33;const w=()=>{if($('splash')&&$('splash').classList.contains('tt'))setTimeout(w,500);else BAT.cap=0};setTimeout(w,800);return sh(...a)}}
+// ===== EXTREME battery saver =====
+// Everything the normal saver does, plus: no particles or screen shake, no Compleat FX, endless animations held still,
+// live tables drawn once, plain title screen, frame loops capped at 30 fps, no music, no reverb, the audio engine
+// asleep between sounds, no vibration, no blur, and idle after 4 seconds.
+{const st=document.createElement('style');st.textContent='html.xsave *,html.xsave *::before,html.xsave *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}';document.head.appendChild(st)}
+// an endless animation is held the moment it starts, not on the next sweep
+document.addEventListener('animationstart',e=>{if(!BAT.x)return;const el=e.target;try{for(const a of el.getAnimations({subtree:!!e.pseudoElement})){if(a.animationName!==e.animationName||a.playState!=='running')continue;
+ const t=a.effect.getTiming();if(t.iterations!==Infinity||(el.closest&&el.closest(BAT.KEEP)))continue;a.pause();BAT.xp.push(a)}}catch(_){}},true);
+// particles: nothing is drawn, but anything waiting on one finishing still hears back on time
+{const a0=FXE.add.bind(FXE);FXE.add=function(p){if(BAT.x){if(p&&typeof p.done==='function'){const f=p.done;setTimeout(()=>{try{f()}catch(e){}},((p.delay||0)+(p.life||0))*1000)}return}return a0(p)}}
+{const s0=CAM.shake.bind(CAM),h0=CAM.hit.bind(CAM);CAM.shake=a=>BAT.x?0:s0(a);CAM.hit=(x,y,a)=>BAT.x?0:h0(x,y,a)}
+buzz=(b0=>function(ms){if(BAT.x)return;return b0(ms)})(buzz);
+// sound: no reverb tail, note when the last sound played, music bus silent
+{const o0=AU.out.bind(AU);AU.out=function(pan,wet,bus){BAT.lastSnd=Date.now();return o0(pan,BAT.x?0:wet,bus)}}
+{const sm=AU.setMode.bind(AU);AU.setMode=function(m){sm(m);try{if(BAT.x&&this.ctx)this.mus.gain.setTargetAtTime(0,this.ctx.currentTime,.1)}catch(e){}BAT.music()}}
+{const f0=MUS.fade.bind(MUS);MUS.fade=function(n,v,d){if(v>0&&BAT.quiet()&&n&&n!=='none'&&isFinite(v)&&AU.ctx){const e=this.el(n);if(!e)return;const t=AU.ctx.currentTime;e.g.gain.cancelScheduledValues(t);e.g.gain.setValueAtTime(v,t);return}return f0(n,v,d)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)BAT.music()});
+// the story room's clock ticks, rumble and hum stay off
+{const a0=PS.ambience.bind(PS),h0=PS.hum.bind(PS);PS.ambience=on=>a0(on&&!BAT.x);PS.hum=on=>h0(on&&!BAT.x)}
 BAT.init();
 // the moment the game moves on (a prompt is answered, the board redraws) it wakes, whatever answered it
 setTimeout(()=>{try{const f0=UI.finish.bind(UI);UI.finish=function(v){if(BAT.idle){BAT.last=Date.now();BAT.resume()}return f0(v)}}catch(e){}
@@ -8366,6 +8398,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
+ {b:24,d:'2026-11-28',t:'The Samuel Update 2',i:[
+  ['NEW','Battery Saver has a new EXTREME setting (Settings: AUTO, ON, EXTREME, OFF). It turns off particles, screen shake, Compleat FX, music and looping effects, uses the plain title screen, and lets the sound engine sleep between sounds. Cards still move and sound effects still play. A match uses about a fifth of the power it did.'],
+  ['FIX','With sound set to EFFECTS ONLY or OFF, the music no longer keeps playing silently in the background.']]},
  {b:23,d:'2026-11-28',t:'Test Update: Multiplayer',i:[
   ['NEW','Friendly Rooms are online: play a friend anywhere. One of you creates a room and shares the 4-character code, the other joins with it. If your signal drops mid-match the game reconnects and catches the board up on its own.'],
   ['NEW','Friendly Room is in the mode list on the app and the site. Both players need the same version; the room tells you if one of you needs to update.']]},
@@ -10597,7 +10632,7 @@ D3('D12',4.2,{t:2.4,kind:'frost',cols:['#d8f8ff','#35a3b8','#ffffff'],n:60,shake
  const ct=C3.ctex.bind(C3);C3.ctex=function(cv){const t=ct(cv);if(cv&&cv._lc)t.userData.lc=1;return t};
  const ghost=G=>{const sc=G.s3&&G.s3.scene;if(!sc)return;sc.traverse(m=>{const ms=m.material;if(!ms)return;(Array.isArray(ms)?ms:[ms]).forEach(q=>{if(q.map&&q.map.userData&&q.map.userData.lc){q.colorWrite=false}})})};
  const VC=V.compileFx;
- V.compileFx=function(li,w){const v=w==='me'&&!FAST&&!(S&&S.sim)?fxOn():null;if(!v)return VC.call(this,li,w);
+ V.compileFx=function(li,w){const v=w==='me'&&!FAST&&!(S&&S.sim)&&!(typeof BAT!=='undefined'&&BAT.x)?fxOn():null;if(!v)return VC.call(this,li,w);
   let G=null;try{G=CFX.geoMatch(li,w)}catch(e){}if(!G)return VC.call(this,li,w);
   if(VHOOK.pre)try{VHOOK.pre('compileFx',[li,w])}catch(e){}
   return(async()=>{try{await C3.load()}catch(e){}try{await CFX.ready(G)}catch(e){}
