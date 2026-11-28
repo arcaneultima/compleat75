@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="22">
+<meta name="c75-build" content="23">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -3986,7 +3986,7 @@ SCR.warroom=(m)=>{const f=FO.st(),d=PROF.d;const W=f.wr||(f.wr={me:[...d.pick],a
   GAME.launch({mode:'warroom',fixOrder:1,decks:{me:[...W.me],ai:[...W.ai]},lvl:W.lvl,opp:{name:'MACHINE·0'+(W.lvl+1),port:'mach'+W.lvl,pal:OPPDEF.pal},aiBack:['olive','punch','radar','static'][W.lvl],aiTier:W.lvl},'warroom')}};
 // ----- home: Field Operations replaces Quick Match; War Room joins the mode list -----
 {const L=[{k:'fieldops',n:'FIELD OPERATIONS',s:'Ranked vs the Machine'},{k:'warroom',n:'WAR ROOM',s:'Custom CPU practice'},{k:'story',n:'STORY CAMPAIGN',s:'4 sectors, 28 targets'},{k:'puzzles',n:'DUEL PUZZLES',s:'One move, one goal'},{k:'training',n:'TRAINING',s:'Replay the briefing match'}];
- if(typeof claude!=='undefined'&&!window.__APK)L.push({k:'rooms',n:'FRIENDLY ROOM',s:'Play a friend by code'});MODES.splice(0,MODES.length,...L)}
+ L.push({k:'rooms',n:'FRIENDLY ROOM',s:'Play a friend online by code'});MODES.splice(0,MODES.length,...L)}
 GAME.quick=function(){FO.queue()};
 {const h0=SCR.home;SCR.home=m=>{const d=PROF.d;if(!(d.mode>=0&&d.mode<MODES.length))d.mode=0;h0(m);FO.check();const f=FO.st(),k=MODES[d.mode].k;
  const df=m.querySelector('.h2-play .diffs');if(df){if(k==='fieldops'){df.className='diffs fo-hr';df.innerHTML=`<button id="hRank" class="fo-chip">${foSeal(f.rank,26)}<b>${f.rank>=100?'OMEGA':'RANK '+f.rank}</b><small>${f.rank>=100?'score '+f.omega:f.intel+'/3 INTEL'}</small></button>`;$('hRank').onclick=e=>{e.stopPropagation();AU.ui();HUB.show('fieldops')}}else{df.className='diffs sp';df.innerHTML=''}}
@@ -6215,23 +6215,43 @@ function decS(e,cfg){const M={};for(const[id,pi,v,f,o]of e.C)M[id]=fillCard({id,
  const g=id=>M[id],side=x=>({protos:x.pr.map(([pi,c])=>({name:PIX[pi],compiled:!!c})),deck:x.d.map(g),hand:x.h.map(g),discard:x.x.map(g)});
  return{lines:e.L.map(([m,a])=>({me:a.map(g),ai:m.map(g)})),p:{me:side(e.ai),ai:side(e.me)},turn:swp(e.t),control:swp(e.c),noKey:!!e.k,noCompile:{me:!!e.nc[1],ai:!!e.nc[0]},winner:swp(e.w),turnNo:e.n,
   log:(S&&S.log)||[],uq:[],depth:0,cfg,mods:{},lvl:{me:1,ai:1},hist:{me:[],ai:[]}}}
+// online transport: Supabase Realtime broadcast over one websocket (the leaderboard's project). Sends queue while the
+// socket connects; a dropped socket reconnects and rejoins on its own, and the host/guest sync messages catch the match up.
+const SBNET={open(name){const host=new URL(LB.url).host,key=LB.key,topic='realtime:'+name,peer='sb'+Math.random().toString(36).slice(2,9);
+  let ws=null,ref=0,joined=false,closed=false,q=[],hb=0,fn=null,peersFn=null,tries=0;
+  const raw=o=>{try{ws&&ws.readyState===1&&ws.send(JSON.stringify(o))}catch(e){}};
+  const join=()=>raw({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:peer},private:false}},ref:String(++ref),join_ref:'1'});
+  const out=o=>raw({topic,event:'broadcast',payload:{type:'broadcast',event:'net',payload:{data:o,peer}},ref:String(++ref),join_ref:'1'});
+  const connect=()=>{if(closed)return;joined=false;try{ws=new WebSocket(`wss://${host}/realtime/v1/websocket?apikey=${encodeURIComponent(key)}&vsn=1.0.0`)}catch(e){retry();return}
+   ws.onopen=()=>{tries=0;join();clearInterval(hb);hb=setInterval(()=>raw({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}),25000)};
+   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.event==='phx_reply'&&m.topic===topic&&!joined&&m.payload&&m.payload.status==='ok'){joined=true;const Q2=q;q=[];Q2.forEach(out)}
+    else if(m.event==='broadcast'&&m.payload&&m.payload.payload){const p=m.payload.payload;if(p.peer!==peer&&fn)fn({data:p.data,peer:p.peer,isMe:false})}
+    else if(m.event==='presence_state'||m.event==='presence_diff'){if(peersFn)peersFn(m.payload)}};
+   ws.onclose=()=>{clearInterval(hb);joined=false;retry()};ws.onerror=()=>{try{ws.close()}catch(e){}}};
+  const retry=()=>{if(closed)return;tries++;setTimeout(connect,Math.min(8000,400*Math.pow(2,Math.min(tries,5))))};
+  connect();
+  return{kind:'sb',peer,max:200000,send:o=>{if(joined)out(o);else{q.push(o);if(q.length>400)q.shift()}},on:f=>{fn=f},peers:f=>{peersFn=f},
+   up:()=>joined,close:()=>{closed=true;clearInterval(hb);try{raw({topic,event:'phx_leave',payload:{},ref:String(++ref)});ws&&ws.close()}catch(e){}}}}};
 const TRANS={async open(code){const name='c75-'+code.toLowerCase();
   if(Q.get('net')==='bc'||!window.claude){const bc=new BroadcastChannel(name),peer='bc'+Math.random().toString(36).slice(2,8);const T={kind:'bc',peer,
     send:o=>bc.postMessage({data:o,peer}),on:f=>{bc.onmessage=e=>{if(Q.has('drop')&&Math.random()<+Q.get('drop'))return;f({data:e.data.data,peer:e.data.peer,isMe:false})}},close:()=>bc.close()};return T}
+  if(!(window.claude&&claude.use)||Q.get('net')==='sb')return SBNET.open(name);
   const room=await claude.use('room');if(!room)throw new Error('Rooms are not available in this view');const r=await room.join(name);
   return{kind:'room',send:o=>r.emit('net',o).catch(()=>{}),on:f=>r.on('net',m=>{if(m.isMe)return;f(m)}),close:()=>r.leave().catch(()=>{}),peers:f=>r.onPeers(f)}}};
 const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},code:'',ended:false,
  send(o){if(!this.T)return;if(o.k==='ev'&&o.m==='render'){const L=this.out[this.out.length-1];if(L&&L.k==='ev'&&L.m==='render'&&!L.sent){L.s=o.s;L.q=o.q;L.a=[Object.assign({},L.a[0]||{},o.a[0]||{},{from:Object.assign({},(L.a[0]||{}).from,(o.a[0]||{}).from)})];return}}
-  this.out.push(o);if(!this.pump)this.pump=setInterval(()=>{const m=this.out.shift();if(m){m.sent=1;let j=JSON.stringify(m);if(j.length>3900&&m.s){delete m.s;j=JSON.stringify(m)}this.T.send(JSON.parse(j))}},45)},
+  this.out.push(o);if(!this.pump)this.pump=setInterval(()=>{const m=this.out.shift();if(m&&this.T){m.sent=1;let j=JSON.stringify(m);if(j.length>(this.T.max||3900)&&m.s){delete m.s;j=JSON.stringify(m)}this.T.send(JSON.parse(j))}},45)},
  code4(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')},
- me(){const d=PROF.d;return{name:d.name,port:d.eq.port,bord:d.eq.bord,title:d.eq.title,deck:[...d.pick],tier:Math.max(...d.pick.map(p=>PROF.tier(p))),back:d.eq.back}},
- async host(status){this.reset();this.role='host';this.code=this.code4();this.T=await TRANS.open(this.code);status(this.code);
+ me(){const d=PROF.d;return{b:+((document.querySelector('meta[name="c75-build"]')||{}).content||0),name:d.name,port:d.eq.port,bord:d.eq.bord,title:d.eq.title,deck:[...d.pick],tier:Math.max(...d.pick.map(p=>PROF.tier(p))),back:d.eq.back}},
+ async host(status){this.reset();this.status=status;this.role='host';this.code=this.code4();this.T=await TRANS.open(this.code);status(this.code);
   this.T.on(m=>this.onHost(m));this.hb=setInterval(()=>{if(S&&S.cfg&&S.cfg.mode==='net'&&!this.ended)this.send({k:'hb',q:this.q})},3000)},
- async join(code,status){this.reset();this.role='guest';this.code=code.toUpperCase();this.T=await TRANS.open(this.code);this.T.on(m=>this.onGuest(m));
+ async join(code,status){this.reset();this.status=status;this.role='guest';this.code=code.toUpperCase();this.T=await TRANS.open(this.code);this.T.on(m=>this.onGuest(m));
   const hi=()=>{if(this.role==='guest'&&!this.opp)this.T.send({k:'hello',p:this.me()})};hi();this.hiT=setInterval(hi,1500);status('Looking for room '+this.code+'…')},
  reset(){if(CTRL.ai==='net')CTRL={me:'local',ai:'ai'};clearInterval(this.pump);clearInterval(this.hb);clearInterval(this.hiT);this.pump=null;if(this.T)this.T.close();Object.assign(this,{role:null,T:null,q:0,out:[],asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},ended:false});VHOOK.pre=null},
  // ---- host ----
- onHost(m){const d=m.data||{};if(d.k==='hello'&&!this.opp){this.opp={peer:m.peer,...d.p};this.T.send({k:'welcome',p:this.me()});this.startHost();return}
+ onHost(m){const d=m.data||{};if(d.k==='hello'&&!this.opp&&!this.sameBuild(d.p)){this.T.send({k:'old',b:this.me().b});this.status&&this.status(`${(d.p&&d.p.name)||'Your friend'} is on an older version. Both of you need to update first.`);return}
+  if(d.k==='hello'&&!this.opp){this.opp={peer:m.peer,...d.p};this.T.send({k:'welcome',p:this.me()});this.startHost();return}
   if(this.opp&&m.peer!==this.opp.peer)return;
   if(d.k==='hello')this.T.send({k:'welcome',p:this.me()});
   if(d.k==='ans'){const a=this.asks[d.id];if(a){delete this.asks[d.id];clearInterval(a.t);a.res(d.v)}}
@@ -6249,7 +6269,8 @@ const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],
  forfeit(){if(this.T)this.T.send({k:'ff'});this.ended=true;setTimeout(()=>this.reset(),2000)},
  forceEnd(){this.ended=true;UI.req=null;UI.res=null;UI.clear();const win=S.winner==='me';const R=ECON.award(S.cfg,win);REW.show(R,win,S.cfg).then(()=>{this.reset();HUB.show('rooms')})},
  // ---- guest ----
- onGuest(m){const d=m.data||{};if(d.k==='welcome'&&!this.opp){this.opp={peer:m.peer,...d.p};clearInterval(this.hiT);this.startGuest();return}
+ sameBuild(p){const a=this.me().b,b=p&&p.b;return!a||!b||a===b},
+ onGuest(m){const d=m.data||{};if(d.k==='old'&&!this.opp){this.status&&this.status('This room is on a different version of the game. Both of you need to update first.');return}if(d.k==='welcome'&&!this.opp){this.opp={peer:m.peer,...d.p};clearInterval(this.hiT);this.startGuest();return}
   if(!this.opp||m.peer!==this.opp.peer)return;
   if(d.k==='ev'){if(d.q<this.gnext)return;if(d.q>this.gnext&&!this.gq.some(x=>x.q===this.gnext)){this.T.send({k:'sync'})}this.gq.push(d);this.gq.sort((a,b)=>a.q-b.q);this.drain()}
   if(d.k==='sync'){this.gq=this.gq.filter(x=>x.q>d.q);this.gnext=d.q+1;S=decS(d.s,this.cfg);V.render({nowait:1});this.drain()}
@@ -6272,7 +6293,7 @@ const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],
   this.answered[a.id]=enc;this.T.send({k:'ans',id:a.id,v:enc})},
  async waitEnd(w,fs){for(let i=0;i<60&&(this.gq.length||this.busy);i++)await sleep(250);if(fs){try{this.gq=[];S=decS(fs,this.cfg);await V.render({nowait:1})}catch(e){}}S.winner=swp(w);await V.gameOver();const win=S.winner==='me';const R=ECON.award(this.cfg,win);await REW.show(R,win,this.cfg);this.reset();HUB.show('rooms')}};
 SCR.rooms=(m)=>{m.innerHTML=`<div class="scrh"><button class="lnk" id="rmB">‹ HOME</button><b>ROOMS</b><span></span></div>
- <p class="hint2">Play a friend live. You both need this game open. Your friend needs access to this page as a Contributor.</p>
+ <p class="hint2">Play a friend live, anywhere. One of you creates a room and reads out the 4-character code; the other types it in. You both need to be online and on the latest version.</p>
  <div class="card2"><div class="c2h">HOST A ROOM</div><button class="big-btn wide" id="rmH">CREATE ROOM</button><div class="rmcode" id="rmC"></div></div>
  <div class="card2"><div class="c2h">JOIN A ROOM</div><div class="rmj"><input id="rmI" maxlength="4" placeholder="CODE" autocapitalize="characters"><button class="big-btn sm" id="rmJ">JOIN</button></div></div>
  <div class="rmst" id="rmS"></div><div class="c2h">YOUR DIRECTIVES <button class="lnk" id="rmE">EDIT ›</button></div><div class="deck3">${PROF.d.pick.map(p=>`<div>${rectHTML(p,false)}</div>`).join('')}</div>`;
@@ -8345,6 +8366,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
+ {b:23,d:'2026-11-28',t:'Test Update: Multiplayer',i:[
+  ['NEW','Friendly Rooms are online: play a friend anywhere. One of you creates a room and shares the 4-character code, the other joins with it. If your signal drops mid-match the game reconnects and catches the board up on its own.'],
+  ['NEW','Friendly Room is in the mode list on the app and the site. Both players need the same version; the room tells you if one of you needs to update.']]},
  {b:22,d:'2026-11-28',t:'The Samuel Update',i:[
   ['NEW','UNDO: changed your mind about a move? Tap UNDO while its abilities play out and the whole chain is rewound so you can choose again. If abilities fired, your turn now waits at the end with UNDO / END TURN so you can see what happened. Undo locks once the chain shows you new cards (a draw, a revealed card or their hand). Works in every mode against the computer.'],
   ['NEW','Battery Saver in Settings (AUTO turns it on at 20% battery or less while unplugged).'],
