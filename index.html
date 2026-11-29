@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="26">
+<meta name="c75-build" content="27">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -6218,21 +6218,34 @@ function decS(e,cfg){const M={};for(const[id,pi,v,f,o]of e.C)M[id]=fillCard({id,
 // online transport: Supabase Realtime broadcast over one websocket (the leaderboard's project). Sends queue while the
 // socket connects; a dropped socket reconnects and rejoins on its own, and the host/guest sync messages catch the match up.
 const SBNET={open(name){const host=new URL(LB.url).host,key=LB.key,topic='realtime:'+name,peer='sb'+Math.random().toString(36).slice(2,9);
-  let ws=null,ref=0,joined=false,closed=false,q=[],hb=0,fn=null,peersFn=null,tries=0;
+  let ws=null,ref=0,joined=false,closed=false,q=[],hb=0,fn=null,peersFn=null,tries=0,rt=0,lastRx=Date.now();
+  const L=(e)=>{try{NETLOG.add('line: '+e)}catch(_){}};
+  const beat=()=>raw({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)});
   const raw=o=>{try{ws&&ws.readyState===1&&ws.send(JSON.stringify(o))}catch(e){}};
   const join=()=>raw({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:peer},private:false}},ref:String(++ref),join_ref:'1'});
   const out=o=>raw({topic,event:'broadcast',payload:{type:'broadcast',event:'net',payload:{data:o,peer}},ref:String(++ref),join_ref:'1'});
   const connect=()=>{if(closed)return;joined=false;try{ws=new WebSocket(`wss://${host}/realtime/v1/websocket?apikey=${encodeURIComponent(key)}&vsn=1.0.0`)}catch(e){retry();return}
-   ws.onopen=()=>{tries=0;join();clearInterval(hb);hb=setInterval(()=>raw({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}),25000)};
-   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
-    if(m.event==='phx_reply'&&m.topic===topic&&!joined&&m.payload&&m.payload.status==='ok'){joined=true;const Q2=q;q=[];Q2.forEach(out)}
+   ws.onopen=()=>{tries=0;lastRx=Date.now();L('open');join();clearInterval(hb);
+    // a line that has gone quiet for 40s is treated as dead (phones can leave a socket open that no longer delivers anything)
+    hb=setInterval(()=>{beat();if(Date.now()-lastRx>40000){L('quiet for '+Math.round((Date.now()-lastRx)/1000)+'s, reconnecting');try{ws.close()}catch(e){}}},15000)};
+   ws.onmessage=e=>{lastRx=Date.now();let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.event==='phx_reply'&&m.topic===topic&&!joined&&m.payload&&m.payload.status==='ok'){joined=true;L('joined room');
+     // after a drop, only the most recent messages go out again, spaced out; anything older is caught up with a board sync
+     const Q2=q.slice(-40);q=[];if(Q2.length)L('resending '+Q2.length);let i=0;const nx=()=>{if(!joined||i>=Q2.length)return;out(Q2[i++]);setTimeout(nx,40)};nx()}
+    else if(m.event==='phx_reply'&&m.topic===topic&&!joined&&m.payload&&m.payload.status!=='ok')L('join refused '+JSON.stringify(m.payload.response||'').slice(0,140))
+    else if(m.event==='phx_error'||m.event==='phx_close'||m.event==='system')L(m.event+' '+JSON.stringify(m.payload||'').slice(0,160))
     else if(m.event==='broadcast'&&m.payload&&m.payload.payload){const p=m.payload.payload;if(p.peer!==peer&&fn)fn({data:p.data,peer:p.peer,isMe:false})}
     else if(m.event==='presence_state'||m.event==='presence_diff'){if(peersFn)peersFn(m.payload)}};
-   ws.onclose=()=>{clearInterval(hb);joined=false;retry()};ws.onerror=()=>{try{ws.close()}catch(e){}}};
-  const retry=()=>{if(closed)return;tries++;setTimeout(connect,Math.min(8000,400*Math.pow(2,Math.min(tries,5))))};
+   ws.onclose=ev=>{L('closed '+(ev&&ev.code||'')+(ev&&ev.reason?' '+ev.reason:''));clearInterval(hb);joined=false;retry()};ws.onerror=()=>{L('error');try{ws.close()}catch(e){}}};
+  const retry=()=>{if(closed)return;tries++;clearTimeout(rt);rt=setTimeout(connect,Math.min(8000,400*Math.pow(2,Math.min(tries,5))))};
+  // back in the app: test the line straight away instead of waiting out a dead socket
+  const wake=()=>{if(closed||document.hidden)return;
+   if(ws&&ws.readyState===1){const t0=Date.now();beat();setTimeout(()=>{if(!closed&&lastRx<t0&&ws&&ws.readyState===1){L('no answer after coming back, reconnecting');try{ws.close()}catch(e){}}},3000);return}
+   if(ws&&ws.readyState===0)return;clearTimeout(rt);tries=0;L('reconnecting now');connect()};
+  document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);
   connect();
   return{kind:'sb',peer,max:200000,send:o=>{if(joined)out(o);else{q.push(o);if(q.length>400)q.shift()}},on:f=>{fn=f},peers:f=>{peersFn=f},
-   up:()=>joined,close:()=>{closed=true;clearInterval(hb);try{raw({topic,event:'phx_leave',payload:{},ref:String(++ref)});ws&&ws.close()}catch(e){}}}}};
+   up:()=>joined,close:()=>{closed=true;clearInterval(hb);clearTimeout(rt);document.removeEventListener('visibilitychange',wake);removeEventListener('online',wake);removeEventListener('pageshow',wake);try{raw({topic,event:'phx_leave',payload:{},ref:String(++ref)});ws&&ws.close()}catch(e){}}}}};
 const TRANS={async open(code){const name='c75-'+code.toLowerCase();
   if(Q.get('net')==='bc'){const bc=new BroadcastChannel(name),peer='bc'+Math.random().toString(36).slice(2,8);const T={kind:'bc',peer,
     send:o=>bc.postMessage({data:o,peer}),on:f=>{bc.onmessage=e=>{if(Q.has('drop')&&Math.random()<+Q.get('drop'))return;f({data:e.data.data,peer:e.data.peer,isMe:false})}},close:()=>bc.close()};return T}
@@ -6240,24 +6253,34 @@ const TRANS={async open(code){const name='c75-'+code.toLowerCase();
   const room=await claude.use('room');if(!room)throw new Error('Rooms are not available in this view');const r=await room.join(name);
   return{kind:'room',send:o=>r.emit('net',o).catch(()=>{}),on:f=>r.on('net',m=>{if(m.isMe)return;f(m)}),close:()=>r.leave().catch(()=>{}),peers:f=>r.onPeers(f)}}};
 const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},code:'',ended:false,
- send(o){if(!this.T)return;if(o.k==='ev'&&o.m==='render'){const L=this.out[this.out.length-1];if(L&&L.k==='ev'&&L.m==='render'&&!L.sent){L.s=o.s;L.q=o.q;L.a=[Object.assign({},L.a[0]||{},o.a[0]||{},{from:Object.assign({},(L.a[0]||{}).from,(o.a[0]||{}).from)})];return}}
+ send(o){if(!this.T)return;if(o.k==='ev'&&o.m==='render'){const L=this.out[this.out.length-1];if(L&&L.k==='ev'&&L.m==='render'&&!L.sent){this.q=L.q;L.s=o.s;L.a=[Object.assign({},L.a[0]||{},o.a[0]||{},{from:Object.assign({},(L.a[0]||{}).from,(o.a[0]||{}).from)})];return}}
   this.out.push(o);if(!this.pump)this.pump=setInterval(()=>{const m=this.out.shift();if(m&&this.T){m.sent=1;let j=JSON.stringify(m);if(j.length>(this.T.max||3900)&&m.s){delete m.s;j=JSON.stringify(m)}this.T.send(JSON.parse(j))}},45)},
  code4(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')},
- me(){const d=PROF.d;return{b:+((document.querySelector('meta[name="c75-build"]')||{}).content||0),name:d.name,port:d.eq.port,bord:d.eq.bord,title:d.eq.title,deck:[...d.pick],tier:Math.max(...d.pick.map(p=>PROF.tier(p))),back:d.eq.back}},
+ me(){const d=PROF.d;if(!d.nid){d.nid=Math.random().toString(36).slice(2,12);PROF.save()}return{b:+((document.querySelector('meta[name="c75-build"]')||{}).content||0),id:d.nid,name:d.name,port:d.eq.port,bord:d.eq.bord,title:d.eq.title,deck:[...d.pick],tier:Math.max(...d.pick.map(p=>PROF.tier(p))),back:d.eq.back}},
  async host(status){this.reset();this.status=status;this.role='host';this.code=this.code4();this.T=await TRANS.open(this.code);status(this.code);
   this.T.on(m=>this.onHost(m));this.hb=setInterval(()=>{if(S&&S.cfg&&S.cfg.mode==='net'&&!this.ended)this.send({k:'hb',q:this.q})},3000)},
  async join(code,status){this.reset();this.status=status;this.role='guest';this.code=code.toUpperCase();this.T=await TRANS.open(this.code);this.T.on(m=>this.onGuest(m));
   const hi=()=>{if(this.role==='guest'&&!this.opp)this.T.send({k:'hello',p:this.me()})};hi();this.hiT=setInterval(hi,1500);status('Looking for room '+this.code+'…')},
- reset(){if(CTRL.ai==='net')CTRL={me:'local',ai:'ai'};clearInterval(this.pump);clearInterval(this.hb);clearInterval(this.hiT);this.pump=null;if(this.T)this.T.close();Object.assign(this,{role:null,T:null,q:0,out:[],asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},ended:false});VHOOK.pre=null},
+ reset(){if(CTRL.ai==='net')CTRL={me:'local',ai:'ai'};clearInterval(this.pump);clearInterval(this.hb);clearInterval(this.hiT);clearInterval(this.ghb);clearInterval(this.wd);clearTimeout(this.gapT);this.pump=null;if(this.T)this.T.close();
+  if(this.ended)this.room(null);Object.assign(this,{role:null,T:null,q:0,out:[],asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},ended:false,syncIn:null,syncAt:0,gapT:0,seen:0,lost:false,pendingAsk:null});VHOOK.pre=null},
+ // the room this phone was last playing in, kept so a player whose app closed can get back in
+ room(v){try{if(v===undefined){const r=JSON.parse(localStorage.getItem('c75_room')||'null');return r&&Date.now()-r.t<15*60000?r:null}if(v)localStorage.setItem('c75_room',JSON.stringify({code:v,t:Date.now()}));else localStorage.removeItem('c75_room')}catch(e){}return null},
+ // has the other player gone quiet? told once when they drop and once when they are back; after 90s the match ends
+ watch(){clearInterval(this.wd);this.seen=Date.now();this.lost=false;let last=Date.now();
+  this.wd=setInterval(()=>{const now=Date.now();if(now-last>6000||document.hidden)this.seen=now;last=now;if(!this.opp||this.ended||!S||S.winner)return;const idle=now-this.seen,nm=this.opp.name||'Your opponent';
+   if(idle>10000&&!this.lost){this.lost=true;toast2(nm+' lost connection. Waiting for them to come back…');try{NETLOG.add('other player went quiet')}catch(e){}}
+   else if(idle<5000&&this.lost){this.lost=false;toast2(nm+' is back');try{NETLOG.add('other player is back')}catch(e){}}
+   if(idle>90000){try{NETLOG.add('other player gone 90s, ending the match')}catch(e){}S.winner='me';toast2(nm+' left the match');this.forceEnd()}},2000)},
  // ---- host ----
  onHost(m){const d=m.data||{};if(d.k==='hello'&&!this.opp&&!this.sameBuild(d.p)){this.T.send({k:'old',b:this.me().b});this.status&&this.status(`${(d.p&&d.p.name)||'Your friend'} is on an older version. Both of you need to update first.`);return}
   if(d.k==='hello'&&!this.opp){this.opp={peer:m.peer,...d.p};this.T.send({k:'welcome',p:this.me()});this.startHost();return}
-  if(this.opp&&m.peer!==this.opp.peer)return;
-  if(d.k==='hello')this.T.send({k:'welcome',p:this.me()});
+  if(d.k==='hello'&&this.opp&&m.peer!==this.opp.peer&&d.p&&d.p.id&&d.p.id===this.opp.id&&!this.ended){this.opp.peer=m.peer;this.seen=Date.now();try{NETLOG.add('other player rejoined')}catch(e){}this.T.send({k:'welcome',p:this.me(),re:1});return}
+  if(this.opp&&m.peer!==this.opp.peer)return;this.seen=Date.now();
+  if(d.k==='hello')this.T.send({k:'welcome',p:this.me(),re:1});
   if(d.k==='ans'){const a=this.asks[d.id];if(a){delete this.asks[d.id];clearInterval(a.t);a.res(d.v)}}
   if(d.k==='sync')this.send({k:'sync',q:this.q,s:encS(S)});
   if(d.k==='ff'){S.winner='me';toast2('Opponent forfeited');this.forceEnd()}},
- startHost(){const o=this.opp;CTRL={me:'local',ai:'net'};
+ startHost(){const o=this.opp;CTRL={me:'local',ai:'net'};this.watch();
   VHOOK.pre=(k,a)=>{if(!S||S.sim||S.cfg.mode!=='net')return;if(k==='tick'||k==='setStatus'||k==='zapCard'||k==='zapLane')return;this.q++;this.send({k:'ev',q:this.q,m:k,a:a.map(x=>x&&x.id&&x.proto?{cid:x.id}:Array.isArray(x)?x.map(y=>y&&y.id&&y.proto?{cid:y.id}:y):(x&&typeof x==='object'?{...x,rect:undefined}:x)),s:encS(S)})};
   GAME.launch({mode:'net',decks:{me:[...PROF.d.pick],ai:[...o.deck]},seed:Math.floor(Math.random()*1e6),opp:{name:o.name,port:o.port,bord:o.bord},aiTier:o.tier,aiBack:o.back,lvl:1},'rooms')},
  ask(who,req){const id=++this.askId;const r={kind:req.kind,prompt:req.prompt,opt:req.opt,min:req.min,max:req.max,lines:req.lines,target:req.target&&swp(req.target),names:req.names,
@@ -6267,25 +6290,37 @@ const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],
   if(req.kind==='option')return req.opts[v]||req.opts[0];if(req.kind==='rearrange')return v;if(req.kind==='action')return v.type==='play'?{type:'play',c:S.p.ai.hand.find(c=>c.id===v.cid)||S.p.ai.hand[0],li:v.li,up:v.up}:{type:'refill'};return v},
  end(){if(this.role==='host'&&!this.ended){this.ended=true;const s={k:'end',w:S.winner,s:encS(S)};this.send(s);setTimeout(()=>this.T&&this.T.send(s),1500);setTimeout(()=>this.reset(),6000)}},
  forfeit(){if(this.T)this.T.send({k:'ff'});this.ended=true;setTimeout(()=>this.reset(),2000)},
- forceEnd(){this.ended=true;UI.req=null;UI.res=null;UI.clear();const win=S.winner==='me';const R=ECON.award(S.cfg,win);REW.show(R,win,S.cfg).then(()=>{this.reset();HUB.show('rooms')})},
+ forceEnd(){if(this.ended)return;this.ended=true;clearInterval(this.wd);UI.req=null;UI.res=null;UI.clear();const win=S.winner==='me';const R=ECON.award(S.cfg,win);REW.show(R,win,S.cfg).then(()=>{this.reset();HUB.show('rooms')})},
  // ---- guest ----
  sameBuild(p){const a=this.me().b,b=p&&p.b;return!a||!b||a===b},
- onGuest(m){const d=m.data||{};if(d.k==='old'&&!this.opp){this.status&&this.status('This room is on a different version of the game. Both of you need to update first.');return}if(d.k==='welcome'&&!this.opp){this.opp={peer:m.peer,...d.p};clearInterval(this.hiT);this.startGuest();return}
-  if(!this.opp||m.peer!==this.opp.peer)return;
-  if(d.k==='ev'){if(d.q<this.gnext)return;if(d.q>this.gnext&&!this.gq.some(x=>x.q===this.gnext)){this.T.send({k:'sync'})}this.gq.push(d);this.gq.sort((a,b)=>a.q-b.q);this.drain()}
-  if(d.k==='sync'){this.gq=this.gq.filter(x=>x.q>d.q);this.gnext=d.q+1;S=decS(d.s,this.cfg);V.render({nowait:1});this.drain()}
-  if(d.k==='hb'&&d.q>=this.gnext&&!this.busy)this.T.send({k:'sync'});
+ onGuest(m){const d=m.data||{};if(d.k==='old'&&!this.opp){this.status&&this.status('This room is on a different version of the game. Both of you need to update first.');return}if(d.k==='welcome'&&!this.opp){this.opp={peer:m.peer,...d.p};clearInterval(this.hiT);this.startGuest();if(d.re)this.needSync();return}
+  if(!this.opp||m.peer!==this.opp.peer)return;this.seen=Date.now();
+  if(d.k==='ev'){if(d.q<this.gnext||this.gq.some(x=>x.q===d.q))return;this.gq.push(d);this.gq.sort((a,b)=>a.q-b.q);
+   // a move is missing: give it half a second to turn up, then ask once for the whole board
+   if(this.gq[0].q>this.gnext&&!this.gapT)this.gapT=setTimeout(()=>{this.gapT=0;if(this.gq.length&&this.gq[0].q>this.gnext)this.needSync()},500);this.drain()}
+  // a board sync is applied between moves, never in the middle of one
+  if(d.k==='sync'&&d.s){if(!this.syncIn||d.q>=this.syncIn.q)this.syncIn=d;this.drain()}
+  if(d.k==='hb'&&d.q>=this.gnext&&!this.busy&&!this.gq.some(x=>x.q===this.gnext))this.needSync();
   if(d.k==='ask'){if(this.answered[d.id]!==undefined){this.T.send({k:'ans',id:d.id,v:this.answered[d.id]});return}if(!this.pendingAsk||this.pendingAsk.id!==d.id){this.pendingAsk=d;this.drain()}}
   if(d.k==='end'&&!this.ended){this.ended=true;this.waitEnd(d.w,d.s)}
   if(d.k==='ff'){S.winner='me';toast2('Opponent forfeited');this.forceEnd()}},
- startGuest(){const o=this.opp;this.cfg={mode:'net',opp:{name:o.name,port:o.port,bord:o.bord},aiTier:o.tier,aiBack:o.back};DECKS.me=[...PROF.d.pick];GAME.cfg=this.cfg;GAME.ret='rooms';
+ needSync(){const now=Date.now();if(now-(this.syncAt||0)<2000||!this.T)return;this.syncAt=now;try{NETLOG.add('asked for a board sync')}catch(e){}this.T.send({k:'sync'})},
+ // a move's animation that never finishes must not hold the match up forever (reveals wait for a tap, so they are left alone)
+ guard(p,m){if(m==='reveal'||m==='revealCard')return p;let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>{try{NETLOG.add('animation stuck, skipped: '+m)}catch(e){}rej(new Error('stuck'))},12000)})]).finally(()=>clearTimeout(t))},
+ startGuest(){const o=this.opp;this.room(this.code);this.watch();clearInterval(this.ghb);this.ghb=setInterval(()=>{if(this.T&&this.opp&&!this.ended)this.T.send({k:'ghb',n:this.gnext})},3000);this.cfg={mode:'net',opp:{name:o.name,port:o.port,bord:o.bord},aiTier:o.tier,aiBack:o.back};DECKS.me=[...PROF.d.pick];GAME.cfg=this.cfg;GAME.ret='rooms';
   HUB.hide();setBars(this.cfg);for(const id in V.EL)V.EL[id].remove();V.EL={};$('over').classList.remove('on');if(typeof MUS!=='undefined'&&AU.ctx){MUS.play('battle');AU.pack()}toast2('Connected to '+o.name)},
- async drain(){if(this.busy)return;this.busy=true;try{
-  while(true){const d=this.gq[0];if(d&&d.q===this.gnext){this.gq.shift();this.gnext++;S=decS(d.s,this.cfg);const fast=this.gq.length>12;
+ async drain(){if(this.busy)return;this.busy=true;try{let n=0;
+  while(true){
+   if(this.syncIn){const y=this.syncIn;this.syncIn=null;if(y.q+1>=this.gnext){this.gq=this.gq.filter(x=>x.q>y.q);this.gnext=y.q+1;S=decS(y.s,this.cfg);await V.render({nowait:1})}continue}
+   const d=this.gq[0];if(d&&d.q===this.gnext){
+    let run=0;while(run<this.gq.length&&this.gq[run].q===this.gnext+run)run++;
+    if(run>12){const R=this.gq.splice(0,run);this.gnext+=run;for(const x of R)if(x.m==='tick'){try{V.tick(netSwapL(String((x.a||[])[0]||'')))}catch(e){}}
+     const last=[...R].reverse().find(x=>x.s);if(last)S=decS(last.s,this.cfg);try{NETLOG.add('caught up '+run+' moves at once')}catch(e){}await V.render({nowait:1});await new Promise(r=>setTimeout(r,0));continue}
+    this.gq.shift();this.gnext++;S=decS(d.s,this.cfg);const fast=this.gq.length>12;
     const args=(d.a||[]).map(x=>x&&x.cid?S&&allCards().find(c=>c.id===x.cid):Array.isArray(x)?x.map(y=>y&&y.cid?allCards().find(c=>c.id===y.cid):y):x);
     if(['compileFx','banner','control'].includes(d.m))args[d.m==='compileFx'?1:0]=swp(args[d.m==='compileFx'?1:0]);if(d.m==='reveal')args[0]=swp(args[0]);if(d.m==='toast'&&typeof args[0]==='string')args[0]=netSwapU(args[0]);
     if(fast||['setStatus','tick','gameOver'].includes(d.m)){if(d.m==='tick')V.tick(netSwapL(String(args[0]||'')));await V.render({nowait:1})}
-    else{try{await V[d.m](...args)}catch(e){await V.render({nowait:1})}}continue}
+    else{try{await this.guard(V[d.m](...args),d.m)}catch(e){await V.render({nowait:1})}}if(++n%3===0)await new Promise(r=>setTimeout(r,0));continue}
    if(this.pendingAsk&&!this.gq.length){const a=this.pendingAsk;this.pendingAsk=null;await this.answer(a);continue}break}}finally{this.busy=false}},
  async answer(a){const r=a.r,F=id=>allCards().find(c=>c.id===id);const req={kind:r.kind,prompt:r.prompt,opt:r.opt,min:r.min,max:r.max,lines:r.lines,target:r.target,names:r.names,cands:r.cands&&r.cands.map(F).filter(Boolean),cards:r.cards&&r.cards.map(F).filter(Boolean),opts:r.opts};
   if(r.kind==='action')V.setStatus('go');const v=await UI.wait(req);V.setStatus('');let enc=v;
@@ -6297,7 +6332,7 @@ SCR.rooms=(m)=>{m.innerHTML=`<div class="scrh"><button class="lnk" id="rmB">‹ 
  <div class="card2"><div class="c2h">HOST A ROOM</div><button class="big-btn wide" id="rmH">CREATE ROOM</button><div class="rmcode" id="rmC"></div></div>
  <div class="card2"><div class="c2h">JOIN A ROOM</div><div class="rmj"><input id="rmI" maxlength="4" placeholder="CODE" autocapitalize="characters"><button class="big-btn sm" id="rmJ">JOIN</button></div></div>
  <div class="rmst" id="rmS"></div><div class="c2h">YOUR DIRECTIVES <button class="lnk" id="rmE">EDIT ›</button></div><div class="deck3">${PROF.d.pick.map(p=>`<div>${rectHTML(p,false)}</div>`).join('')}</div>`;
- const st=t=>{$('rmS').textContent=t};$('rmB').onclick=()=>{NET.reset();HUB.show('home')};$('rmE').onclick=()=>HUB.show('deck');
+ const st=t=>{$('rmS').textContent=t};{const r=NET.room();if(r&&!NET.role){$('rmI').value=r.code;st('Your last match in room '+r.code+' may still be going. Tap JOIN to get back in.')}}$('rmB').onclick=()=>{NET.reset();HUB.show('home')};$('rmE').onclick=()=>HUB.show('deck');
  $('rmH').onclick=async()=>{AU.init();AU.ui();try{await NET.host(code=>{$('rmC').innerHTML=`<small>ROOM CODE</small><b>${esc(code)}</b><span>Waiting for your opponent…</span>`})}catch(e){st('Could not open a room: '+e.message)}};
  $('rmJ').onclick=async()=>{AU.init();AU.ui();const c=($('rmI').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==4){st('Enter the 4-character code');return}try{await NET.join(c,st)}catch(e){st('Could not join: '+e.message)}}};
 
@@ -6308,6 +6343,56 @@ function netSwapL(t){const me=NMF(PROF.d.name).t,them=OPT();
  if(t.startsWith('You ')){const r=t.slice(4),m=/^([a-z]+)/.exec(r);if(m&&_VB.test(m[1]))return them+' '+m[1]+(/(sh|ch|x|s)$/.test(m[1])?'es':'s')+r.slice(m[1].length);return them+' '+r}
  if(t.startsWith(me+' ')){const r=t.slice(me.length+1),m=/^([a-z]+?)(es|s)\b/.exec(r);if(m&&_VB.test(m[1]))return 'You '+m[1]+r.slice(m[1].length+m[2].length);if(m&&_VB.test(m[1]+(m[2]==='es'?'e':'')))return 'You '+m[1]+'e'+r.slice(m[0].length);return 'You '+r}
  return t}
+// Online match log: a short record of the last Friendly Room session, kept on the phone (it survives a crash) so a
+// player can copy it from the Rooms screen and send it over. No player names or card data, just what the
+// connection and the app were doing.
+const NETLOG={K:'c75_netlog',LIVE:'c75_netlive',a:[],on:false,dirty:0,lastTick:0,turn:-1,evN:0,
+ add(s){if(!this.on)return;this.a.push(new Date().toTimeString().slice(0,8)+'  '+String(s).slice(0,220));if(this.a.length>300)this.a.splice(0,this.a.length-300);this.dirty=1},
+ save(){if(!this.dirty)return;this.dirty=0;try{localStorage.setItem(this.K,JSON.stringify(this.a))}catch(e){}},
+ stored(){try{return JSON.parse(localStorage.getItem(this.K)||'[]')}catch(e){return[]}},
+ begin(role,code){this.a=[];this.on=true;this.turn=-1;this.evN=0;const d=PROF.d||{},o=d.opt||{};let app='web';try{if(window.C75)app='app '+C75.app()}catch(e){}
+  this.add(`${role} room ${code} · build ${+((document.querySelector('meta[name="c75-build"]')||{}).content||0)} · ${app}`);
+  this.add(`device: ${(navigator.userAgent.match(/\(([^)]+)\)/)||[])[1]||'?'}`.slice(0,160));
+  this.add(`screen ${innerWidth}x${innerHeight} @${devicePixelRatio} · memory ${navigator.deviceMemory||'?'}GB · battery saver ${typeof BAT!=='undefined'?BAT.mode():'?'} · graphics ${o.gfx||'auto'}`);
+  this.save()},
+ end(why){if(!this.on)return;this.add('session over: '+why);this.on=false;this.dirty=1;this.save();try{localStorage.removeItem(this.LIVE)}catch(e){}},
+ // runs every second: spots the screen freezing, notes turns, and marks the session as alive in case the app dies
+ tick(){const now=Date.now(),gap=now-(this.lastTick||now);this.lastTick=now;if(!this.on)return;
+  if(gap>2500&&!document.hidden)this.add(`screen froze for ${(gap/1000).toFixed(1)}s`);
+  const live=typeof S!=='undefined'&&S&&S.cfg&&S.cfg.mode==='net';
+  if(live&&S.turnNo!==this.turn){this.turn=S.turnNo;this.add(`turn ${S.turnNo}: ${S.turn==='me'?'mine':'theirs'}${NET.role==='guest'&&NET.gq.length>5?' · '+NET.gq.length+' moves waiting':''}`)}
+  if(now%15000<1000&&performance.memory)this.add('memory '+Math.round(performance.memory.usedJSHeapSize/1048576)+'MB');
+  try{localStorage.setItem(this.LIVE,JSON.stringify({t:now,turn:live?S.turnNo:null}))}catch(e){}
+  this.save()},
+ // the sheet on the Rooms screen
+ show(){const L=this.stored();const txt=L.length?L.join('\n'):'No online match yet.';
+  const o=document.createElement('div');o.className='nl-ov';o.innerHTML=`<div class="nl-p"><b>LAST ONLINE MATCH</b><small>If multiplayer went wrong, copy this and send it over.</small><textarea readonly>${esc(txt)}</textarea><div class="nl-b"><button class="big-btn sm" id="nlC">COPY</button><button class="lnk" id="nlX">CLOSE</button></div></div>`;
+  document.body.appendChild(o);const ta=o.querySelector('textarea');ta.scrollTop=ta.scrollHeight;
+  o.querySelector('#nlX').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
+  o.querySelector('#nlC').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+   if(!ok){try{ta.focus();ta.select();ok=document.execCommand('copy')}catch(e){}}toast2(ok?'Copied':'Press and hold the text to copy it')}}};
+{const st=document.createElement('style');st.textContent=`.nl-ov{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px}
+.nl-p{width:min(520px,100%);max-height:86vh;display:flex;flex-direction:column;gap:8px;background:#17120c;border:1px solid #5a4a2c;border-radius:12px;padding:14px;color:#e9dcc0}
+.nl-p b{letter-spacing:.12em}.nl-p small{color:#b9a983}.nl-p textarea{flex:1;min-height:46vh;width:100%;box-sizing:border-box;background:#0c0906;color:#d8cba8;border:1px solid #3a2f1c;border-radius:8px;padding:8px;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:none}
+.nl-b{display:flex;gap:14px;align-items:center;justify-content:flex-end}.rm-log{display:block;margin:14px auto 4px}`;document.head.appendChild(st)}
+setInterval(()=>NETLOG.tick(),1000);
+// a match that was live when the app last closed did not end normally
+try{const lv=JSON.parse(localStorage.getItem(NETLOG.LIVE)||'null');if(lv){const L=NETLOG.stored();L.push(new Date(lv.t).toTimeString().slice(0,8)+'  last sign of life'+(lv.turn!=null?' (turn '+lv.turn+')':'')+'. The app closed or crashed after this.');
+ localStorage.setItem(NETLOG.K,JSON.stringify(L.slice(-300)));localStorage.removeItem(NETLOG.LIVE)}}catch(e){}
+document.addEventListener('visibilitychange',()=>{NETLOG.add(document.hidden?'app went to the background':'app back in front');NETLOG.save()});
+addEventListener('pagehide',()=>NETLOG.save());
+addEventListener('error',e=>{NETLOG.add('error: '+(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))});
+addEventListener('unhandledrejection',e=>{const r=e.reason;NETLOG.add('error (async): '+String(r&&r.message||r).slice(0,160))});
+// start a fresh log for each room, and note the messages that matter (moves are counted, not listed)
+{const h0=NET.host.bind(NET),j0=NET.join.bind(NET),r0=NET.reset.bind(NET),oh=NET.onHost.bind(NET),og=NET.onGuest.bind(NET);
+ NET.host=async function(status){NETLOG.on=false;const r=await h0(c=>{NETLOG.begin('host',c);status(c)});return r};
+ NET.join=async function(code,status){NETLOG.begin('guest',String(code).toUpperCase());return j0(code,status)};
+ NET.reset=function(){if(NETLOG.on&&this.role)NETLOG.end(this.ended?'match finished':'left the room');return r0()};
+ const note=(who,m)=>{const d=m&&m.data||{};if(d.k==='ev'){NETLOG.evN++;if(NETLOG.evN%40===0)NETLOG.add(`${NETLOG.evN} moves synced`);return}if(d.k==='hb')return;
+  NETLOG.add(`${who} ${d.k}${d.id!=null?' #'+d.id:''}${d.k==='old'||d.k==='hello'||d.k==='welcome'?' (their build '+((d.p&&d.p.b)||d.b||'?')+')':''}`)};
+ NET.onHost=function(m){note('got',m);return oh(m)};NET.onGuest=function(m){note('got',m);return og(m)};}
+// a link to the log at the bottom of the Rooms screen
+{const r0=SCR.rooms;SCR.rooms=m=>{r0(m);const b=document.createElement('button');b.className='lnk rm-log';b.textContent='LAST ONLINE MATCH LOG ›';b.onclick=()=>{try{AU.ui()}catch(e){}NETLOG.show()};m.appendChild(b)}}
 // ===== WIDE SCREEN (landscape handhelds, tablets, desktop) =====
 // Turns on when the screen is clearly wider than tall. Match: info + controls on the left, table in the middle,
 // your hand down the right side. Menus: navigation rail on the left, content centred.
