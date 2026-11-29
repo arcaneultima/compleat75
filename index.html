@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="25">
+<meta name="c75-build" content="26">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -8523,6 +8523,15 @@ const NOTES={
 .cl-all{align-self:center;font-size:12px}.cl-home{display:block;margin:10px auto 4px;font-size:11px;letter-spacing:.14em;opacity:.8}`;document.head.appendChild(st)}
 
 document.head.insertAdjacentHTML('beforeend','<style>.cl-maj{display:block;font:700 9px var(--mono,monospace);letter-spacing:.2em;color:#14110d;background:linear-gradient(90deg,#ffd76a,#ff8fd6,#9d8bff);border-radius:3px;padding:2px 6px;margin-bottom:3px;width:max-content;font-style:normal}.cl-e.cl-m .cl-h span{font-size:1.15em}</style>');
+// a SETTINGS tile on the home screen, under NOTES (Settings used to be reachable only from the pause menu)
+{const h=SCR.home;SCR.home=m=>{h(m);const L=m.querySelector('.h2-left');if(!L)return;
+ const b=document.createElement('button');b.className='fab hs-fab';b.id='hSet';
+ const draw=()=>{const k=typeof BAT!=='undefined'?BAT.mode():'auto';b.innerHTML=`<i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><b>SETTINGS</b><small>BATTERY ${{auto:'AUTO',on:'SAVER',ext:'EXTREME',off:'OFF'}[k]||'AUTO'}</small>`};draw();
+ b.onclick=()=>{try{AU.ui()}catch(e){}PRG.settings();const o=[...document.querySelectorAll('.evm')].pop();if(!o)return;
+  // update the battery line once the panel closes
+  const mo=new MutationObserver(()=>{if(!o.isConnected){mo.disconnect();if(b.isConnected)draw()}});mo.observe(o.parentNode||document.body,{childList:true})};
+ L.appendChild(b)}}
+{const st=document.createElement('style');st.textContent='.fab.hs-fab i{display:grid;place-items:center;height:20px}.fab.hs-fab small{color:#c9b88a}';document.head.appendChild(st)}
 // ===== COMPLEAT FX catalog data (C75-FX-01) =====
 // [id, name, rarity, line, link] ; link is a Transmission pack id (T), a story boss id (B), or the deck a directive-series effect belongs to (D, sold in the shop and Dead Drops)
 const CFXD=[
