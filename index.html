@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="27">
+<meta name="c75-build" content="28">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -3598,7 +3598,9 @@ SN.evView=function(list,o={}){return new Promise(res=>{let i=Math.max(0,Math.min
 // ----- dossier text -----
 SN.fields=function(s,forceOpen){const T=this.T(s.id),hide=this.hid(s)&&!forceOpen;const R=v=>hide?'<span class="redl" aria-label="REDACTED">REDACTED</span>':esc(v||'');
  const rows=[['FILE','C75 / '+this.code(s)],['CODENAME',s.name],['IDENTITY',T.identity,1],['LAST KNOWN LOCATION',T.loc,1],['BACKGROUND',T.bg,1],[s.sec>=2?'ASSESSMENT':'OPERATOR ASSESSMENT',T.assess,1],['OBJECTIVE',T.obj]];
- return rows.map(([k,v,r])=>`<div class="dsf${k==='BACKGROUND'?' wide':''}"><i>${k}</i><p>${r?R(v):esc(v||'')}</p></div>`).join('')};
+ // Epsilon files never release their background, even once the target is cleared
+  const RD='<span class="redl" aria-label="REDACTED">REDACTED</span>';
+  return rows.map(([k,v,r])=>`<div class="dsf${k==='BACKGROUND'?' wide':''}"><i>${k}</i><p>${k==='BACKGROUND'&&s.sec===3?RD:r?R(v):esc(v||'')}</p></div>`).join('')};
 SN.photoHTML=function(s,size){const T=this.T(s.id),show=this.photo(s);const c=T.cap;
  if(!show)return`<figure class="dsp red"><div class="dsp-im">${portraitSVG('st-'+s.id+'x',SECT[s.sec].pal)}<b>REDACTED</b></div><figcaption><span class="redl">REDACTED</span></figcaption></figure>`;
  let cap;if(typeof c==='string')cap=`<figcaption>${esc(c)}</figcaption>`;
@@ -8617,6 +8619,11 @@ document.head.insertAdjacentHTML('beforeend','<style>.cl-maj{display:block;font:
   const mo=new MutationObserver(()=>{if(!o.isConnected){mo.disconnect();if(b.isConnected)draw()}});mo.observe(o.parentNode||document.body,{childList:true})};
  L.appendChild(b)}}
 {const st=document.createElement('style');st.textContent='.fab.hs-fab i{display:grid;place-items:center;height:20px}.fab.hs-fab small{color:#c9b88a}';document.head.appendChild(st)}
+// one-time account grants: unopened drops added quietly to a specific player's Home (no message)
+{const G=[{k:'g1',id:'c89df19a-b8db-4939-a6b2-066132bf09ed',drops:{dead:5,bag:2}}];
+ const hs=HUB.show.bind(HUB);HUB.show=function(...a){try{const d=PROF.d,me=d&&d.lb&&d.lb.id;if(me){d.gifts=d.gifts||{};let ch=0;
+   for(const g of G){if(g.id!==me||d.gifts[g.k])continue;d.gifts[g.k]=1;d.drops=d.drops||{};for(const k in g.drops)d.drops[k]=(d.drops[k]||0)+g.drops[k];ch=1}if(ch)PROF.save()}}catch(e){}
+  return hs(...a)}}
 // ===== COMPLEAT FX catalog data (C75-FX-01) =====
 // [id, name, rarity, line, link] ; link is a Transmission pack id (T), a story boss id (B), or the deck a directive-series effect belongs to (D, sold in the shop and Dead Drops)
 const CFXD=[
