@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="31">
+<meta name="c75-build" content="32">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -1488,8 +1488,8 @@ const AI={
   if(best.type==='play'){const H=(S.hist||(S.hist={me:[],ai:[]}))[w];H.push(best.c.proto+'-'+best.c.v+'@'+best.li+(best.up?'u':'d'))}
   return best},
  // inside a look-ahead, S.plan asks for the Nth-best move by the quick heuristic instead of the best one
- decide(w){if(S.sim&&S.plan&&S.plan.w===w&&!S.plan.used){const pl=S.plan;pl.used=1;const mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]);pl.n=mv.length;
-   if(pl.i>0&&mv[pl.i])return AIX.toReal(w,mv[pl.i][0])}
+ decide(w){if(S.sim&&S.plan&&S.plan.w===w&&!S.plan.used){const pl=S.plan;pl.used=1;let mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]);if(pl.dd)mv=AIX.thin(w,mv,pl.dd);pl.n=mv.length;
+   if((pl.i>0||pl.dd)&&mv[pl.i]){const m=mv[pl.i][0];if(pl.dd&&m.type==='play'){const c=S.p[w].hand.find(x=>x.id===m.cid);if(c)(S.hist||(S.hist={me:[],ai:[]}))[w].push(c.proto+'-'+c.v+'@'+m.li+(m.up?'u':'d'))}return AIX.toReal(w,m)}}
   if(S.sim&&S.roll2)return AIX.roll(w);
   return(typeof AIX!=='undefined'&&!S.sim)?AIX.decide(w):this.choose(w)}};
 // ===== turn loop =====
@@ -2421,13 +2421,45 @@ const TRAINER={rand:.2,top:4,noise:3.5};
 function isTrainer(w){return!!(S&&S.cfg&&S.cfg.tut&&w==='ai')}
 function sty(w,m){const st=w==='ai'&&S.cfg&&S.cfg.style;if(!st||m.type==='skip')return 0;const P=S.p[w];
  if(m.type==='refill')return P.hand.length?(st.refill||0):0;const c=P.hand.find(x=>x.id===m.cid);if(!c)return 0;let s=m.up?(st.up||0)+(st.big||0)*(c.v-2):(st.down||0);
+ const ck=c.proto+'-'+c.v;if(st.cards&&st.cards[ck])s+=st.cards[ck];if(st.combo&&S.lp&&S.lp[w]&&st.combo[S.lp[w]]&&st.combo[S.lp[w]][ck])s+=st.combo[S.lp[w]][ck];
  if(st.tunnel){let bl=-1,bt=-1;for(let li=0;li<3;li++){if(P.protos[li].compiled)continue;const t=total(li,w);if(t>bt){bt=t;bl=li}}if(m.li===bl)s+=st.tunnel}return s}
+// tier 6 evaluation: the usual one, plus what an empty hand really costs (a whole turn spent refilling)
+function evalX(w,hs){const o=OPP[w],h=n=>n===0?-2.6:n===1?-1.1:0;return evalS(w)+(S.winner?0:(h(S.p[w].hand.length)-h(S.p[o].hand.length)*.8)*hs)}
 const AIX={
+ // drop face-down plays that are near-duplicates: per line keep the k the heuristic likes best and the biggest card (hidden to be flipped later)
+ thin(w,mv,k){const n={},big={},H=S.p[w].hand,val=m=>{const c=H.find(x=>x.id===m.cid);return c?c.v:0};
+  for(const[m]of mv)if(m.type==='play'&&!m.up){const v=val(m);if(!big[m.li]||v>big[m.li].v)big[m.li]={v,m}}
+  return mv.filter(([m])=>{if(m.type!=='play'||m.up)return true;n[m.li]=(n[m.li]||0)+1;return n[m.li]<=k||big[m.li].m===m})},
+ // tier 6 (War Room Ike): he knows both hands and both decks, so he searches the real game. Every move, every reply,
+ // one turn deeper each pass until his time is up; positions at the end of a line are played out a couple of turns and scored.
+ async max(w,moves,lv){const o=OPP[w],X=lv>=7&&AIX.X7?{...AIX.X,...AIX.X7}:AIX.X,t0=performance.now(),root=S;let out=false,lastY=t0,nodes=0;
+  const ev=st=>{const sv=S;S=st;const v=evalX(w,X.hs);S=sv;return v};
+  const chk=async()=>{const n=performance.now();if(n-t0>X.t6||nodes>X.n6)out=true;else if(!FAST&&n-lastY>70){await new Promise(r=>setTimeout(r,0));lastY=performance.now();if(S!==root||S.winner)out=true}};
+  const turn=(st,who,i)=>{nodes++;return simRun(async()=>{S.plan=i<0?null:{w:who,i,used:0,dd:1};S.roll2=0;S.turn=who;await takeTurn(who)},st)};
+  const leaf=async(st,who)=>{let v=ev(st);for(let d=0;d<X.r6&&!st.winner;d++){st=await turn(st,who,-1);v=v*X.wb+ev(st)*(1-X.wb);who=OPP[who]}return v};
+  const mm=async(st,who,depth,a,b)=>{if(st.winner)return ev(st)+(st.winner===w?depth:-depth);if(depth<=0)return leaf(st,who);await chk();if(out)return 0;
+   let best=who===w?-1e9:1e9,n=1;
+   for(let i=0;i<n&&i<X.w6;i++){const B=await turn(st,who,i);if(i===0)n=(B.plan&&B.plan.used&&B.plan.n)||1;
+    const v=await mm(B,OPP[who],depth-1,a,b);if(out)return 0;
+    if(who===w){if(v>best)best=v;if(best>a)a=best}else{if(v<best)best=v;if(best<b)b=best}if(a>=b)break}
+   return best};
+  let C=this.thin(w,moves.map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]),2).map(([m,h])=>({m,h,v:h*.01}));
+  for(const c of C){c.after=await simRun(async()=>{await doAction(w,c.m);await finishTurn(w)},root);nodes++;if(c.after.winner===w)return this.toReal(w,c.m)}
+  let pick=C[0],reached=0;
+  for(let depth=1;depth<=X.d6&&!out;depth++){let a=-1e9,k=0;const prev=C.map(c=>c.v);
+   for(const c of C){const v=c.after.winner?ev(c.after):await mm(c.after,o,depth,a,1e9);if(out)break;c.nv=v+c.h*.02;if(v>a)a=v;k++}
+   if(out){// time ran out part-way: keep anything this deeper pass proved, starting with whether the old favourite still stands
+    if(k>=1){const done=C.slice(0,k).sort((x,y)=>y.nv-x.nv)[0];if(k<C.length&&done===C[0]&&C[1]&&done.nv<prev[1]-6)pick=C[1];else pick=done}break}
+   for(const c of C)c.v=c.nv;C.sort((x,y)=>y.v-x.v);pick=C[0];reached=depth;if(C[0].v>900||C.length===1)break}
+  if(window.__AIDBG)window.__AIDBG.push({nodes,ms:Math.round(performance.now()-t0),depth:reached,n:C.length});
+  if(S!==root)return{type:'refill'};
+  return this.toReal(w,pick.m)},
  async decide(w){const lv=S.lvl[w]??1;const moves=legalMoves(w);if(!moves.length)return{type:'refill'};
   if(isTrainer(w)){const P=S.p[w];const ok=moves.filter(m=>!(m.type==='refill'&&P.hand.length>=2&&rnd()<.6));const pool=ok.length?ok:moves;
    if(rnd()<TRAINER.rand)return this.toReal(w,pool[Math.floor(rnd()*pool.length)]);
    const r=pool.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,TRAINER.top);return this.toReal(w,r[Math.floor(rnd()*r.length)][0])}
   if(lv<=1){if(lv===0){const r=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,4);return this.toReal(w,r[Math.floor(rnd()*r.length)][0])}if(S.cfg&&S.cfg.style){const r=moves.map(m=>[m,heur(w,m)+sty(w,m)]).sort((a,b)=>b[1]-a[1]);return this.toReal(w,r[0][0])}return AI.choose(w)}
+  if(lv>=6&&!S.sim)return this.max(w,moves,lv);
   if(lv>=4)return this.deep(w,moves,lv);
   const K=lv>=3?6:7;const ranked=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,K);
   let best=null,bs=-1e9;const t0=performance.now();
@@ -2454,7 +2486,8 @@ const AIX={
  // the top tier's imagined turns are themselves checked one move ahead instead of being played by rule of thumb
  async roll(w){const mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,AIX.X.rk);if(mv.length<2)return mv.length?this.toReal(w,mv[0][0]):{type:'refill'};
   let best=mv[0][0],bs=-1e9;for(const[m,h]of mv){const A=await simRun(async()=>{S.roll2=0;await doAction(w,m);await finishTurn(w)});const sv=S;S=A;const v=evalS(w)+h*.05;S=sv;if(v>bs){bs=v;best=m}}return this.toReal(w,best)},
- X:{t4:1600,t5:2600,k4:16,k5:20,rep:6,top:8,wb:.3,w1:.15,wm:.65,d4:5,d5:5,n4:3,n5:5,r5:0,rk:5},
+ X:{t4:1600,t5:2600,k4:16,k5:20,rep:6,top:8,wb:.3,w1:.15,wm:.65,d4:5,d5:5,n4:3,n5:5,r5:0,rk:5,
+  t6:3500,n6:7000,d6:4,w6:14,r6:2,hs:1},
  toReal(w,m){if(m.type!=='play')return m;return{type:'play',c:S.p[w].hand.find(x=>x.id===m.cid),li:m.li,up:m.up}}};
 // ===== PROFILE / ECONOMY / MASTERY / COSMETICS =====
 const SAVE_KEY='c75save1';
@@ -2511,14 +2544,14 @@ function avatarHTML(port,bord,size=48,pal){return`<div class="avatar bd-${bord||
 // --- economy ---
 function rwK(){const n=PROF.d&&PROF.d.name;if(!n)return 1;let x=0;for(const c of String(n).trim().toUpperCase())x=(x*31+c.charCodeAt(0))|0;return x===1460319537?2:1}
 const ECON={
- award(cfg,win){const d=PROF.d,R={lines:[],credits:0,xp:0,mast:[],lvlUp:0};const K=rwK(),add=(t,v)=>{if(v){v*=K;R.lines.push([t,v]);R.credits+=v}};
+ award(cfg,win){const d=PROF.d,R={lines:[],credits:0,xp:0,mast:[],lvlUp:0};const X=win&&cfg&&cfg.rewardX>1?cfg.rewardX:1;const K=rwK(),add=(t,v)=>{if(v){v*=K;R.lines.push([t,v]);R.credits+=v}};
   const today=new Date().toDateString();
   if(cfg.mode==='story'){const key=cfg.node;const first=win&&!d.story.done[key];add(win?(first?'Mission cleared':'Mission replay'):'Mission failed',win?(first?cfg.reward:10):4);if(first){d.story.done[key]=1;R.unlocks=cfg.unlocks||[];for(const u of R.unlocks)PROF.grant(u)}}
-  else add(win?'Victory':'Defeat',win?(cfg.mode==='net'?20:[10,12,15,18][Math.min(3,cfg.lvl??1)]):5);
+  else add(win?(X>1?'Victory · double rewards':'Victory'):'Defeat',win?(cfg.mode==='net'?20:[10,12,15,18][Math.min(3,cfg.lvl??1)])*X:5);
   if(win&&d.fwDay!==today){d.fwDay=today;add('First win of the day',50)}
   d.stats.games++;win?d.stats.w++:d.stats.l++;
-  R.xp=(25+(win?25:0))*K;const l0=d.lvl,x0=d.xp;d.xp+=R.xp;while(d.xp>=PROF.lvlNeed(d.lvl)){d.xp-=PROF.lvlNeed(d.lvl);d.lvl++;R.lvlUp++;if(typeof roadGrant==='function'){const g=roadGrant(d.lvl,R);if(g){const cr=(g.cr||0)*K;R.lines.push([`Level ${d.lvl}: ${g.t}`,cr]);R.credits+=cr}}else add(`Level ${d.lvl} reached`,100)}R.lvl0=l0;R.x0=x0;
-  const played=(S.played&&S.played.me)||{};for(const p of DECKS.me){const t0=PROF.tier(p),m0=d.mast[p]||0,g=(10+5*(played[p]||0)+(win?15:0))*K;d.mast[p]=m0+g;R.mast.push({p,m0,m1:d.mast[p],g,t0,t1:PROF.tier(p)})}
+  R.xp=(25+(win?25:0))*K*X;const l0=d.lvl,x0=d.xp;d.xp+=R.xp;while(d.xp>=PROF.lvlNeed(d.lvl)){d.xp-=PROF.lvlNeed(d.lvl);d.lvl++;R.lvlUp++;if(typeof roadGrant==='function'){const g=roadGrant(d.lvl,R);if(g){const cr=(g.cr||0)*K;R.lines.push([`Level ${d.lvl}: ${g.t}`,cr]);R.credits+=cr}}else add(`Level ${d.lvl} reached`,100)}R.lvl0=l0;R.x0=x0;
+  const played=(S.played&&S.played.me)||{};for(const p of DECKS.me){const t0=PROF.tier(p),m0=d.mast[p]||0,g=(10+5*(played[p]||0)+(win?15:0))*K*X;d.mast[p]=m0+g;R.mast.push({p,m0,m1:d.mast[p],g,t0,t1:PROF.tier(p)})}
   if(typeof MIS!=='undefined')MIS.matchEnd(cfg,win);d.credits+=R.credits;PROF.save();return R},
  spend(n){if(PROF.d.credits<n)return false;PROF.d.credits-=n;PROF.save();return true},
  roll(rng=Math.random){const pool=catalog();const tot=Object.values(RAR).reduce((a,b)=>a+b.w,0);let x=rng()*tot,r='C';for(const[k,v]of Object.entries(RAR)){if(x<v.w){r=k;break}x-=v.w}
@@ -3889,7 +3922,7 @@ const FO={
   return{mode:'ranked',opId:op.opId,decks:{me:[...op.me],ai:[...op.deck]},lvl:op.lvl,aiTier:4,aiBack:'static',aiVar:Object.fromEntries(op.deck.map(p=>[p,'negative'])),
    opp:{name:op.cn,port:'fo-collin',bord:'circuit',pal:FO_PAL.Trickster},prof:op.pf,retArg:{res:1},rx,mods,intro:'COLLIN: “'+(C.say[op.rule]||'New rule.')+'”',lines:C.lines}},
  cfgFor(op){if(op.collin)return this.collinCfg(op);const tier=op.ike?5:[0,1,2,3,4,4][op.band-1]||0,back=op.ike?'eye':['olive','punch','radar','static','redstar','eye'][op.band-1]||'olive';
-  return{mode:'ranked',opId:op.opId,decks:{me:[...op.me],ai:[...op.deck]},lvl:op.lvl,aiTier:tier,aiBack:back,aiVar:op.ike?Object.fromEntries(op.deck.map(p=>[p,'gilded'])):{},
+  return{mode:'ranked',opId:op.opId,decks:{me:[...op.me],ai:[...op.deck]},lvl:op.lvl,aiTier:tier,aiBack:back,aiVar:op.ike?Object.fromEntries(op.deck.map(p=>[p,'gilded'])):{},...(op.ike?{noAbort:1,aiLvl:5}:{}),
    opp:{name:op.cn,port:op.ike?'fo-ike':'fo-'+op.oid,bord:op.ike?'pyramid':['none','brass','chrome','circuit','laurel','pyramid'][op.band-1],pal:FO_PAL[op.pf]},prof:op.pf,retArg:{res:1}}},
  // ----- in-match stakes -----
  // stakes, escalation and withdrawing exist only in ranked play; War Room opponents always play to the end
@@ -3898,7 +3931,7 @@ const FO={
  // public-information estimate only: line totals, completions, Key, hand sizes
  est(w){const o=OPP[w],cc=x=>S.p[x].protos.filter(p=>p.compiled).length,lp=x=>{let v=0;for(let li=0;li<3;li++)if(!S.p[x].protos[li].compiled)v+=Math.max(0,Math.min(1,total(li,x)/thresh(x)));return v};
   const k=S.control===w?1:S.control===o?-1:0,x=1.1*(cc(w)-cc(o))+.45*(lp(w)-lp(o))+.25*k+.03*(S.p[w].hand.length-S.p[o].hand.length);const ph=.4+.6*Math.min(1,(cc(w)+cc(o))/2);return .5+(1/(1+Math.exp(-1.5*x))-.5)*ph},
- aiAnswer(side='ai'){const P=side==='ai'?this.prof():FO_DATA.prof.Steady,p=this.est(side);if(p>=P.acceptAt)return'accept';if(p<P.abortBelow)return'abort';return vr()<.75?'accept':'abort'},
+ aiAnswer(side='ai'){if(side==='ai'&&S.cfg&&S.cfg.noAbort)return'accept';const P=side==='ai'?this.prof():FO_DATA.prof.Steady,p=this.est(side);if(p>=P.acceptAt)return'accept';if(p<P.abortBelow)return'abort';return vr()<.75?'accept':'abort'},
  log(t){S.fo.log.push({t,turn:S.turnNo});log(t)},
  end(by){S.fo.aborted=by;S.winner=OPP[by];this.log(`${NAME[by]} abort the operation at ${S.fo.stakes} Intel.`);this.ui();if(UI.req&&UI.req.kind==='action')UI.finish({type:'abort'})},
  async offer(np,from){// from = proposing side; the other side may abort at the old stakes
@@ -3910,7 +3943,7 @@ const FO={
  async aiBoundary(w='ai'){const P=w==='ai'?this.prof():FO_DATA.prof.Steady,p=this.est(w),F=S.fo;
   if(!F.esc[w]&&F.stakes<8&&S.turnNo>=4){let go=p>=P.manualEscalateAt;if(!go&&!F.br&&S.turnNo>=6){F.br=1;go=P.bluffChance>0&&vr()<P.bluffChance*2.5&&p>=.3}
    if(go){F.esc[w]=1;await this.offer(Math.min(8,F.stakes*2),w);if(S.winner)return}}
-  if(F.stakes>=2&&S.turnNo>=12&&p<P.abortBelow*.8&&!S.winner){if(w==='ai'&&ctrl('me')==='local')toast2(OPN()+' WITHDRAWS');this.end(w)}},
+  if(F.stakes>=2&&S.turnNo>=12&&p<P.abortBelow*.8&&!S.winner&&!(w==='ai'&&S.cfg&&S.cfg.noAbort)){if(w==='ai'&&ctrl('me')==='local')toast2(OPN()+' WITHDRAWS');this.end(w)}},
  async afterCompile(w){const F=S.fo;if(F.auto||S.winner)return;if(S.p[w].protos.filter(p=>p.compiled).length<2)return;F.auto=1;const np=Math.min(8,F.stakes*2);if(np===F.stakes){this.log('Second Directive compleated. Stakes already at maximum.');return}
   this.log(`${NAME[w]} compleat a second Directive: automatic escalation.`);await this.offer(np,w)},
  // ----- in-match UI -----
@@ -8518,6 +8551,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
+ {b:32,d:'2026-12-02',t:'War Room',i:[
+  ['CHANGE','Difficulty increased for War Room.']]},
  {b:29,d:'2026-12-01',t:'New Opponents',i:[
   ['NEW','New opponents are in the War Room.']]},
  {b:24,d:'2026-11-28',t:'The Samuel Update 2',i:[
@@ -8659,6 +8694,9 @@ document.head.insertAdjacentHTML('beforeend','<style>.cl-maj{display:block;font:
  const hs=HUB.show.bind(HUB);HUB.show=function(...a){try{const d=PROF.d,me=d&&d.lb&&d.lb.id;if(me){d.gifts=d.gifts||{};let ch=0;
    for(const g of G){if(g.id!==me||d.gifts[g.k])continue;d.gifts[g.k]=1;d.drops=d.drops||{};for(const k in g.drops)d.drops[k]=(d.drops[k]||0)+g.drops[k];ch=1}if(ch)PROF.save()}}catch(e){}
   return hs(...a)}}
+// Ike's deck for every possible set of three directives, from a model fitted to 16,000 simulated matches. The entries for
+// decks real players bring were then tested head to head, 200 to 300 matches per candidate, and the winner kept.
+const IKE_MAP={"FIRE,LIGHT,WATER":["FIRE","WATER","PSYCHIC"],"DARKNESS,FIRE,WATER":["WATER","DARKNESS","PSYCHIC"],"FIRE,METAL,WATER":["FIRE","WATER","PSYCHIC"],"FIRE,PSYCHIC,WATER":["FIRE","PSYCHIC","SPIRIT"],"FIRE,LIFE,WATER":["FIRE","PSYCHIC","PLAGUE"],"DEATH,FIRE,WATER":["FIRE","DARKNESS","PSYCHIC"],"FIRE,PLAGUE,WATER":["FIRE","DARKNESS","PSYCHIC"],"FIRE,GRAVITY,WATER":["FIRE","DARKNESS","PSYCHIC"],"FIRE,SPIRIT,WATER":["FIRE","DARKNESS","PSYCHIC"],"FIRE,SPEED,WATER":["FIRE","PSYCHIC","SPIRIT"],"DARKNESS,FIRE,LIGHT":["WATER","DARKNESS","PSYCHIC"],"FIRE,LIGHT,METAL":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIGHT,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIFE,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,FIRE,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIGHT,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"FIRE,GRAVITY,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIGHT,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIGHT,SPEED":["FIRE","PSYCHIC","SPIRIT"],"DARKNESS,FIRE,METAL":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,FIRE,PSYCHIC":["FIRE","WATER","PSYCHIC"],"DARKNESS,FIRE,LIFE":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,FIRE":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,FIRE,PLAGUE":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,FIRE,GRAVITY":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,FIRE,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,FIRE,SPEED":["WATER","DARKNESS","PSYCHIC"],"FIRE,METAL,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIFE,METAL":["FIRE","DARKNESS","PSYCHIC"],"DEATH,FIRE,METAL":["FIRE","DARKNESS","PSYCHIC"],"FIRE,METAL,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"FIRE,GRAVITY,METAL":["FIRE","DARKNESS","PSYCHIC"],"FIRE,METAL,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,METAL,SPEED":["FIRE","WATER","PSYCHIC"],"FIRE,LIFE,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"DEATH,FIRE,PSYCHIC":["DARKNESS","PSYCHIC","SPIRIT"],"FIRE,PLAGUE,PSYCHIC":["DARKNESS","PSYCHIC","SPEED"],"FIRE,GRAVITY,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"FIRE,PSYCHIC,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,PSYCHIC,SPEED":["DARKNESS","PSYCHIC","SPIRIT"],"DEATH,FIRE,LIFE":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIFE,PLAGUE":["DARKNESS","PSYCHIC","SPEED"],"FIRE,GRAVITY,LIFE":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIFE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,LIFE,SPEED":["FIRE","PSYCHIC","DEATH"],"DEATH,FIRE,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"DEATH,FIRE,GRAVITY":["FIRE","DARKNESS","PSYCHIC"],"DEATH,FIRE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,FIRE,SPEED":["FIRE","DARKNESS","PSYCHIC"],"FIRE,GRAVITY,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"FIRE,PLAGUE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,PLAGUE,SPEED":["DARKNESS","PSYCHIC","SPIRIT"],"FIRE,GRAVITY,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"FIRE,GRAVITY,SPEED":["FIRE","DARKNESS","PSYCHIC"],"FIRE,SPEED,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DARKNESS,LIGHT,WATER":["FIRE","WATER","PSYCHIC"],"LIGHT,METAL,WATER":["FIRE","WATER","PSYCHIC"],"LIGHT,PSYCHIC,WATER":["FIRE","PSYCHIC","SPIRIT"],"LIFE,LIGHT,WATER":["FIRE","PSYCHIC","DEATH"],"DEATH,LIGHT,WATER":["FIRE","PSYCHIC","SPIRIT"],"LIGHT,PLAGUE,WATER":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIGHT,WATER":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,SPIRIT,WATER":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,SPEED,WATER":["FIRE","PSYCHIC","SPIRIT"],"DARKNESS,METAL,WATER":["FIRE","WATER","PSYCHIC"],"DARKNESS,PSYCHIC,WATER":["FIRE","WATER","PSYCHIC"],"DARKNESS,LIFE,WATER":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,WATER":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,PLAGUE,WATER":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,GRAVITY,WATER":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,SPIRIT,WATER":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,SPEED,WATER":["FIRE","WATER","PSYCHIC"],"METAL,PSYCHIC,WATER":["FIRE","WATER","PSYCHIC"],"LIFE,METAL,WATER":["FIRE","PSYCHIC","DEATH"],"DEATH,METAL,WATER":["FIRE","PSYCHIC","DEATH"],"METAL,PLAGUE,WATER":["FIRE","PSYCHIC","DEATH"],"GRAVITY,METAL,WATER":["FIRE","PSYCHIC","DEATH"],"METAL,SPIRIT,WATER":["FIRE","WATER","PSYCHIC"],"METAL,SPEED,WATER":["FIRE","PSYCHIC","DEATH"],"LIFE,PSYCHIC,WATER":["FIRE","PSYCHIC","DEATH"],"DEATH,PSYCHIC,WATER":["FIRE","PSYCHIC","SPIRIT"],"PLAGUE,PSYCHIC,WATER":["DARKNESS","PSYCHIC","SPIRIT"],"GRAVITY,PSYCHIC,WATER":["FIRE","PSYCHIC","SPIRIT"],"PSYCHIC,SPIRIT,WATER":["FIRE","PSYCHIC","SPIRIT"],"PSYCHIC,SPEED,WATER":["FIRE","PSYCHIC","SPIRIT"],"DEATH,LIFE,WATER":["FIRE","PSYCHIC","DEATH"],"LIFE,PLAGUE,WATER":["DARKNESS","PSYCHIC","DEATH"],"GRAVITY,LIFE,WATER":["FIRE","PSYCHIC","DEATH"],"LIFE,SPIRIT,WATER":["FIRE","PSYCHIC","DEATH"],"LIFE,SPEED,WATER":["FIRE","PSYCHIC","DEATH"],"DEATH,PLAGUE,WATER":["FIRE","DARKNESS","PSYCHIC"],"DEATH,GRAVITY,WATER":["FIRE","DARKNESS","PSYCHIC"],"DEATH,SPIRIT,WATER":["FIRE","DARKNESS","PSYCHIC"],"DEATH,SPEED,WATER":["FIRE","PSYCHIC","SPIRIT"],"GRAVITY,PLAGUE,WATER":["FIRE","DARKNESS","PSYCHIC"],"PLAGUE,SPIRIT,WATER":["FIRE","DARKNESS","PSYCHIC"],"PLAGUE,SPEED,WATER":["FIRE","PSYCHIC","SPIRIT"],"GRAVITY,SPIRIT,WATER":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,SPEED,WATER":["FIRE","PSYCHIC","DEATH"],"SPEED,SPIRIT,WATER":["FIRE","PSYCHIC","SPIRIT"],"DARKNESS,LIGHT,METAL":["FIRE","WATER","PSYCHIC"],"DARKNESS,LIGHT,PSYCHIC":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,LIFE,LIGHT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"DARKNESS,LIGHT,PLAGUE":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,GRAVITY,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"DARKNESS,LIGHT,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,LIGHT,SPEED":["FIRE","WATER","PSYCHIC"],"LIGHT,METAL,PSYCHIC":["FIRE","PSYCHIC","SPIRIT"],"LIFE,LIGHT,METAL":["FIRE","DARKNESS","PSYCHIC"],"DEATH,LIGHT,METAL":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,METAL,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIGHT,METAL":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,METAL,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,METAL,SPEED":["FIRE","PSYCHIC","SPIRIT"],"LIFE,LIGHT,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"DEATH,LIGHT,PSYCHIC":["DARKNESS","PSYCHIC","SPIRIT"],"LIGHT,PLAGUE,PSYCHIC":["DARKNESS","PSYCHIC","SPIRIT"],"GRAVITY,LIGHT,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,PSYCHIC,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,PSYCHIC,SPEED":["FIRE","PSYCHIC","SPIRIT"],"DEATH,LIFE,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"LIFE,LIGHT,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIFE,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"LIFE,LIGHT,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIFE,LIGHT,SPEED":["FIRE","PSYCHIC","DEATH"],"DEATH,LIGHT,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"DEATH,GRAVITY,LIGHT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,LIGHT,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,LIGHT,SPEED":["FIRE","PSYCHIC","SPIRIT"],"GRAVITY,LIGHT,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,PLAGUE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIGHT,PLAGUE,SPEED":["DARKNESS","PSYCHIC","SPIRIT"],"GRAVITY,LIGHT,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIGHT,SPEED":["FIRE","PSYCHIC","SPIRIT"],"LIGHT,SPEED,SPIRIT":["FIRE","PSYCHIC","SPIRIT"],"DARKNESS,METAL,PSYCHIC":["FIRE","WATER","PSYCHIC"],"DARKNESS,LIFE,METAL":["FIRE","WATER","PSYCHIC"],"DARKNESS,DEATH,METAL":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,METAL,PLAGUE":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,GRAVITY,METAL":["FIRE","WATER","PSYCHIC"],"DARKNESS,METAL,SPIRIT":["FIRE","WATER","PSYCHIC"],"DARKNESS,METAL,SPEED":["FIRE","WATER","PSYCHIC"],"DARKNESS,LIFE,PSYCHIC":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,PSYCHIC":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,PLAGUE,PSYCHIC":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,GRAVITY,PSYCHIC":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,PSYCHIC,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,PSYCHIC,SPEED":["WATER","PSYCHIC","SPIRIT"],"DARKNESS,DEATH,LIFE":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,LIFE,PLAGUE":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,GRAVITY,LIFE":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,LIFE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DARKNESS,LIFE,SPEED":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,PLAGUE":["DARKNESS","PSYCHIC","SPIRIT"],"DARKNESS,DEATH,GRAVITY":["FIRE","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,DEATH,SPEED":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,GRAVITY,PLAGUE":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,PLAGUE,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,PLAGUE,SPEED":["DARKNESS","PSYCHIC","SPEED"],"DARKNESS,GRAVITY,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,GRAVITY,SPEED":["WATER","DARKNESS","PSYCHIC"],"DARKNESS,SPEED,SPIRIT":["WATER","DARKNESS","PSYCHIC"],"LIFE,METAL,PSYCHIC":["FIRE","PSYCHIC","DEATH"],"DEATH,METAL,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"METAL,PLAGUE,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,METAL,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"METAL,PSYCHIC,SPIRIT":["FIRE","WATER","PSYCHIC"],"METAL,PSYCHIC,SPEED":["FIRE","PSYCHIC","SPIRIT"],"DEATH,LIFE,METAL":["FIRE","DARKNESS","PSYCHIC"],"LIFE,METAL,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIFE,METAL":["FIRE","PSYCHIC","DEATH"],"LIFE,METAL,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIFE,METAL,SPEED":["FIRE","PSYCHIC","DEATH"],"DEATH,METAL,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"DEATH,GRAVITY,METAL":["FIRE","DARKNESS","PSYCHIC"],"DEATH,METAL,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,METAL,SPEED":["FIRE","PSYCHIC","SPIRIT"],"GRAVITY,METAL,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"METAL,PLAGUE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"METAL,PLAGUE,SPEED":["FIRE","PSYCHIC","DEATH"],"GRAVITY,METAL,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,METAL,SPEED":["FIRE","PSYCHIC","DEATH"],"METAL,SPEED,SPIRIT":["FIRE","WATER","PSYCHIC"],"DEATH,LIFE,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"LIFE,PLAGUE,PSYCHIC":["DARKNESS","PSYCHIC","SPEED"],"GRAVITY,LIFE,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"LIFE,PSYCHIC,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIFE,PSYCHIC,SPEED":["FIRE","PSYCHIC","DEATH"],"DEATH,PLAGUE,PSYCHIC":["DARKNESS","PSYCHIC","SPIRIT"],"DEATH,GRAVITY,PSYCHIC":["FIRE","DARKNESS","PSYCHIC"],"DEATH,PSYCHIC,SPIRIT":["DARKNESS","PSYCHIC","SPIRIT"],"DEATH,PSYCHIC,SPEED":["FIRE","PSYCHIC","SPIRIT"],"GRAVITY,PLAGUE,PSYCHIC":["DARKNESS","PSYCHIC","PLAGUE"],"PLAGUE,PSYCHIC,SPIRIT":["DARKNESS","PSYCHIC","SPIRIT"],"PLAGUE,PSYCHIC,SPEED":["DARKNESS","PSYCHIC","SPIRIT"],"GRAVITY,PSYCHIC,SPIRIT":["DARKNESS","PSYCHIC","SPIRIT"],"GRAVITY,PSYCHIC,SPEED":["FIRE","PSYCHIC","SPIRIT"],"PSYCHIC,SPEED,SPIRIT":["FIRE","PSYCHIC","SPIRIT"],"DEATH,LIFE,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"DEATH,GRAVITY,LIFE":["FIRE","DARKNESS","PSYCHIC"],"DEATH,LIFE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,LIFE,SPEED":["FIRE","PSYCHIC","DEATH"],"GRAVITY,LIFE,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"LIFE,PLAGUE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"LIFE,PLAGUE,SPEED":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIFE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,LIFE,SPEED":["FIRE","PSYCHIC","DEATH"],"LIFE,SPEED,SPIRIT":["FIRE","PSYCHIC","DEATH"],"DEATH,GRAVITY,PLAGUE":["FIRE","DARKNESS","PSYCHIC"],"DEATH,PLAGUE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,PLAGUE,SPEED":["DARKNESS","PSYCHIC","SPIRIT"],"DEATH,GRAVITY,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"DEATH,GRAVITY,SPEED":["FIRE","DARKNESS","PSYCHIC"],"DEATH,SPEED,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,PLAGUE,SPIRIT":["FIRE","DARKNESS","PSYCHIC"],"GRAVITY,PLAGUE,SPEED":["FIRE","DARKNESS","PSYCHIC"],"PLAGUE,SPEED,SPIRIT":["DARKNESS","PSYCHIC","SPIRIT"],"GRAVITY,SPEED,SPIRIT":["FIRE","PSYCHIC","GRAVITY"]};
 // ===== WAR ROOM: choose your opponent =====
 // The Machine (as before), or one of five named players. Each brings their own deck and way of playing, none of which is shown to the player.
 const WR_OPP={
@@ -8677,18 +8715,20 @@ const WR_OPP={
   decks:[['WATER','LIFE','SPIRIT']],
   note:'File classified. His tier cannot be changed.',
   intro:'THE SWEDE: “No hurry.”',lines:{win:'Well played.',lose:'As expected.'}},
- ike:{n:'IKE',s:'Classified',lock:'DON’T.',lvl:3,aiLvl:5,tier:5,port:'fo-ike',bord:'pyramid',pal:['#1a0606','#ff6a58'],back:'eye',gild:1,
+ ike:{n:'IKE',s:'Classified',lock:'DON’T.',lvl:3,aiLvl:6,tier:5,port:'fo-ike',bord:'pyramid',pal:['#1a0606','#ff6a58'],back:'eye',gild:1,
   note:'File classified. His tier cannot be changed.',
   intro:'IKE: “I told you not to.”',lines:{win:'Huh. Nobody does that.',lose:'Don’t.'}}};
 const WR={
- // Ike's answers come from the simulated matchup table; these two were re-tested against decks real players bring and did better
- IKE_FIX:{'GRAVITY,SPEED,SPIRIT':['FIRE','DARKNESS','PSYCHIC'],'GRAVITY,PSYCHIC,SPIRIT':['FIRE','DARKNESS','DEATH']},
- deck(k,me){const O=WR_OPP[k];if(k==='ike')return[...(this.IKE_FIX[[...me].sort().join(',')]||FO.ikeDeck(me))];const L=O.decks;return[...L[Math.floor(Math.random()*L.length)]]},
+ deck(k,me){const O=WR_OPP[k];if(k==='ike')return[...FO.ikeDeck(me)];const L=O.decks;return[...L[Math.floor(Math.random()*L.length)]]},
  cfg(W){const k=W.opp,O=WR_OPP[k],me=[...W.me];
   if(k==='collin'){const f=FO.st(),op=FO.collinOp(0,me,Math.random,f);op.me=me;op.lvl=W.clvl??O.def;const c=FO.collinCfg(op);delete c.opId;delete c.retArg;delete c.prof;c.mode='warroom';c.fixOrder=1;c.noRetreat=1;return c}
   const lvl=O.lock?O.lvl:(W.clvl??O.def),ai=this.deck(k,me);
-  return{mode:'warroom',fixOrder:1,noRetreat:1,decks:{me,ai},lvl,aiLvl:O.aiLvl??lvl,aiTier:O.tier??lvl,aiBack:O.back||'static',aiVar:O.gild?Object.fromEntries(ai.map(p=>[p,'gilded'])):{},seeAll:k==='ike'?1:0,
+  return{mode:'warroom',fixOrder:1,noRetreat:1,decks:{me,ai},lvl,aiLvl:O.aiLvl??lvl,aiTier:O.tier??lvl,aiBack:O.back||'static',aiVar:O.gild?Object.fromEntries(ai.map(p=>[p,'gilded'])):{},seeAll:k==='ike'?1:0,rewardX:k==='ike'?2:1,
    opp:{name:O.n,port:O.port,bord:O.bord,pal:O.pal},style:O.style||null,intro:O.intro,lines:O.lines}}};
+// Ike's deck for any three directives comes from IKE_MAP (ikemap.js): the answer with the best simulated record against them.
+// He may bring directives you are also playing. The line order is shuffled so it cannot be planned around.
+const wrMix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+{const i0=FO.ikeDeck.bind(FO);FO.ikeDeck=function(deck){const a=(typeof IKE_MAP!=='undefined'&&IKE_MAP[[...deck].sort().join(',')])||i0(deck);return wrMix([...a])}}
 SCR.warroom=(m)=>{const f=FO.st(),d=PROF.d;const W=f.wr||(f.wr={me:[...d.pick],ai:ALLP.filter(p=>!d.pick.includes(p)).slice(0,3),lvl:1});
  if(!WR_OPP[W.opp])W.opp='machine';const k=W.opp,O=WR_OPP[k],mach=k==='machine';if(!mach&&!O.lock&&!(W.clvl>=0&&W.clvl<=3))W.clvl=O.def;
  const slot=(side,i)=>{const p=W[side][i];return`<div class="wr-s" data-s="${side}" data-i="${i}"><small>LINE ${i+1}</small>${p?rectHTML(p,false):'<div class="wr-e">+</div>'}<div class="wr-mv">${i>0?`<button data-mv="-1">◀</button>`:'<span></span>'}${i<2?`<button data-mv="1">▶</button>`:'<span></span>'}</div></div>`};
@@ -8739,9 +8779,33 @@ const PLOG={m:[],t0:0,
   try{const d=PROF.d,p={player:LB.me().id,name:d.name||'',build:+((document.querySelector('meta[name="c75-build"]')||{}).content||0),platform:LB.plat(),mode:cfg.mode||'',opp:(cfg.opp&&cfg.opp.name)||'MACHINE',lvl:cfg.aiLvl??cfg.lvl??1,
     deck_me:(cfg.decks&&cfg.decks.me||DECKS.me).join(','),deck_ai:(cfg.decks&&cfg.decks.ai||DECKS.ai).join(','),win:!!win,turns:S?S.turnNo:0,secs:Math.round((Date.now()-this.t0)/1000),moves:m};
    fetch(LB.url+'/rest/v1/rpc/play_log_add',{method:'POST',headers:LB.hdr(),body:JSON.stringify({p}),keepalive:true}).catch(()=>{})}catch(e){}}};
-{const d0=doAction;doAction=async function(w,a){try{if(a&&a.type==='refill')PLOG.row(w,'r');else if(a&&a.type==='play'){const c=a.c||S.p[w].hand.find(x=>x.id===a.cid);if(c)PLOG.row(w,'p',c.proto+'-'+c.v,a.li,a.up)}}catch(e){}return d0(w,a)}}
+{const d0=doAction;doAction=async function(w,a){try{if(a&&a.type==='refill')PLOG.row(w,'r');else if(a&&a.type==='play'){const c=a.c||S.p[w].hand.find(x=>x.id===a.cid);if(c){PLOG.row(w,'p',c.proto+'-'+c.v,a.li,a.up);if(!S.sim)(S.lp||(S.lp={}))[w]=c.proto+'-'+c.v}}}catch(e){}return d0(w,a)}}
 {const c0=compileLine;compileLine=async function(w,li){try{PLOG.row(w,'c','',li,0)}catch(e){}return c0(w,li)}}
 {const a0=ECON.award;ECON.award=function(cfg,win){try{PLOG.send(cfg,win)}catch(e){}return a0.call(ECON,cfg,win)}}
+// ===== learned opponents: Samuel and Collin play like the real players behind them =====
+// The server rebuilds each profile from those players' logged matches every 2 days (decks, how often they refill,
+// play face-up or go big, favourite cards, and which card they tend to follow with which). The game just reads it.
+const AIPROF={K:'c75_aiprof',d:null,
+ cached(){if(this.d)return this.d;try{this.d=JSON.parse(localStorage.getItem(this.K)||'null')}catch(e){}return this.d||(this.d={t:0,p:{}})},
+ async load(){const c=this.cached();if(Date.now()-c.t<6*3600e3||this.busy||typeof LB==='undefined'||!LB.on())return;this.busy=1;
+  try{const r=await fetch(LB.url+'/rest/v1/ai_profile?select=key,games,data',{headers:LB.hdr()});if(r.ok){const L=await r.json(),p={};for(const x of L)p[x.key]={games:x.games||0,data:x.data||{}};this.d={t:Date.now(),p};try{localStorage.setItem(this.K,JSON.stringify(this.d))}catch(e){}}}catch(e){}this.busy=0},
+ get(k){const p=this.cached().p[k];return p&&p.data?p:null},
+ // one of their decks, picked in proportion to how often they bring it
+ deck(k){const p=this.get(k),L=p&&p.data.decks;if(!L||!L.length)return null;const ok=L.map(x=>({d:String(x.d||'').split(',').filter(n=>CARDS[n]),n:Math.max(1,x.n||0)})).filter(x=>x.d.length===3&&new Set(x.d).size===3);if(!ok.length)return null;
+  let t=ok.reduce((a,x)=>a+x.n,0),r=Math.random()*t;for(const x of ok){r-=x.n;if(r<=0)return wrMix([...x.d])}return wrMix([...ok[0].d])},
+ // their habits as leans on the AI's choices; needs at least 60 logged actions, otherwise the built-in style stays
+ style(k){const p=this.get(k);if(!p)return null;const D=p.data;if(!(D.acts>=60))return null;const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>typeof v==='number'&&isFinite(v);
+  const st={};if(num(D.refill))st.refill=cl((D.refill-.14)*12,-2.5,2);if(num(D.up)){st.up=cl((D.up-.7)*5,-1.5,1.5);st.down=-st.up}if(num(D.big))st.big=cl((D.big-.3)*3,-.6,.9);if(num(D.tunnel))st.tunnel=cl((D.tunnel-.45)*5,0,2);
+  const C=D.cards||{},cs={};for(const c in C){const sh=+((C[c]||[])[0])||0;cs[c]=cl((sh*18-1)*.8,-.5,1.5)}st.cards=cs;
+  const cb={};for(const x of D.combos||[]){if(!Array.isArray(x)||x.length<3)continue;(cb[x[0]]||(cb[x[0]]={}))[x[1]]=cl(.5+.25*x[2],0,1.5)}st.combo=cb;return st}};
+setTimeout(()=>{AIPROF.load();const hs=HUB.show.bind(HUB);HUB.show=function(...a){try{AIPROF.load()}catch(e){}return hs(...a)}},0);
+// Samuel and Collin bring the learned deck and habits when there is a profile
+{const c0=WR.cfg.bind(WR);WR.cfg=function(W){const k=W.opp;if(k!=='samuel'&&k!=='collin')return c0(W);
+  const dk=AIPROF.deck(k),st=AIPROF.style(k);
+  if(k==='samuel'){const c=c0(W);if(dk){c.decks.ai=dk}if(st)c.style=st;return c}
+  // Collin keeps his house rules and tricks; only his deck and habits follow the player (the copycat rule still copies yours)
+  const o0=FO.collinOp;FO.collinOp=function(...a){const op=o0.apply(FO,a);if(dk&&op.rule!=='copycat')op.deck=dk;return op};
+  try{const c=c0(W);if(st)c.style=st;return c}finally{FO.collinOp=o0}}}
 // ===== COMPLEAT FX catalog data (C75-FX-01) =====
 // [id, name, rarity, line, link] ; link is a Transmission pack id (T), a story boss id (B), or the deck a directive-series effect belongs to (D, sold in the shop and Dead Drops)
 const CFXD=[
