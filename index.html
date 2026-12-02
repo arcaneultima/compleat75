@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="30">
+<meta name="c75-build" content="31">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -1490,6 +1490,7 @@ const AI={
  // inside a look-ahead, S.plan asks for the Nth-best move by the quick heuristic instead of the best one
  decide(w){if(S.sim&&S.plan&&S.plan.w===w&&!S.plan.used){const pl=S.plan;pl.used=1;const mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]);pl.n=mv.length;
    if(pl.i>0&&mv[pl.i])return AIX.toReal(w,mv[pl.i][0])}
+  if(S.sim&&S.roll2)return AIX.roll(w);
   return(typeof AIX!=='undefined'&&!S.sim)?AIX.decide(w):this.choose(w)}};
 // ===== turn loop =====
 async function triggers(w,kind){const ok=c=>c.up&&onBoard(c)&&(c.tsec==='top'||isTop(c));const cs=boardCards((c,li,s)=>s===w&&c.trig===kind&&ok(c));
@@ -2439,8 +2440,8 @@ const AIX={
  // tiers 4 and 5: looks at every sensible move, several of the opponent's answers to each, and a few turns of follow-up
  async deep(w,moves,lv,raw){const o=OPP[w],X=AIX.X,t0=performance.now(),budget=(lv>=5?X.t5:X.t4)*(raw||1),ev=st=>{const sv=S;S=st;const v=evalS(w);S=sv;return v};
   const ranked=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,lv>=5?X.k5:X.k4);const C=[],dp=lv>=5?X.d5:X.d4;
-  const line=async(after,i)=>{let B=await simRun(async()=>{S.plan={w:o,i,used:0};S.turn=o;await takeTurn(o)},after);const n=(B.plan&&B.plan.n)||1;let v=ev(B),who=w;
-   for(let d=0;d<dp&&!B.winner;d++){const t=who;B=await simRun(async()=>{S.plan=null;S.turn=t;await takeTurn(t)},B);v=v*X.wb+ev(B)*(1-X.wb);who=OPP[who]}return{v,n}};
+  const line=async(after,i)=>{const R2=lv>=5&&X.r5?1:0;let B=await simRun(async()=>{S.plan={w:o,i,used:0};S.roll2=R2;S.turn=o;await takeTurn(o)},after);const n=(B.plan&&B.plan.n)||1;let v=ev(B),who=w;
+   for(let d=0;d<dp&&!B.winner;d++){const t=who;B=await simRun(async()=>{S.plan=null;S.roll2=R2;S.turn=t;await takeTurn(t)},B);v=v*X.wb+ev(B)*(1-X.wb);who=OPP[who]}return{v,n}};
   // pass 1: every candidate against the opponent's most likely answer
   for(const[m,h]of ranked){const after=await simRun(async()=>{await doAction(w,m);await finishTurn(w)});
    const c={m,h,after,e1:ev(after),vs:[],n:1};if(after.winner===w&&!raw)return this.toReal(w,m);
@@ -2450,7 +2451,10 @@ const AIX={
   for(let i=1;i<X.rep;i++){C.sort((a,b)=>score(b)-score(a));for(const c of C.slice(0,X.top)){if(performance.now()-t0>budget)break;if(c.after.winner||i>=c.n||c.vs.length>i)continue;c.vs.push((await line(c.after,i)).v)}}
   C.sort((a,b)=>score(b)-score(a));if(raw)return C.map(c=>[c.m,score(c)]);return this.toReal(w,(C[0]||{m:ranked[0][0]}).m)},
  // settings chosen by self-play: over 200 games tier 4 beat the old top tier (3) 87% of the time with a 5-turn follow-up; deeper or wider did not help
- X:{t4:1600,t5:2600,k4:16,k5:20,rep:6,top:8,wb:.3,w1:.15,wm:.65,d4:5,d5:5,n4:3,n5:5},
+ // the top tier's imagined turns are themselves checked one move ahead instead of being played by rule of thumb
+ async roll(w){const mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,AIX.X.rk);if(mv.length<2)return mv.length?this.toReal(w,mv[0][0]):{type:'refill'};
+  let best=mv[0][0],bs=-1e9;for(const[m,h]of mv){const A=await simRun(async()=>{S.roll2=0;await doAction(w,m);await finishTurn(w)});const sv=S;S=A;const v=evalS(w)+h*.05;S=sv;if(v>bs){bs=v;best=m}}return this.toReal(w,best)},
+ X:{t4:1600,t5:2600,k4:16,k5:20,rep:6,top:8,wb:.3,w1:.15,wm:.65,d4:5,d5:5,n4:3,n5:5,r5:0,rk:5},
  toReal(w,m){if(m.type!=='play')return m;return{type:'play',c:S.p[w].hand.find(x=>x.id===m.cid),li:m.li,up:m.up}}};
 // ===== PROFILE / ECONOMY / MASTERY / COSMETICS =====
 const SAVE_KEY='c75save1';
@@ -3888,7 +3892,8 @@ const FO={
   return{mode:'ranked',opId:op.opId,decks:{me:[...op.me],ai:[...op.deck]},lvl:op.lvl,aiTier:tier,aiBack:back,aiVar:op.ike?Object.fromEntries(op.deck.map(p=>[p,'gilded'])):{},
    opp:{name:op.cn,port:op.ike?'fo-ike':'fo-'+op.oid,bord:op.ike?'pyramid':['none','brass','chrome','circuit','laurel','pyramid'][op.band-1],pal:FO_PAL[op.pf]},prof:op.pf,retArg:{res:1}}},
  // ----- in-match stakes -----
- on(){return!!(S&&S.fo&&!S.sim&&S.cfg&&S.cfg.mode==='ranked')},
+ // stakes, escalation and withdrawing exist only in ranked play; War Room opponents always play to the end
+ on(){return!!(S&&S.fo&&!S.sim&&S.cfg&&S.cfg.mode==='ranked'&&!S.cfg.noRetreat)},
  prof(){return FO_DATA.prof[(S&&S.cfg&&S.cfg.prof)||'Steady']||FO_DATA.prof.Steady},
  // public-information estimate only: line totals, completions, Key, hand sizes
  est(w){const o=OPP[w],cc=x=>S.p[x].protos.filter(p=>p.compiled).length,lp=x=>{let v=0;for(let li=0;li<3;li++)if(!S.p[x].protos[li].compiled)v+=Math.max(0,Math.min(1,total(li,x)/thresh(x)));return v};
@@ -3941,7 +3946,7 @@ const FO={
 {const gl=GAME.launch.bind(GAME);GAME.launch=function(cfg,ret){gl(cfg,ret);FO.mount()}}
 setInterval(()=>{if(FO.on())FO.ui()},300);
 // fair information: lookahead AI plays against a reshuffled guess of hidden cards when facing a person
-{const d0=AIX.decide;AIX.decide=async function(w){if(S.sim||ctrl(OPP[w])==='ai'||(S.lvl[w]??1)<2)return d0.call(this,w);
+{const d0=AIX.decide;AIX.decide=async function(w){if(S.sim||(ctrl(OPP[w])==='ai'&&!(window.__DET&&w==='ai'))||(S.lvl[w]??1)<2||(w==='ai'&&S.cfg&&S.cfg.seeAll))return d0.call(this,w);
   const real=S,det=cloneS(real),o=OPP[w],mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const pool=mix([...det.p[o].hand,...det.p[o].deck]),hn=det.p[o].hand.length;det.p[o].hand=pool.slice(0,hn);det.p[o].deck=pool.slice(hn);mix(det.p[w].deck);
   let m;const lv=S.lvl[w]??1;
@@ -8680,9 +8685,9 @@ const WR={
  IKE_FIX:{'GRAVITY,SPEED,SPIRIT':['FIRE','DARKNESS','PSYCHIC'],'GRAVITY,PSYCHIC,SPIRIT':['FIRE','DARKNESS','DEATH']},
  deck(k,me){const O=WR_OPP[k];if(k==='ike')return[...(this.IKE_FIX[[...me].sort().join(',')]||FO.ikeDeck(me))];const L=O.decks;return[...L[Math.floor(Math.random()*L.length)]]},
  cfg(W){const k=W.opp,O=WR_OPP[k],me=[...W.me];
-  if(k==='collin'){const f=FO.st(),op=FO.collinOp(0,me,Math.random,f);op.me=me;op.lvl=W.clvl??O.def;const c=FO.collinCfg(op);delete c.opId;delete c.retArg;delete c.prof;c.mode='warroom';c.fixOrder=1;return c}
+  if(k==='collin'){const f=FO.st(),op=FO.collinOp(0,me,Math.random,f);op.me=me;op.lvl=W.clvl??O.def;const c=FO.collinCfg(op);delete c.opId;delete c.retArg;delete c.prof;c.mode='warroom';c.fixOrder=1;c.noRetreat=1;return c}
   const lvl=O.lock?O.lvl:(W.clvl??O.def),ai=this.deck(k,me);
-  return{mode:'warroom',fixOrder:1,decks:{me,ai},lvl,aiLvl:O.aiLvl??lvl,aiTier:O.tier??lvl,aiBack:O.back||'static',aiVar:O.gild?Object.fromEntries(ai.map(p=>[p,'gilded'])):{},
+  return{mode:'warroom',fixOrder:1,noRetreat:1,decks:{me,ai},lvl,aiLvl:O.aiLvl??lvl,aiTier:O.tier??lvl,aiBack:O.back||'static',aiVar:O.gild?Object.fromEntries(ai.map(p=>[p,'gilded'])):{},seeAll:k==='ike'?1:0,
    opp:{name:O.n,port:O.port,bord:O.bord,pal:O.pal},style:O.style||null,intro:O.intro,lines:O.lines}}};
 SCR.warroom=(m)=>{const f=FO.st(),d=PROF.d;const W=f.wr||(f.wr={me:[...d.pick],ai:ALLP.filter(p=>!d.pick.includes(p)).slice(0,3),lvl:1});
  if(!WR_OPP[W.opp])W.opp='machine';const k=W.opp,O=WR_OPP[k],mach=k==='machine';if(!mach&&!O.lock&&!(W.clvl>=0&&W.clvl<=3))W.clvl=O.def;
@@ -8721,6 +8726,22 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .wr-dk i.q{border-style:dashed}
 .wr-lock button{flex:1;letter-spacing:.2em;opacity:1}
 </style>`);
+// ===== play log: what each side chose every turn, sent once when a match ends, for studying play and tuning the AI =====
+// One compact row per move: [turn, who (0 player, 1 opponent), action (p play, r refill, c compleat), card, line, face-up, hand size,
+// player's three line totals, opponent's three line totals, player's compleated count, opponent's compleated count].
+// Nothing is logged in the tutorial, puzzles, or look-ahead simulations.
+const PLOG={m:[],t0:0,
+ ok(){return!!(S&&!S.sim&&S.cfg&&!S.cfg.tut&&S.cfg.mode!=='puzzle'&&typeof LB!=='undefined'&&LB.on())},
+ row(w,k,card,li,up){if(!this.ok()||this.m.length>=500)return;if(S.turnNo<=1&&this.m.length&&this.m[this.m.length-1][0]>S.turnNo)this.m=[];if(!this.m.length)this.t0=Date.now();
+  const T=x=>[0,1,2].map(i=>total(i,x)),C=x=>S.p[x].protos.filter(p=>p.compiled).length;
+  this.m.push([S.turnNo,w==='me'?0:1,k,card||'',li??-1,up?1:0,S.p[w].hand.length,...T('me'),...T('ai'),C('me'),C('ai')])},
+ send(cfg,win){const m=this.m;this.m=[];if(!m.length||!cfg||typeof LB==='undefined'||!LB.on())return;
+  try{const d=PROF.d,p={player:LB.me().id,name:d.name||'',build:+((document.querySelector('meta[name="c75-build"]')||{}).content||0),platform:LB.plat(),mode:cfg.mode||'',opp:(cfg.opp&&cfg.opp.name)||'MACHINE',lvl:cfg.aiLvl??cfg.lvl??1,
+    deck_me:(cfg.decks&&cfg.decks.me||DECKS.me).join(','),deck_ai:(cfg.decks&&cfg.decks.ai||DECKS.ai).join(','),win:!!win,turns:S?S.turnNo:0,secs:Math.round((Date.now()-this.t0)/1000),moves:m};
+   fetch(LB.url+'/rest/v1/rpc/play_log_add',{method:'POST',headers:LB.hdr(),body:JSON.stringify({p}),keepalive:true}).catch(()=>{})}catch(e){}}};
+{const d0=doAction;doAction=async function(w,a){try{if(a&&a.type==='refill')PLOG.row(w,'r');else if(a&&a.type==='play'){const c=a.c||S.p[w].hand.find(x=>x.id===a.cid);if(c)PLOG.row(w,'p',c.proto+'-'+c.v,a.li,a.up)}}catch(e){}return d0(w,a)}}
+{const c0=compileLine;compileLine=async function(w,li){try{PLOG.row(w,'c','',li,0)}catch(e){}return c0(w,li)}}
+{const a0=ECON.award;ECON.award=function(cfg,win){try{PLOG.send(cfg,win)}catch(e){}return a0.call(ECON,cfg,win)}}
 // ===== COMPLEAT FX catalog data (C75-FX-01) =====
 // [id, name, rarity, line, link] ; link is a Transmission pack id (T), a story boss id (B), or the deck a directive-series effect belongs to (D, sold in the shop and Dead Drops)
 const CFXD=[
