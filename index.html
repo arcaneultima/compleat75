@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="29">
+<meta name="c75-build" content="30">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -8513,11 +8513,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
- {b:29,d:'2026-12-01',t:'Choose Your Opponent',i:[
-  ['NEW','War Room now lets you pick who you play. Besides the Machine there are five named opponents: Collin, Samuel, Rayaan, The Swede and Ike.'],
-  ['NEW','Collin brings a different house rule every match, with his usual tricks. Samuel plays a patient long game. Rayaan hits hard with big aggressive decks and leaves himself open. You can set the tier for all three.'],
-  ['NEW','The Swede plays Recirculate, Replicate and Resonance at a tier that reads ??? and cannot be lowered.'],
-  ['NEW','Ike builds the deck that answers yours and plays the strongest AI in the game. His tier reads DON\'T. and cannot be changed.']]},
+ {b:29,d:'2026-12-01',t:'New Opponents',i:[
+  ['NEW','New opponents are in the War Room.']]},
  {b:24,d:'2026-11-28',t:'The Samuel Update 2',i:[
   ['NEW','Battery Saver has a new EXTREME setting (Settings: AUTO, ON, EXTREME, OFF). It turns off particles, screen shake, Compleat FX, music and looping effects, uses the plain title screen, and lets the sound engine sleep between sounds. Cards still move and sound effects still play. A match uses about a fifth of the power it did.'],
   ['FIX','With sound set to EFFECTS ONLY or OFF, the music no longer keeps playing silently in the background.']]},
@@ -8658,25 +8655,25 @@ document.head.insertAdjacentHTML('beforeend','<style>.cl-maj{display:block;font:
    for(const g of G){if(g.id!==me||d.gifts[g.k])continue;d.gifts[g.k]=1;d.drops=d.drops||{};for(const k in g.drops)d.drops[k]=(d.drops[k]||0)+g.drops[k];ch=1}if(ch)PROF.save()}}catch(e){}
   return hs(...a)}}
 // ===== WAR ROOM: choose your opponent =====
-// The Machine (as before), or one of five named players. Each brings their own deck and way of playing.
+// The Machine (as before), or one of five named players. Each brings their own deck and way of playing, none of which is shown to the player.
 const WR_OPP={
  machine:{n:'THE MACHINE',s:'Pick its deck and tier'},
- collin:{n:'COLLIN',s:'New house rule every match',tiers:1,def:2,port:'fo-collin',bord:'circuit',pal:['#0f1a0a','#a8e05a'],
-  note:'Collin picks his own deck and a different house rule every match. Sometimes he also keeps the Key or a couple of extra cards.'},
- samuel:{n:'SAMUEL',s:'Plays the long game',tiers:1,def:2,port:'fo-FO-201',bord:'laurel',pal:['#0e1a24','#8fc8ff'],back:'radar',
+ collin:{n:'COLLIN',s:'Classified',tiers:1,def:2,port:'fo-collin',bord:'circuit',pal:['#0f1a0a','#a8e05a'],
+  note:'File classified.'},
+ samuel:{n:'SAMUEL',s:'Classified',tiers:1,def:2,port:'fo-FO-201',bord:'laurel',pal:['#0e1a24','#8fc8ff'],back:'radar',
   decks:[['SPIRIT','LIFE','DARKNESS']],style:{refill:.5,down:.5},
-  note:'Patient. Keeps a full hand and wins the long game.',
+  note:'File classified.',
   intro:'SAMUEL: “Take your time. I am going to.”',lines:{win:'Good game. Run it back.',lose:'You ran out of cards first.'}},
- rayaan:{n:'RAYAAN',s:'All gas, no brakes',tiers:1,def:2,port:'fo-FO-202',bord:'chrome',pal:['#240c0a','#ff8a6a'],back:'redstar',
+ rayaan:{n:'RAYAAN',s:'Classified',tiers:1,def:2,port:'fo-FO-202',bord:'chrome',pal:['#240c0a','#ff8a6a'],back:'redstar',
   decks:[['FIRE','DEATH','SPEED'],['FIRE','GRAVITY','DEATH'],['DEATH','PLAGUE','FIRE']],style:{refill:-2.5,up:1,big:.8,down:-1.5,tunnel:2},
-  note:'Hits hard and fast with big cards. He overcommits to one line and runs his hand dry.',
+  note:'File classified.',
   intro:'RAYAAN: “This will not take long.”',lines:{win:'Lucky. Again.',lose:'Too easy.'}},
- swede:{n:'THE SWEDE',s:'Cool, calm, calculating',lock:'???',lvl:3,aiLvl:4,tier:4,port:'fo-FO-203',bord:'laurel',pal:['#0c1820','#bfe6ff'],back:'static',
+ swede:{n:'THE SWEDE',s:'Classified',lock:'???',lvl:3,aiLvl:4,tier:4,port:'fo-FO-203',bord:'laurel',pal:['#0c1820','#bfe6ff'],back:'static',
   decks:[['WATER','LIFE','SPIRIT']],
-  note:'Cool, calm and calculating. His tier cannot be changed.',
+  note:'File classified. His tier cannot be changed.',
   intro:'THE SWEDE: “No hurry.”',lines:{win:'Well played.',lose:'As expected.'}},
- ike:{n:'IKE',s:'Builds the deck that beats yours',lock:'DON’T.',lvl:3,aiLvl:5,tier:5,port:'fo-ike',bord:'pyramid',pal:['#1a0606','#ff6a58'],back:'eye',gild:1,
-  note:'He reads your Directives and brings the answer to them. His tier cannot be changed.',
+ ike:{n:'IKE',s:'Classified',lock:'DON’T.',lvl:3,aiLvl:5,tier:5,port:'fo-ike',bord:'pyramid',pal:['#1a0606','#ff6a58'],back:'eye',gild:1,
+  note:'File classified. His tier cannot be changed.',
   intro:'IKE: “I told you not to.”',lines:{win:'Huh. Nobody does that.',lose:'Don’t.'}}};
 const WR={
  // Ike's answers come from the simulated matchup table; these two were re-tested against decks real players bring and did better
@@ -8691,7 +8688,7 @@ SCR.warroom=(m)=>{const f=FO.st(),d=PROF.d;const W=f.wr||(f.wr={me:[...d.pick],a
  if(!WR_OPP[W.opp])W.opp='machine';const k=W.opp,O=WR_OPP[k],mach=k==='machine';if(!mach&&!O.lock&&!(W.clvl>=0&&W.clvl<=3))W.clvl=O.def;
  const slot=(side,i)=>{const p=W[side][i];return`<div class="wr-s" data-s="${side}" data-i="${i}"><small>LINE ${i+1}</small>${p?rectHTML(p,false):'<div class="wr-e">+</div>'}<div class="wr-mv">${i>0?`<button data-mv="-1">◀</button>`:'<span></span>'}${i<2?`<button data-mv="1">▶</button>`:'<span></span>'}</div></div>`};
  const theirs=mach?`<div class="c2h">MACHINE DIRECTIVES</div><div class="wr-row">${[0,1,2].map(i=>slot('ai',i)).join('')}</div>`
-  :`<div class="c2h">${esc(O.n)}</div><div class="wr-who">${avatarHTML(O.port,O.bord,64,O.pal)}<div><p>${esc(O.note)}</p>${O.decks&&O.decks.length===1?`<div class="wr-dk">${O.decks[0].map(p=>`<i style="--pc:${PRO[p].c}">${esc(PRO[p].nm)}</i>`).join('')}</div>`:`<div class="wr-dk"><i class="q">${k==='ike'?'DECK: CLASSIFIED':k==='collin'?'DECK: HIS CHOICE':'DECK: ONE OF HIS THREE'}</i></div>`}</div></div>`;
+  :`<div class="c2h">${esc(O.n)}</div><div class="wr-who">${avatarHTML(O.port,O.bord,64,O.pal)}<div><p>${esc(O.note)}</p><div class="wr-dk"><i class="q">DECK: CLASSIFIED</i></div></div></div>`;
  const tiers=mach||!O.lock?`<div class="diffs wr-d">${DIFF.map(([n],i)=>`<button class="${i===(mach?W.lvl:W.clvl)?'on':''}" data-l="${i}">${n}</button>`).join('')}</div>`:`<div class="diffs wr-d wr-lock"><button class="on" disabled>${esc(O.lock)}</button></div>`;
  m.innerHTML=`<div class="scrh"><button class="lnk" id="wrB">‹ BACK</button><b>WAR ROOM</b><span></span></div>
  <p class="fo-how">Custom practice. Pick who you face and your starting line order. No Intel, no stakes.</p>
