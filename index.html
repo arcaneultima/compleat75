@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="28">
+<meta name="c75-build" content="29">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -1204,7 +1204,7 @@ function newGame(cfg={}){
  S={lines:[0,1,2].map(()=>({me:[],ai:[]})),
   p:{me:{protos:shuffle(DECKS.me.map(n=>({name:n,compiled:false}))),deck:mkDeck('me'),hand:[],discard:[]},
      ai:{protos:shuffle(DECKS.ai.map(n=>({name:n,compiled:false}))),deck:mkDeck('ai'),hand:[],discard:[]}},
-  turn:rnd()<.5?'me':'ai',control:null,noCompile:{me:false,ai:false},winner:null,turnNo:0,log:[],uq:[],depth:0,revealed:{me:0,ai:0},cfg,rx:cfg.rx?structuredClone(cfg.rx):{},removed:{me:[],ai:[]},mods:cfg.mods||{},lvl:{me:cfg.lvlMe??1,ai:cfg.lvl??1}};
+  turn:rnd()<.5?'me':'ai',control:null,noCompile:{me:false,ai:false},winner:null,turnNo:0,log:[],uq:[],depth:0,revealed:{me:0,ai:0},cfg,rx:cfg.rx?structuredClone(cfg.rx):{},removed:{me:[],ai:[]},mods:cfg.mods||{},lvl:{me:cfg.lvlMe??1,ai:cfg.aiLvl??cfg.lvl??1}};
  for(const w of ['me','ai'])for(let i=0;i<(S.rx.hopen||HCAP());i++)S.p[w].hand.push(S.p[w].deck.pop());
  // Override Key (Control) is off by default and can be switched on in Settings. It stays on for puzzles/scenarios, missions that hand out the key,
  // and any directive marked needsKey (for later waves whose cards use it). cfg.noKey overrides everything.
@@ -1487,7 +1487,10 @@ const AI={
    if(canPlayFD(w,li)){const s=this.move(w,c,li,false);if(s>bs){bs=s;best={type:'play',c,li,up:false}}}}
   if(best.type==='play'){const H=(S.hist||(S.hist={me:[],ai:[]}))[w];H.push(best.c.proto+'-'+best.c.v+'@'+best.li+(best.up?'u':'d'))}
   return best},
- decide(w){return(typeof AIX!=='undefined'&&!S.sim)?AIX.decide(w):this.choose(w)}};
+ // inside a look-ahead, S.plan asks for the Nth-best move by the quick heuristic instead of the best one
+ decide(w){if(S.sim&&S.plan&&S.plan.w===w&&!S.plan.used){const pl=S.plan;pl.used=1;const mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]);pl.n=mv.length;
+   if(pl.i>0&&mv[pl.i])return AIX.toReal(w,mv[pl.i][0])}
+  return(typeof AIX!=='undefined'&&!S.sim)?AIX.decide(w):this.choose(w)}};
 // ===== turn loop =====
 async function triggers(w,kind){const ok=c=>c.up&&onBoard(c)&&(c.tsec==='top'||isTop(c));const cs=boardCards((c,li,s)=>s===w&&c.trig===kind&&ok(c));
  for(const c of cs){if(S.winner)return;if(ok(c))await runEffect(c,c.tsec)}}
@@ -2415,20 +2418,39 @@ function heur(w,m){if(m.type==='skip')return .3;if(m.type==='refill'){const n=S.
 // training bot (about a 3/10): often plays a random legal move, picks effect targets loosely, never spends the Override Key
 const TRAINER={rand:.2,top:4,noise:3.5};
 function isTrainer(w){return!!(S&&S.cfg&&S.cfg.tut&&w==='ai')}
+function sty(w,m){const st=w==='ai'&&S.cfg&&S.cfg.style;if(!st||m.type==='skip')return 0;const P=S.p[w];
+ if(m.type==='refill')return P.hand.length?(st.refill||0):0;const c=P.hand.find(x=>x.id===m.cid);if(!c)return 0;let s=m.up?(st.up||0)+(st.big||0)*(c.v-2):(st.down||0);
+ if(st.tunnel){let bl=-1,bt=-1;for(let li=0;li<3;li++){if(P.protos[li].compiled)continue;const t=total(li,w);if(t>bt){bt=t;bl=li}}if(m.li===bl)s+=st.tunnel}return s}
 const AIX={
  async decide(w){const lv=S.lvl[w]??1;const moves=legalMoves(w);if(!moves.length)return{type:'refill'};
   if(isTrainer(w)){const P=S.p[w];const ok=moves.filter(m=>!(m.type==='refill'&&P.hand.length>=2&&rnd()<.6));const pool=ok.length?ok:moves;
    if(rnd()<TRAINER.rand)return this.toReal(w,pool[Math.floor(rnd()*pool.length)]);
    const r=pool.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,TRAINER.top);return this.toReal(w,r[Math.floor(rnd()*r.length)][0])}
-  if(lv<=1){if(lv===0){const r=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,4);return this.toReal(w,r[Math.floor(rnd()*r.length)][0])}return AI.choose(w)}
+  if(lv<=1){if(lv===0){const r=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,4);return this.toReal(w,r[Math.floor(rnd()*r.length)][0])}if(S.cfg&&S.cfg.style){const r=moves.map(m=>[m,heur(w,m)+sty(w,m)]).sort((a,b)=>b[1]-a[1]);return this.toReal(w,r[0][0])}return AI.choose(w)}
+  if(lv>=4)return this.deep(w,moves,lv);
   const K=lv>=3?6:7;const ranked=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,K);
   let best=null,bs=-1e9;const t0=performance.now();
   for(const[m,h]of ranked){let sc;
    const after=await simRun(async()=>{await doAction(w,m);await finishTurn(w)});
    const e1=(()=>{const sv=S;S=after;const v=evalS(w);S=sv;return v})();
    if(lv>=3&&!after.winner){const rep=await simRun(async()=>{S.turn=OPP[w];await takeTurn(OPP[w])},after);const sv=S;S=rep;const e2=evalS(w);S=sv;sc=e1*.35+e2*.65}else sc=e1;
-   sc+=h*.05+rnd()*.05;if(sc>bs){bs=sc;best=m}if(performance.now()-t0>900)break}
+   sc+=h*.05+rnd()*.05+sty(w,m);if(sc>bs){bs=sc;best=m}if(performance.now()-t0>900)break}
   return this.toReal(w,best||ranked[0][0])},
+ // tiers 4 and 5: looks at every sensible move, several of the opponent's answers to each, and a few turns of follow-up
+ async deep(w,moves,lv,raw){const o=OPP[w],X=AIX.X,t0=performance.now(),budget=(lv>=5?X.t5:X.t4)*(raw||1),ev=st=>{const sv=S;S=st;const v=evalS(w);S=sv;return v};
+  const ranked=moves.map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,lv>=5?X.k5:X.k4);const C=[],dp=lv>=5?X.d5:X.d4;
+  const line=async(after,i)=>{let B=await simRun(async()=>{S.plan={w:o,i,used:0};S.turn=o;await takeTurn(o)},after);const n=(B.plan&&B.plan.n)||1;let v=ev(B),who=w;
+   for(let d=0;d<dp&&!B.winner;d++){const t=who;B=await simRun(async()=>{S.plan=null;S.turn=t;await takeTurn(t)},B);v=v*X.wb+ev(B)*(1-X.wb);who=OPP[who]}return{v,n}};
+  // pass 1: every candidate against the opponent's most likely answer
+  for(const[m,h]of ranked){const after=await simRun(async()=>{await doAction(w,m);await finishTurn(w)});
+   const c={m,h,after,e1:ev(after),vs:[],n:1};if(after.winner===w&&!raw)return this.toReal(w,m);
+   if(after.winner)c.vs.push(c.e1);else{const r=await line(after,0);c.vs.push(r.v);c.n=r.n}C.push(c);if(performance.now()-t0>budget*.55&&C.length>=3)break}
+  const score=c=>{const mn=Math.min(...c.vs),av=c.vs.reduce((a,b)=>a+b,0)/c.vs.length;return c.e1*X.w1+(mn*X.wm+av*(1-X.wm))*(1-X.w1)+c.h*.03+sty(w,c.m)};
+  // pass 2: the best few are tested against the opponent's other answers
+  for(let i=1;i<X.rep;i++){C.sort((a,b)=>score(b)-score(a));for(const c of C.slice(0,X.top)){if(performance.now()-t0>budget)break;if(c.after.winner||i>=c.n||c.vs.length>i)continue;c.vs.push((await line(c.after,i)).v)}}
+  C.sort((a,b)=>score(b)-score(a));if(raw)return C.map(c=>[c.m,score(c)]);return this.toReal(w,(C[0]||{m:ranked[0][0]}).m)},
+ // settings chosen by self-play: over 200 games tier 4 beat the old top tier (3) 87% of the time with a 5-turn follow-up; deeper or wider did not help
+ X:{t4:1600,t5:2600,k4:16,k5:20,rep:6,top:8,wb:.3,w1:.15,wm:.65,d4:5,d5:5,n4:3,n5:5},
  toReal(w,m){if(m.type!=='play')return m;return{type:'play',c:S.p[w].hand.find(x=>x.id===m.cid),li:m.li,up:m.up}}};
 // ===== PROFILE / ECONOMY / MASTERY / COSMETICS =====
 const SAVE_KEY='c75save1';
@@ -2488,7 +2510,7 @@ const ECON={
  award(cfg,win){const d=PROF.d,R={lines:[],credits:0,xp:0,mast:[],lvlUp:0};const K=rwK(),add=(t,v)=>{if(v){v*=K;R.lines.push([t,v]);R.credits+=v}};
   const today=new Date().toDateString();
   if(cfg.mode==='story'){const key=cfg.node;const first=win&&!d.story.done[key];add(win?(first?'Mission cleared':'Mission replay'):'Mission failed',win?(first?cfg.reward:10):4);if(first){d.story.done[key]=1;R.unlocks=cfg.unlocks||[];for(const u of R.unlocks)PROF.grant(u)}}
-  else add(win?'Victory':'Defeat',win?(cfg.mode==='net'?20:[10,12,15,18][cfg.lvl??1]):5);
+  else add(win?'Victory':'Defeat',win?(cfg.mode==='net'?20:[10,12,15,18][Math.min(3,cfg.lvl??1)]):5);
   if(win&&d.fwDay!==today){d.fwDay=today;add('First win of the day',50)}
   d.stats.games++;win?d.stats.w++:d.stats.l++;
   R.xp=(25+(win?25:0))*K;const l0=d.lvl,x0=d.xp;d.xp+=R.xp;while(d.xp>=PROF.lvlNeed(d.lvl)){d.xp-=PROF.lvlNeed(d.lvl);d.lvl++;R.lvlUp++;if(typeof roadGrant==='function'){const g=roadGrant(d.lvl,R);if(g){const cr=(g.cr||0)*K;R.lines.push([`Level ${d.lvl}: ${g.t}`,cr]);R.credits+=cr}}else add(`Level ${d.lvl} reached`,100)}R.lvl0=l0;R.x0=x0;
@@ -3922,7 +3944,13 @@ setInterval(()=>{if(FO.on())FO.ui()},300);
 {const d0=AIX.decide;AIX.decide=async function(w){if(S.sim||ctrl(OPP[w])==='ai'||(S.lvl[w]??1)<2)return d0.call(this,w);
   const real=S,det=cloneS(real),o=OPP[w],mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const pool=mix([...det.p[o].hand,...det.p[o].deck]),hn=det.p[o].hand.length;det.p[o].hand=pool.slice(0,hn);det.p[o].deck=pool.slice(hn);mix(det.p[w].deck);
-  let m;S=det;try{m=await d0.call(this,w)}finally{S=real}
+  let m;const lv=S.lvl[w]??1;
+  if(lv>=4){// the top tiers repeat the search over several guesses of the hidden cards and play the move that holds up across them
+   const N=lv>=5?AIX.X.n5:AIX.X.n4,tot={},key=x=>x.type==='play'?x.cid+'|'+x.li+'|'+(x.up?1:0):x.type;let mv={};
+   for(let g=0;g<N;g++){const dg=g?cloneS(real):det;if(g){const pl=mix([...dg.p[o].hand,...dg.p[o].deck]);dg.p[o].hand=pl.slice(0,hn);dg.p[o].deck=pl.slice(hn);mix(dg.p[w].deck)}
+    S=dg;try{const mvs=legalMoves(w);if(!mvs.length){S=real;return{type:'refill'}}const R=await this.deep(w,mvs,lv,1/N);for(const[x,sc]of R){const k=key(x);tot[k]=(tot[k]||0)+Math.max(-60,Math.min(60,sc));mv[k]=x;(mv[k].cnt=(mv[k].cnt||0)+1)}}finally{S=real}}
+   let bk=null,bs=-1e9;for(const k in tot){if(mv[k].cnt<N)continue;if(tot[k]>bs){bs=tot[k];bk=k}}if(!bk)for(const k in tot){const a=tot[k]/mv[k].cnt;if(a>bs){bs=a;bk=k}}m=mv[bk]}
+  else{S=det;try{m=await d0.call(this,w)}finally{S=real}}
   if(m&&m.type==='play'){const id=m.c?m.c.id:m.cid;return{type:'play',c:S.p[w].hand.find(x=>x.id===id),li:m.li,up:m.up}}return m}}
 // settlement on the result screen (persisted before rewards show)
 {const aw=ECON.award;ECON.award=function(cfg,win){if(!cfg||cfg.mode!=='ranked')return aw.call(ECON,cfg,win);const f=FO.st();if(!f.pend||f.pend.opId!==cfg.opId)return aw.call(ECON,cfg,win);
@@ -8485,6 +8513,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
+ {b:29,d:'2026-12-01',t:'Choose Your Opponent',i:[
+  ['NEW','War Room now lets you pick who you play. Besides the Machine there are five named opponents: Collin, Samuel, Rayaan, The Swede and Ike.'],
+  ['NEW','Collin brings a different house rule every match, with his usual tricks. Samuel plays a patient long game. Rayaan hits hard with big aggressive decks and leaves himself open. You can set the tier for all three.'],
+  ['NEW','The Swede plays Recirculate, Replicate and Resonance at a tier that reads ??? and cannot be lowered.'],
+  ['NEW','Ike builds the deck that answers yours and plays the strongest AI in the game. His tier reads DON\'T. and cannot be changed.']]},
  {b:24,d:'2026-11-28',t:'The Samuel Update 2',i:[
   ['NEW','Battery Saver has a new EXTREME setting (Settings: AUTO, ON, EXTREME, OFF). It turns off particles, screen shake, Compleat FX, music and looping effects, uses the plain title screen, and lets the sound engine sleep between sounds. Cards still move and sound effects still play. A match uses about a fifth of the power it did.'],
   ['FIX','With sound set to EFFECTS ONLY or OFF, the music no longer keeps playing silently in the background.']]},
@@ -8624,6 +8657,73 @@ document.head.insertAdjacentHTML('beforeend','<style>.cl-maj{display:block;font:
  const hs=HUB.show.bind(HUB);HUB.show=function(...a){try{const d=PROF.d,me=d&&d.lb&&d.lb.id;if(me){d.gifts=d.gifts||{};let ch=0;
    for(const g of G){if(g.id!==me||d.gifts[g.k])continue;d.gifts[g.k]=1;d.drops=d.drops||{};for(const k in g.drops)d.drops[k]=(d.drops[k]||0)+g.drops[k];ch=1}if(ch)PROF.save()}}catch(e){}
   return hs(...a)}}
+// ===== WAR ROOM: choose your opponent =====
+// The Machine (as before), or one of five named players. Each brings their own deck and way of playing.
+const WR_OPP={
+ machine:{n:'THE MACHINE',s:'Pick its deck and tier'},
+ collin:{n:'COLLIN',s:'New house rule every match',tiers:1,def:2,port:'fo-collin',bord:'circuit',pal:['#0f1a0a','#a8e05a'],
+  note:'Collin picks his own deck and a different house rule every match. Sometimes he also keeps the Key or a couple of extra cards.'},
+ samuel:{n:'SAMUEL',s:'Plays the long game',tiers:1,def:2,port:'fo-FO-201',bord:'laurel',pal:['#0e1a24','#8fc8ff'],back:'radar',
+  decks:[['SPIRIT','LIFE','DARKNESS']],style:{refill:.5,down:.5},
+  note:'Patient. Keeps a full hand and wins the long game.',
+  intro:'SAMUEL: “Take your time. I am going to.”',lines:{win:'Good game. Run it back.',lose:'You ran out of cards first.'}},
+ rayaan:{n:'RAYAAN',s:'All gas, no brakes',tiers:1,def:2,port:'fo-FO-202',bord:'chrome',pal:['#240c0a','#ff8a6a'],back:'redstar',
+  decks:[['FIRE','DEATH','SPEED'],['FIRE','GRAVITY','DEATH'],['DEATH','PLAGUE','FIRE']],style:{refill:-2.5,up:1,big:.8,down:-1.5,tunnel:2},
+  note:'Hits hard and fast with big cards. He overcommits to one line and runs his hand dry.',
+  intro:'RAYAAN: “This will not take long.”',lines:{win:'Lucky. Again.',lose:'Too easy.'}},
+ swede:{n:'THE SWEDE',s:'Cool, calm, calculating',lock:'???',lvl:3,aiLvl:4,tier:4,port:'fo-FO-203',bord:'laurel',pal:['#0c1820','#bfe6ff'],back:'static',
+  decks:[['WATER','LIFE','SPIRIT']],
+  note:'Cool, calm and calculating. His tier cannot be changed.',
+  intro:'THE SWEDE: “No hurry.”',lines:{win:'Well played.',lose:'As expected.'}},
+ ike:{n:'IKE',s:'Builds the deck that beats yours',lock:'DON’T.',lvl:3,aiLvl:5,tier:5,port:'fo-ike',bord:'pyramid',pal:['#1a0606','#ff6a58'],back:'eye',gild:1,
+  note:'He reads your Directives and brings the answer to them. His tier cannot be changed.',
+  intro:'IKE: “I told you not to.”',lines:{win:'Huh. Nobody does that.',lose:'Don’t.'}}};
+const WR={
+ // Ike's answers come from the simulated matchup table; these two were re-tested against decks real players bring and did better
+ IKE_FIX:{'GRAVITY,SPEED,SPIRIT':['FIRE','DARKNESS','PSYCHIC'],'GRAVITY,PSYCHIC,SPIRIT':['FIRE','DARKNESS','DEATH']},
+ deck(k,me){const O=WR_OPP[k];if(k==='ike')return[...(this.IKE_FIX[[...me].sort().join(',')]||FO.ikeDeck(me))];const L=O.decks;return[...L[Math.floor(Math.random()*L.length)]]},
+ cfg(W){const k=W.opp,O=WR_OPP[k],me=[...W.me];
+  if(k==='collin'){const f=FO.st(),op=FO.collinOp(0,me,Math.random,f);op.me=me;op.lvl=W.clvl??O.def;const c=FO.collinCfg(op);delete c.opId;delete c.retArg;delete c.prof;c.mode='warroom';c.fixOrder=1;return c}
+  const lvl=O.lock?O.lvl:(W.clvl??O.def),ai=this.deck(k,me);
+  return{mode:'warroom',fixOrder:1,decks:{me,ai},lvl,aiLvl:O.aiLvl??lvl,aiTier:O.tier??lvl,aiBack:O.back||'static',aiVar:O.gild?Object.fromEntries(ai.map(p=>[p,'gilded'])):{},
+   opp:{name:O.n,port:O.port,bord:O.bord,pal:O.pal},style:O.style||null,intro:O.intro,lines:O.lines}}};
+SCR.warroom=(m)=>{const f=FO.st(),d=PROF.d;const W=f.wr||(f.wr={me:[...d.pick],ai:ALLP.filter(p=>!d.pick.includes(p)).slice(0,3),lvl:1});
+ if(!WR_OPP[W.opp])W.opp='machine';const k=W.opp,O=WR_OPP[k],mach=k==='machine';if(!mach&&!O.lock&&!(W.clvl>=0&&W.clvl<=3))W.clvl=O.def;
+ const slot=(side,i)=>{const p=W[side][i];return`<div class="wr-s" data-s="${side}" data-i="${i}"><small>LINE ${i+1}</small>${p?rectHTML(p,false):'<div class="wr-e">+</div>'}<div class="wr-mv">${i>0?`<button data-mv="-1">◀</button>`:'<span></span>'}${i<2?`<button data-mv="1">▶</button>`:'<span></span>'}</div></div>`};
+ const theirs=mach?`<div class="c2h">MACHINE DIRECTIVES</div><div class="wr-row">${[0,1,2].map(i=>slot('ai',i)).join('')}</div>`
+  :`<div class="c2h">${esc(O.n)}</div><div class="wr-who">${avatarHTML(O.port,O.bord,64,O.pal)}<div><p>${esc(O.note)}</p>${O.decks&&O.decks.length===1?`<div class="wr-dk">${O.decks[0].map(p=>`<i style="--pc:${PRO[p].c}">${esc(PRO[p].nm)}</i>`).join('')}</div>`:`<div class="wr-dk"><i class="q">${k==='ike'?'DECK: CLASSIFIED':k==='collin'?'DECK: HIS CHOICE':'DECK: ONE OF HIS THREE'}</i></div>`}</div></div>`;
+ const tiers=mach||!O.lock?`<div class="diffs wr-d">${DIFF.map(([n],i)=>`<button class="${i===(mach?W.lvl:W.clvl)?'on':''}" data-l="${i}">${n}</button>`).join('')}</div>`:`<div class="diffs wr-d wr-lock"><button class="on" disabled>${esc(O.lock)}</button></div>`;
+ m.innerHTML=`<div class="scrh"><button class="lnk" id="wrB">‹ BACK</button><b>WAR ROOM</b><span></span></div>
+ <p class="fo-how">Custom practice. Pick who you face and your starting line order. No Intel, no stakes.</p>
+ <div class="c2h">OPPONENT</div><div class="wr-ops">${Object.entries(WR_OPP).map(([id,o])=>`<button class="wr-op${id===k?' on':''}" data-o="${id}"><b>${esc(o.n)}</b><small>${esc(o.s)}</small></button>`).join('')}</div>
+ <div class="c2h">YOUR DIRECTIVES</div><div class="wr-row">${[0,1,2].map(i=>slot('me',i)).join('')}</div>
+ ${theirs}
+ <div class="c2h">${mach?'MACHINE TIER':'TIER'}</div>${tiers}
+ <div class="wr-pk" id="wrPk"></div>
+ <button class="big-btn wide" id="wrGo">${W.last?'REMATCH':'START'}</button>`;
+ const mine=()=>W.me.length===3&&W.me.every(Boolean)&&new Set(W.me).size===3;
+ const ok=()=>mach?(mine()&&W.ai.length===3&&W.ai.every(Boolean)&&new Set([...W.me,...W.ai]).size===6):mine();
+ $('wrB').onclick=()=>{AU.ui();HUB.show('fieldops')};
+ m.querySelectorAll('.wr-op').forEach(b=>b.onclick=()=>{AU.ui();W.opp=b.dataset.o;W.last=0;PROF.save();SCR.warroom(m)});
+ m.querySelectorAll('.wr-d button:not([disabled])').forEach(b=>b.onclick=()=>{AU.ui();if(mach)W.lvl=+b.dataset.l;else W.clvl=+b.dataset.l;PROF.save();SCR.warroom(m)});
+ m.querySelectorAll('.wr-s').forEach(s=>{const side=s.dataset.s,i=+s.dataset.i;
+  s.querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();AU.flip&&AU.flip();const j=i+(+b.dataset.mv);[W[side][i],W[side][j]]=[W[side][j],W[side][i]];W.last=0;PROF.save();SCR.warroom(m)});
+  s.onclick=()=>{AU.ui();const pk=$('wrPk'),taken=mach?[...W.me,...W.ai]:[...W.me];pk.innerHTML=`<div class="c2h">LINE ${i+1} · ${side==='me'?'YOU':'MACHINE'}</div><div class="wr-g">${ALLP.map(p=>{const used=taken.includes(p)&&W[side][i]!==p;return`<button class="wr-p${used?' off':''}${W[side][i]===p?' on':''}" data-p="${p}" style="--pc:${PRO[p].c}" ${used?'disabled':''}>${esc(PRO[p].nm)}</button>`}).join('')}</div>`;
+   pk.querySelectorAll('.wr-p').forEach(b=>b.onclick=()=>{AU.ui();W[side][i]=b.dataset.p;W.last=0;PROF.save();SCR.warroom(m)});pk.scrollIntoView({behavior:RM()?'auto':'smooth',block:'nearest'})}});
+ $('wrGo').onclick=()=>{if(!ok()){AU.thunk();toast2(mach?'Six different Directives needed':'Pick three different Directives');return}AU.init();W.last=1;PROF.save();
+  if(!mach){GAME.launch(WR.cfg(W),'warroom');return}
+  GAME.launch({mode:'warroom',fixOrder:1,decks:{me:[...W.me],ai:[...W.ai]},lvl:W.lvl,opp:{name:'MACHINE·0'+(W.lvl+1),port:'mach'+W.lvl,pal:OPPDEF.pal},aiBack:['olive','punch','radar','static'][W.lvl],aiTier:W.lvl},'warroom')}};
+document.head.insertAdjacentHTML('beforeend',`<style>
+.wr-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.wr-op{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:8px 9px;border-radius:9px;border:1px solid #4a4030;background:#17130d;color:#d9ccac;min-height:54px}
+.wr-op b{font-size:12px;letter-spacing:.08em}.wr-op small{font-size:9.5px;line-height:1.2;color:#9c8f70}
+.wr-op.on{border-color:#f0c35a;background:#2a2110;color:#ffe7ae;box-shadow:0 0 0 1px #f0c35a55 inset}.wr-op.on small{color:#d8c08a}
+.wr-who{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #3a3122;border-radius:10px;background:#14100b;margin:0 0 10px}
+.wr-who p{margin:0 0 6px;font-size:12px;line-height:1.35;color:#d9ccac}.wr-who .avatar{flex:none}
+.wr-dk{display:flex;flex-wrap:wrap;gap:5px}.wr-dk i{font-style:normal;font-size:10px;letter-spacing:.08em;padding:3px 7px;border-radius:5px;border:1px solid var(--pc,#6b5f45);color:var(--pc,#cbbd98)}
+.wr-dk i.q{border-style:dashed}
+.wr-lock button{flex:1;letter-spacing:.2em;opacity:1}
+</style>`);
 // ===== COMPLEAT FX catalog data (C75-FX-01) =====
 // [id, name, rarity, line, link] ; link is a Transmission pack id (T), a story boss id (B), or the deck a directive-series effect belongs to (D, sold in the shop and Dead Drops)
 const CFXD=[
