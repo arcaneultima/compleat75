@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="32">
+<meta name="c75-build" content="33">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -1445,19 +1445,27 @@ const human=w=>ctrl(w)==='local';
 function noiseOf(w){if(typeof isTrainer==='function'&&isTrainer(w))return TRAINER.noise;return S&&S.lvl&&S.lvl[w]===0&&!S.sim?2.2:.01}
 function argmax(a,f,nz=.01){let b=null,bs=-1e9;for(const x of a){const s=f(x)+rnd()*nz;if(s>bs){bs=s;b=x}}return[b,bs]}
 async function ask(who,req){const k=ctrl(who);if(k==='net')return NET.ask(who,req);if(k==='enum')return ENUM.pick(who,req);return UI.wait(req)}
+// S.pk={w,seq,k,n}: for side w, the k-th target prompt of this turn takes its seq[k]-th alternative (0 or missing = the usual favourite).
+// n records how many choices each prompt had. Used by the top AI tier to search over effect targets, in look-ahead and for its real move.
+function pkPick(who,cands,score,opt){const pk=S.pk;if(!pk||pk.w!==who||(!S.sim&&pk.t!==S.turnNo))return;const k=pk.k++;if(k>3)return;
+ const r=cands.map(c=>[c,score(c)]).sort((x,y)=>y[1]-x[1]),dec=!!(opt&&r[0][1]<=0),all=opt?[...r.map(x=>x[0]),null]:r.map(x=>x[0]),def=dec?null:r[0][0];
+ pk.n[k]=all.length;const i=pk.seq[k]||0;if(!i)return;const alt=all.filter(x=>x!==def);if(i-1<alt.length)return{v:alt[i-1]}}
 async function pickCard(who,cands,score,prompt,opt){cands=cands.filter(Boolean);if(!cands.length)return null;
- if(ctrl(who)==='ai'){const[b,s]=argmax(cands,score,noiseOf(who));if(opt&&s<=0)return null;await V.mark(b);return b}
+ if(ctrl(who)==='ai'){const pp=pkPick(who,cands,score,opt);if(pp){if(pp.v)await V.mark(pp.v);return pp.v}const[b,s]=argmax(cands,score,noiseOf(who));if(opt&&s<=0)return null;await V.mark(b);return b}
  const r=await ask(who,{kind:'card',cands,prompt,opt});if(r&&human(who))await V.zapCard(r);return r}
 async function pickLine(who,lines,score,prompt,opt){if(!lines.length)return null;
- if(ctrl(who)==='ai'){const[b,s]=argmax(lines,score,noiseOf(who));if(opt&&s<=0)return null;await V.markLane(b);return b}
+ if(ctrl(who)==='ai'){const pp=pkPick(who,lines,score,opt);if(pp){if(pp.v!=null)await V.markLane(pp.v);return pp.v}const[b,s]=argmax(lines,score,noiseOf(who));if(opt&&s<=0)return null;await V.markLane(b);return b}
  const r=await ask(who,{kind:'line',lines,prompt,opt});if(r!=null&&human(who))await V.zapLane(r);return r}
 async function pickHand(who,cards,{min,max},score,prompt){if(!cards.length||max<=0)return[];
  if(ctrl(who)==='ai'){const nz=noiseOf(who);const sc=new Map(cards.map(c=>[c,score(c)+rnd()*nz]));const sorted=[...cards].sort((a,b)=>sc.get(b)-sc.get(a));const r=sorted.slice(0,min);for(const c of sorted.slice(min,max))if(sc.get(c)>0)r.push(c);return r}
  return ask(who,{kind:'hand',cards,min,max,prompt})}
 async function pickOption(who,opts,score,prompt){if(ctrl(who)==='ai')return argmax(opts,score,noiseOf(who))[0];return ask(who,{kind:'option',opts,prompt})}
 const PERMS=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+// top tier: judge a directive rearrangement by the whole board it leaves, both for his own and for the ones he expects from you
+function rzX(ch){if(typeof AIX==='undefined'||!S||!AIX.cfg)return null;let X=null;if(S.sim)X=AIX.cur;else{const lv=(S.lvl&&S.lvl[ch])||0;if(lv>=6)X=AIX.cfg(lv)}return X&&X.rz?X:null}
+function rzScore(ch,tg,names,X){const P=S.p[tg],old=P.protos;P.protos=names.map(n=>old.find(p=>p.name===n));const v=evalX(ch,X.hs,X.ev);P.protos=old;return v}
 async function pickRearrange(chooser,target){const names=S.p[target].protos.map(p=>p.name);
- if(ctrl(chooser)==='ai'){const[b]=argmax(PERMS,pm=>AI.rearrScore(chooser,target,pm.map(i=>names[i])),noiseOf(chooser));return b.map(i=>names[i])}
+ if(ctrl(chooser)==='ai'){const X=rzX(chooser);const[b]=argmax(PERMS,pm=>X?rzScore(chooser,target,pm.map(i=>names[i]),X):AI.rearrScore(chooser,target,pm.map(i=>names[i])),noiseOf(chooser));return b.map(i=>names[i])}
  return ask(chooser,{kind:'rearrange',target,names})}
 // ===== AI =====
 const EFFV={'FIRE-0':2,'FIRE-1':1.5,'FIRE-2':1,'FIRE-3':1,'FIRE-4':1,'WATER-0':.5,'WATER-1':2.5,'WATER-2':2,'WATER-3':1,'WATER-4':-1,
@@ -1467,7 +1475,8 @@ const AI={
  keepVal(w,c){const k=c.proto+'-'+c.v;let up=false;for(let li=0;li<3;li++)if(canPlayUp(w,c,li))up=true;return c.v*.6+(EFFV[k]??-1.5)+(up?1.5:0)},
  rearrScore(ch,tg,names){let s=0;for(let li=0;li<3;li++){const comp=S.p[tg].protos.find(p=>p.name===names[li]).compiled;const t=total(li,tg);
   const v=comp?-t*.5:t;s+=ch===tg?v:-v}return s},
- controlScore(w,k){if(k==='skip')return .2;const names=S.p[k].protos.map(p=>p.name);const cur=this.rearrScore(w,k,names);
+ controlScore(w,k){const X=rzX(w);if(X){if(k==='skip')return 0;const nm=S.p[k].protos.map(p=>p.name),c0=rzScore(w,k,nm,X);return Math.max(...PERMS.map(pm=>rzScore(w,k,pm.map(i=>nm[i]),X)))-c0-X.rzk}
+  if(k==='skip')return .2;const names=S.p[k].protos.map(p=>p.name);const cur=this.rearrScore(w,k,names);
   return Math.max(...PERMS.map(pm=>this.rearrScore(w,k,pm.map(i=>names[i]))))-cur},
  move(w,c,li,up){const k=c.proto+'-'+c.v;const stack=S.lines[li][w];
   const add=up?c.v:(stack.some(x=>x.up&&x.proto==='DARKNESS'&&x.v===2)?4:2);
@@ -1652,7 +1661,10 @@ const V={EL:{},prevTot:{},
  zone(li,w){return this.lane(li).querySelector('.zone.'+w)},
  pileRect(w,kind){return this.relEl($((w==='me'?'my':'ai')+kind))},
  el(c){let e=this.EL[c.id];if(!e){e=document.createElement('div');e.className='cd';e.dataset.id=c.id;e._face='';
-  e.addEventListener('pointerdown',ev=>UI.down(ev,c,e));$('cards').appendChild(e);this.EL[c.id]=e;e._new=true}return e},
+  // a card's element outlives the board it was made for: online, the joining player's whole board is replaced with every
+  // move the host sends, so a touch must act on today's copy of this card, never the one from when the element was made
+  e.addEventListener('pointerdown',ev=>UI.down(ev,this.live(c),e));$('cards').appendChild(e);this.EL[c.id]=e;e._new=true}return e},
+ live(c){if(!S)return c;for(const x of allCards())if(x.id===c.id)return x;return c},
  setFace(e,c,mode){const val=mode==='down'?cardValue(c):null;const key=mode+(mode==='down'?val:'')+(c.owner==='me');if(e._face===key)return false;
   const flipping=e._face&&e._face[0]!==key[0];e._face=key;
   const html=mode==='up'?faceHTML(c):backHTML(c,c.owner==='me',onBoard(c)?val:null);
@@ -2424,7 +2436,21 @@ function sty(w,m){const st=w==='ai'&&S.cfg&&S.cfg.style;if(!st||m.type==='skip')
  const ck=c.proto+'-'+c.v;if(st.cards&&st.cards[ck])s+=st.cards[ck];if(st.combo&&S.lp&&S.lp[w]&&st.combo[S.lp[w]]&&st.combo[S.lp[w]][ck])s+=st.combo[S.lp[w]][ck];
  if(st.tunnel){let bl=-1,bt=-1;for(let li=0;li<3;li++){if(P.protos[li].compiled)continue;const t=total(li,w);if(t>bt){bt=t;bl=li}}if(m.li===bl)s+=st.tunnel}return s}
 // tier 6 evaluation: the usual one, plus what an empty hand really costs (a whole turn spent refilling)
-function evalX(w,hs){const o=OPP[w],h=n=>n===0?-2.6:n===1?-1.1:0;return evalS(w)+(S.winner?0:(h(S.p[w].hand.length)-h(S.p[o].hand.length)*.8)*hs)}
+function evalX(w,hs,ev){const o=OPP[w],h=n=>n===0?-2.6:n===1?-1.1:0;if(ev>=2)return evalY(w,hs);return evalS(w)+(S.winner?0:(h(S.p[w].hand.length)-h(S.p[o].hand.length)*.8)*hs)}
+// tier 6 evaluation, second version. A line matters to a side only while that side still needs it, and a side one
+// compleat from winning makes everything about its last lines more urgent. Points parked in a line you have already
+// compleated are a liability: pushed past the threshold they force a wasted re-compleat.
+function evalY(w,hs){const o=OPP[w],Pw=S.p[w],Po=S.p[o],h=n=>n===0?-2.6:n===1?-1.1:0;if(S.winner)return S.winner===w?1000:-1000;
+ const nw=Pw.protos.filter(p=>p.compiled).length,no=Po.protos.filter(p=>p.compiled).length,U=[1,1.6,3.2],V=[1,1.25,1.8],uw=U[Math.min(nw,2)],uo=U[Math.min(no,2)],vw=V[Math.min(nw,2)],vo=V[Math.min(no,2)],g=d=>4/(d+1);
+ let s=(nw-no)*25;
+ for(let li=0;li<3;li++){const a=total(li,w),b=total(li,o),ca=Pw.protos[li].compiled,cb=Po.protos[li].compiled,tw=thresh(w,li),to=thresh(o,li),iw=ca?0:1,io=cb?0:1;
+  // a point of mine is worth what it does for my attack here plus what it does to block theirs; same for them
+  s+=a*(.06+.22*iw*vw+.20*io*vo)-b*(.06+.22*io*vo+.20*iw*vw);
+  if(iw){const d=Math.max(tw-a,b-a+1,0);s+=d===0?9*uw:uw*g(d)}
+  if(io){const d=Math.max(to-b,a-b+1,0);s-=d===0?10*uo:uo*g(d)*1.1}
+  if(ca&&a>b){if(a>=tw)s-=5;else if(a>=tw-3)s-=(a-(tw-4))*.6}
+  if(cb&&b>a){if(b>=to)s+=4;else if(b>=to-3)s+=(b-(to-4))*.4}}
+ s+=Pw.hand.length*.55-Po.hand.length*.35+(h(Pw.hand.length)-h(Po.hand.length)*.8)*hs;if(S.control===w)s+=1.5;if(S.control===o)s-=1.5;return s}
 const AIX={
  // drop face-down plays that are near-duplicates: per line keep the k the heuristic likes best and the biggest card (hidden to be flipped later)
  thin(w,mv,k){const n={},big={},H=S.p[w].hand,val=m=>{const c=H.find(x=>x.id===m.cid);return c?c.v:0};
@@ -2432,10 +2458,17 @@ const AIX={
   return mv.filter(([m])=>{if(m.type!=='play'||m.up)return true;n[m.li]=(n[m.li]||0)+1;return n[m.li]<=k||big[m.li].m===m})},
  // tier 6 (War Room Ike): he knows both hands and both decks, so he searches the real game. Every move, every reply,
  // one turn deeper each pass until his time is up; positions at the end of a line are played out a couple of turns and scored.
- async max(w,moves,lv){const o=OPP[w],X=lv>=7&&AIX.X7?{...AIX.X,...AIX.X7}:AIX.X,t0=performance.now(),root=S;let out=false,lastY=t0,nodes=0;
-  const ev=st=>{const sv=S;S=st;const v=evalX(w,X.hs);S=sv;return v};
-  const chk=async()=>{const n=performance.now();if(n-t0>X.t6||nodes>X.n6)out=true;else if(!FAST&&n-lastY>70){await new Promise(r=>setTimeout(r,0));lastY=performance.now();if(S!==root||S.winner)out=true}};
-  const turn=(st,who,i)=>{nodes++;return simRun(async()=>{S.plan=i<0?null:{w:who,i,used:0,dd:1};S.roll2=0;S.turn=who;await takeTurn(who)},st)};
+ cfg(lv){return lv>=8&&AIX.X8?{...AIX.X,...AIX.X8}:lv>=7&&AIX.X7?{...AIX.X,...AIX.X7}:AIX.X},
+  async max(w,moves,lv){AIX.cur=this.cfg(lv);try{return await this.max0(w,moves,lv)}finally{AIX.cur=null}},
+  async max0(w,moves,lv){const o=OPP[w],X=this.cfg(lv),t0=performance.now(),root=S;let out=false,lastY=t0,nodes=0;
+  const ev=st=>{const sv=S;S=st;const v=evalX(w,X.hs,X.ev);S=sv;return v};
+  const lim=X.safe?.85:1;
+  const chk=async()=>{const n=performance.now();if(n-t0>X.t6*lim||nodes>X.n6*lim)out=true;else if(!FAST&&n-lastY>70){await new Promise(r=>setTimeout(r,0));lastY=performance.now();if(S!==root||S.winner)out=true}};
+  const turn=(st,who,i,seq)=>{nodes++;return simRun(async()=>{S.plan=i<0?null:{w:who,i,used:0,dd:1};S.pk=seq?{w:who,seq,k:0,n:[]}:null;S.roll2=0;S.turn=who;await takeTurn(who)},st)};
+  const act=(m,seq)=>{nodes++;return simRun(async()=>{S.plan=null;S.pk={w,seq:seq||[],k:0,n:[]};await doAction(w,m);await finishTurn(w)},root)};
+  // other targets worth trying for an effect: next-best for the first prompt, and the second prompt's runner-up
+  const alts=n=>{const L=[];if(!n||!n.length)return L;if(n[0]>1)L.push([1]);if(n[0]>2)L.push([2]);if(n[1]>1)L.push([0,1]);if(n[0]>1&&n[1]>1)L.push([1,1]);return L};
+  const fin=c=>{if(S!==root)return{type:'refill'};S.pk=c.seq?{w,seq:c.seq,k:0,n:[],t:S.turnNo}:null;if(window.__AIDBG)window.__AIDBG.push({nodes,ms:Math.round(performance.now()-t0),depth:reached,n:C.length,seq:c.seq||null,safe:c.sv!=null});return this.toReal(w,c.m)};
   const leaf=async(st,who)=>{let v=ev(st);for(let d=0;d<X.r6&&!st.winner;d++){st=await turn(st,who,-1);v=v*X.wb+ev(st)*(1-X.wb);who=OPP[who]}return v};
   const mm=async(st,who,depth,a,b)=>{if(st.winner)return ev(st)+(st.winner===w?depth:-depth);if(depth<=0)return leaf(st,who);await chk();if(out)return 0;
    let best=who===w?-1e9:1e9,n=1;
@@ -2443,17 +2476,28 @@ const AIX={
     const v=await mm(B,OPP[who],depth-1,a,b);if(out)return 0;
     if(who===w){if(v>best)best=v;if(best>a)a=best}else{if(v<best)best=v;if(best<b)b=best}if(a>=b)break}
    return best};
-  let C=this.thin(w,moves.map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]),2).map(([m,h])=>({m,h,v:h*.01}));
-  for(const c of C){c.after=await simRun(async()=>{await doAction(w,c.m);await finishTurn(w)},root);nodes++;if(c.after.winner===w)return this.toReal(w,c.m)}
-  let pick=C[0],reached=0;
+  let reached=0,C=this.thin(w,moves.map(m=>[m,heur(w,m)]).sort((x,y)=>y[1]-x[1]),2).map(([m,h])=>({m,h,v:h*.01,seq:null}));
+  for(const c of C){c.after=await act(c.m,null);c.n=(c.after.pk&&c.after.pk.n)||[];if(c.after.winner===w)return fin(c)}
+  let pick=C[0];
   for(let depth=1;depth<=X.d6&&!out;depth++){let a=-1e9,k=0;const prev=C.map(c=>c.v);
    for(const c of C){const v=c.after.winner?ev(c.after):await mm(c.after,o,depth,a,1e9);if(out)break;c.nv=v+c.h*.02;if(v>a)a=v;k++}
    if(out){// time ran out part-way: keep anything this deeper pass proved, starting with whether the old favourite still stands
     if(k>=1){const done=C.slice(0,k).sort((x,y)=>y.nv-x.nv)[0];if(k<C.length&&done===C[0]&&C[1]&&done.nv<prev[1]-6)pick=C[1];else pick=done}break}
-   for(const c of C)c.v=c.nv;C.sort((x,y)=>y.v-x.v);pick=C[0];reached=depth;if(C[0].v>900||C.length===1)break}
-  if(window.__AIDBG)window.__AIDBG.push({nodes,ms:Math.round(performance.now()-t0),depth:reached,n:C.length});
-  if(S!==root)return{type:'refill'};
-  return this.toReal(w,pick.m)},
+   for(const c of C)c.v=c.nv;C.sort((x,y)=>y.v-x.v);pick=C[0];reached=depth;if(C[0].v>900)break;
+   // after the first pass: for his best few moves, also try the other targets his own card effects could take
+   if(depth===1&&X.alt){for(const c of C.filter(c=>!c.seq&&c.n[0]>1).slice(0,X.altK)){for(const seq of alts(c.n)){await chk();if(out)break;const after=await act(c.m,seq);const nc={m:c.m,h:c.h,seq,after,n:[]};if(after.winner===w)return fin(nc);
+      const v=after.winner?ev(after):await mm(after,o,1,-1e9,1e9);if(out)break;nc.v=v+c.h*.02;C.push(nc)}if(out)break}
+    if(!out){C.sort((x,y)=>y.v-x.v);pick=C[0]}}
+   if(C.length===1)break}
+  // last check on the leaders: the search above assumes you aim your effects at the obvious targets. Here every reply is retried
+  // with its other targets, and a move that one of them wrecks is marked down.
+  if(X.safe&&S===root&&!S.winner){const top=[pick,...C.filter(c=>c!==pick)].slice(0,3),hard=()=>performance.now()-t0>X.t6||nodes>X.n6*1.15;let ok=true;
+   for(const c of top){if(c.after.winner){c.sv=c.v;continue}let worst=1e9,n=1;
+    for(let i=0;i<n&&i<X.w6&&ok;i++){const B=await turn(c.after,o,i,[]);if(i===0)n=(B.plan&&B.plan.used&&B.plan.n)||1;
+     for(const seq of alts(B.pk&&B.pk.n)){const B2=await turn(c.after,o,i,seq);const v=B2.winner?ev(B2):await leaf(B2,w);if(v<worst)worst=v;if(hard()){ok=false;break}}}
+    if(!ok)break;c.sv=Math.min(c.v,worst+c.h*.02)}
+   const done=top.filter(c=>c.sv!=null);if(done.length&&done[0]===pick)pick=done.sort((x,y)=>y.sv-x.sv)[0]}
+  return fin(pick)},
  async decide(w){const lv=S.lvl[w]??1;const moves=legalMoves(w);if(!moves.length)return{type:'refill'};
   if(isTrainer(w)){const P=S.p[w];const ok=moves.filter(m=>!(m.type==='refill'&&P.hand.length>=2&&rnd()<.6));const pool=ok.length?ok:moves;
    if(rnd()<TRAINER.rand)return this.toReal(w,pool[Math.floor(rnd()*pool.length)]);
@@ -2487,7 +2531,9 @@ const AIX={
  async roll(w){const mv=legalMoves(w).map(m=>[m,heur(w,m)]).sort((a,b)=>b[1]-a[1]).slice(0,AIX.X.rk);if(mv.length<2)return mv.length?this.toReal(w,mv[0][0]):{type:'refill'};
   let best=mv[0][0],bs=-1e9;for(const[m,h]of mv){const A=await simRun(async()=>{S.roll2=0;await doAction(w,m);await finishTurn(w)});const sv=S;S=A;const v=evalS(w)+h*.05;S=sv;if(v>bs){bs=v;best=m}}return this.toReal(w,best)},
  X:{t4:1600,t5:2600,k4:16,k5:20,rep:6,top:8,wb:.3,w1:.15,wm:.65,d4:5,d5:5,n4:3,n5:5,r5:0,rk:5,
-  t6:3500,n6:7000,d6:4,w6:14,r6:2,hs:1},
+  // ev 2 = line-aware scoring; alt = also search the other targets his own effects could take (beat the previous Ike 21-9 with both on);
+  // safe = re-check replies with other targets; off, it lost 12-18 to the same search without it
+  t6:3500,n6:7000,d6:4,w6:14,r6:2,hs:1,ev:2,alt:1,altK:4,safe:0,rz:1,rzk:1.2},
  toReal(w,m){if(m.type!=='play')return m;return{type:'play',c:S.p[w].hand.find(x=>x.id===m.cid),li:m.li,up:m.up}}};
 // ===== PROFILE / ECONOMY / MASTERY / COSMETICS =====
 const SAVE_KEY='c75save1';
@@ -6283,95 +6329,147 @@ function decS(e,cfg){const M={};for(const[id,pi,v,f,o]of e.C)M[id]=fillCard({id,
  const g=id=>M[id],side=x=>({protos:x.pr.map(([pi,c])=>({name:PIX[pi],compiled:!!c})),deck:x.d.map(g),hand:x.h.map(g),discard:x.x.map(g)});
  return{lines:e.L.map(([m,a])=>({me:a.map(g),ai:m.map(g)})),p:{me:side(e.ai),ai:side(e.me)},turn:swp(e.t),control:swp(e.c),noKey:!!e.k,noCompile:{me:!!e.nc[1],ai:!!e.nc[0]},winner:swp(e.w),turnNo:e.n,
   log:(S&&S.log)||[],uq:[],depth:0,cfg,mods:{},lvl:{me:1,ai:1},hist:{me:[],ai:[]}}}
-// online transport: Supabase Realtime broadcast over one websocket (the leaderboard's project). Sends queue while the
-// socket connects; a dropped socket reconnects and rejoins on its own, and the host/guest sync messages catch the match up.
-const SBNET={open(name){const host=new URL(LB.url).host,key=LB.key,topic='realtime:'+name,peer='sb'+Math.random().toString(36).slice(2,9);
-  let ws=null,ref=0,joined=false,closed=false,q=[],hb=0,fn=null,peersFn=null,tries=0,rt=0,lastRx=Date.now();
-  const L=(e)=>{try{NETLOG.add('line: '+e)}catch(_){}};
-  const beat=()=>raw({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)});
-  const raw=o=>{try{ws&&ws.readyState===1&&ws.send(JSON.stringify(o))}catch(e){}};
-  const join=()=>raw({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:peer},private:false}},ref:String(++ref),join_ref:'1'});
-  const out=o=>raw({topic,event:'broadcast',payload:{type:'broadcast',event:'net',payload:{data:o,peer}},ref:String(++ref),join_ref:'1'});
-  const connect=()=>{if(closed)return;joined=false;try{ws=new WebSocket(`wss://${host}/realtime/v1/websocket?apikey=${encodeURIComponent(key)}&vsn=1.0.0`)}catch(e){retry();return}
-   ws.onopen=()=>{tries=0;lastRx=Date.now();L('open');join();clearInterval(hb);
-    // a line that has gone quiet for 40s is treated as dead (phones can leave a socket open that no longer delivers anything)
-    hb=setInterval(()=>{beat();if(Date.now()-lastRx>40000){L('quiet for '+Math.round((Date.now()-lastRx)/1000)+'s, reconnecting');try{ws.close()}catch(e){}}},15000)};
-   ws.onmessage=e=>{lastRx=Date.now();let m;try{m=JSON.parse(e.data)}catch(x){return}
-    if(m.event==='phx_reply'&&m.topic===topic&&!joined&&m.payload&&m.payload.status==='ok'){joined=true;L('joined room');
-     // after a drop, only the most recent messages go out again, spaced out; anything older is caught up with a board sync
-     const Q2=q.slice(-40);q=[];if(Q2.length)L('resending '+Q2.length);let i=0;const nx=()=>{if(!joined||i>=Q2.length)return;out(Q2[i++]);setTimeout(nx,40)};nx()}
-    else if(m.event==='phx_reply'&&m.topic===topic&&!joined&&m.payload&&m.payload.status!=='ok')L('join refused '+JSON.stringify(m.payload.response||'').slice(0,140))
-    else if(m.event==='phx_error'||m.event==='phx_close'||m.event==='system')L(m.event+' '+JSON.stringify(m.payload||'').slice(0,160))
+// online transport: Supabase Realtime broadcast over one websocket (the leaderboard's project).
+// Phones kill or strand sockets all the time: switching to another app, locking the screen, wifi handing over to mobile
+// data. A stranded socket still looks open, and a browser can take a full minute to report it closed after close() is
+// called. So nothing here ever waits for a socket to say it has closed: a socket that is being replaced is cut loose at
+// once (its late events are ignored) and a fresh one is opened straight away. A one-second watchdog checks the line
+// answers, and coming back to the app after a few seconds away always starts on a fresh socket.
+const SBNET={open(name){const host=new URL(LB.url).host,key=LB.key,topic='realtime:'+name,peer='sb'+Math.random().toString(36).slice(2,9),
+   url=`wss://${host}/realtime/v1/websocket?apikey=${encodeURIComponent(key)}&vsn=1.0.0`;
+  let cur=null,gen=0,ref=0,closed=false,q=[],fn=null,peersFn=null,upFn=null,tries=0,rt=0,pend=false,wd=0,tickAt=Date.now(),hidAt=document.hidden?Date.now():0,wasUp=false,wokeAt=0;
+  const L=e=>{try{NETLOG.add('line: '+e)}catch(_){}};
+  const push=(c,o)=>{try{if(c&&c.ws.readyState===1){c.ws.send(JSON.stringify(o));return true}}catch(e){}return false};
+  const setUp=u=>{if(u===wasUp)return;wasUp=u;if(upFn){try{upFn(u)}catch(e){}}};
+  const cut=()=>{const c=cur;cur=null;if(!c)return;const w=c.ws;w.onopen=w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch(e){}setUp(false)};
+  // drop the current socket and get another: at once when the old one is known to be stale, otherwise after a short, growing pause
+  const again=(why,now)=>{if(closed)return;if(why)L(why);const young=cur&&Date.now()-cur.t0<4000;cut();clearTimeout(rt);
+   if(now&&!young){tries=0;pend=false;connect()}else{tries++;pend=true;rt=setTimeout(connect,Math.min(3000,250*Math.pow(2,Math.min(tries,4))))}};
+  const join=c=>{c.jAt=Date.now();push(c,{topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:peer},private:false}},ref:String(++ref),join_ref:'1'})};
+  const out=(c,o)=>push(c,{topic,event:'broadcast',payload:{type:'broadcast',event:'net',payload:{data:o,peer}},ref:String(++ref),join_ref:'1'});
+  const beat=c=>{c.hbAt=Date.now();push(c,{topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)})};
+  // after a drop only what still matters goes out again (the newest of each kind, no keep-alives); a board sync covers the rest
+  const flush=c=>{const seen={},Q2=[];for(let i=q.length-1;i>=0&&Q2.length<40;i--){const o=q[i];if(!o||o.k==='hb'||o.k==='ghb')continue;const k=o.k==='ev'?'e'+o.q:o.k==='ask'||o.k==='ans'?o.k+o.id:o.k;if(seen[k])continue;seen[k]=1;Q2.unshift(o)}
+   q=[];if(Q2.length)L('resending '+Q2.length);let i=0;const nx=()=>{if(cur!==c||!c.joined||i>=Q2.length)return;out(c,Q2[i++]);setTimeout(nx,25)};nx()};
+  const connect=()=>{if(closed)return;clearTimeout(rt);pend=false;cut();const c={id:++gen,ws:null,t0:Date.now(),rx:Date.now(),joined:false,jAt:0,hbAt:Date.now(),opened:0,probe:0};
+   try{c.ws=new WebSocket(url)}catch(e){again('could not open a socket');return}
+   cur=c;
+   c.ws.onopen=()=>{if(cur!==c)return;c.opened=c.rx=Date.now();L('open');join(c)};
+   c.ws.onmessage=e=>{if(cur!==c)return;c.rx=Date.now();c.probe=0;let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.event==='phx_reply'&&m.topic===topic){const ok=m.payload&&m.payload.status==='ok';
+     if(ok){if(!c.joined){c.joined=true;tries=0;L('joined room');flush(c);setUp(true)}}
+     // a refusal means the server does not have us in the room (any more): start over on a fresh socket
+     else again((c.joined?'send':'join')+' refused '+JSON.stringify(m.payload&&m.payload.response||'').slice(0,140))}
+    else if((m.event==='phx_error'||m.event==='phx_close')&&m.topic===topic)again('room closed by the server ('+m.event+') '+JSON.stringify(m.payload||'').slice(0,120))
+    else if(m.event==='system'){if(m.payload&&m.payload.status&&m.payload.status!=='ok')L('system '+JSON.stringify(m.payload).slice(0,160))}
     else if(m.event==='broadcast'&&m.payload&&m.payload.payload){const p=m.payload.payload;if(p.peer!==peer&&fn)fn({data:p.data,peer:p.peer,isMe:false})}
     else if(m.event==='presence_state'||m.event==='presence_diff'){if(peersFn)peersFn(m.payload)}};
-   ws.onclose=ev=>{L('closed '+(ev&&ev.code||'')+(ev&&ev.reason?' '+ev.reason:''));clearInterval(hb);joined=false;retry()};ws.onerror=()=>{L('error');try{ws.close()}catch(e){}}};
-  const retry=()=>{if(closed)return;tries++;clearTimeout(rt);rt=setTimeout(connect,Math.min(8000,400*Math.pow(2,Math.min(tries,5))))};
-  // back in the app: test the line straight away instead of waiting out a dead socket
-  const wake=()=>{if(closed||document.hidden)return;
-   if(ws&&ws.readyState===1){const t0=Date.now();beat();setTimeout(()=>{if(!closed&&lastRx<t0&&ws&&ws.readyState===1){L('no answer after coming back, reconnecting');try{ws.close()}catch(e){}}},3000);return}
-   if(ws&&ws.readyState===0)return;clearTimeout(rt);tries=0;L('reconnecting now');connect()};
-  document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);
+   c.ws.onclose=ev=>{if(cur!==c)return;again('closed '+(ev&&ev.code||'')+(ev&&ev.reason?' '+ev.reason:''))};
+   c.ws.onerror=()=>{if(cur!==c)return;again('error')}};
+  // back in the app (or the phone woke the page up again)
+  const wake=away=>{if(closed)return;const now=Date.now();tickAt=now;if(document.hidden)return;const c=cur;
+   if(!c){clearTimeout(rt);tries=0;connect();return}
+   if(now-wokeAt<3000)return;
+   if(away>=3000||c.ws.readyState>1){wokeAt=now;cut();L('back after '+Math.round(away/1000)+'s away: fresh connection');tries=0;connect();return}
+   if(c.ws.readyState===1&&c.joined&&!c.probe){c.probe=now;beat(c)}};
+  const onVis=()=>{const now=Date.now();if(document.hidden){hidAt=now;return}const away=hidAt?now-hidAt:0;hidAt=0;wake(away)},onShow=e=>wake(e&&e.persisted?60000:0),onFocus=()=>wake(0),onRes=()=>wake(60000),
+   onLine=()=>{const c=cur;if(c&&c.ws.readyState===0&&Date.now()-c.t0>1500&&!document.hidden){again('network is back: starting the connection again');return}wake(0)};
+  document.addEventListener('visibilitychange',onVis);document.addEventListener('resume',onRes);addEventListener('pageshow',onShow);addEventListener('online',onLine);addEventListener('focus',onFocus);
+  wd=setInterval(()=>{if(closed)return;const now=Date.now(),gap=now-tickAt;tickAt=now;
+   // the clock jumped: this page was suspended (a phone does that to an app in the background, sometimes without saying so)
+   if(gap>5000){L('page was suspended for '+Math.round(gap/1000)+'s');wake(gap);return}
+   const c=cur;if(!c){if(!pend)again();return}const rs=c.ws.readyState;
+   if(rs===0){if(now-c.t0>6000)again('no connection after 6s');return}
+   if(rs!==1){again('socket closed without saying so');return}
+   if(!c.joined){if(now-(c.jAt||c.opened)>6000)again('no answer to joining the room');return}
+   if(c.probe&&now-c.probe>2000){again('no answer from the line, reconnecting',true);return}
+   if(now-c.rx>7500){again('line quiet for '+Math.round((now-c.rx)/1000)+'s, reconnecting',true);return}
+   if(now-c.hbAt>=3000)beat(c)},1000);
   connect();
-  return{kind:'sb',peer,max:200000,send:o=>{if(joined)out(o);else{q.push(o);if(q.length>400)q.shift()}},on:f=>{fn=f},peers:f=>{peersFn=f},
-   up:()=>joined,close:()=>{closed=true;clearInterval(hb);clearTimeout(rt);document.removeEventListener('visibilitychange',wake);removeEventListener('online',wake);removeEventListener('pageshow',wake);try{raw({topic,event:'phx_leave',payload:{},ref:String(++ref)});ws&&ws.close()}catch(e){}}}}};
+  return{kind:'sb',peer,max:200000,send:o=>{const c=cur;if(c&&c.joined&&out(c,o))return;q.push(o);if(q.length>400)q.shift()},on:f=>{fn=f},peers:f=>{peersFn=f},onUp:f=>{upFn=f},
+   up:()=>!!(cur&&cur.joined&&cur.ws.readyState===1),
+   close:()=>{if(closed)return;closed=true;clearInterval(wd);clearTimeout(rt);document.removeEventListener('visibilitychange',onVis);document.removeEventListener('resume',onRes);removeEventListener('pageshow',onShow);removeEventListener('online',onLine);removeEventListener('focus',onFocus);
+    push(cur,{topic,event:'phx_leave',payload:{},ref:String(++ref)});upFn=null;cut()}}}};
 const TRANS={async open(code){const name='c75-'+code.toLowerCase();
   if(Q.get('net')==='bc'){const bc=new BroadcastChannel(name),peer='bc'+Math.random().toString(36).slice(2,8);const T={kind:'bc',peer,
     send:o=>bc.postMessage({data:o,peer}),on:f=>{bc.onmessage=e=>{if(Q.has('drop')&&Math.random()<+Q.get('drop'))return;f({data:e.data.data,peer:e.data.peer,isMe:false})}},close:()=>bc.close()};return T}
   if(!(window.claude&&claude.use)||Q.get('net')==='sb')return SBNET.open(name);
   const room=await claude.use('room');if(!room)throw new Error('Rooms are not available in this view');const r=await room.join(name);
   return{kind:'room',send:o=>r.emit('net',o).catch(()=>{}),on:f=>r.on('net',m=>{if(m.isMe)return;f(m)}),close:()=>r.leave().catch(()=>{}),peers:f=>r.onPeers(f)}}};
-const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},code:'',ended:false,
+const NET={GONE:180000,role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},code:'',ended:false,
  send(o){if(!this.T)return;if(o.k==='ev'&&o.m==='render'){const L=this.out[this.out.length-1];if(L&&L.k==='ev'&&L.m==='render'&&!L.sent){this.q=L.q;L.s=o.s;L.a=[Object.assign({},L.a[0]||{},o.a[0]||{},{from:Object.assign({},(L.a[0]||{}).from,(o.a[0]||{}).from)})];return}}
   this.out.push(o);if(!this.pump)this.pump=setInterval(()=>{const m=this.out.shift();if(m&&this.T){m.sent=1;let j=JSON.stringify(m);if(j.length>(this.T.max||3900)&&m.s){delete m.s;j=JSON.stringify(m)}this.T.send(JSON.parse(j))}},45)},
  code4(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')},
  me(){const d=PROF.d;if(!d.nid){d.nid=Math.random().toString(36).slice(2,12);PROF.save()}return{b:+((document.querySelector('meta[name="c75-build"]')||{}).content||0),id:d.nid,name:d.name,port:d.eq.port,bord:d.eq.bord,title:d.eq.title,deck:[...d.pick],tier:Math.max(...d.pick.map(p=>PROF.tier(p))),back:d.eq.back}},
  async host(status){this.reset();this.status=status;this.role='host';this.code=this.code4();this.T=await TRANS.open(this.code);status(this.code);
-  this.T.on(m=>this.onHost(m));this.hb=setInterval(()=>{if(S&&S.cfg&&S.cfg.mode==='net'&&!this.ended)this.send({k:'hb',q:this.q})},3000)},
- async join(code,status){this.reset();this.status=status;this.role='guest';this.code=code.toUpperCase();this.T=await TRANS.open(this.code);this.T.on(m=>this.onGuest(m));
+  this.T.on(m=>this.onHost(m));if(this.T.onUp)this.T.onUp(u=>this.lineUp(u));this.hb=setInterval(()=>{if(S&&S.cfg&&S.cfg.mode==='net'&&!this.ended)this.send({k:'hb',q:this.q})},3000)},
+ async join(code,status){this.reset();this.status=status;this.role='guest';this.code=code.toUpperCase();this.T=await TRANS.open(this.code);this.T.on(m=>this.onGuest(m));if(this.T.onUp)this.T.onUp(u=>this.lineUp(u));
   const hi=()=>{if(this.role==='guest'&&!this.opp)this.T.send({k:'hello',p:this.me()})};hi();this.hiT=setInterval(hi,1500);status('Looking for room '+this.code+'…')},
- reset(){if(CTRL.ai==='net')CTRL={me:'local',ai:'ai'};clearInterval(this.pump);clearInterval(this.hb);clearInterval(this.hiT);clearInterval(this.ghb);clearInterval(this.wd);clearTimeout(this.gapT);this.pump=null;if(this.T)this.T.close();
-  if(this.ended)this.room(null);Object.assign(this,{role:null,T:null,q:0,out:[],asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},ended:false,syncIn:null,syncAt:0,gapT:0,seen:0,lost:false,pendingAsk:null});VHOOK.pre=null},
+ reset(){if(CTRL.ai==='net')CTRL={me:'local',ai:'ai'};for(const id in this.asks){try{clearInterval(this.asks[id].t)}catch(e){}}clearInterval(this.pump);clearInterval(this.hb);clearInterval(this.hiT);clearInterval(this.ghb);clearInterval(this.wd);clearTimeout(this.gapT);this.pump=null;if(this.T)this.T.close();
+  if(this.ended)this.room(null);Object.assign(this,{role:null,T:null,q:0,out:[],asks:{},askId:0,opp:null,gq:[],gnext:1,busy:false,answered:{},ended:false,syncIn:null,syncAt:0,gapT:0,seen:0,lost:false,off:false,finOk:false,pendingAsk:null,asking:0});VHOOK.pre=null},
  // the room this phone was last playing in, kept so a player whose app closed can get back in
  room(v){try{if(v===undefined){const r=JSON.parse(localStorage.getItem('c75_room')||'null');return r&&Date.now()-r.t<15*60000?r:null}if(v)localStorage.setItem('c75_room',JSON.stringify({code:v,t:Date.now()}));else localStorage.removeItem('c75_room')}catch(e){}return null},
- // has the other player gone quiet? told once when they drop and once when they are back; after 90s the match ends
- watch(){clearInterval(this.wd);this.seen=Date.now();this.lost=false;let last=Date.now();
-  this.wd=setInterval(()=>{const now=Date.now();if(now-last>6000||document.hidden)this.seen=now;last=now;if(!this.opp||this.ended||!S||S.winner)return;const idle=now-this.seen,nm=this.opp.name||'Your opponent';
+ // this phone's line just came back: catch the match up straight away instead of waiting for the next beat
+ lineUp(u){if(!u||!this.T||!this.opp||this.ended)return;
+  if(this.role==='host'){this.T.send({k:'hb',q:this.q,r:1});if(S&&S.cfg&&S.cfg.mode==='net')this.send({k:'sync',q:this.q,s:encS(S)});for(const id in this.asks){const a=this.asks[id];if(a&&a.send)a.send()}}
+  else{this.T.send({k:'ghb',n:this.gnext,r:1});this.syncAt=0;this.needSync()}},
+ // something arrived from the other player
+ heard(){this.seen=Date.now();if(this.lost){this.lost=false;toast2(((this.opp&&this.opp.name)||'Your opponent')+' is back');try{NETLOG.add('other player is back')}catch(e){}}},
+ // Is the other player still there? Their silence only counts while this phone is awake, in front and on the line itself,
+ // so a player who switched apps for a moment is never blamed on the one who stayed, or the other way round.
+ // Told once when they go quiet and once when they are back; after three minutes of silence the match is given to the one who stayed.
+ watch(){clearInterval(this.wd);this.seen=Date.now();this.lost=false;this.off=false;let last=Date.now(),offAt=0;
+  this.wd=setInterval(()=>{const now=Date.now(),up=!(this.T&&this.T.up)||this.T.up();if(now-last>6000||document.hidden||!up)this.seen=now;last=now;if(!this.opp||this.ended||!S||S.winner)return;
+   if(!up){if(!offAt)offAt=now;if(now-offAt>3500&&!this.off&&!document.hidden){this.off=true;toast2('Connection lost. Reconnecting…');try{NETLOG.add('told the player: connection lost')}catch(e){}}return}
+   offAt=0;if(this.off){this.off=false;toast2('Reconnected')}
+   const idle=now-this.seen,nm=this.opp.name||'Your opponent';
    if(idle>10000&&!this.lost){this.lost=true;toast2(nm+' lost connection. Waiting for them to come back…');try{NETLOG.add('other player went quiet')}catch(e){}}
-   else if(idle<5000&&this.lost){this.lost=false;toast2(nm+' is back');try{NETLOG.add('other player is back')}catch(e){}}
-   if(idle>90000){try{NETLOG.add('other player gone 90s, ending the match')}catch(e){}S.winner='me';toast2(nm+' left the match');this.forceEnd()}},2000)},
+   if(idle>this.GONE+10000){try{NETLOG.add('other player gone '+Math.round(idle/1000)+'s, ending the match')}catch(e){}S.winner='me';toast2(nm+' left the match');this.forceEnd(1)}},2000)},
+ // The match is over on this phone, but the other player may have missed the news (app in the background, a bad line).
+ // The room's line stays open a few minutes longer and repeats the result to anything they send, until they confirm it.
+ linger(msg){const T=this.T,opp=this.opp;if(!T||!opp||this.finOk)return;this.T=null;let n=0,t=0;const stop=()=>{clearTimeout(t);try{T.close()}catch(e){}};t=setTimeout(stop,this.GONE+45000);
+  if(T.onUp)T.onUp(u=>{if(u)T.send(msg)});T.on(m=>{const d=m.data||{};if(d.k==='fin'){stop();return}if((m.peer===opp.peer||(d.k==='hello'&&d.p&&d.p.id&&d.p.id===opp.id))&&n++<120)T.send(msg)});T.send(msg)},
  // ---- host ----
  onHost(m){const d=m.data||{};if(d.k==='hello'&&!this.opp&&!this.sameBuild(d.p)){this.T.send({k:'old',b:this.me().b});this.status&&this.status(`${(d.p&&d.p.name)||'Your friend'} is on an older version. Both of you need to update first.`);return}
   if(d.k==='hello'&&!this.opp){this.opp={peer:m.peer,...d.p};this.T.send({k:'welcome',p:this.me()});this.startHost();return}
-  if(d.k==='hello'&&this.opp&&m.peer!==this.opp.peer&&d.p&&d.p.id&&d.p.id===this.opp.id&&!this.ended){this.opp.peer=m.peer;this.seen=Date.now();try{NETLOG.add('other player rejoined')}catch(e){}this.T.send({k:'welcome',p:this.me(),re:1});return}
-  if(this.opp&&m.peer!==this.opp.peer)return;this.seen=Date.now();
+  if(d.k==='hello'&&this.opp&&m.peer!==this.opp.peer&&d.p&&d.p.id&&d.p.id===this.opp.id&&!this.ended){this.opp.peer=m.peer;this.heard();try{NETLOG.add('other player rejoined')}catch(e){}this.T.send({k:'welcome',p:this.me(),re:1});return}
+  if(this.opp&&m.peer!==this.opp.peer)return;this.heard();if(d.k==='fin'){this.finOk=true;return}
   if(d.k==='hello')this.T.send({k:'welcome',p:this.me(),re:1});
+  if(d.k==='ghb'&&d.r)this.T.send({k:'hb',q:this.q});
   if(d.k==='ans'){const a=this.asks[d.id];if(a){delete this.asks[d.id];clearInterval(a.t);a.res(d.v)}}
   if(d.k==='sync')this.send({k:'sync',q:this.q,s:encS(S)});
-  if(d.k==='ff'){S.winner='me';toast2('Opponent forfeited');this.forceEnd()}},
+  if(d.k==='ff'){this.T.send({k:'fin'});if(!this.ended){S.winner='me';toast2('Opponent forfeited');this.forceEnd()}}
+  if(d.k==='tko'){this.T.send({k:'fin'});if(!this.ended)this.tko()}},
  startHost(){const o=this.opp;CTRL={me:'local',ai:'net'};this.watch();
   VHOOK.pre=(k,a)=>{if(!S||S.sim||S.cfg.mode!=='net')return;if(k==='tick'||k==='setStatus'||k==='zapCard'||k==='zapLane')return;this.q++;this.send({k:'ev',q:this.q,m:k,a:a.map(x=>x&&x.id&&x.proto?{cid:x.id}:Array.isArray(x)?x.map(y=>y&&y.id&&y.proto?{cid:y.id}:y):(x&&typeof x==='object'?{...x,rect:undefined}:x)),s:encS(S)})};
   GAME.launch({mode:'net',decks:{me:[...PROF.d.pick],ai:[...o.deck]},seed:Math.floor(Math.random()*1e6),opp:{name:o.name,port:o.port,bord:o.bord},aiTier:o.tier,aiBack:o.back,lvl:1},'rooms')},
  ask(who,req){const id=++this.askId;const r={kind:req.kind,prompt:req.prompt,opt:req.opt,min:req.min,max:req.max,lines:req.lines,target:req.target&&swp(req.target),names:req.names,
    cands:req.cands&&req.cands.map(c=>c.id),cards:req.cards&&req.cards.map(c=>c.id),opts:req.opts&&req.opts.map(o=>({t:o.t}))};
-  return new Promise(res=>{const send=()=>this.send({k:'ask',id,r,q:this.q});send();this.asks[id]={res:v=>res(this.decAns(req,v)),t:setInterval(send,2500)}})},
+  return new Promise(res=>{const send=()=>this.send({k:'ask',id,r,q:this.q});send();this.asks[id]={res:v=>res(this.decAns(req,v)),t:setInterval(send,2500),send}})},
  decAns(req,v){const find=id=>allCards().find(c=>c.id===id);if(req.kind==='card')return v==null?null:find(v);if(req.kind==='line')return v;if(req.kind==='hand')return(v||[]).map(find).filter(Boolean);
   if(req.kind==='option')return req.opts[v]||req.opts[0];if(req.kind==='rearrange')return v;if(req.kind==='action')return v.type==='play'?{type:'play',c:S.p.ai.hand.find(c=>c.id===v.cid)||S.p.ai.hand[0],li:v.li,up:v.up}:{type:'refill'};return v},
- end(){if(this.role==='host'&&!this.ended){this.ended=true;const s={k:'end',w:S.winner,s:encS(S)};this.send(s);setTimeout(()=>this.T&&this.T.send(s),1500);setTimeout(()=>this.reset(),6000)}},
- forfeit(){if(this.T)this.T.send({k:'ff'});this.ended=true;setTimeout(()=>this.reset(),2000)},
- forceEnd(){if(this.ended)return;this.ended=true;clearInterval(this.wd);UI.req=null;UI.res=null;UI.clear();const win=S.winner==='me';const R=ECON.award(S.cfg,win);REW.show(R,win,S.cfg).then(()=>{this.reset();HUB.show('rooms')})},
+ end(){if(this.role==='host'&&!this.ended){this.ended=true;const s={k:'end',w:S.winner,s:encS(S)};this.send(s);setTimeout(()=>this.T&&this.T.send(s),1500);setTimeout(()=>{this.linger(s);this.reset()},6000)}},
+ forfeit(){if(this.T)this.T.send({k:'ff'});this.ended=true;setTimeout(()=>{this.linger({k:'ff'});this.reset()},2000)},
+ // gone: the other player was silent too long. If they do come back they are told the match went to this side.
+ forceEnd(gone){if(this.ended)return;this.ended=true;clearInterval(this.wd);for(const id in this.asks){try{clearInterval(this.asks[id].t)}catch(e){}}UI.req=null;UI.res=null;UI.clear();const win=S.winner==='me';const R=ECON.award(S.cfg,win);if(gone)this.linger({k:'tko'});REW.show(R,win,S.cfg).then(()=>{this.reset();HUB.show('rooms')})},
+ tko(){S.winner='ai';toast2('You were away too long. The match went to '+((this.opp&&this.opp.name)||'your opponent')+'.');try{NETLOG.add('told: away too long, match lost')}catch(e){}this.forceEnd()},
  // ---- guest ----
  sameBuild(p){const a=this.me().b,b=p&&p.b;return!a||!b||a===b},
  onGuest(m){const d=m.data||{};if(d.k==='old'&&!this.opp){this.status&&this.status('This room is on a different version of the game. Both of you need to update first.');return}if(d.k==='welcome'&&!this.opp){this.opp={peer:m.peer,...d.p};clearInterval(this.hiT);this.startGuest();if(d.re)this.needSync();return}
-  if(!this.opp||m.peer!==this.opp.peer)return;this.seen=Date.now();
+  // trying to get back into a match that has already finished
+  if(!this.opp&&(d.k==='end'||d.k==='ff'||d.k==='tko')){this.T.send({k:'fin'});clearInterval(this.hiT);this.room(null);this.status&&this.status('That match is over.');return}
+  if(!this.opp||m.peer!==this.opp.peer)return;this.heard();if(d.k==='fin'){this.finOk=true;return}
   if(d.k==='ev'){if(d.q<this.gnext||this.gq.some(x=>x.q===d.q))return;this.gq.push(d);this.gq.sort((a,b)=>a.q-b.q);
    // a move is missing: give it half a second to turn up, then ask once for the whole board
    if(this.gq[0].q>this.gnext&&!this.gapT)this.gapT=setTimeout(()=>{this.gapT=0;if(this.gq.length&&this.gq[0].q>this.gnext)this.needSync()},500);this.drain()}
   // a board sync is applied between moves, never in the middle of one
   if(d.k==='sync'&&d.s){if(!this.syncIn||d.q>=this.syncIn.q)this.syncIn=d;this.drain()}
+  if(d.k==='hb'&&d.r)this.T.send({k:'ghb',n:this.gnext});
   if(d.k==='hb'&&d.q>=this.gnext&&!this.busy&&!this.gq.some(x=>x.q===this.gnext))this.needSync();
-  if(d.k==='ask'){if(this.answered[d.id]!==undefined){this.T.send({k:'ans',id:d.id,v:this.answered[d.id]});return}if(!this.pendingAsk||this.pendingAsk.id!==d.id){this.pendingAsk=d;this.drain()}}
-  if(d.k==='end'&&!this.ended){this.ended=true;this.waitEnd(d.w,d.s)}
-  if(d.k==='ff'){S.winner='me';toast2('Opponent forfeited');this.forceEnd()}},
+  if(d.k==='ask'){if(this.answered[d.id]!==undefined){this.T.send({k:'ans',id:d.id,v:this.answered[d.id]});return}if(this.asking===d.id)return;if(this.pendingAsk&&this.pendingAsk.id===d.id)this.pendingAsk=d;else if(!this.pendingAsk||d.id>this.pendingAsk.id)this.pendingAsk=d;this.drain()}
+  if(d.k==='end'){this.T.send({k:'fin'});if(!this.ended){this.ended=true;this.waitEnd(d.w,d.s)}}
+  if(d.k==='ff'){this.T.send({k:'fin'});if(!this.ended){S.winner='me';toast2('Opponent forfeited');this.forceEnd()}}
+  if(d.k==='tko'){this.T.send({k:'fin'});if(!this.ended)this.tko()}},
  needSync(){const now=Date.now();if(now-(this.syncAt||0)<2000||!this.T)return;this.syncAt=now;try{NETLOG.add('asked for a board sync')}catch(e){}this.T.send({k:'sync'})},
  // a move's animation that never finishes must not hold the match up forever (reveals wait for a tap, so they are left alone)
  guard(p,m){if(m==='reveal'||m==='revealCard')return p;let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>{try{NETLOG.add('animation stuck, skipped: '+m)}catch(e){}rej(new Error('stuck'))},12000)})]).finally(()=>clearTimeout(t))},
@@ -6389,7 +6487,8 @@ const NET={role:null,T:null,q:0,out:[],pump:null,asks:{},askId:0,opp:null,gq:[],
     if(['compileFx','banner','control'].includes(d.m))args[d.m==='compileFx'?1:0]=swp(args[d.m==='compileFx'?1:0]);if(d.m==='reveal')args[0]=swp(args[0]);if(d.m==='toast'&&typeof args[0]==='string')args[0]=netSwapU(args[0]);
     if(fast||['setStatus','tick','gameOver'].includes(d.m)){if(d.m==='tick')V.tick(netSwapL(String(args[0]||'')));await V.render({nowait:1})}
     else{try{await this.guard(V[d.m](...args),d.m)}catch(e){await V.render({nowait:1})}}if(++n%3===0)await new Promise(r=>setTimeout(r,0));continue}
-   if(this.pendingAsk&&!this.gq.length){const a=this.pendingAsk;this.pendingAsk=null;await this.answer(a);continue}break}}finally{this.busy=false}},
+   // a question is only answered from a board that has every move up to the moment it was asked
+   if(this.pendingAsk&&!this.gq.length){const a=this.pendingAsk;if(a.q>=this.gnext){this.needSync();break}this.pendingAsk=null;if(this.answered[a.id]!==undefined)continue;this.asking=a.id;try{await this.answer(a)}finally{this.asking=0}continue}break}}finally{this.busy=false}},
  async answer(a){const r=a.r,F=id=>allCards().find(c=>c.id===id);const req={kind:r.kind,prompt:r.prompt,opt:r.opt,min:r.min,max:r.max,lines:r.lines,target:r.target,names:r.names,cands:r.cands&&r.cands.map(F).filter(Boolean),cards:r.cards&&r.cards.map(F).filter(Boolean),opts:r.opts};
   if(r.kind==='action')V.setStatus('go');const v=await UI.wait(req);V.setStatus('');let enc=v;
   if(r.kind==='card')enc=v?v.id:null;if(r.kind==='hand')enc=(v||[]).map(c=>c.id);if(r.kind==='option')enc=Math.max(0,r.opts.findIndex(o=>o.t===(v&&v.t)));if(r.kind==='action')enc=v.type==='play'?{type:'play',cid:v.c.id,li:v.li,up:v.up}:{type:'refill'};
@@ -6456,7 +6555,7 @@ addEventListener('unhandledrejection',e=>{const r=e.reason;NETLOG.add('error (as
  NET.host=async function(status){NETLOG.on=false;const r=await h0(c=>{NETLOG.begin('host',c);status(c)});return r};
  NET.join=async function(code,status){NETLOG.begin('guest',String(code).toUpperCase());return j0(code,status)};
  NET.reset=function(){if(NETLOG.on&&this.role)NETLOG.end(this.ended?'match finished':'left the room');return r0()};
- const note=(who,m)=>{const d=m&&m.data||{};if(d.k==='ev'){NETLOG.evN++;if(NETLOG.evN%40===0)NETLOG.add(`${NETLOG.evN} moves synced`);return}if(d.k==='hb')return;
+ const note=(who,m)=>{const d=m&&m.data||{};if(d.k==='ev'){NETLOG.evN++;if(NETLOG.evN%40===0)NETLOG.add(`${NETLOG.evN} moves synced`);return}if(d.k==='hb'||d.k==='ghb'||d.k==='fin')return;
   NETLOG.add(`${who} ${d.k}${d.id!=null?' #'+d.id:''}${d.k==='old'||d.k==='hello'||d.k==='welcome'?' (their build '+((d.p&&d.p.b)||d.b||'?')+')':''}`)};
  NET.onHost=function(m){note('got',m);return oh(m)};NET.onGuest=function(m){note('got',m);return og(m)};}
 // a link to the log at the bottom of the Rooms screen
