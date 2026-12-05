@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="33">
+<meta name="c75-build" content="34">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -2595,7 +2595,8 @@ const ECON={
   if(cfg.mode==='story'){const key=cfg.node;const first=win&&!d.story.done[key];add(win?(first?'Mission cleared':'Mission replay'):'Mission failed',win?(first?cfg.reward:10):4);if(first){d.story.done[key]=1;R.unlocks=cfg.unlocks||[];for(const u of R.unlocks)PROF.grant(u)}}
   else add(win?(X>1?'Victory · double rewards':'Victory'):'Defeat',win?(cfg.mode==='net'?20:[10,12,15,18][Math.min(3,cfg.lvl??1)])*X:5);
   if(win&&d.fwDay!==today){d.fwDay=today;add('First win of the day',50)}
-  d.stats.games++;win?d.stats.w++:d.stats.l++;
+  // War Room is practice: a match there still counts as a match played, but never as a win or a loss on the record
+  d.stats.games++;if(cfg.mode!=='warroom'){win?d.stats.w++:d.stats.l++}
   R.xp=(25+(win?25:0))*K*X;const l0=d.lvl,x0=d.xp;d.xp+=R.xp;while(d.xp>=PROF.lvlNeed(d.lvl)){d.xp-=PROF.lvlNeed(d.lvl);d.lvl++;R.lvlUp++;if(typeof roadGrant==='function'){const g=roadGrant(d.lvl,R);if(g){const cr=(g.cr||0)*K;R.lines.push([`Level ${d.lvl}: ${g.t}`,cr]);R.credits+=cr}}else add(`Level ${d.lvl} reached`,100)}R.lvl0=l0;R.x0=x0;
   const played=(S.played&&S.played.me)||{};for(const p of DECKS.me){const t0=PROF.tier(p),m0=d.mast[p]||0,g=(10+5*(played[p]||0)+(win?15:0))*K*X;d.mast[p]=m0+g;R.mast.push({p,m0,m1:d.mast[p],g,t0,t1:PROF.tier(p)})}
   if(typeof MIS!=='undefined')MIS.matchEnd(cfg,win);d.credits+=R.credits;PROF.save();return R},
@@ -8650,6 +8651,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
+ {b:34,d:'2026-12-04',t:'War Room',i:[
+  ['CHANGE','War Room matches no longer count toward your win/loss record.']]},
  {b:32,d:'2026-12-02',t:'War Room',i:[
   ['CHANGE','Difficulty increased for War Room.']]},
  {b:29,d:'2026-12-01',t:'New Opponents',i:[
