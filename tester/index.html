@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1000">
+<meta name="c75-build" content="1001">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -11868,6 +11868,7 @@ HOL.reconcile();setTimeout(()=>HOL.sync(),1500);setInterval(()=>{if(document.vis
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')HOL.sync();else HOL.reconcile()});
 // developer clock and chapter inspector: ?holdev on the URL (never shown otherwise)
 try{if(true){HOL.dev={day:null,t:0};window.HOL=HOL}}catch(e){}
+try{if(HOL.dev){const v=localStorage.getItem('c75holdev');if(v)HOL.dev.day=+v}}catch(e){}
 // ===== WISH YOU WERE HERE! · screens: invitation, the trip, prints and stamps, the album, the hotel, the finale =====
 // Printed objects share one stock, radius and margin. Live text stays live text. Everything interactive is a tap; nothing is timed.
 const HOLROLE=['A Guest','Camilla','Cassilda','Uoht','Thale','Aldones','The Understudy'];
@@ -11934,7 +11935,7 @@ const holRM=()=>!!(PROF.d.opt&&PROF.d.opt.rm)||HOL.st().quiet;
 .hol-inv{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:linear-gradient(135deg,#174637,#0e2a22);border-radius:12px;padding:10px;margin:8px 0;box-shadow:inset 0 0 0 2px #BD913C;color:#F2E4C5;cursor:pointer;text-align:left;border:0;width:100%}
 .hol-inv img{width:96px;height:128px;object-fit:cover;border-radius:6px}.hol-inv b{display:block;font:italic 700 18px Georgia,serif}.hol-inv small{display:block;font:11px/1.4 var(--type);opacity:.9;margin-top:4px}
 .fab.hol-fab i{color:#BD913C}.fab.hol-fab{box-shadow:inset 0 0 0 2px #BD913C}
-.hol-dev{position:fixed;right:6px;bottom:6px;z-index:99;background:rgba(0,0,0,.85);color:#fff;font:11px monospace;padding:6px;border-radius:6px;max-width:220px}.hol-dev button{font:11px monospace;margin:2px}
+.hol-dev button{font:11px monospace;margin:2px}
 html.hol-dec .hb-nav{background-image:linear-gradient(180deg,rgba(23,70,55,.6),rgba(23,70,55,0));box-shadow:inset 0 2px 0 #A32929,inset 0 4px 0 #F2E4C5}
 html.hol-dec .hb-top{box-shadow:inset 0 -2px 0 #A32929}
 .hol-closed{text-align:center;padding:28px 18px}.hol-closed b{display:block;font:700 22px Georgia,serif;color:#F2E4C5;margin-bottom:8px}.hol-closed p{font:13px Georgia,serif;color:#cdbf9f}
@@ -12157,12 +12158,31 @@ HOLUI.nav=()=>{const rl=HOL.rl(),s=HOL.st();const L={home:rl>=6?'LOBBY':'HOME',s
    add('HOLIDAY INTENSITY: '+(s.quiet?'CALM':'STANDARD'),b=>{s.quiet=s.quiet?0:1;s.intensity=s.quiet?'calm':'std';PROF.save();b.textContent='HOLIDAY INTENSITY: '+(s.quiet?'CALM':'STANDARD')});
    if(window.C75)add('HOLIDAY APP ICON: '+(s.launch?'ON':'OFF'),b=>{s.launch=s.launch?0:1;PROF.save();HOL.reconcile();b.textContent='HOLIDAY APP ICON: '+(s.launch?'ON':'OFF')})}}catch(e){console.warn('hol settings',e)}}}
 
-// ---------- developer clock and chapter inspector (?holdev only) ----------
-if(HOL.dev){const p=document.createElement('div');p.className='hol-dev';const draw=()=>{const s=HOL.st();p.innerHTML=`HOL day ${HOL.openDay()} rl ${HOL.rl()} st ${s.stamps} pend ${s.pend} ${s.out?'OUT':''}${s.pause?' PAUSE':''}<br>
- <button data-a="d-">day-</button><button data-a="d+">day+</button><button data-a="q">qualify</button><button data-a="w">win7</button><button data-a="l">lose7</button><button data-a="r">reset</button>`;
- p.querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=HOL.st(),a=b.dataset.a;if(a==='d+'||a==='d-'){HOL.dev.day=Math.max(0,Math.min(7,(HOL.dev.day??HOL.openDay())+(a==='d+'?1:-1)));if(a==='d-')s.hi=HOL.dev.day}
-  if(a==='q'&&!s.pend&&s.stamps<6)s.pend=s.stamps+1;if(a==='w'){HOL.checkout(null)}if(a==='l'){s.lostAt=Date.now()}if(a==='r'){delete PROF.d.hol;HOL.dev.day=null}
-  PROF.save();HOL.reconcile();draw();HUB.show(HUB.cur)})};draw();setTimeout(()=>document.body.appendChild(p),500);setInterval(draw,4000)}
+// ---------- developer panel (?holdev, and always on in tester builds) ----------
+// DAY buttons put the whole save on that day of the story (calendar, stamps, letters seen) and restart the app,
+// so the start screen, menus, locks and glitches all come up exactly as a player would see them that morning.
+if(HOL.dev){const p=document.createElement('div');p.className='hol-dev';let open=false;
+ const css=document.createElement('style');css.textContent=`.hol-dev{position:fixed;right:6px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:99999;font:11px monospace;color:#fff}
+.hol-dev .tab{background:rgba(0,0,0,.82);border:1px solid #ffd36a;color:#ffd36a;border-radius:6px;padding:5px 8px;font:700 11px monospace}
+.hol-dev .pn{background:rgba(0,0,0,.92);border:1px solid #ffd36a;border-radius:8px;padding:8px;margin-bottom:6px;width:236px}
+.hol-dev .pn b{color:#ffd36a}.hol-dev .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
+.hol-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:6px 0;font:700 11px monospace}
+.hol-dev .pn button.on{background:#ffd36a;color:#000;border-color:#ffd36a}.hol-dev .pn button.w{grid-column:span 2}`;document.head.appendChild(css);
+ const jump=n=>{const s=HOL.st();if(!s.en)HOL.enroll({});const t=HOL.st();const fin=n>7,d=Math.min(7,n);
+  t.stamps=fin?7:d-1;t.pend=0;t.hi=d;t.out=0;t.pause=0;t.fin={att:0,won:0};t.lostAt=0;t.letter=d>=5?1:0;t.seen=t.seen||{};t.seen.b06=d>=7?1:0;t.seen.b07=fin?1:0;delete t.trio;
+  HOL.dev.day=d;try{localStorage.setItem('c75holdev',String(d))}catch(e){}PROF.save();try{HOL.reconcile()}catch(e){}location.reload()};
+ const draw=()=>{const s=HOL.st(),cur=HOL.dev.day;p.innerHTML=(open?`<div class="pn"><b>HOLIDAY TEST</b><br>calendar day ${HOL.openDay()} · story day ${HOL.rl()} · stamps ${s.stamps}${s.pend?' · pending '+s.pend:''}${s.out?' · CHECKED OUT':''}${s.pause?' · PAUSED':''}
+  <div class="g">${[1,2,3,4,5,6,7].map(n=>`<button data-j="${n}" class="${cur===n&&!HOL.final()?'on':''}">DAY ${n}</button>`).join('')}<button data-j="8" class="${HOL.final()?'on':''}">FINAL</button></div>
+  <div class="g"><button class="w" data-a="q">STAMP TODAY</button><button class="w" data-a="real">REAL CLOCK</button><button class="w" data-a="w">BEAT STRANGER</button><button class="w" data-a="r">RESET EVENT</button></div>
+  <small style="opacity:.7">DAY / FINAL restart the app on that day.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'HOLIDAY TEST · D'+HOL.rl()}</button>`;
+  p.querySelector('.tab').onclick=()=>{open=!open;draw()};
+  p.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>jump(+b.dataset.j));
+  p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const s=HOL.st(),a=b.dataset.a;
+   if(a==='q'){if(!s.pend&&s.stamps<7&&HOL.next()<=HOL.openDay())s.pend=HOL.next();PROF.save();HUB.show('hol');draw();return}
+   if(a==='w'){HOL.checkout(null);PROF.save();location.reload();return}
+   if(a==='r'){delete PROF.d.hol;HOL.dev.day=null;try{localStorage.removeItem('c75holdev')}catch(e){}PROF.save();location.reload();return}
+   if(a==='real'){HOL.dev.day=null;try{localStorage.removeItem('c75holdev')}catch(e){}location.reload()}})};
+ draw();setTimeout(()=>document.body.appendChild(p),500);setInterval(()=>{if(!open)draw()},4000)}
 // ---- Winter Holiday '75: a clear, friendly event page (like the War Room): what it is, how to take part, the seven stops and their prizes,
 // and one obvious button for the next thing to do. Shown before check-in and through the cheerful first days (rl < 4).
 const HOLPAGE={
