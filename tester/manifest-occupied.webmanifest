@@ -1,0 +1,23 @@
+{
+ "name": "Occupied",
+ "short_name": "Occupied",
+ "description": "A card game of lanes, protocols and compleats.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#050403",
+ "theme_color": "#0b0a08",
+ "icons": [
+  {
+   "src": "art/hol/occupied192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "art/hol/occupied512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
