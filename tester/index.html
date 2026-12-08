@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1005">
+<meta name="c75-build" content="1006">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -12799,7 +12799,7 @@ const RA={
  <linearGradient id="rsSkin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8754e"/><stop offset="1" stop-color="#84573a"/></linearGradient>
  </defs>`)},
  P:'art/resort/',
- FILES:'corridor face_daniel_grin face_daniel_neutral face_daniel_puzzled face_daniel_reading face_daniel_sheepish face_mara_busy face_mara_neutral face_mara_puzzled face_mara_smile face_mara_sorry fig_daniel fig_daniel_key fold_coat fold_shirt fold_slacks fold_sweater garm_coat garm_shirt garm_slacks garm_sweater home home_pc pack prop_carton prop_case reception reception_script room room_card room_carton room_case room_lamp_off room_parcel room_parcel_open room_pc room_win_dusk_closed room_win_dusk_open room_win_morn_closed room_win_morn_open room_win_night_closed room_win_night_open street street_mbox_empty street_mbox_letter'.split(' '),
+ FILES:'corridor face_daniel_grin face_daniel_neutral face_daniel_puzzled face_daniel_reading face_daniel_sheepish face_mara_busy face_mara_neutral face_mara_puzzled face_mara_smile face_mara_sorry fig_daniel fig_daniel_key fold_coat fold_shirt fold_slacks fold_sweater garm_coat garm_shirt garm_slacks garm_sweater home home_pc pack plug plug_carton_closed plug_carton_open plug_din plug_kb plug_pc plug_pow plug_tel prop_carton prop_case reception reception_script room room_card room_carton room_case room_lamp_off room_parcel room_parcel_open room_pc room_win_dusk_closed room_win_dusk_open room_win_morn_closed room_win_morn_open room_win_night_closed room_win_night_open street street_mbox_empty street_mbox_letter'.split(' '),
  src(n){return this.P+n+'.webp'},
  preload(){if(this._pre)return;this._pre=[];for(const n of this.FILES){const i=new Image();i.decoding='async';i.src=this.src(n);this._pre.push(i)}},
  im(n,x,y,w,h,a=''){return`<image href="${this.src(n)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${a}/>`},
@@ -12820,6 +12820,13 @@ const RA={
   return this.svg(1400,`${this.im('pack',0,0,1400,1000)}<g id="rsCase"><rect x="506" y="668" width="388" height="226" fill="#000" opacity="0"/>${folded}</g>
   <g id="rsGarms">${[0,1,2,3].filter(i=>!p[i]).map(i=>`<g class="rs-g" data-g="${i}" data-x="${530+i*114}" transform="translate(${530+i*114} 150)" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}" style="cursor:grab">${this.garment(i)}<rect x="-66" y="-20" width="132" height="330" fill="#000" opacity="0"/></g>`).join('')}</g>
   <rect width="1400" height="1000" fill="url(#gDark)" opacity=".35" pointer-events="none"/>`)},
+ // ---------- setting up the computer: the writing desk up close (1400, the middle 460 matters). step 0 carton shut, 1 open, 2+ computer on the desk ----------
+ plug(o={}){const st=o.step||0;
+  return this.svg(1400,`${this.im('plug',0,0,1400,1000)}
+  <g id="rsCabB"></g>${st>=2?this.im('plug_pc',510,342,380,300)+this.im('plug_kb',490,628,420,50):''}
+  ${st===0?`<g id="rsCarton" tabindex="0" role="button" aria-label="Carton" style="cursor:pointer">${this.im('plug_carton_closed',500,690,400,300)}</g>`:''}
+  ${st===1?`${this.im('plug_carton_open',500,690,400,300)}<clipPath id="rsRim"><rect width="1400" height="781"/></clipPath><g clip-path="url(#rsRim)"><g id="rsLift" tabindex="0" role="button" aria-label="Computer" style="cursor:grab">${this.im('plug_pc',510,694,380,300)}<rect x="520" y="690" width="360" height="100" fill="#000" opacity="0"/></g></g>`:''}
+  <g id="rsCables"></g><rect width="1400" height="1000" fill="url(#gDark)" opacity=".3" pointer-events="none"/>`)},
  // ---------- A · reception (1800); from Day 2 the lounge corner opens on the left (2700, reception shifted by 900) ----------
  reception(o={}){const L=!!o.lounge,W=L?2700:1800,sx=L?0:-900,ox=L?900:0;
   return this.svg(W,`${this.im('reception',sx,0,2700,1000)}
@@ -12905,12 +12912,12 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
 .rs-dev .tab{background:rgba(0,0,0,.78);border:1px solid #ffd36a;color:#ffd36a;border-radius:6px;padding:3px 8px;font:700 10px monospace}.rs-dev .pn{background:rgba(0,0,0,.94);border:1px solid #ffd36a;border-radius:8px;padding:8px;margin-top:4px;width:236px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .rs-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:7px 0;font:700 10px monospace}.rs-dev .pn small{grid-column:span 2;opacity:.75}`;document.head.appendChild(st)},
  open(set,o={}){this.css();this.gen++;this.busy=false;RSND.stop();PRG.open('pro-room rs xm-skip xm-nosnow');HUB.hide();try{if(typeof MUS!=='undefined'&&MUS.cur)MUS.play('none')}catch(e){}
-  this.setK=set;this.Wd=set==='room'?2200:set==='home'?2000:set==='pack'?1400:set==='reception'&&this.day()===2?2700:1800;this.fast=Q.has('rsfast');this.draw(o);
+  this.setK=set;this.Wd=set==='room'?2200:set==='home'?2000:set==='pack'||set==='plug'?1400:set==='reception'&&this.day()===2?2700:1800;this.fast=Q.has('rsfast');this.draw(o);
   PRG.ui(`<div class="pro-look"><button class="ghost2" id="pLookL" aria-label="Look left">◀</button><button class="ghost2" id="pLookR" aria-label="Look right">▶</button></div>`);
   $('pLookL').onclick=()=>this.pan(-1);$('pLookR').onclick=()=>this.pan(1);this.swipe();
-  this._rz=this._rz||(()=>{if(PRG.el&&PRG.el.classList.contains('rs')&&PRG.cam){if(this.setK==='pack')this.packView();else this.setVB(this.view(PRG.cam.x+PRG.cam.w/2))}});removeEventListener('resize',this._rz);addEventListener('resize',this._rz)},
+  this._rz=this._rz||(()=>{if(PRG.el&&PRG.el.classList.contains('rs')&&PRG.cam){if(this.setK==='pack'||this.setK==='plug')this.packView();else this.setVB(this.view(PRG.cam.x+PRG.cam.w/2))}});removeEventListener('resize',this._rz);addEventListener('resize',this._rz)},
  draw(o={}){const s=this.st(),st=$('proStage');if(!st)return;const v=PRG.cam&&PRG.svg()?{...PRG.cam}:null;
-  const svg=this.day()===2&&this.setK!=='blank'?this.scene2(o):this.setK==='home'?RA.home({packed:s.home>=2,boxed:s.home>=3}):this.setK==='street'?RA.street({open:!!s.seen.mbox,taken:s.home>=1}):this.setK==='pack'?RA.pack({p:s.pk||{}}):this.setK==='room'?RA.room({evening:s.evening||o.evening,night:o.night,curtains:s.curtains,setup:s.setup,parcel:s.parcel}):this.setK==='corridor'?RA.corridor({evening:s.evening,daniel:o.daniel,dx:o.dx,things:!s.entered}):this.setK==='reception'?RA.reception({daniel:1,things:!o.noThings}):`<svg viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="1000" fill="#0a0806"/></svg>`;
+  const svg=this.day()===2&&this.setK!=='blank'?this.scene2(o):this.setK==='home'?RA.home({packed:s.home>=2,boxed:s.home>=3}):this.setK==='street'?RA.street({open:!!s.seen.mbox,taken:s.home>=1}):this.setK==='pack'?RA.pack({p:s.pk||{}}):this.setK==='plug'?RA.plug(this.su||{}):this.setK==='room'?RA.room({evening:s.evening||o.evening,night:o.night,curtains:s.curtains,setup:s.setup,parcel:s.parcel}):this.setK==='corridor'?RA.corridor({evening:s.evening,daniel:o.daniel,dx:o.dx,things:!s.entered}):this.setK==='reception'?RA.reception({daniel:1,things:!o.noThings}):`<svg viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="1000" fill="#0a0806"/></svg>`;
   st.innerHTML=svg+`<svg class="pa-hits" id="paHits" preserveAspectRatio="xMidYMid slice"></svg>`;if(v&&o.keep)this.setVB(v);this.hits()},
  view(cx){const s=$('proStage'),a=s.clientWidth/Math.max(1,s.clientHeight),W=this.Wd;let h=Math.min(940,W/a),w=h*a;PRG.el&&PRG.el.classList.toggle('rs-still',w>=W-2);return{x:Math.max(0,Math.min(W-w,cx-w/2)),y:1000-h,w,h}},
  setVB(v){PRG.setVB(v);const g=$('paHits');if(g)g.setAttribute('viewBox',`${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`)},
@@ -13031,7 +13038,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  async h_room(k,s){const ev=!!s.evening,count=()=>{if(!ev&&!s.voice){s.n=(s.n||0)+1;PROF.save()}};
   if(k==='door'){RSND.latch();await this.fade(1);return this.corridor(true,640)}
   if(k==='desk'||k==='deskb'){
-   if(!s.setup){const c=await this.choose([['y','Set up computer'],['n','Not yet']]);if(c!=='y')return;await this.cut(async()=>{try{PS.lift();setTimeout(()=>{try{PS.snap()}catch(e){}},260)}catch(e){}this.set({setup:1});this.draw({keep:1});this.hint('');await this.wait(500)});PRG.cap('[The computer is plugged in.]',1800);return}
+   if(!s.setup){const c=await this.choose([['y','Set up computer'],['n','Not yet']]);if(c!=='y')return;await this.fade(1);return this.plugScene()}
    if(!s.voice&&!ev)await this.voice();
    const c=await this.choose([['y','Turn on computer'],['n','Leave it']]);if(c==='y')return this.toPC();return}
   if(k==='wall'){
@@ -13145,6 +13152,46 @@ Object.assign(RSO,{
   if([0,1,2,3].every(n=>s.pk[n]))this.run(async()=>{this.hint('');await this.wait(600);await this.note('That’ll do for a week.');this.set({home:2});await this.fade(1);this.noPan=false;this.home({fromBlack:1,at:1700})})},
  card(text,ms=2600){if(!PRG.el)return;const c=document.createElement('div');c.className='rs-card';c.textContent=text;PRG.el.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));setTimeout(()=>{c.classList.remove('on');setTimeout(()=>c.remove(),600)},this.k(ms))},
  async travel(){this.hint('');RSND.latch();await this.fade(1,800);this.card('December 18. Six hours north by bus.',3200);RSND.steps(4,-.3,.3);await this.wait(4200);this.set({stage:'reception'});this.reception(true)}});
+
+// ===== Day 1: setting up the computer by hand, the way the tutorial does it =====
+// Open the carton, lift the computer onto the desk, then carry each connector to its socket (drag, or tap the connector and then the socket).
+Object.assign(RSO,{
+ CAB:{pow:{ui:'Plug in the power.',anchor:[800,570],rest:[892,612],tgt:[850,250],seat:[850,262],name:'Power plug',sock:'Wall outlet'},
+  kbd:{ui:'Plug in the keyboard.',anchor:[520,652],rest:[600,744],tgt:[571,597],seat:[571,613],name:'Keyboard connector',sock:'Keyboard socket'},
+  line:{ui:'Plug in the phone line.',anchor:[600,570],rest:[508,612],tgt:[550,250],seat:[550,252],name:'Telephone line connector',sock:'Telephone line socket'}},
+ plugScene(){this.su={step:0,done:{}};this.open('plug');this.noPan=true;this.packView();PRG.el.classList.add('rs-nolook');$('proFade').style.opacity=1;this.fade(0,400);this.plugBind()},
+ plugBind(){const hl=$('paHits');if(hl)hl.style.pointerEvents='none';const svg=PRG.svg(),s=this.su;if(!svg||!s)return;svg.style.touchAction='none';const g0=this.gen;
+  const key=(el,f)=>{el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
+  if(s.step===0){this.hint('Open the carton.');const c=svg.querySelector('#rsCarton');c.classList.add('pb-hot','pa-pulse');
+   const f=()=>{if(s.step!==0||this.talking)return;this.awake();try{PS.tape();setTimeout(()=>{try{PS.flap()}catch(e){}},280)}catch(e){}s.step=1;this.draw({keep:1});this.plugBind()};c.onclick=e=>{e.stopPropagation();f()};key(c,f);return}
+  if(s.step===1){this.hint('Lift the computer out onto the desk.');const g=svg.querySelector('#rsLift');let st=null,dy=0;
+   const out=()=>{if(s.step!==1)return;s.step=2;try{PS.lift()}catch(e){}this.hint('');this.run(async()=>{await this.cut(async()=>{this.draw({keep:1});await this.wait(250)});try{PS.snap()}catch(e){}this.plugBind()})};
+   g.onpointerdown=e=>{if(this.talking)return;e.preventDefault();e.stopPropagation();this.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}st=this.pt(e);dy=0;g.style.cursor='grabbing'};
+   g.onpointermove=e=>{if(!st)return;const p=this.pt(e);dy=Math.min(40,p.y-st.y);g.setAttribute('transform',`translate(${Math.max(-60,Math.min(60,p.x-st.x))} ${dy})`)};
+   const up=()=>{if(!st)return;st=null;g.style.cursor='grab';if(dy<-150)return out();g.setAttribute('transform','translate(0 0)');PRG.cap(dy<-8?'Higher. Up onto the desk.':'Drag it up out of the carton.',1600)};
+   g.onpointerup=up;g.onpointercancel=up;key(g,out);return}
+  const k=['pow','kbd','line'].find(x=>!s.done[x]);if(k)return this.plugCable(k);
+  this.hint('');this.run(async()=>{await this.wait(500);await this.note('Power, keyboard, phone line. That’s everything.');this.set({setup:1});await this.fade(1);this.noPan=false;this.su=null;this.room({at:'desk',fromBlack:1});PRG.cap('[The computer is plugged in.]',1800)})},
+ plugCable(k){const C=this.CAB[k],svg=PRG.svg(),s=this.su,NS='http://www.w3.org/2000/svg',L=svg.querySelector('#rsCables');if(!L)return;this.hint(C.ui);
+  const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const i in a)e.setAttribute(i,a[i]);return e};
+  const path=mk('path',{stroke:'#1c1a1c','stroke-width':9,fill:'none','stroke-linecap':'round'});
+  const plug=mk('g',{class:'pb-plug pa-pulse',tabindex:0,role:'button','aria-label':C.name,style:'cursor:grab'});
+  plug.innerHTML=RA.im('plug_'+(k==='kbd'?'din':k==='line'?'tel':'pow'),-45,-65,90,110)+'<circle r="62" fill="#000" opacity="0"/>';
+  const tgt=mk('g',{class:'rs-tgt',tabindex:0,role:'button','aria-label':C.sock,transform:`translate(${C.tgt[0]} ${C.tgt[1]})`,style:'cursor:pointer'});
+  tgt.innerHTML='<circle r="46" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8" opacity=".9"><animate attributeName="r" values="42;50;42" dur="1.4s" repeatCount="indefinite"/></circle><circle r="60" fill="#000" opacity="0"/>';
+  L.appendChild(tgt);(k==='kbd'?L:svg.querySelector('#rsCabB')||L).appendChild(path);L.appendChild(plug);
+  let pos=[...C.rest];const place=(x,y)=>{pos=[x,y];plug.setAttribute('transform',`translate(${x} ${y})`);const[ax,ay]=C.anchor;path.setAttribute('d',`M${ax} ${ay} Q${(ax+x)/2} ${Math.max(ay,y)+70} ${x} ${y+30}`)};place(...pos);
+  let sel=false,st=null,mv=false,won=false;
+  const win=()=>{if(won)return;won=true;plug.onpointerdown=plug.onpointermove=plug.onpointerup=null;plug.setAttribute('class','');plug.style.cursor='';plug.removeAttribute('tabindex');tgt.remove();place(...C.seat);try{PS.snap()}catch(e){}s.done[k]=1;
+   const g=this.gen;setTimeout(()=>{if(g===this.gen&&this.su===s)this.plugBind()},this.k(380))};
+  const back=()=>{const from=[...pos],t0=performance.now();const f=now=>{if(won)return;const u=Math.min(1,(now-t0)/180);place(from[0]+(C.rest[0]-from[0])*u,from[1]+(C.rest[1]-from[1])*u);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const pick=on=>{sel=on;plug.style.filter=on?'drop-shadow(0 0 10px #ffd58a)':''};
+  plug.onpointerdown=e=>{if(this.talking)return;e.preventDefault();e.stopPropagation();this.awake();try{plug.setPointerCapture(e.pointerId)}catch(x){}st=this.pt(e);mv=false;plug.style.cursor='grabbing'};
+  plug.onpointermove=e=>{if(!st)return;const p=this.pt(e);if(!mv&&Math.hypot(p.x-st.x,p.y-st.y)<10)return;mv=true;place(p.x,p.y)};
+  plug.onpointerup=e=>{if(!st)return;st=null;plug.style.cursor='grab';if(mv){if(Math.hypot(pos[0]-C.tgt[0],pos[1]-C.tgt[1])<=64)return win();back();PRG.cap('That goes in the '+C.sock.toLowerCase()+'.',1500)}else{pick(!sel);try{AU.ui()}catch(x){}}};
+  plug.onpointercancel=()=>{st=null;back()};
+  tgt.onclick=e=>{e.stopPropagation();if(sel){pick(false);win()}else PRG.cap('Pick up the connector first.',1400)};
+  plug.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(!sel)}};tgt.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&sel){e.preventDefault();pick(false);win()}}}});
 
 // ===== CHRISTMAS AT THE RESORT · Day 2: The Opening Game =====
 // From the "Compleat Christmas Day 2" handoff. Same shell, room and save as Day 1 (PROF.d.resort); Day 2 lives in .d2.
