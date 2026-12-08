@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1002">
+<meta name="c75-build" content="1003">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -12790,6 +12790,7 @@ const RA={
  <pattern id="rsBlanket" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#7a3a32"/><rect width="40" height="6" fill="#5a2622"/><rect width="6" height="40" fill="#5a2622" opacity=".7"/><rect y="20" width="40" height="2" fill="#c9a36a" opacity=".5"/><rect x="20" width="2" height="40" fill="#c9a36a" opacity=".35"/></pattern>
  <pattern id="rsCurt" width="46" height="10" patternUnits="userSpaceOnUse"><rect width="46" height="10" fill="#3f5a48"/><rect width="14" height="10" fill="#4c6a56"/><rect x="30" width="8" height="10" fill="#33493a"/></pattern>
  <linearGradient id="rsDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a6a"/><stop offset=".7" stop-color="#7a7f98"/><stop offset="1" stop-color="#b9a6a0"/></linearGradient>
+ <linearGradient id="rsMorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc0de"/><stop offset=".75" stop-color="#dfe9f0"/><stop offset="1" stop-color="#f4f1e6"/></linearGradient>
  <linearGradient id="rsNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04060c"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
  <linearGradient id="rsSnowGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2c8"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
  <linearGradient id="rsEnd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient>
@@ -12847,9 +12848,7 @@ const RA={
   const orn=[...Array(22)].map((_,i)=>{const t=.12+R()*.86,yy=372+t*440,half=20+t*118,xx=560+(R()*2-1)*half*.86,c=['#b23a2e','#c9a13a','#4a6a8a','#d8d0c0','#8a2a44'][i%5];return`<circle cx="${xx.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(7+R()*4).toFixed(1)}" fill="${c}"/><circle cx="${(xx-2).toFixed(0)}" cy="${(yy-2).toFixed(0)}" r="2.4" fill="#fff" opacity=".5"/>${R()<.55?`<path d="M${(xx+1).toFixed(0)} ${(yy-1).toFixed(0)} l5 4 l-3 3z" fill="#6a6258" opacity=".7"/>`:''}`}).join('');
   const tree=[0,1,2,3,4].map(i=>{const y0=350+i*92,y1=y0+150,h0=26+i*30,h1=70+i*34;return`<path d="M560 ${y0-30} L${560+h1} ${y1} Q560 ${y1+18} ${560-h1} ${y1}Z" fill="${['#2f5a3a','#2a5234','#254a2f','#21442b','#1d3d27'][i]}"/><path d="M560 ${y0-30} L${560+h1} ${y1} Q${560+h1*.5} ${y1-6} 560 ${y0+40}Z" fill="#000" opacity=".12"/>`}).join('');
   const keys=[...Array(15)].map((_,i)=>{const cx=1086+(i%5)*52,cy=276+Math.floor(i/5)*52;return`<rect x="${cx-22}" y="${cy-22}" width="44" height="44" fill="#2a1d12"/><rect x="${cx-22}" y="${cy-22}" width="44" height="4" fill="#000" opacity=".3"/>${[3,11].includes(i)?'':`<circle cx="${cx}" cy="${cy-8}" r="4" fill="none" stroke="#c49a52" stroke-width="2"/><rect x="${cx-1.5}" y="${cy-4}" width="3" height="14" fill="#c49a52"/><rect x="${cx-7}" y="${cy+8}" width="14" height="10" rx="2" fill="#8a2a20"/>`}`}).join('');
-  return`<svg class="pa-room" viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
-  ${this.shell(1800,'rsWallA',{wains:560})}
-  <ellipse cx="900" cy="962" rx="640" ry="34" fill="url(#pRug)" opacity=".9"/><ellipse cx="900" cy="962" rx="640" ry="34" fill="none" stroke="#c49a52" stroke-width="4" opacity=".4"/>
+  const inner=`<ellipse cx="900" cy="962" rx="640" ry="34" fill="url(#pRug)" opacity=".9"/><ellipse cx="900" cy="962" rx="640" ry="34" fill="none" stroke="#c49a52" stroke-width="4" opacity=".4"/>
   <!-- entrance -->
   <g><rect x="52" y="190" width="300" height="690" fill="#3a2716"/><rect x="70" y="208" width="126" height="662" fill="url(#pVeneer)"/><rect x="208" y="208" width="126" height="662" fill="url(#pVeneer)"/>
    <rect x="86" y="230" width="94" height="330" rx="4" fill="url(#rsSnowGlass)"/><rect x="224" y="230" width="94" height="330" rx="4" fill="url(#rsSnowGlass)"/>
@@ -12885,9 +12884,34 @@ const RA={
    ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${1590+i*30}" y="${820-i*62}" width="${210-i*30}" height="${62+i*62+8}" fill="${i%2?'#5a3f2a':'#62462f'}"/><rect x="${1590+i*30}" y="${820-i*62}" width="${210-i*30}" height="9" fill="#8a6644"/><rect x="${1600+i*30}" y="${829-i*62}" width="${200-i*30}" height="${53}" fill="#6a2320" opacity=".8"/>`).join('')}
    <rect x="1562" y="560" width="26" height="320" fill="#3a2716"/><circle cx="1575" cy="548" r="20" fill="#4a3320"/><path d="M1575 566 L1800 140" stroke="#3a2716" stroke-width="16"/>${[0,1,2,3,4,5].map(i=>`<rect x="${1616+i*32}" y="${498-i*60}" width="8" height="${320}" fill="#3a2716" opacity=".85"/>`).join('')}
    <rect x="1622" y="212" width="120" height="44" rx="4" fill="#efe6cf"/><text x="1682" y="242" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#3a2716" letter-spacing="2">ROOMS ↑</text></g>
-  ${o.daniel?this.daniel(1560,904):''}
-  ${o.things?this.things(700,900):''}
-  <rect width="1800" height="1000" fill="url(#gDark)" opacity=".55"/></svg>`},
+  ${o.daniel?this.daniel(o.daniel>1?o.daniel:1560,904):''}
+  ${o.things?this.things(700,900):''}`;
+  const W=o.lounge?2700:1800;
+  return`<svg class="pa-room" viewBox="0 0 ${W} 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
+  ${this.shell(W,'rsWallA',{wains:560})}
+  ${o.lounge?this.lounge(o)+`<g transform="translate(900 0)">${inner}</g>`:inner}
+  <rect width="${W}" height="1000" fill="url(#gDark)" opacity="${o.lounge?.16:.55}"/></svg>`},
+ // ---------- the lounge corner of reception (Day 2 on): x 0-900, to the left of the front doors ----------
+ lounge(o={}){const chair=(x,flip)=>`<g><ellipse cx="${x+58}" cy="884" rx="74" ry="10" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="${x}" y="596" width="116" height="230" rx="22" fill="#7a3a32"/><rect x="${x+10}" y="608" width="96" height="150" rx="14" fill="#8a463c"/><rect x="${x-8}" y="716" width="22" height="112" rx="9" fill="#6a302a"/><rect x="${x+102}" y="716" width="22" height="112" rx="9" fill="#6a302a"/><rect x="${x+4}" y="770" width="108" height="58" rx="10" fill="#8a463c"/><rect x="${x+6}" y="826" width="12" height="54" fill="#2a1a0e"/><rect x="${x+98}" y="826" width="12" height="54" fill="#2a1a0e"/></g>`;
+  return`<g id="rsLounge"><ellipse cx="520" cy="962" rx="360" ry="30" fill="url(#pRug)" opacity=".85"/>
+   ${this.sconce(470,300)}
+   <!-- folding screen, spare chairs behind it -->
+   <g><path d="M214 470 h46 v410 h-46z" fill="#3a2716"/><rect x="220" y="478" width="34" height="8" fill="#4a3320"/><rect x="220" y="520" width="34" height="8" fill="#4a3320"/><rect x="220" y="562" width="34" height="8" fill="#4a3320"/><rect x="216" y="640" width="44" height="12" fill="#7a3a32"/><rect x="216" y="666" width="44" height="12" fill="#7a3a32"/>
+    ${[0,1,2].map(i=>`<rect x="${30+i*62}" y="${330+(i%2)*10}" width="62" height="${550-(i%2)*10}" fill="${i%2?'#5a4a3a':'#66553f'}"/><rect x="${36+i*62}" y="${342+(i%2)*10}" width="50" height="${526-(i%2)*10}" fill="${i%2?'#7c8a6a':'#86946f'}"/><rect x="${30+i*62}" y="${330+(i%2)*10}" width="4" height="${550-(i%2)*10}" fill="#2a1d12"/>`).join('')}
+    <rect x="100" y="420" width="46" height="62" fill="#efe6cf" transform="rotate(-2 123 451)"/><rect x="106" y="428" width="34" height="5" fill="#8a2a20" transform="rotate(-2 123 451)"/>${[0,1,2,3].map(i=>`<rect x="106" y="${440+i*9}" width="${[32,26,30,22][i]}" height="3" fill="#6a5a44" opacity=".7" transform="rotate(-2 123 451)"/>`).join('')}<circle cx="123" cy="423" r="3" fill="#b23a2e"/></g>
+   <!-- side table -->
+   <g><rect x="262" y="700" width="84" height="12" rx="3" fill="#6a4a30"/><rect x="270" y="712" width="8" height="168" fill="#3a2716"/><rect x="330" y="712" width="8" height="168" fill="#3a2716"/>${o.script?'<rect x="278" y="688" width="52" height="12" rx="1" fill="#efe6cf" transform="rotate(-3 304 694)"/><rect x="278" y="692" width="52" height="3" fill="#c9bfa4" transform="rotate(-3 304 694)"/><circle cx="284" cy="693" r="2.4" fill="#c49a52"/>':''}</g>
+   ${chair(360)}
+   ${o.ld?this.daniel(o.ld,904):''}
+   ${chair(690)}
+   <!-- low table and breakfast things -->
+   <g><ellipse cx="582" cy="888" rx="120" ry="10" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="486" y="786" width="192" height="16" rx="6" fill="#6a4a30"/><rect x="486" y="786" width="192" height="5" rx="2" fill="#8a6644"/><rect x="500" y="802" width="10" height="80" fill="#3a2716"/><rect x="654" y="802" width="10" height="80" fill="#3a2716"/>
+    <ellipse cx="524" cy="784" rx="18" ry="5" fill="#efe6cf"/><path d="M512 768 h24 l-3 14 h-18z" fill="#f4eede"/><ellipse cx="566" cy="784" rx="18" ry="5" fill="#efe6cf"/><path d="M554 768 h24 l-3 14 h-18z" fill="#f4eede"/>
+    <rect x="596" y="762" width="24" height="24" rx="4" fill="#c9862a"/><rect x="596" y="762" width="24" height="7" fill="#e9dfc8"/><ellipse cx="628" cy="784" rx="12" ry="3.4" fill="#d8cbb0" transform="rotate(-30 628 780)"/>
+    <ellipse cx="652" cy="785" rx="22" ry="5" fill="#efe6cf"/><rect x="640" y="776" width="20" height="7" rx="2" fill="#c9a06a"/></g>
+   <!-- the lounge terminal -->
+   <g><ellipse cx="846" cy="884" rx="70" ry="9" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="786" y="640" width="120" height="14" rx="3" fill="#6a4a30"/><rect x="794" y="654" width="104" height="30" fill="url(#pVeneer)"/><rect x="796" y="684" width="10" height="196" fill="#3a2716"/><rect x="886" y="684" width="10" height="196" fill="#3a2716"/>
+    <g transform="translate(666 413) scale(.3)">${PA.pc({poweredOn:1,keyboardConnected:1}).replace(/ id="[^"]*"/g,'').replace(/class="pb-hot"/g,'').replace(/tabindex="0" role="button" aria-label="[^"]*"/g,'')}</g><ellipse cx="846" cy="560" rx="70" ry="60" fill="url(#gGlowG)" opacity=".5"/></g></g>`},
  // ---------- B · guest corridor (1800). Doors 11 (yours), 12 (next door), 14. Stairs on the left, the far end on the right. ----------
  corridor(o={}){const ev=!!o.evening;
   return`<svg class="pa-room" viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
@@ -12907,10 +12931,10 @@ const RA={
   <rect x="1500" width="300" height="1000" fill="url(#rsEnd)"/>
   <rect width="1800" height="1000" fill="url(#gDark)" opacity="${ev?.95:.5}"/>${ev?'<rect width="1800" height="1000" fill="#05040a" opacity=".3"/>':''}</svg>`},
  // ---------- C · the player's room (2200). The right-hand wall is shared with room 12. ----------
- room(st={}){const R=this.rnd(1111),ev=!!st.evening,night=!!st.night,closed=st.curtains==='closed',setup=!!st.setup;
-  const lit=ev?[[1,2]]:[[0,0],[2,0],[1,1],[3,1],[0,2],[2,2],[1,3],[3,2]]; // lit rooms across the courtyard; one is left in the evening
-  const court=[...Array(4)].map((_,c)=>[...Array(4)].map((_,r)=>{const on=lit.some(([a,b])=>a===c&&b===r);return`<rect x="${1444+c*56}" y="${296+r*52}" width="30" height="34" fill="${on?'#ffcf7a':(ev?'#0a0e18':'#2a3248')}" opacity="${on?.92:1}"/>${on?`<rect x="${1438+c*56}" y="${290+r*52}" width="42" height="46" fill="#ffcf7a" opacity=".12"/>`:''}`}).join('')).join('');
-  const flakes=[...Array(ev?10:26)].map(()=>`<circle cx="${(1420+R()*240).toFixed(0)}" cy="${(250+R()*330).toFixed(0)}" r="${(1+R()*1.6).toFixed(1)}" fill="#fff" opacity="${ev?.0:(.35+R()*.45).toFixed(2)}"/>`).join('');
+ room(st={}){const R=this.rnd(1111),ev=!!st.evening,night=!!st.night,mo=!!st.morning&&!ev,closed=st.curtains==='closed',setup=!!st.setup;
+  const lit=ev?[[1,2]]:mo?[]:[[0,0],[2,0],[1,1],[3,1],[0,2],[2,2],[1,3],[3,2]]; // lit rooms across the courtyard; one is left in the evening
+  const court=[...Array(4)].map((_,c)=>[...Array(4)].map((_,r)=>{const on=lit.some(([a,b])=>a===c&&b===r);return`<rect x="${1444+c*56}" y="${296+r*52}" width="30" height="34" fill="${on?'#ffcf7a':(ev?'#0a0e18':mo?'#56607a':'#2a3248')}" opacity="${on?.92:1}"/>${on?`<rect x="${1438+c*56}" y="${290+r*52}" width="42" height="46" fill="#ffcf7a" opacity=".12"/>`:''}`}).join('')).join('');
+  const flakes=mo?'':[...Array(ev?10:26)].map(()=>`<circle cx="${(1420+R()*240).toFixed(0)}" cy="${(250+R()*330).toFixed(0)}" r="${(1+R()*1.6).toFixed(1)}" fill="#fff" opacity="${ev?.0:(.35+R()*.45).toFixed(2)}"/>`).join('');
   const pcT='translate(1634 328) scale(.41)';
   return`<svg class="pa-room" viewBox="0 0 2200 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
   ${this.shell(2200,'rsWallC',{rail:150})}
@@ -12941,17 +12965,18 @@ const RA={
   <!-- luggage at the foot of the bed -->
   ${this.things(850,948,{noBox:setup})}
   <!-- bedside table, lamp, telephone -->
-  <g id="rsSide"><ellipse cx="1300" cy="524" rx="${night?0:250}" ry="${night?0:230}" fill="url(#${ev?'rsLampNight':'gLamp'})" opacity="${ev?1:.8}"/><rect x="1262" y="704" width="156" height="14" rx="3" fill="#6a4a30"/><rect x="1270" y="718" width="140" height="150" fill="url(#pVeneer)"/><rect x="1270" y="718" width="140" height="150" fill="#000" opacity=".15"/><rect x="1284" y="734" width="112" height="46" rx="3" fill="none" stroke="#2a1a0e" stroke-width="4" opacity=".7"/><circle cx="1340" cy="757" r="6" fill="url(#gBrass)"/>
-   <g id="rsLamp"><rect x="1294" y="600" width="10" height="104" fill="url(#gBrass)"/><ellipse cx="1299" cy="704" rx="26" ry="6" fill="#3a2a10"/><path d="M1260 606 L1338 606 L1322 540 L1276 540Z" fill="${night?'#6a5a44':'#f0c98a'}"/>${night?'':'<path d="M1260 606 L1338 606 L1322 540 L1276 540Z" fill="#fff" opacity=".2"/>'}</g>
+  <g id="rsSide"><ellipse cx="1300" cy="524" rx="${night||mo?0:250}" ry="${night||mo?0:230}" fill="url(#${ev?'rsLampNight':'gLamp'})" opacity="${ev?1:.8}"/><rect x="1262" y="704" width="156" height="14" rx="3" fill="#6a4a30"/><rect x="1270" y="718" width="140" height="150" fill="url(#pVeneer)"/><rect x="1270" y="718" width="140" height="150" fill="#000" opacity=".15"/><rect x="1284" y="734" width="112" height="46" rx="3" fill="none" stroke="#2a1a0e" stroke-width="4" opacity=".7"/><circle cx="1340" cy="757" r="6" fill="url(#gBrass)"/>
+   <g id="rsLamp"><rect x="1294" y="600" width="10" height="104" fill="url(#gBrass)"/><ellipse cx="1299" cy="704" rx="26" ry="6" fill="#3a2a10"/><path d="M1260 606 L1338 606 L1322 540 L1276 540Z" fill="${night?'#6a5a44':mo?'#d9c7a2':'#f0c98a'}"/>${night||mo?'':'<path d="M1260 606 L1338 606 L1322 540 L1276 540Z" fill="#fff" opacity=".2"/>'}</g>
    <g id="rsPhone"><path d="M1344 704 q0 -34 34 -34 q34 0 34 34z" fill="#161616"/><circle cx="1378" cy="690" r="12" fill="#2a2a2a"/><circle cx="1378" cy="690" r="5" fill="#0c0c0c"/><rect x="1338" y="658" width="80" height="14" rx="7" fill="#1e1e1e"/><circle cx="1344" cy="668" r="10" fill="#161616"/><circle cx="1412" cy="668" r="10" fill="#161616"/></g></g>
   <!-- window over the terrace -->
-  <g id="rsWin"><rect x="1400" y="216" width="300" height="400" fill="#3a2716"/><rect x="1416" y="232" width="268" height="368" fill="url(#${ev?'rsNight':'rsDusk'})"/>
-   <rect x="1424" y="276" width="252" height="250" fill="${ev?'#070a12':'#39415a'}"/><path d="M1424 276 l126 -30 l126 30z" fill="${ev?'#0c1018':'#e8eef4'}" opacity="${ev?1:.85}"/>${court}
+  <g id="rsWin"><rect x="1400" y="216" width="300" height="400" fill="#3a2716"/><rect x="1416" y="232" width="268" height="368" fill="url(#${ev?'rsNight':mo?'rsMorn':'rsDusk'})"/>
+   <rect x="1424" y="276" width="252" height="250" fill="${ev?'#070a12':mo?'#8a93a6':'#39415a'}"/><path d="M1424 276 l126 -30 l126 30z" fill="${ev?'#0c1018':'#e8eef4'}" opacity="${ev?1:.85}"/>${court}
    <rect x="1416" y="526" width="268" height="74" fill="${ev?'#0d1220':'#c9d2dc'}"/><rect x="1416" y="548" width="268" height="8" fill="#2a2e38"/><rect x="1416" y="540" width="268" height="10" rx="5" fill="${ev?'#7f8894':'#f2f6fa'}"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${1430+i*40}" y="556" width="5" height="44" fill="#2a2e38"/>`).join('')}
    ${flakes}${ev?'<circle cx="1575" cy="418" r="1.8" fill="#fff" opacity=".8"/><circle cx="1566" cy="444" r="1.4" fill="#fff" opacity=".7"/>':''}
    <rect x="1546" y="232" width="8" height="368" fill="#3a2716"/><rect x="1416" y="408" width="268" height="8" fill="#3a2716"/><rect x="1416" y="232" width="268" height="368" fill="#9fb8d0" opacity=".06"/>
    <rect x="1388" y="612" width="324" height="16" fill="#5a4026"/><rect x="1380" y="196" width="340" height="12" rx="6" fill="#2a1a10"/>
    <g id="rsCurtains">${closed?'<path d="M1380 204 L1720 204 L1716 640 L1384 640Z" fill="url(#rsCurt)"/><path d="M1380 204 L1720 204 L1716 640 L1384 640Z" fill="#000" opacity=".22"/><path d="M1550 204 V640" stroke="#22332a" stroke-width="4"/>':'<path d="M1380 204 L1466 204 Q1450 420 1474 640 L1380 640Z" fill="url(#rsCurt)"/><path d="M1380 204 L1466 204 Q1450 420 1474 640 L1380 640Z" fill="#000" opacity=".22"/><path d="M1720 204 L1634 204 Q1650 420 1626 640 L1720 640Z" fill="url(#rsCurt)"/><path d="M1720 204 L1634 204 Q1650 420 1626 640 L1720 640Z" fill="#000" opacity=".22"/>'}</g></g>
+  ${mo?(closed?'<rect x="1376" y="204" width="5" height="436" fill="#fff2c8" opacity=".55"/><rect x="1719" y="204" width="5" height="436" fill="#fff2c8" opacity=".55"/><rect x="1384" y="640" width="332" height="5" fill="#fff2c8" opacity=".5"/><ellipse cx="1550" cy="430" rx="260" ry="300" fill="#fff2c8" opacity=".05"/>':'<polygon points="1416,232 1684,232 1960,900 1180,900" fill="#fff6dc" opacity=".13"/><ellipse cx="1550" cy="420" rx="420" ry="380" fill="#fff6dc" opacity=".08"/>'):''}
   <!-- radiator -->
   <g id="rsRad">${[...Array(11)].map((_,i)=>`<rect x="${1446+i*20}" y="664" width="14" height="110" rx="6" fill="#8a8274"/><rect x="${1448+i*20}" y="668" width="4" height="100" rx="2" fill="#b0a898" opacity=".6"/>`).join('')}<rect x="1438" y="768" width="232" height="10" fill="#6a6254"/><rect x="1660" y="700" width="30" height="8" fill="#6a6254"/></g>
   <!-- mirror with holly, writing desk, chair, socket -->
@@ -12964,12 +12989,13 @@ const RA={
    <rect x="1900" y="670" width="116" height="40" rx="3" fill="none" stroke="#2a1a0e" stroke-width="4" opacity=".7"/><circle cx="1958" cy="690" r="6" fill="url(#gBrass)"/>
    <rect x="1756" y="720" width="14" height="160" fill="#4a3320"/><rect x="2010" y="720" width="14" height="160" fill="#4a3320"/>
    ${setup?`<g transform="${pcT}">${PA.pc({poweredOn:0,keyboardConnected:1}).replace(/ id="[^"]*"/g,'').replace(/class="pb-hot"/g,'').replace(/tabindex="0" role="button" aria-label="[^"]*"/g,'')}</g>`:''}
+   ${st.card?'<g><rect x="1984" y="622" width="44" height="18" fill="#efe6cf" transform="rotate(-8 2006 631)"/><rect x="1988" y="626" width="26" height="3" fill="#8a2a20" transform="rotate(-8 2006 631)"/><rect x="1988" y="632" width="34" height="2" fill="#6a5a44" transform="rotate(-8 2006 631)"/></g>':''}
    <g id="rsChair"><rect x="1770" y="600" width="10" height="282" fill="#3a2716"/><rect x="1862" y="600" width="10" height="282" fill="#3a2716"/><rect x="1770" y="606" width="102" height="14" rx="4" fill="#4a3320"/><rect x="1770" y="650" width="102" height="10" fill="#4a3320"/><rect x="1770" y="690" width="102" height="10" fill="#4a3320"/><rect x="1762" y="752" width="118" height="18" rx="5" fill="#7a3a32"/><rect x="1762" y="766" width="118" height="8" fill="#3a2716"/></g></g>
   <!-- the shared wall -->
   <g id="rsWall"><polygon points="2076,0 2200,0 2200,1000 2076,890" fill="url(#rsWallC)"/><polygon points="2076,0 2200,0 2200,1000 2076,890" fill="#000" opacity=".3"/><polygon points="2076,866 2200,972 2200,1000 2076,890" fill="#3a2716"/><rect x="2072" y="36" width="8" height="832" fill="#000" opacity=".28"/>
    <path d="M2140 60 V900" stroke="#6a4a3c" stroke-width="1.5" opacity=".5"/><path d="M2140 470 q10 30 4 70 q-4 30 -4 60" stroke="#e2d2c2" stroke-width="5" fill="none" opacity=".75"/><path d="M2140 470 q13 32 6 72 q-5 30 -6 58" stroke="#000" stroke-width="2" fill="none" opacity=".25" transform="translate(4 0)"/></g>
   ${ev?`<rect width="2200" height="1000" fill="#05040a" opacity="${night?.74:.34}"/>`:''}
-  <rect width="2200" height="1000" fill="url(#gDark)" opacity="${ev?.9:.35}"/></svg>`}};
+  <rect width="2200" height="1000" fill="url(#gDark)" opacity="${ev?.9:mo?.16:.35}"/></svg>`}};
 
 // ===== CHRISTMAS AT THE RESORT · Day 1: Check-in =====
 // From the "Compleat Christmas Day 1" handoff. Told with the prologue's own shell (PRG): painted sets, look left / right,
@@ -12987,8 +13013,8 @@ const RSND={iv:[],
  pipes(g=.07,pan=.35){this.iv.push(setInterval(()=>{if(document.hidden||!this.ok()||Math.random()<.35)return;try{const o=AU.out(pan,.1);AU.nz(o,{f:2800+Math.random()*900,q:5,dur:.012,g});if(Math.random()<.3)AU.nz(o,{f:2400,q:5,dur:.01,g:g*.7,t:.16})}catch(e){}},1300))},
  // a voice heard through a wall: pitch and rhythm, no consonants
  voice(n=6,o={}){if(!this.ok())return;try{const c=AU.ctx,T=c.currentTime+.05,out=AU.out(o.pan??.7,.3),lp=c.createBiquadFilter(),lp2=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.f||330;lp.Q.value=.8;lp2.type='lowpass';lp2.frequency.value=520;lp.connect(lp2);lp2.connect(out);out.gain.value=o.g??.5;
-   const S=[[0,.13,118],[.19,.2,128],[.43,.1,120],[.56,.2,132],[.8,.15,121],[1,.4,103]];
-   S.slice(0,n).forEach(([t,d,f],i)=>{const os=c.createOscillator(),e=c.createGain(),cut=n<6&&i===n-1;os.type='sawtooth';os.frequency.setValueAtTime(f*1.03,T+t);os.frequency.linearRampToValueAtTime(f*(i===5?.86:.98),T+t+d);
+   const S=o.S||[[0,.13,118],[.19,.2,128],[.43,.1,120],[.56,.2,132],[.8,.15,121],[1,.4,103]];
+   S.slice(0,n).forEach(([t,d,f],i)=>{const os=c.createOscillator(),e=c.createGain(),cut=n<S.length&&i===n-1;os.type='sawtooth';os.frequency.setValueAtTime(f*1.03,T+t);os.frequency.linearRampToValueAtTime(f*(i===S.length-1?.86:.98),T+t+d);
     e.gain.setValueAtTime(0,T+t);e.gain.linearRampToValueAtTime(.22,T+t+.035);e.gain.setValueAtTime(.22,T+t+(cut?d*.5:d-.05));e.gain.linearRampToValueAtTime(0,T+t+(cut?d*.5+.015:d+.03));os.connect(e);e.connect(lp);os.start(T+t);os.stop(T+t+d+.1);
     const f2=c.createOscillator(),e2=c.createGain();f2.type='triangle';f2.frequency.value=f*4+(i%2?60:-20);e2.gain.setValueAtTime(0,T+t);e2.gain.linearRampToValueAtTime(.035,T+t+.03);e2.gain.linearRampToValueAtTime(0,T+t+(cut?d*.5:d));f2.connect(e2);e2.connect(lp);f2.start(T+t);f2.stop(T+t+d+.1)})}catch(e){}},
  scrape(own){if(!this.ok())return;try{const o=AU.out(own?.1:.75,own?.12:.3);AU.nz(o,{type:own?'bandpass':'lowpass',f:own?520:230,f2:own?380:170,q:own?1.6:1,dur:own?.42:.5,g:own?.22:.3});AU.nz(o,{type:'lowpass',f:own?200:120,dur:.09,g:own?.25:.28,t:own?.4:.48})}catch(e){}},
@@ -13004,7 +13030,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  set(o){Object.assign(this.st(),o);PROF.save()},
  // The tester build keeps the stay open. When this goes to players, gate it on the event's trusted calendar (HOL.openDay), never the device clock.
  live(){try{return!!OB.st().complete}catch(e){return false}},
- takes(){const s=this.st();return this.live()&&!s.atPC&&!s.done},     // does opening the game go to the resort rather than the computer?
+ takes(){if(!this.live())return false;this.begin2();const s=this.st();return!s.atPC&&!this.allDone()},     // does opening the game go to the resort rather than the computer?
  k(ms){return this.fast?Math.min(ms,30):ms},
  // the battery saver holds frame loops after a few seconds without a touch; a scene that is playing keeps the game awake
  awake(){try{if(typeof BAT!=='undefined'){BAT.last=Date.now();if(BAT.idle)BAT.resume()}}catch(e){}},
@@ -13029,12 +13055,12 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
 .rs-dev .tab{background:rgba(0,0,0,.78);border:1px solid #ffd36a;color:#ffd36a;border-radius:6px;padding:3px 8px;font:700 10px monospace}.rs-dev .pn{background:rgba(0,0,0,.94);border:1px solid #ffd36a;border-radius:8px;padding:8px;margin-top:4px;width:236px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .rs-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:7px 0;font:700 10px monospace}.rs-dev .pn small{grid-column:span 2;opacity:.75}`;document.head.appendChild(st)},
  open(set,o={}){this.css();this.gen++;this.busy=false;RSND.stop();PRG.open('pro-room rs xm-skip xm-nosnow');HUB.hide();try{if(typeof MUS!=='undefined'&&MUS.cur)MUS.play('none')}catch(e){}
-  this.setK=set;this.Wd=set==='room'?2200:1800;this.fast=Q.has('rsfast');this.draw(o);
+  this.setK=set;this.Wd=set==='room'?2200:set==='reception'&&this.day()===2?2700:1800;this.fast=Q.has('rsfast');this.draw(o);
   PRG.ui(`<div class="pro-look"><button class="ghost2" id="pLookL" aria-label="Look left">◀</button><button class="ghost2" id="pLookR" aria-label="Look right">▶</button></div>`);
   $('pLookL').onclick=()=>this.pan(-1);$('pLookR').onclick=()=>this.pan(1);this.swipe();
   this._rz=this._rz||(()=>{if(PRG.el&&PRG.el.classList.contains('rs')&&PRG.cam)this.setVB(this.view(PRG.cam.x+PRG.cam.w/2))});removeEventListener('resize',this._rz);addEventListener('resize',this._rz)},
  draw(o={}){const s=this.st(),st=$('proStage');if(!st)return;const v=PRG.cam&&PRG.svg()?{...PRG.cam}:null;
-  const svg=this.setK==='room'?RA.room({evening:s.evening||o.evening,night:o.night,curtains:s.curtains,setup:s.setup,parcel:s.parcel}):this.setK==='corridor'?RA.corridor({evening:s.evening,daniel:o.daniel,dx:o.dx,things:!s.entered}):this.setK==='reception'?RA.reception({daniel:1,things:!o.noThings}):`<svg viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="1000" fill="#0a0806"/></svg>`;
+  const svg=this.day()===2&&this.setK!=='blank'?this.scene2(o):this.setK==='room'?RA.room({evening:s.evening||o.evening,night:o.night,curtains:s.curtains,setup:s.setup,parcel:s.parcel}):this.setK==='corridor'?RA.corridor({evening:s.evening,daniel:o.daniel,dx:o.dx,things:!s.entered}):this.setK==='reception'?RA.reception({daniel:1,things:!o.noThings}):`<svg viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="1000" fill="#0a0806"/></svg>`;
   st.innerHTML=svg+`<svg class="pa-hits" id="paHits" preserveAspectRatio="xMidYMid slice"></svg>`;if(v&&o.keep)this.setVB(v);this.hits()},
  view(cx){const s=$('proStage'),a=s.clientWidth/Math.max(1,s.clientHeight),W=this.Wd;let h=Math.min(940,W/a),w=h*a;PRG.el&&PRG.el.classList.toggle('rs-still',w>=W-2);return{x:Math.max(0,Math.min(W-w,cx-w/2)),y:1000-h,w,h}},
  setVB(v){PRG.setVB(v);const g=$('paHits');if(g)g.setAttribute('viewBox',`${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`)},
@@ -13045,7 +13071,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
   st.onpointermove=e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8)mv=true;if(!mv)return;const v={...v0};v.x=Math.max(0,Math.min(this.Wd-v.w,v0.x-PRG.pxToWorld(dx)));this.setVB(v)};
   st.onpointerup=st.onpointercancel=()=>{if(mv)this.moved();x0=null};st.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)},
  moved(){const f=this.armed;if(f&&!this.busy){this.armed=null;f()}},
- hits(){const g=$('paHits');if(!g)return;const L=this.hotList();g.innerHTML=L.map(([k,x,y,w,h,n])=>`<rect class="pa-hit" data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" tabindex="0" role="button" aria-label="${esc(n)}"/>`).join('');
+ hits(){const g=$('paHits');if(!g)return;const L=this.day()===2?this.hotList2():this.hotList();g.innerHTML=L.map(([k,x,y,w,h,n])=>`<rect class="pa-hit" data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" tabindex="0" role="button" aria-label="${esc(n)}"/>`).join('');
   g.querySelectorAll('.pa-hit').forEach(r=>{const f=e=>{e&&e.stopPropagation&&e.stopPropagation();if(this.busy||this.talking)return;try{AU.ui()}catch(x){}this.hot(r.dataset.k)};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};r.onfocus=()=>PRG.label(r)});
   if(PRG.cam&&PRG.svg()&&PRG.svg().getAttribute('viewBox'))g.setAttribute('viewBox',PRG.svg().getAttribute('viewBox'))},
  pulse(k,on=true){const r=PRG.el&&PRG.el.querySelector(`.pa-hit[data-k="${k}"]`);r&&r.classList.toggle('pa-pulse',on)},
@@ -13070,7 +13096,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  async fade(to,ms=420){const f=$('proFade');if(!f)return;const g=this.gen;this.awake();await f.animate([{opacity:to?0:1},{opacity:to?1:0}],{duration:PRG.rm()||this.fast?60:ms,fill:'forwards'}).finished.catch(()=>{});if(g!==this.gen)throw this.GONE},
  async cut(fn){await this.fade(1);await fn();await this.fade(0)},
  // ---------- where the game opens ----------
- resume(){const s=this.st();if(s.stage==='letter')return this.letter();if(s.stage==='reception')return this.reception();if(s.stage==='corridor')return this.corridor();return this.room()},
+ resume(){const s=this.st();if(this.day()===2)return this.room2({wake:1});if(s.stage==='letter')return this.letter();if(s.stage==='reception')return this.reception();if(s.stage==='corridor')return this.corridor();return this.room()},
  // ---------- the letter (a short bridge into the arrival; the journey itself is not shown) ----------
  letter(){this.open('blank');PRG.el.classList.add('rs-still');this.run(async()=>{await this.wait(300);
    await this.paper(`<small>CHRISTMAS SWEEPSTAKES · PRIZE NOTIFICATION</small><h5>CONGRATULATIONS</h5><p>Dear Guest,</p><p>We are pleased to tell you that your entry has been drawn.</p><p>Your prize is a Christmas week for one at our resort. Your room and meals are included for the duration of your stay.</p><p>Please bring this letter with you and present it at reception on arrival.</p><p>With the compliments of the season,<br>The Management</p>`,'Continue');
@@ -13103,7 +13129,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
     if(this.gen&&d)d.remove();RSND.latch();PRG.cap('[A door closes down the corridor.]',2000);this.set({cor:2});this.hits();await this.wait(500)}
    if(!s.entered){this.hint('Go to your room.');this.pulse('mine')}})},
  // ---------- C · the room ----------
- room(o={}){const s=this.st();if(!s.arrived)this.set({arrived:1,stage:'room'});const toEve=s.pc&&!s.evening,first=!s.entered;
+ room(o={}){const s=this.st();if(this.day()===2)return this.room2(o);if(!s.arrived)this.set({arrived:1,stage:'room'});const toEve=s.pc&&!s.evening,first=!s.entered;
   this.open('room',{evening:toEve});this.setVB(this.view(o.at==='desk'||toEve?1890:first?190:o.at==='bed'?1020:190));
   if(!s.evening&&!toEve){RSND.pipes(.07,.2);RSND.radio(.09,-.8)}
   this.run(async()=>{
@@ -13130,7 +13156,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  hot(k){const s=this.st();
   // the evening taps come before anything else the player reaches for, away from the desk
   if(this.armed&&this.setK==='room'&&!['desk','deskb','drawer'].includes(k)){const f=this.armed;this.armed=null;return f()}
-  const F=this['h_'+this.setK],set=this.setK,g=this.gen;return this.run(async()=>{await F.call(this,k,s);if(g!==this.gen||this.setK!==set||!PRG.el)return;
+  const F=this['h_'+this.setK+(this.day()===2?'2':'')],set=this.setK,g=this.gen;return this.run(async()=>{await F.call(this,k,s);if(g!==this.gen||this.setK!==set||!PRG.el)return;
    // after any two optional looks around the room, someone next door starts practising a line
    if(set==='room'&&!s.evening&&!s.voice&&s.n>=2)await this.voice();
    if(set==='room'){this.hits();this.arm()}})},
@@ -13164,24 +13190,28 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
   if(k==='win'){if(s.curtains==='closed'){const c=await this.choose([['o','Open curtains'],['n','Leave them']],ev?'The curtains are where I left them.':'The curtains are drawn.');if(c==='o'){this.set({curtains:'open'});this.draw({keep:1})}}
    else{const c=await this.choose([['c','Close curtains'],['n','Leave them']],ev?'One window is still lit across the courtyard. I can’t see the snow falling until it passes in front of it.':'Snow on the terrace rail. Lights in the rooms across the courtyard.');if(c==='c'){this.set({curtains:'closed'});this.draw({keep:1})}}return count()}
   if(k==='parcel'){if(!s.parcel){await this.note('Two biscuits in a paper sleeve. A card says, “With our compliments.”');this.set({parcel:1});this.draw({keep:1})}else await this.note('The empty sleeve.');return count()}
-  if(k==='prog'){await this.paper(`<h5>WELCOME</h5><p>Your room and meals are included for the duration of your stay.</p><p>Breakfast: 8–10<br>Supper: from 7</p><p>Ask at reception about the evening card games.</p><p>Our Christmas week concludes with supper and a performance in the lounge. Seating is reserved for all resident guests.</p><p>For assistance, lift the receiver and wait for reception.</p><p>Please leave your key at the desk when checking out.</p>`);return count()}
-  const T={lug:[s.setup?'Clothes and the letter.':'Clothes, the letter, and enough cables for the week.','I’ll unpack the rest later.'],drawer:['Hotel stationery. Two envelopes and a pencil.','Blank paper with the resort’s address at the top.'],
+  if(k==='prog'){await this.progPaper();return count()}
+  const T=this.stock(k,s,ev);
+  if(T){const f=this.first(k+(k==='rad'&&ev?'E':''));await this.note(T[f?0:1]);count()}},
+ progPaper(){return this.paper(`<h5>WELCOME</h5><p>Your room and meals are included for the duration of your stay.</p><p>Breakfast: 8–10<br>Supper: from 7</p><p>Ask at reception about the evening card games.</p><p>Our Christmas week concludes with supper and a performance in the lounge. Seating is reserved for all resident guests.</p><p>For assistance, lift the receiver and wait for reception.</p><p>Please leave your key at the desk when checking out.</p>`)},
+ stock(k,s,ev){return{lug:[s.setup?'Clothes and the letter.':'Clothes, the letter, and enough cables for the week.','I’ll unpack the rest later.'],drawer:['Hotel stationery. Two envelopes and a pencil.','Blank paper with the resort’s address at the top.'],
    rad:ev?['Cooling now. The room is still warm.','Cooling now. The room is still warm.']:['Hot enough that I pull my hand back.','A soft ticking from inside the pipes.'],
    paint:['A lake with a low building on the opposite bank. The varnish has yellowed around the frame.','I can’t make out what the building is.'],ward:['Empty hangers. A spare blanket on the upper shelf.','The spare blanket smells faintly of laundry soap.'],
-   bath:['Clean towels. A dripping tap. I turn it until it stops.','The tap is still off.']}[k];
-  if(T){const f=this.first(k+(k==='rad'&&ev?'E':''));await this.note(T[f?0:1]);count()}},
+   bath:['Clean towels. A dripping tap. I turn it until it stops.','The tap is still off.']}[k]},
  async phone(s){try{CUE.click(.6)}catch(e){}const ev=!!s.evening,opts=[['call','Call reception']];if(ev&&s.taps&&!s.done)opts.push(['noise','Ask about the room next door']);opts.push(['x','Put receiver down']);
   const c=await this.choose(opts);if(c==='x'){try{CUE.click(.6)}catch(e){}return}
   if(c==='noise'){if(s.noise)await this.say([['Mara','Reception.'],['me','It’s room '+this.NO+' again. About the noise.'],['Mara','If it starts again, let me know.']]);
    else{await this.say([['Mara','Reception.'],['me','Is someone rehearsing upstairs?'],['Mara','For the Christmas programme?'],['me','I think so. I can hear them through the wall.'],['Mara','I’ll ask them to keep it down. Sorry about that.'],['me','Thanks. It wasn’t loud. I just wondered.'],['Mara','Of course. Good night.']]);this.set({noise:1})}try{CUE.click(.6)}catch(e){}return}
+  await this.phoneCall(ev);try{CUE.click(.6)}catch(e){}},
+ async phoneCall(ev){
   await this.say([['Mara','Reception.'],['me','It’s room '+this.NO+(ev?'.':'. I’ve just come up.')],]);
   const q=await this.choose([['fine','Everything’s fine.'],['blanket','Could I have another blanket?'],['supper','What time was supper?']],'Is everything all right?','Mara');
   if(q==='fine')await this.say([['me','Just checking the telephone worked.'],['Mara','It does. Give us a ring if you need anything.']]);
   else if(q==='blanket')await this.say([['Mara','There should be one on the wardrobe shelf. If that isn’t enough, I can bring another.'],['me','I’ll have a look. Thank you.']]);
-  else await this.say([['Mara','From seven. You don’t need to book a table.']]);try{CUE.click(.6)}catch(e){}},
+  else await this.say([['Mara','From seven. You don’t need to book a table.']]);},
  // ---------- E · the computer ----------
  async toPC(){try{PS.sw()}catch(e){}PRG.cap('[The computer hums on.]',1200);await this.wait(500);await this.fade(1,600);this.set({pc:1,atPC:1,stage:'room'});this.gen++;RSND.stop();PRG.close();try{if(typeof MUS!=='undefined')MUS.play('ambient')}catch(e){}HUB.show('home')},
- leavePC(){const s=this.st();if(!s.atPC&&!s.done)return;try{AU.ui()}catch(e){}document.querySelectorAll('.evm').forEach(x=>x.remove());this.set({atPC:0,stage:'room'});this.room({at:'desk',fromBlack:1})},
+ leavePC(){const s=this.st();if(!s.atPC&&!s.done)return;try{AU.ui()}catch(e){}document.querySelectorAll('.evm').forEach(x=>x.remove());this.set({atPC:0,stage:'room'});this.begin2();this.room({at:'desk',fromBlack:1,fromPC:1})},
  // ---------- G · end of the day ----------
  async sleep(){const s=this.st();if(!s.wall)this.set({wall:'sleep'});this.armed=null;const near=s.wall==='tap';this.hint('');PRG.el.classList.add('rs-talk');
   await this.fade(1,700);try{CUE.click(.5)}catch(e){}this.draw({night:1});this.setVB(this.view(1100));const g=$('paHits');if(g)g.innerHTML='';await this.wait(500);await this.fade(0,900);await this.wait(2200);
@@ -13205,14 +13235,170 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  const c0=PRG.close.bind(PRG);PRG.close=function(){try{RSND.stop();RSO.armed=null;RSO.talking=false}catch(e){}return c0()}}
 // ---------- the computer: Home gets the event entry and LEAVE COMPUTER ----------
 {const h0=SCR.home;SCR.home=m=>{h0(m);try{if(!RSO.live())return;const s=RSO.st();if(!s.pc)return;RSO.css();const L=m.querySelector('.h2-left'),R=m.querySelector('.h2-right');
-   if(R){const b=document.createElement('button');b.className='fab rs-fab hol-fab';b.innerHTML=`<i>❄</i><b>RESORT</b><small>DAY 1</small>`;b.onclick=()=>{AU.ui();RSO.panel()};R.prepend(b)}
+   if(R){const b=document.createElement('button');b.className='fab rs-fab hol-fab';b.innerHTML=`<i>❄</i><b>RESORT</b><small>DAY ${RSO.day()}</small>`;b.onclick=()=>{AU.ui();RSO.panel()};R.prepend(b)}
    if(L){const b=document.createElement('button');b.className='fab rs-fab rs-leave';b.id='rsLeave';b.innerHTML=`<i>⏻</i><b>LEAVE COMPUTER</b>`;b.onclick=()=>RSO.leavePC();L.prepend(b)}}catch(e){console.warn('resort home',e)}};
- RSO.panel=function(){const s=RSO.st();const o=document.createElement('div');o.className='evm';o.innerHTML=`<div class="evm-b"><small>CHRISTMAS AT THE RESORT</small><b>${s.done?'Day 1 complete':'Settle in.'}</b><p style="margin:0;font:14px/1.45 var(--type,serif)">The holiday games begin tomorrow.</p><button class="ghost2" data-k="l">LEAVE COMPUTER</button><button class="big-btn wide sm" data-k="x">DONE</button></div>`;
+ RSO.panel=function(){if(RSO.day()===2)return RSO.panel2();const s=RSO.st();const o=document.createElement('div');o.className='evm';o.innerHTML=`<div class="evm-b"><small>CHRISTMAS AT THE RESORT</small><b>${s.done?'Day 1 complete':'Settle in.'}</b><p style="margin:0;font:14px/1.45 var(--type,serif)">The holiday games begin tomorrow.</p><button class="ghost2" data-k="l">LEAVE COMPUTER</button><button class="big-btn wide sm" data-k="x">DONE</button></div>`;
   o.onclick=e=>{const b=e.target.closest('[data-k]');if(!b&&e.target!==o)return;AU.ui();o.remove();if(b&&b.dataset.k==='l')RSO.leavePC()};$('app').appendChild(o)};
  const st0=PRG.settings.bind(PRG);PRG.settings=function(){st0();try{const s=RSO.st();if(!RSO.live()||!s.pc||!$('hub').classList.contains('on'))return;const o=[...document.querySelectorAll('.evm')].pop(),B=o&&o.querySelector('.evm-b');if(!B)return;
    const add=()=>{if(B.querySelector('.rs-set'))return;const done=B.querySelector('[data-k="x"]');if(!done)return;const b=document.createElement('button');b.className='ghost2 pro-opt rs-set';b.textContent='LEAVE COMPUTER';b.onclick=e=>{e.stopPropagation();o.remove();RSO.leavePC()};B.insertBefore(b,done)};add();new MutationObserver(add).observe(B,{childList:true})}catch(e){}}}
-try{RSO.dev()}catch(e){console.warn('resort dev',e)}
 window.RSO=RSO;
+
+// ===== CHRISTMAS AT THE RESORT · Day 2: The Opening Game =====
+// From the "Compleat Christmas Day 2" handoff. Same shell, room and save as Day 1 (PROF.d.resort); Day 2 lives in .d2.
+// Morning > reception and the lounge corner > breakfast with Daniel > the event card > one friendly match that shows the
+// real MADNESS Directive (untouched: its cards and rules come from CARDS.MADNESS) > the reading > the evening > one line through the wall.
+// A day opens by the event schedule and only after the day before it is finished. Nothing here reads the device clock or counts matches.
+Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
+ TRIAL:['MADNESS','DARKNESS','GRAVITY'],DANIEL:['MADNESS','LIGHT','WATER'],   // both selections are built from the game's own deck data
+ def2(){return{phase:'morning',woke:0,greet:0,bfast:0,pick:'',reg:0,match:'',back:0,read:0,heard:'',marm:0,q:{},sweep:0,knock:0,seen:{},line:'',done:0}},
+ day(){const s=this.st();return s.day===2&&s.d2?2:1},
+ allDone(){const s=this.st();return this.day()===2?!!s.d2.done:!!s.done},
+ // which day of the stay the schedule has opened. Players: the event's trusted server calendar (Dec 18 = day 1). The tester build opens every day that exists.
+ openDay(){let d=0;try{if(HOL.trust&&HOL.trust.ok){const t=HOL.trust.t+(performance.now()-HOL.trust.at),R=HOLCFG.resetUTC*3600e3,day=x=>Math.floor((x-R)/864e5),y=new Date(t).getUTCFullYear();d=Math.max(0,Math.min(7,1+day(t)-day(Date.UTC(y,HOLCFG.month,HOLCFG.first)+R)))}}catch(e){}return this.TESTER?7:d},
+ begin2(){const s=this.st();if(s.done&&s.day!==2&&this.BUILT>=2&&this.openDay()>=2){s.day=2;s.d2=this.def2();s.atPC=0;PROF.save()}},
+ set2(o){Object.assign(this.st().d2,o);PROF.save()},
+ first2(k){const d=this.st().d2;const f=!d.seen[k];if(f){d.seen[k]=1;PROF.save()}return f},
+ goal2(){const d=this.st().d2;return d.done?'':!d.bfast&&!d.reg?'Head downstairs.':!d.reg?'Get your card from Mara.':!d.match?'Play the opening game with Daniel.':!d.read?'Find Daniel in the lounge.':'Turn in when you’re ready.'},
+ goalHint(){const g=this.goal2();this.hint(this.setK==='reception'&&g==='Head downstairs.'?'':g)},
+ // ---------- sets ----------
+ scene2(o={}){const s=this.st(),d=s.d2,ph=o.phase||d.phase;
+  if(this.setK==='room')return RA.room({morning:ph==='morning',evening:ph==='evening',night:o.night,curtains:s.curtains,setup:1,parcel:s.parcel,card:d.reg});
+  if(this.setK==='corridor')return RA.corridor({evening:ph==='evening',things:0});
+  return RA.reception({lounge:1,ld:d.read?0:(d.reg&&!d.match?772:575),script:!d.read,daniel:d.read?1050:0})},
+ hotList2(){const s=this.st(),d=s.d2,X=this.OX;
+  if(this.setK==='room'){const L=this.hotList().filter(h=>h[0]!=='wall');if(d.reg)L.push(['card',1972,604,70,44,'Event card']);L.push(['wall',2078,120,122,780,'Shared wall']);return L}
+  if(this.setK==='corridor')return[['stairs',0,150,262,740,'Stairs down'],['mine',502,232,276,660,'Room '+this.NO],['next',962,232,276,660,'Room '+this.NEXT],['far',1640,180,160,740,'Far end of the corridor']];
+  const L=[['screen',20,320,240,570,'Folding screen'],['script',256,660,96,56,'Script'],['term',786,470,120,180,'Lounge terminal'],['tree',X+420,290,280,590,'Christmas tree'],['board',X+746,276,228,198,'Notice board'],['register',X+1020,556,160,50,'Guest register'],['mara',X+1130,330,160,230,'Mara'],['stairs',X+1570,200,230,690,'Stairs up']];
+  if(d.read)L.push(['dan2',X+990,410,120,480,'Daniel']);else{const x=d.reg&&!d.match?772:575;L.push(['daniel',x-62,400,124,340,'Daniel'])}
+  L.push(['table',470,748,220,140,'Breakfast table']);return L.filter(h=>h[0]!=='script'||!d.read)},
+ // ---------- A · morning in the room ----------
+ room2(o={}){const s=this.st(),d=s.d2,toLater=!!(d.match&&!d.back&&o.fromPC),wake=!d.woke;
+  this.open('room',{phase:toLater?'later':d.phase});this.setVB(this.view(o.at==='desk'?1890:wake?1020:190));
+  const ph=toLater?'later':d.phase;if(ph==='morning'){RSND.crockery();RSND.pipes(.04,.2)}else RSND.pipes(ph==='evening'?.05:.06,.2);
+  this.run(async()=>{
+   if(wake){$('proFade').style.opacity=1;await this.wait(700);await this.fade(0,1800);this.set2({woke:1})}
+   else if(toLater){$('proFade').style.opacity=1;await this.wait(900);await this.fade(0,1400);this.set2({back:1,phase:'later'})}
+   else if(o.fromBlack||o.wake){$('proFade').style.opacity=1;await this.fade(0,600)}
+   this.goalHint()})},
+ async h_room2(k,s){const d=s.d2,ph=d.phase,ev=ph==='evening';
+  if(k==='door'){RSND.latch();await this.fade(1);return this.corridor2(true,640)}
+  if(k==='desk'||k==='deskb'){const c=await this.choose([['y','Turn on computer'],['n','Leave it']]);if(c==='y')return this.toPC();return}
+  if(k==='card')return this.cardPaper();
+  if(k==='wall')return this.note(d.done?'Quiet now.':ev?'No voices tonight. I can hear the radiator ticking.':ph==='later'?'Quiet on the other side.':this.first2('wall')?'Nothing from next door. I can hear crockery being put out downstairs.':'Still quiet.');
+  if(k==='bed'){if(d.done)return this.note('Nothing more tonight.');if(!d.read)return this.note(d.bfast?'I’ll see Daniel before I turn in.':'The room’s warm enough now. I should go down.');
+   const c=await this.choose([['y','Turn in'],['n','Stay up']]);if(c==='y')return this.sleep2();return}
+  if(k==='win'){const open=s.curtains!=='closed',t=ev?'A strip of light lies across the cleared path. I can’t see which room it comes from.':'Footprints cross the snow below the terrace. Someone has cleared a path between the doors.';
+   const c=await this.choose(open?[['c','Close curtains'],['n','Leave them']]:[['o','Open curtains'],['n','Leave them']],open?t:'The curtains are where I left them.');
+   if(c==='c'||c==='o'){this.set({curtains:c==='c'?'closed':'open'});this.draw({keep:1})}return}
+  if(k==='parcel'){if(s.parcel)return this.note('The paper sleeve is where I left it.');await this.note('Two biscuits in a paper sleeve. A card says, “With our compliments.”');this.set({parcel:1});this.draw({keep:1});return}
+  if(k==='prog')return this.progPaper();
+  if(k==='paint')return this.note('The low building is a little clearer in daylight. I still can’t make out its windows.');
+  if(k==='phone')return this.phone2(s);
+  const T=this.stock(k,s,false);if(T){const f=this.first(k);return this.note(T[f?0:1])}},
+ async phone2(s){const d=s.d2;try{CUE.click(.6)}catch(e){}const opts=[['call','Call reception']];if(d.phase==='evening'&&d.read&&!d.done&&!d.q.rehCall)opts.push(['reh','Ask about the rehearsal']);opts.push(['x','Put receiver down']);
+  const c=await this.choose(opts);
+  if(c==='reh'){await this.say([['Mara','Reception.'],['me','Did Daniel find whoever else was reading his part?'],['Mara','He’s left a question for the organiser. I don’t know who has the other copies.'],['me','All right. Thanks.']]);d.q.rehCall=1;PROF.save()}
+  else if(c==='call')await this.phoneCall(true);try{CUE.click(.6)}catch(e){}},
+ cardPaper(){return this.paper(`<small>CHRISTMAS WEEK</small><h5>OPENING GAME</h5><p class="c">Opponent: Daniel<br>Featured Directive: MADNESS</p><p class="c">Enter through the holiday games on your computer.</p><p class="c">A prepared selection is available for this game.</p>`)},
+ // ---------- the corridor ----------
+ corridor2(fromBlack,at){this.open('corridor');this.setVB(this.view(at||640));RSND.pipes(.04,-.5);
+  this.run(async()=>{if(fromBlack){$('proFade').style.opacity=1;await this.fade(0,600)}this.goalHint()})},
+ async h_corridor2(k,s){const d=s.d2;
+  if(k==='mine'){RSND.latch();await this.fade(1);return this.room2({fromBlack:1})}
+  if(k==='stairs'){if(d.done)return this.note('It’s late. I’ll go down in the morning.');RSND.steps(5,-.6,-.2);await this.fade(1);return this.reception2(true)}
+  if(k==='far')return this.note('More guest rooms. Daniel said he was a few doors down.');
+  if(k==='next'){if(d.knock)return this.note('I’ll leave them alone.');const c=await this.choose([['k','Knock'],['n','Leave it']],'No sound.');if(c!=='k')return;
+   RSND.taps(2,true);PRG.cap('[You knock twice.]',1500);await this.wait(2600);PRG.cap('[No answer.]',1800);this.set2({knock:1});await this.wait(900)}},
+ // ---------- B, C, D, F · reception and the lounge corner ----------
+ reception2(fromBlack,at){this.open('reception');this.setVB(this.view(at||this.OX+1500));RSND.crockery();RSND.pipes(.05,-.4);RSND.radio(.3,.5);
+  this.run(async()=>{if(fromBlack){$('proFade').style.opacity=1;await this.fade(0,600)}this.goalHint()})},
+ async h_reception2(k,s){const d=s.d2;
+  if(k==='tree'||k==='board'||k==='register')return this.h_reception(k,s);
+  if(k==='stairs'){RSND.steps(5,.2,.6);await this.fade(1);return this.corridor2(true,300)}
+  if(k==='mara')return this.mara2(s);
+  if(k==='daniel')return this.daniel2(s);
+  if(k==='dan2'){if(!d.marm){await this.say([['me','Still regretting the marmalade?'],['Daniel','I left it on the plate. I’ll survive until breakfast.']]);this.set2({marm:1});return}return this.note('Daniel is asking about the reading.')}
+  if(k==='table')return this.note(d.bfast?'Daniel has scraped most of the marmalade onto the edge of his plate.':'Two clean cups. A pot of marmalade with the lid balanced against it.');
+  if(k==='term')return this.note('The holiday games are open on the screen. Daniel’s name is entered for the first table.');
+  if(k==='screen')return this.say([['','A folding screen, with spare chairs stacked behind it. Someone has pinned a sheet of speaking parts to the fabric.'],['','“CHRISTMAS PROGRAMME — Readers wanted.”']]);
+  if(k==='script')return this.note('A short script, held together with a brass fastener. Daniel’s name is pencilled on the cover.')},
+ async mara2(s){const d=s.d2;let fresh=false;await this.look(this.OX+1210,500);
+  if(!d.greet){fresh=true;const c=await this.choose([['ok','Well enough.'],['heard','I heard somebody next door.']],'Morning. Sleep all right?','Mara');
+   if(c==='ok')await this.say([['Mara','There’s still tea in the lounge. Help yourself.']]);
+   else if(s.noise)await this.say([['Mara','Again after you rang?'],['me','A little later, yes.'],['Mara','I’m sorry. I’ll mention it to the organiser. They can do their rehearsing downstairs.']]);
+   else await this.say([['Mara','Talking?'],['me','The same sentence, over and over. I think they were rehearsing.'],['Mara','Could have been. I’ll mention it to the organiser. They can do that downstairs.']]);
+   if(d.bfast)await this.say([['Mara','Are you interested in the card games? The first one opens today.']]);
+   else await this.say([['Mara','Are you interested in the card games? The first one opens today.'],['me','I might be.'],['Mara','Have a word with Daniel. He’s looking for somebody to play.']]);
+   this.set2({greet:1})}
+  for(;;){const o=[];if(d.bfast&&!d.reg)o.push(['reg','I’ll join the card game.']);if(!d.sweep)o.push(['sweep',s.askEntry?'Were you able to ask about the competition?':'Can you find out where I entered the competition?']);
+   if(!d.q.nb)o.push(['nb','Do you know who’s in the room beside mine?']);if(!d.read&&!d.q.reh)o.push(['reh','Are there rehearsals today?']);if(d.read&&!d.q.scr)o.push(['scr','Does everyone have the same script?']);
+   if(!o.length){if(fresh)return;return this.note(d.read?'Mara is going through the reading list with Daniel.':'Mara is sorting breakfast slips and a small stack of cards.')}
+   o.push(['x',fresh?'That’s everything':'Never mind']);const c=await this.choose(o);if(c==='x')return;fresh=true;
+   if(c==='sweep'){await this.say([['Mara','Your booking came through as part of the Christmas promotion. The office hasn’t sent me the entry details.'],['me','Could you ask for them?'],['Mara','Yes. I’ll leave a note with the reservation.']]);this.set2({sweep:1})}
+   else if(c==='nb'){await this.say([['Mara','I can’t give out another guest’s details. If there’s a problem, I can pass a message on.'],['me','No message. Thank you.']]);d.q.nb=1;PROF.save()}
+   else if(c==='reh'){await this.say([['Mara','Just a reading. They’re still filling a couple of parts.'],['me','Guests can take part?'],['Mara','If they want to. Daniel asked for a copy.']]);d.q.reh=1;PROF.save()}
+   else if(c==='scr'){await this.say([['Mara','Copies, yes. They’re still deciding who reads which part.'],['me','Is that all of it?'],['Mara','You’d have to ask the organiser. I’m just handing them out.']]);d.q.scr=1;PROF.save()}
+   else if(c==='reg'){await this.say([['Mara','Here you are. The room entry is on the back.'],['*','She gives you a printed event card.'],['Mara','You can play upstairs. Daniel’s at the lounge machine.'],['me','Is it a tournament?'],['Mara','Just an opening game today. You can try the new cards before the later tables.']]);
+    await this.cardPaper();this.set2({reg:1});this.draw({keep:1});this.goalHint()}}},
+ async daniel2(s){const d=s.d2;await this.look(575,500);
+  if(d.match&&d.back&&!d.read)return this.reading(s);
+  if(!d.bfast){await this.say([['Daniel','Did you get breakfast?'],['me','Not yet.'],['Daniel','There’s toast left. Only marmalade, though.'],['me','What’s wrong with marmalade?'],['Daniel','Don’t like it. I should’ve brought some jam.'],['me','You’d pack a jar of jam?'],['Daniel','You brought a computer.'],['me','Fair enough.'],
+    ['Daniel','Did you get it working?'],['me','Yes.'],['Daniel','Good. We can have a game. I’m using the machine here.'],['*','He nods at the lounge terminal.'],['me','You play Compleat?']]);
+   const c=await this.choose([['yes','Let’s try it.'],['look','I’ll have a look first.'],['later','Maybe later.']],'When I get the chance. They’ve put a new set into the holiday games. I haven’t tried it yet.','Daniel');
+   await this.say([['Daniel',c==='yes'?'Get your card from Mara. I’ll be here.':c==='look'?'All right. The machine isn’t going anywhere.':'Come back when you’re ready.']]);this.set2({bfast:1,pick:c});this.goalHint();return}
+  if(!d.q.noise){const c=await this.choose([['noise','Were you practising lines last night?'],['x','Never mind']]);if(c==='x')return;
+   await this.say([['Daniel','No. I only asked about it this morning.'],['me','Someone kept repeating the same thing next door.'],['Daniel','I heard a television for a while. Couldn’t tell where it was coming from.'],['me','Could have been that.']]);d.q.noise=1;PROF.save();return}
+  return this.say([['Daniel',d.match?'Good game. Come and find me when you’ve finished upstairs.':d.reg?'I’m ready when you are. It’s in the holiday games on your computer.':'Get your card from Mara. I’ll be here.']])},
+ async reading(s){const d=s.d2;
+  await this.say([['Daniel','Did you see how short it is?'],['me','The play?'],['Daniel','My part. Half a page. I said I’d read it, and she wrote my name down.'],['me','You can still say no.'],['Daniel','I don’t mind. Saves spending every evening in my room.'],['*','He straightens the pages.'],['Daniel','Listen. Does this sound all right?'],
+   ['Daniel, reading','It’s good to have you here. We thought you’d taken the other road.'],['*','He looks up.']]);
+  const c=await this.choose([['heard','That’s what I heard last night.'],['fine','Sounds fine.']],'Too formal?','Daniel');
+  if(c==='heard')await this.say([['Daniel','What is?'],['me','The first bit. Through the wall.'],['Daniel','Someone else has this part, then. I can ask them how they want it read.']]);
+  else await this.say([['Daniel','Good. I’d rather get it over with than sing anything.']]);
+  await this.say([['*','He folds the script shut and starts gathering his cup and saucer.'],['Daniel','There is a place for you beside the fire.'],['*','It comes out in the same easy reading voice. He notices you looking at him.'],['Daniel','Sorry. That was the next line.'],['me','You learned it already?'],['Daniel','Must have. I’ve been looking at it all afternoon.'],['Daniel','I’m going to ask about the rest of it. See you tomorrow?'],['me','Yes.']]);
+  this.set2({read:1,heard:c,phase:'evening'});
+  // he takes the script and walks over to reception, in plain view
+  const el=PRG.svg().querySelector('#rsDaniel');RSND.steps(6,-.6,.3);const follow=this.look(this.OX+1080,3800);
+  if(el&&!PRG.rm()&&!this.fast)await el.animate([{transform:'translateX(0)'},{transform:`translateX(${this.OX+1050-575}px)`}],{duration:3800,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
+  await follow;this.draw({keep:1});this.goalHint()},
+ // ---------- the computer on Day 2: the event entry, the trial selection, the opening game ----------
+ leavePC2(){const s=this.st();this.set({atPC:0,stage:'room'});this.room2({at:'desk',fromBlack:1,fromPC:1})},
+ panel2(){const s=this.st(),d=s.d2,nm=p=>PRO[p].nm;const o=document.createElement('div');o.className='evm';
+  const body=!d.reg?`<b>The opening game</b><p style="margin:0;font:14px/1.45 var(--type,serif)">Opening game — ask at reception.</p>`
+   :`<b>Opening game</b><p style="margin:0;font:14px/1.45 var(--type,serif)">Opponent: Daniel · Featured Directive: MADNESS${d.match?'<br>Played. You can play it again any time.':''}</p>
+     <button class="big-btn wide sm" data-k="trial">${d.match?'PLAY AGAIN':'PLAY'} · PREPARED SELECTION</button><small style="text-align:center;opacity:.8">${this.TRIAL.map(nm).join(' · ')} (on loan for this game)</small>
+     <button class="ghost2" data-k="own">${d.match?'PLAY AGAIN':'PLAY'} · YOUR OWN DIRECTIVES</button><button class="ghost2" data-k="cards">SEE THE MADNESS CARDS</button>`;
+  o.innerHTML=`<div class="evm-b"><small>CHRISTMAS AT THE RESORT · DAY 2</small>${body}<button class="ghost2" data-k="l">LEAVE COMPUTER</button><button class="${d.reg?'ghost2':'big-btn wide sm'}" data-k="x">DONE</button></div>`;
+  o.onclick=e=>{const b=e.target.closest('[data-k]');if(!b&&e.target!==o)return;AU.ui();const k=b?b.dataset.k:'x';if(k==='cards')return this.madCards();o.remove();if(k==='l')this.leavePC();else if(k==='trial'||k==='own')this.opening(k==='own')};$('app').appendChild(o)},
+ // the real cards, read straight from the game's data
+ madCards(){const o=document.createElement('div');o.className='evm';o.style.zIndex=210;o.innerHTML=`<div class="evm-b" style="width:min(420px,100%);max-height:86vh"><small>FEATURED DIRECTIVE</small><b>MADNESS</b>
+   <div style="overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px">${CARDS.MADNESS.map(([v,t,m,b])=>`<div style="border:1px solid #4b4434;border-radius:8px;padding:8px 10px;background:#0f0c08"><b style="font:700 15px var(--disp);color:${PRO.MADNESS.c};letter-spacing:.08em">MADNESS ${v}</b>${[['TOP',t],['MIDDLE',m],['BOTTOM',b]].filter(x=>x[1]).map(([l,x])=>`<div style="font:13px/1.4 var(--type,serif);margin-top:4px"><i style="font:700 9px var(--mono);letter-spacing:.14em;color:#b9ab88;font-style:normal;display:block">${l}</i>${esc(x)}</div>`).join('')}</div>`).join('')}</div>
+   <button class="big-btn wide sm" data-k="x">BACK</button></div>`;o.onclick=e=>{if(e.target===o||e.target.closest('[data-k]')){e.stopPropagation();AU.ui();o.remove()}};$('app').appendChild(o)},
+ opening(own){const d=this.st().d2;if(!d.reg)return;const first=!d.match,tail=first?' I’m going to look at that script. Come down when you’re finished.':'';try{AU.init()}catch(e){}
+  GAME.launch({mode:'quick',rsd:2,decks:{me:own?[...PROF.d.pick]:[...this.TRIAL],ai:[...this.DANIEL]},lvl:0,opp:{name:'DANIEL',port:'rs-daniel',pal:['#2a2f36','#c9d6dc']},aiBack:'olive',
+   intro:'DANIEL: “Ready? I haven’t used these either.”',lines:{win:'Good game. I’ll want another try at that.'+tail,lose:'Good game. Shall we leave the rematch for later?'+tail}},'home')},
+ // ---------- H · end of Day 2 ----------
+ LINES:{tap:['Sorry. Was I keeping you up?',[2,6]],noise:['Thanks. It wasn’t loud. I just wondered.',[1,4,4]],checkin:['Right. I wasn’t sure what I’d won.',[1,6]]},
+ pattern(groups){const S=[];let t=0,i=0;for(const n of groups){for(let k=0;k<n;k++){const last=k===n-1,dur=last?.3:.13+((i*7)%3)*.035;S.push([t,dur,(last?106:118+((i*5)%4)*5)]);t+=dur+.045;i++}t+=.42}return S},
+ async sleep2(){const s=this.st(),d=s.d2;if(!d.line)this.set2({line:s.wall==='tap'?'tap':s.noise?'noise':'checkin'});const[text,groups]=this.LINES[d.line];this.hint('');PRG.el.classList.add('rs-talk');
+  await this.fade(1,700);try{CUE.click(.5)}catch(e){}this.draw({night:1,phase:'evening'});this.setVB(this.view(1100));const g=$('paHits');if(g)g.innerHTML='';await this.wait(500);await this.fade(0,900);await this.wait(2600);
+  try{if(RSND.ok()&&!REC.play('slide',{g:.22,pan:.75,rate:.75,wet:.4})){AU.nz(AU.out(.75,.3),{type:'bandpass',f:1400,f2:700,q:.8,dur:.22,g:.08})}}catch(e){}PRG.cap('[A page turns in the next room.]',2000);await this.wait(2400);
+  const S=this.pattern(groups);RSND.voice(S.length,{S,pan:.7,g:.46,f:320});this.sub('VOICE THROUGH THE WALL',text,4200);await this.wait(4600);
+  try{if(RSND.ok()){const o=AU.out(.45,.45);AU.nz(o,{type:'lowpass',f:200,f2:150,dur:.45,g:.16})}}catch(e){}PRG.cap('[A chair moves, farther from the wall.]',2200);await this.wait(3400);await this.fade(1,1400);this.set2({done:1});this.set({atPC:0});await this.wait(900);
+  this.gen++;RSND.stop();PRG.close();PRG.title()},
+ // ---------- tester panel ----------
+ dev(){this.css();const p=document.createElement('div');p.className='rs-dev';let open=false;const D1={stage:'room',rec:2,cor:2,arrived:1,entered:1},D1E={...D1,setup:1,voice:1,pc:1},D1X={...D1E,evening:1,scrape:1,taps:1},d2=(o,w)=>({...this.def(),...D1X,wall:w||'sleep',done:1,day:2,d2:{...this.def2(),...o}});
+  const J={'RESTART DAY 1':()=>this.def(),'D1 · ROOM':()=>({...this.def(),...D1}),'D1 · EVENING':()=>({...this.def(),...D1E}),'D1 · BEDTIME':()=>({...this.def(),...D1X}),
+   'START DAY 2':()=>d2({}),'D2 · REGISTERED':()=>d2({woke:1,greet:1,bfast:1,reg:1}),'D2 · AFTER MATCH':()=>d2({woke:1,greet:1,bfast:1,reg:1,match:'win',back:1,phase:'later'}),'D2 · BEDTIME':()=>d2({woke:1,greet:1,bfast:1,reg:1,match:'win',back:1,read:1,phase:'evening'})};
+  const draw=()=>{const s=this.st(),d=s.d2;p.innerHTML=`<button class="tab">${open?'CLOSE':'RESORT TEST'}</button>`+(open?`<div class="pn"><small>Day ${this.day()} · ${this.allDone()?'complete':s.atPC?'at the computer':this.day()===2?d.phase:s.stage+(s.evening?' · evening':'')}</small>${Object.keys(J).map(k=>`<button data-j="${k}">${k}</button>`).join('')}</div>`:'');
+   p.querySelector('.tab').onclick=()=>{open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{PROF.d.resort=J[b.dataset.j]();PROF.save();location.reload()})};
+  draw();setTimeout(()=>document.body.appendChild(p),500)}});
+// a concluded opening game (win or loss, never a forfeit or an abandoned match) moves the day on, once
+{const oe=GAME.onEnd.bind(GAME);GAME.onEnd=async function(){try{const c=S&&S.cfg;if(c&&c.rsd===2&&(S.winner==='me'||S.winner==='ai')&&!FAST&&!AUTO){const s=RSO.st();if(s.d2&&!s.d2.match){s.d2.match=S.winner==='me'?'win':'loss';PROF.save()}}}catch(e){console.warn('resort end',e)}return oe()}}
+// Daniel's portrait for the match screens
+{const ps=portraitSVG;portraitSVG=function(id,pal){if(String(id)!=='rs-daniel')return ps(id,pal);
+  return`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#5f6f58"/><rect y="70" width="100" height="30" fill="#4a3320"/><path d="M14 100 Q16 70 38 66 L62 66 Q84 70 86 100Z" fill="#4f6a7a"/><path d="M40 66 L50 78 L60 66 L57 62 L43 62Z" fill="#e9dfc8"/><rect x="43" y="52" width="14" height="14" fill="#c8936c"/><ellipse cx="50" cy="40" rx="17" ry="21" fill="#d9a57e"/><path d="M32 40 Q30 15 50 15 Q70 15 68 40 Q65 27 55 25 Q40 23 33 33Z" fill="#6a4a2c"/><ellipse cx="44" cy="40" rx="1.8" ry="1.4" fill="#2a1a12"/><ellipse cx="56" cy="40" rx="1.8" ry="1.4" fill="#2a1a12"/><path d="M40 35 q4 -2 7 0 M53 35 q4 -2 7 0" stroke="#5a3c22" stroke-width="1.2" fill="none"/><path d="M50 41 q-2 6 1 9" stroke="#9a6a48" stroke-width="1.1" fill="none"/><path d="M45 54 q5 3 10 0" stroke="#7a3f30" stroke-width="1.4" fill="none"/></svg>`}}
+try{RSO.dev()}catch(e){console.warn('resort dev',e)}
 
 // <<< RESORT MODULE
 // ===== boot =====
