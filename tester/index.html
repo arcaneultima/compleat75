@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1004">
+<meta name="c75-build" content="1005">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -12775,7 +12775,7 @@ $('refill').onclick=()=>{SFX.init();if(UI.req&&UI.req.kind==='action'&&S.p.me.ha
 $('logbtn').onclick=()=>{$('logbody').innerHTML=S?S.log.slice(-80).reverse().map(t=>`<div>${t}</div>`).join(''):'';$('logp').classList.add('on')};
 $('logp').onclick=()=>$('logp').classList.remove('on');
 // >>> RESORT MODULE
-// ===== CHRISTMAS AT THE RESORT · painted sets (same technique as the prologue apartment: one wide SVG wall per space) =====
+// ===== CHRISTMAS AT THE RESORT · sets painted in gouache (art/resort/*.webp), composed here so states and hotspots stay live =====
 // Reception 1800 wide, guest corridor 1800 wide, the player's room 2200 wide. All 1000 tall, floor line at 890.
 const RA={
  rnd:s=>PA.rnd(s),
@@ -12798,253 +12798,49 @@ const RA={
  <linearGradient id="rsSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cdb0"/><stop offset="1" stop-color="#d9a98a"/></linearGradient>
  <linearGradient id="rsSkin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8754e"/><stop offset="1" stop-color="#84573a"/></linearGradient>
  </defs>`)},
- shell(W,wall,o={}){ // wall, cornice, wainscot (optional), baseboard, floor
-  return`<rect width="${W}" height="900" fill="url(#${wall})"/>
-  <rect width="${W}" height="26" fill="#3a2a1a"/><rect y="26" width="${W}" height="10" fill="#6a5034"/><rect y="36" width="${W}" height="4" fill="#2a1d12" opacity=".6"/>
-  ${o.rail?`<rect y="${o.rail}" width="${W}" height="12" fill="#4a3320"/><rect y="${o.rail}" width="${W}" height="3" fill="#7a5a3a"/>`:''}
-  ${o.wains?`<rect y="${o.wains}" width="${W}" height="${868-o.wains}" fill="url(#rsPanel)"/><rect y="${o.wains-14}" width="${W}" height="16" fill="#3a2716"/><rect y="${o.wains-14}" width="${W}" height="4" fill="#7a5a3a"/>`:''}
-  <rect y="890" width="${W}" height="110" fill="url(#pFloor)"/><rect y="868" width="${W}" height="24" fill="#3a2716"/><rect y="866" width="${W}" height="3" fill="#6a5034"/>`},
- sconce(x,y){return`<ellipse cx="${x}" cy="${y+10}" rx="130" ry="150" fill="url(#gLamp)" opacity=".55"/><rect x="${x-5}" y="${y+18}" width="10" height="34" fill="url(#gBrass)"/><path d="M${x-26} ${y+20} L${x+26} ${y+20} L${x+16} ${y-18} L${x-16} ${y-18}Z" fill="#f0c98a"/><path d="M${x-26} ${y+20} L${x+26} ${y+20} L${x+16} ${y-18} L${x-16} ${y-18}Z" fill="#fff" opacity=".18"/>`},
- door(x,y,w,h,n,o={}){const kx=o.knobL?x+26:x+w-26; // a panelled guest-room door with its number plate
-  return`<rect x="${x-18}" y="${y-18}" width="${w+36}" height="${h+24}" fill="#3a2716"/><rect x="${x-10}" y="${y-12}" width="${w+20}" height="6" fill="#6a5034" opacity=".7"/>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#pVeneer)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" opacity="${o.dark||.12}"/>
-  <rect x="${x+26}" y="${y+30}" width="${w-52}" height="${h*.36}" rx="4" fill="none" stroke="#2a1a0e" stroke-width="5" opacity=".7"/><rect x="${x+26}" y="${y+h*.36+62}" width="${w-52}" height="${h*.5-46}" rx="4" fill="none" stroke="#2a1a0e" stroke-width="5" opacity=".7"/>
-  ${n?`<rect x="${x+w/2-26}" y="${y+46}" width="52" height="34" rx="4" fill="url(#gBrass)"/><text x="${x+w/2}" y="${y+71}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#2a1a0e">${n}</text>`:''}
-  <circle cx="${kx}" cy="${y+h*.52}" r="13" fill="url(#gBrass)"/><circle cx="${kx}" cy="${y+h*.52}" r="13" fill="none" stroke="#3a2a10" stroke-width="2"/><rect x="${kx-3}" y="${y+h*.52+20}" width="6" height="12" rx="3" fill="#1a120a"/>
-  ${o.light?`<rect x="${x}" y="${y+h-6}" width="${w}" height="6" fill="url(#gUnder)" opacity="${o.light}"/>`:''}`},
- // ---------- people: plain, period, unremarkable ----------
- mara(x,y){ // seen from the waist up behind the desk; (x,y) = chin
-  return`<g id="rsMara"><path d="M${x-78} ${y+250} L${x-74} ${y+82} Q${x-70} ${y+40} ${x-28} ${y+30} L${x+28} ${y+30} Q${x+70} ${y+40} ${x+74} ${y+82} L${x+78} ${y+250}Z" fill="#2f4a3c"/>
-   <path d="M${x-26} ${y+30} L${x} ${y+78} L${x+26} ${y+30} L${x+14} ${y+18} L${x-14} ${y+18}Z" fill="#e9dfc8"/><path d="M${x-26} ${y+30} L${x} ${y+78} L${x-8} ${y+96} L${x-40} ${y+40}Z" fill="#24392f"/><path d="M${x+26} ${y+30} L${x} ${y+78} L${x+8} ${y+96} L${x+40} ${y+40}Z" fill="#24392f"/>
-   <rect x="${x-12}" y="${y-8}" width="24" height="30" fill="url(#rsSkin)"/><path d="M${x-12} ${y+4} q12 10 24 0 v8 h-24z" fill="#000" opacity=".12"/>
-   <ellipse cx="${x}" cy="${y-38}" rx="37" ry="40" fill="url(#rsSkin)"/>
-   <path d="M${x-35} ${y-38} Q${x-38} ${y-88} ${x} ${y-88} Q${x+38} ${y-88} ${x+35} ${y-38} Q${x+30} ${y-66} ${x+6} ${y-70} Q${x-20} ${y-66} ${x-33} ${y-44}Z" fill="#b9b3a8"/><circle cx="${x+4}" cy="${y-92}" r="17" fill="#b9b3a8"/>
-   <ellipse cx="${x-12}" cy="${y-40}" rx="3.2" ry="2.4" fill="#2a1a12"/><ellipse cx="${x+12}" cy="${y-40}" rx="3.2" ry="2.4" fill="#2a1a12"/><path d="M${x-18} ${y-49} q6 -4 12 0 M${x+6} ${y-49} q6 -4 12 0" stroke="#8f897e" stroke-width="2" fill="none"/>
-   <circle cx="${x-13}" cy="${y-40}" r="10" fill="#fff" fill-opacity=".12" stroke="#3a2420" stroke-width="2.4"/><circle cx="${x+13}" cy="${y-40}" r="10" fill="#fff" fill-opacity=".12" stroke="#3a2420" stroke-width="2.4"/><path d="M${x-3} ${y-41} h6 M${x-23} ${y-42} l-12 -4 M${x+23} ${y-42} l12 -4" stroke="#3a2420" stroke-width="2.2" fill="none"/><path d="M${x-30} ${y-18} q-6 30 8 52 M${x+30} ${y-18} q6 30 -8 52" stroke="#c9a13a" stroke-width="1.4" fill="none" opacity=".8"/><path d="M${x} ${y-38} q-4 12 1 16" stroke="#b07a58" stroke-width="2" fill="none" opacity=".7"/><path d="M${x-8} ${y-14} q8 4 16 0" stroke="#8a4a3a" stroke-width="2.4" fill="none"/>
-   <rect x="${x+30}" y="${y+70}" width="30" height="12" rx="2" fill="#e9dfc8"/><rect x="${x+34}" y="${y+74}" width="18" height="2" fill="#6a5a44"/></g>`},
- daniel(x,y,o={}){ // standing; (x,y) = feet centre. About 470 tall.
-  return`<g id="rsDaniel" ${o.id?`data-k="${o.id}"`:''}><ellipse cx="${x}" cy="${y+2}" rx="66" ry="10" fill="#000" opacity=".4" filter="url(#fSoft)"/>
-   <path d="M${x-34} ${y-6} L${x-30} ${y-210} L${x+30} ${y-210} L${x+34} ${y-6} L${x+6} ${y-6} L${x} ${y-170} L${x-6} ${y-6}Z" fill="#3a3a44"/>
-   <path d="M${x-40} ${y-4} h36 v8 h-40z M${x+4} ${y-4} h36 l4 8 h-40z" fill="#2a1a12"/>
-   <path d="M${x-58} ${y-212} L${x-54} ${y-352} Q${x-50} ${y-388} ${x-20} ${y-394} L${x+20} ${y-394} Q${x+50} ${y-388} ${x+54} ${y-352} L${x+58} ${y-212} Q${x} ${y-198} ${x-58} ${y-212}Z" fill="#8a4a2c"/>
-   <path d="M${x-58} ${y-212} Q${x} ${y-198} ${x+58} ${y-212} l0 -10 Q${x} ${y-208} ${x-58} ${y-222}Z" fill="#6a3620"/>
-   <path d="M${x-54} ${y-352} L${x-66} ${y-222} L${x-50} ${y-218} L${x-40} ${y-330}Z" fill="#7a4026"/><path d="M${x+54} ${y-352} L${x+64} ${y-262} L${x+44} ${y-244} L${x+40} ${y-330}Z" fill="#7a4026"/>
-   <ellipse cx="${x-58}" cy="${y-212}" rx="10" ry="12" fill="url(#rsSkin2)"/><ellipse cx="${x+50}" cy="${y-246}" rx="11" ry="12" fill="url(#rsSkin2)"/>
-   <circle cx="${x+50}" cy="${y-228}" r="6" fill="none" stroke="#c49a52" stroke-width="3"/><rect x="${x+48}" y="${y-222}" width="4" height="22" fill="#c49a52"/><rect x="${x+40}" y="${y-204}" width="22" height="26" rx="3" fill="#8a2a20"/>
-   <path d="M${x-22} ${y-394} L${x-10} ${y-300} L${x+10} ${y-300} L${x+22} ${y-394}Z" fill="#e9dfc8"/><rect x="${x-15}" y="${y-408}" width="30" height="18" rx="6" fill="#efe6d2"/>
-   <rect x="${x-11}" y="${y-420}" width="22" height="26" fill="url(#rsSkin2)"/>
-   <ellipse cx="${x}" cy="${y-446}" rx="31" ry="38" fill="url(#rsSkin2)"/>
-   <path d="M${x-38} ${y-428} Q${x-46} ${y-500} ${x} ${y-500} Q${x+46} ${y-500} ${x+38} ${y-428} L${x+30} ${y-432} Q${x+32} ${y-462} ${x+14} ${y-470} Q${x-16} ${y-474} ${x-29} ${y-456} L${x-30} ${y-432}Z" fill="#241811"/><rect x="${x-34}" y="${y-452}" width="7" height="30" rx="3" fill="#241811"/><rect x="${x+27}" y="${y-452}" width="7" height="30" rx="3" fill="#241811"/>
-   <ellipse cx="${x-11}" cy="${y-446}" rx="3" ry="2.3" fill="#2a1a12"/><ellipse cx="${x+11}" cy="${y-446}" rx="3" ry="2.3" fill="#2a1a12"/><path d="M${x-17} ${y-455} q6 -3 12 0 M${x+5} ${y-455} q6 -3 12 0" stroke="#241811" stroke-width="2" fill="none"/>
-   <path d="M${x} ${y-444} q-4 12 1 16" stroke="#9a6a48" stroke-width="2" fill="none" opacity=".7"/><path d="M${x-8} ${y-420} q8 4 16 0" stroke="#5a2f24" stroke-width="2.2" fill="none"/><path d="M${x-13} ${y-424} q13 -9 26 0 q-4 3 -13 1 q-9 2 -13 -1z" fill="#241811"/></g>`},
- things(x,y,o={}){ // the player's belongings: a suitcase and the C-075 in its carton, cables on top. (x,y) = left floor point
-  return`<g id="rsThings"><ellipse cx="${x+150}" cy="${y+2}" rx="170" ry="12" fill="#000" opacity=".4" filter="url(#fSoft)"/>
-   <rect x="${x}" y="${y-92}" width="150" height="92" rx="10" fill="#6a4a30"/><rect x="${x}" y="${y-92}" width="150" height="92" rx="10" fill="none" stroke="#2a1a0e" stroke-width="3"/><rect x="${x+18}" y="${y-92}" width="10" height="92" fill="#3a2716"/><rect x="${x+122}" y="${y-92}" width="10" height="92" fill="#3a2716"/><rect x="${x+52}" y="${y-108}" width="46" height="18" rx="8" fill="none" stroke="#2a1a0e" stroke-width="6"/><rect x="${x+66}" y="${y-60}" width="18" height="12" rx="2" fill="url(#gBrass)"/>
-   ${o.noBox?'':`<polygon points="${x+170},${y-128} ${x+318},${y-128} ${x+338},${y-112} ${x+190},${y-110}" fill="url(#gBoxTop)"/><polygon points="${x+170},${y-128} ${x+190},${y-110} ${x+190},${y} ${x+170},${y-18}" fill="#7a5a36"/><rect x="${x+190}" y="${y-110}" width="148" height="110" fill="url(#gBox)"/>
-   <rect x="${x+256}" y="${y-110}" width="18" height="110" fill="#d8c79a" opacity=".75"/><text x="${x+212}" y="${y-40}" font-family="'Share Tech Mono',monospace" font-size="20" fill="#5a4426" letter-spacing="2">C-075</text>
-   <path d="M${x+204} ${y-126} q26 -26 52 -4 q-30 10 -52 4z M${x+214} ${y-124} q18 -12 34 -2" fill="none" stroke="#1a1a1a" stroke-width="5"/>`}</g>`},
- // ---------- the player's apartment: the prologue room, with a closet alcove added on the right (2000) ----------
- home(o={}){let r=PA.room({mo:1,asm:o.boxed?0:1});r=r.replace('viewBox="0 0 1600 1000"','viewBox="0 0 2000 1000"');
-  const lou=[...Array(26)].map((_,i)=>`<rect x="1702" y="${262+i*22}" width="112" height="5" fill="#000" opacity=".22"/><rect x="1826" y="${262+i*22}" width="112" height="5" fill="#000" opacity=".22"/>`).join('');
-  const ext=`<g id="rsCloset"><rect x="1600" width="400" height="900" fill="url(#pWall)"/><rect x="1600" width="400" height="900" fill="#000" opacity=".2"/><rect x="1600" width="26" height="900" fill="#000" opacity=".32"/>
-   <rect x="1600" y="890" width="400" height="110" fill="url(#pFloor)"/><rect x="1600" y="868" width="400" height="24" fill="#3a2716"/><rect x="1600" width="400" height="26" fill="#3a2a1a"/>
-   <rect x="1680" y="232" width="280" height="640" fill="#3a2716"/><rect x="1694" y="246" width="126" height="622" fill="#8a6c48"/><rect x="1820" y="246" width="126" height="622" fill="#84663f"/>${lou}<rect x="1818" y="246" width="4" height="622" fill="#2a1a0e"/>
-   <circle cx="1806" cy="560" r="8" fill="url(#gBrass)"/><circle cx="1834" cy="560" r="8" fill="url(#gBrass)"/>
-   ${o.packed?`<g transform="translate(-60 0)">${this.things(1640,950,{noBox:!o.boxed})}</g>`:''}
-   <rect x="1600" width="400" height="1000" fill="#ffe8b0" opacity=".04"/></g>`;
-  const k=r.lastIndexOf('</svg>');return r.slice(0,k)+ext+r.slice(k)},
+ P:'art/resort/',
+ FILES:'corridor face_daniel_grin face_daniel_neutral face_daniel_puzzled face_daniel_reading face_daniel_sheepish face_mara_busy face_mara_neutral face_mara_puzzled face_mara_smile face_mara_sorry fig_daniel fig_daniel_key fold_coat fold_shirt fold_slacks fold_sweater garm_coat garm_shirt garm_slacks garm_sweater home home_pc pack prop_carton prop_case reception reception_script room room_card room_carton room_case room_lamp_off room_parcel room_parcel_open room_pc room_win_dusk_closed room_win_dusk_open room_win_morn_closed room_win_morn_open room_win_night_closed room_win_night_open street street_mbox_empty street_mbox_letter'.split(' '),
+ src(n){return this.P+n+'.webp'},
+ preload(){if(this._pre)return;this._pre=[];for(const n of this.FILES){const i=new Image();i.decoding='async';i.src=this.src(n);this._pre.push(i)}},
+ im(n,x,y,w,h,a=''){return`<image href="${this.src(n)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${a}/>`},
+ svg(W,body){this.preload();return`<svg class="pa-room" viewBox="0 0 ${W} 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}<rect width="${W}" height="1000" fill="#2a2018"/>${body}</svg>`},
+ // ---------- people and luggage: sprites that move between scenes ----------
+ daniel(x,y,o={}){return`<g id="rsDaniel" ${o.id?`data-k="${o.id}"`:''}>${this.im(o.key?'fig_daniel_key':'fig_daniel',x-125,y-488,250,500)}</g>`}, // (x,y) = feet centre
+ things(x,y,o={}){return`<g id="rsThings">${this.im('prop_case',x-24,y-128,200,140)}${o.noBox?'':this.im('prop_carton',x+146,y-168,220,180)}</g>`}, // (x,y) = left floor point of the suitcase
+ // ---------- the player's apartment (2000): front door, window, television, telephone, desk, and the closet on the right ----------
+ home(o={}){return this.svg(2000,`${this.im('home',0,0,2000,1000)}${o.boxed?'':this.im('home_pc',1284,526,236,160)}
+  ${o.packed?this.things(1580,950,{noBox:!o.boxed}):''}<rect width="2000" height="1000" fill="url(#gDark)" opacity=".3"/>`)},
  // ---------- the street outside, at the building's mailboxes (1800) ----------
- street(o={}){const R=this.rnd(1218);
-  const flakes=[...Array(90)].map(()=>`<circle cx="${(R()*1800).toFixed(0)}" cy="${(R()*880).toFixed(0)}" r="${(1.2+R()*2.4).toFixed(1)}" fill="#fff" opacity="${(.35+R()*.5).toFixed(2)}"/>`).join('');
-  const wins=[...Array(10)].map((_,i)=>{const c=i%5,rw=Math.floor(i/5),on=[1,4,7,8].includes(i);return`<rect x="${640+c*236}" y="${70+rw*200}" width="120" height="150" fill="#2a1d14"/><rect x="${650+c*236}" y="${80+rw*200}" width="100" height="130" fill="${on?'#ffcf7a':'#1c2638'}" opacity="${on?.9:1}"/><rect x="${698+c*236}" y="${80+rw*200}" width="4" height="130" fill="#2a1d14"/><rect x="${632+c*236}" y="${216+rw*200}" width="136" height="12" fill="#d8dde4"/>`}).join('');
-  const box=(i,x,y)=>{const mine=i===3,open=mine&&o.open;return`<g><rect x="${x}" y="${y}" width="110" height="84" rx="5" fill="${open?'#0c0a08':'#7a7f86'}"/><rect x="${x}" y="${y}" width="110" height="84" rx="5" fill="none" stroke="#3a3e44" stroke-width="4"/>
-    ${open?`${o.taken?'':`<rect x="${x+14}" y="${y+26}" width="80" height="46" rx="2" fill="#efe6cf" transform="rotate(-5 ${x+54} ${y+49})"/><circle cx="${x+54}" cy="${y+50}" r="9" fill="#c9a13a" transform="rotate(-5 ${x+54} ${y+49})"/><rect x="${x+20}" y="${y+60}" width="50" height="8" fill="#d8cbb0" transform="rotate(3 ${x+45} ${y+64})"/>`}<path d="M${x+110} ${y} l40 14 v84 l-40 -14z" fill="#8a8f96"/><path d="M${x+110} ${y} l40 14 v84 l-40 -14z" fill="none" stroke="#3a3e44" stroke-width="3"/>`
-     :`<rect x="${x+18}" y="${y+14}" width="74" height="8" rx="2" fill="#2a2d32"/><rect x="${x+30}" y="${y+36}" width="50" height="24" rx="2" fill="#efe6cf"/><text x="${x+55}" y="${y+54}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#2a1a0e">${['1A','1B','2A','2B'][i]}</text><circle cx="${x+96}" cy="${y+48}" r="5" fill="#2a2d32"/>`}</g>`};
-  return`<svg class="pa-room" viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
-  <rect width="1800" height="1000" fill="#8f9aa8"/><rect width="1800" height="560" fill="#aab4c0"/>
-  <g opacity=".55">${[...Array(9)].map((_,i)=>`<rect x="${i*62-10}" y="${330+((i*37)%90)}" width="58" height="560" fill="#6a7482"/>`).join('')}</g>
-  <rect x="560" width="1240" height="880" fill="#7a4636"/>${[...Array(30)].map((_,i)=>`<rect x="560" y="${i*30}" width="1240" height="2" fill="#000" opacity=".16"/>`).join('')}${[...Array(120)].map((_,i)=>`<rect x="${560+((i*97)%1230)}" y="${((i*53)%29)*30+2}" width="2" height="28" fill="#000" opacity=".12"/>`).join('')}
-  <rect x="548" width="16" height="880" fill="#5a3226"/>${wins}
-  <rect x="1340" y="430" width="300" height="450" fill="#2a1d14"/><rect x="1360" y="450" width="260" height="430" fill="#3f5a48"/><rect x="1384" y="476" width="212" height="170" rx="4" fill="#ffcf7a" opacity=".8"/><rect x="1488" y="476" width="4" height="170" fill="#2a1d14"/><rect x="1384" y="560" width="212" height="4" fill="#2a1d14"/>
-  <rect x="1384" y="672" width="212" height="180" rx="4" fill="none" stroke="#2a3d30" stroke-width="5"/><circle cx="1596" cy="700" r="11" fill="url(#gBrass)"/><rect x="1300" y="868" width="380" height="26" fill="#c9cfd6"/><rect x="1280" y="890" width="420" height="20" fill="#b3bac2"/>
-  <path d="M1440 400 h100 l-14 -34 h-72z" fill="#2a2d32"/><ellipse cx="1490" cy="420" rx="150" ry="110" fill="url(#gLamp)" opacity=".7"/>
-  <g id="rsMail"><rect x="930" y="540" width="268" height="212" rx="6" fill="#4a4e54"/><rect x="930" y="528" width="268" height="18" rx="4" fill="#e6ebf0"/>${box(0,944,556)}${box(1,1074,556)}${box(2,944,654)}${box(3,1074,654)}</g>
-  <path d="M0 880 Q300 850 620 872 T1800 868 V1000 H0Z" fill="#e9eef3"/><path d="M0 930 Q500 900 1000 924 T1800 916 V1000 H0Z" fill="#d5dde6"/>
-  <path d="M1100 884 q20 10 40 2 M1180 900 q20 10 40 2 M1250 884 q20 10 40 2 M1320 896 q16 8 32 2" stroke="#b9c3ce" stroke-width="5" fill="none"/>
-  <rect x="236" y="250" width="14" height="640" fill="#2a2d32"/><path d="M243 250 q0 -40 60 -40" stroke="#2a2d32" stroke-width="10" fill="none"/><ellipse cx="312" cy="216" rx="26" ry="12" fill="#2a2d32"/><ellipse cx="312" cy="300" rx="170" ry="190" fill="url(#gLamp)" opacity=".5"/>
-  <path d="M40 820 q90 -70 220 -60 q60 -50 150 -10 q60 10 80 70z" fill="#5a6470"/><path d="M40 820 q90 -78 220 -66 q60 -52 150 -12 q30 6 50 24 q-40 -10 -60 -8 q-90 -34 -140 12 q-130 -8 -220 50z" fill="#eef3f8"/><circle cx="130" cy="824" r="34" fill="#22262c"/><circle cx="400" cy="824" r="34" fill="#22262c"/>
-  ${flakes}<rect width="1800" height="1000" fill="#3a4a6a" opacity=".16"/></svg>`},
- // ---------- packing: the open closet and the suitcase (1400 wide, everything that matters sits in the middle 460) ----------
- GARMS:[['Sweater','#8a2a2a'],['Shirt','#4a6a8a'],['Coat','#5a4630'],['Slacks','#4a4a52']],
- garment(i){const c=this.GARMS[i][1],h='<path d="M0 0 q0 -16 12 -16 q10 0 6 10 M-34 22 L0 0 L34 22" stroke="#9a8a6a" stroke-width="4" fill="none"/>';
-  if(i===0)return h+`<path d="M-34 22 L-62 60 L-46 120 L-34 96 L-34 190 L34 190 L34 96 L46 120 L62 60 L34 22 Q0 40 -34 22Z" fill="${c}"/><path d="M-34 176 h68 v14 h-68z" fill="#000" opacity=".2"/><path d="M-12 26 q12 12 24 0" stroke="#000" stroke-width="5" fill="none" opacity=".25"/>`;
-  if(i===1)return h+`<path d="M-34 22 L-58 56 L-44 108 L-32 90 L-32 200 L32 200 L32 90 L44 108 L58 56 L34 22 L12 30 L0 46 L-12 30Z" fill="${c}"/><path d="M0 46 V200" stroke="#000" stroke-width="2" opacity=".3"/><circle cx="0" cy="80" r="3" fill="#e9dfc8"/><circle cx="0" cy="120" r="3" fill="#e9dfc8"/><circle cx="0" cy="160" r="3" fill="#e9dfc8"/>`;
-  if(i===2)return h+`<path d="M-36 22 L-66 64 L-52 170 L-36 150 L-40 300 L40 300 L36 150 L52 170 L66 64 L36 22 L10 40 L0 80 L-10 40Z" fill="${c}"/><path d="M0 80 V300" stroke="#000" stroke-width="3" opacity=".3"/><rect x="-30" y="200" width="22" height="26" fill="#000" opacity=".18"/><rect x="8" y="200" width="22" height="26" fill="#000" opacity=".18"/>`;
-  return h+`<rect x="-36" y="20" width="72" height="10" fill="#9a8a6a"/><path d="M-32 30 L-36 270 L-4 270 L0 90 L4 270 L36 270 L32 30Z" fill="${c}"/><path d="M0 30 V90" stroke="#000" stroke-width="2" opacity=".3"/>`},
+ street(o={}){return this.svg(1800,`${this.im('street',0,0,1800,1000)}${o.open?this.im(o.taken?'street_mbox_empty':'street_mbox_letter',1062,640,172,126):''}`)},
+ // ---------- packing: the open closet and the suitcase (1400) ----------
+ GARMS:[['Sweater','sweater'],['Shirt','shirt'],['Coat','coat'],['Slacks','slacks']],
+ garment(i){return this.im('garm_'+this.GARMS[i][1],-75,-26,150,350)},
  pack(o={}){const p=o.p||{};
-  const folded=[0,1,2,3].filter(i=>p[i]).map((i,n)=>`<rect x="${540+((n%2)*166)}" y="${742+Math.floor(n/2)*64}" width="154" height="56" rx="8" fill="${this.GARMS[i][1]}"/><rect x="${540+((n%2)*166)}" y="${742+Math.floor(n/2)*64}" width="154" height="10" rx="5" fill="#fff" opacity=".12"/>`).join('');
-  return`<svg class="pa-room" viewBox="0 0 1400 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
-  <rect width="1400" height="1000" fill="url(#pWall)"/><rect width="1400" height="1000" fill="#000" opacity=".25"/>
-  <rect x="456" y="70" width="488" height="560" fill="#16110c"/><rect x="456" y="70" width="488" height="30" fill="#000" opacity=".5"/><rect x="470" y="128" width="460" height="10" rx="5" fill="#9a8a6a"/>
-  <rect x="330" y="60" width="126" height="580" fill="#8a6c48"/><rect x="944" y="60" width="126" height="580" fill="#84663f"/>${[...Array(24)].map((_,i)=>`<rect x="338" y="${78+i*23}" width="110" height="5" fill="#000" opacity=".22"/><rect x="952" y="${78+i*23}" width="110" height="5" fill="#000" opacity=".22"/>`).join('')}
-  <rect x="316" y="50" width="768" height="14" fill="#3a2716"/><rect y="640" width="1400" height="360" fill="url(#pFloor)"/><rect y="626" width="1400" height="18" fill="#3a2716"/>
-  <g id="rsCase"><ellipse cx="700" cy="916" rx="250" ry="16" fill="#000" opacity=".45" filter="url(#fSoft)"/><path d="M510 730 L536 668 L864 668 L890 730Z" fill="#5a3e28"/><path d="M522 724 L544 678 L856 678 L878 724Z" fill="#3a2716"/>
-   <rect x="506" y="724" width="388" height="170" rx="14" fill="#6a4a30"/><rect x="524" y="734" width="352" height="148" rx="8" fill="#2a1d12"/>${folded}<rect x="506" y="724" width="388" height="170" rx="14" fill="none" stroke="#2a1a0e" stroke-width="4"/><rect x="684" y="884" width="32" height="16" rx="3" fill="url(#gBrass)"/></g>
+  const folded=[0,1,2,3].filter(i=>p[i]).map((i,n)=>this.im('fold_'+this.GARMS[i][1],532+((n%2)*166),734+Math.floor(n/2)*64,170,70)).join('');
+  return this.svg(1400,`${this.im('pack',0,0,1400,1000)}<g id="rsCase"><rect x="506" y="668" width="388" height="226" fill="#000" opacity="0"/>${folded}</g>
   <g id="rsGarms">${[0,1,2,3].filter(i=>!p[i]).map(i=>`<g class="rs-g" data-g="${i}" data-x="${530+i*114}" transform="translate(${530+i*114} 150)" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}" style="cursor:grab">${this.garment(i)}<rect x="-66" y="-20" width="132" height="330" fill="#000" opacity="0"/></g>`).join('')}</g>
-  <rect width="1400" height="1000" fill="url(#gDark)" opacity=".4" pointer-events="none"/></svg>`},
- // ---------- A · reception (1800) ----------
- reception(o={}){const R=this.rnd(1225);
-  const orn=[...Array(22)].map((_,i)=>{const t=.12+R()*.86,yy=372+t*440,half=20+t*118,xx=560+(R()*2-1)*half*.86,c=['#b23a2e','#c9a13a','#4a6a8a','#d8d0c0','#8a2a44'][i%5];return`<circle cx="${xx.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(7+R()*4).toFixed(1)}" fill="${c}"/><circle cx="${(xx-2).toFixed(0)}" cy="${(yy-2).toFixed(0)}" r="2.4" fill="#fff" opacity=".5"/>${R()<.55?`<path d="M${(xx+1).toFixed(0)} ${(yy-1).toFixed(0)} l5 4 l-3 3z" fill="#6a6258" opacity=".7"/>`:''}`}).join('');
-  const tree=[0,1,2,3,4].map(i=>{const y0=350+i*92,y1=y0+150,h0=26+i*30,h1=70+i*34;return`<path d="M560 ${y0-30} L${560+h1} ${y1} Q560 ${y1+18} ${560-h1} ${y1}Z" fill="${['#2f5a3a','#2a5234','#254a2f','#21442b','#1d3d27'][i]}"/><path d="M560 ${y0-30} L${560+h1} ${y1} Q${560+h1*.5} ${y1-6} 560 ${y0+40}Z" fill="#000" opacity=".12"/>`}).join('');
-  const keys=[...Array(15)].map((_,i)=>{const cx=1086+(i%5)*52,cy=276+Math.floor(i/5)*52;return`<rect x="${cx-22}" y="${cy-22}" width="44" height="44" fill="#2a1d12"/><rect x="${cx-22}" y="${cy-22}" width="44" height="4" fill="#000" opacity=".3"/>${[3,11].includes(i)?'':`<circle cx="${cx}" cy="${cy-8}" r="4" fill="none" stroke="#c49a52" stroke-width="2"/><rect x="${cx-1.5}" y="${cy-4}" width="3" height="14" fill="#c49a52"/><rect x="${cx-7}" y="${cy+8}" width="14" height="10" rx="2" fill="#8a2a20"/>`}`}).join('');
-  const inner=`<ellipse cx="900" cy="962" rx="640" ry="34" fill="url(#pRug)" opacity=".9"/><ellipse cx="900" cy="962" rx="640" ry="34" fill="none" stroke="#c49a52" stroke-width="4" opacity=".4"/>
-  <!-- entrance -->
-  <g><rect x="52" y="190" width="300" height="690" fill="#3a2716"/><rect x="70" y="208" width="126" height="662" fill="url(#pVeneer)"/><rect x="208" y="208" width="126" height="662" fill="url(#pVeneer)"/>
-   <rect x="86" y="230" width="94" height="330" rx="4" fill="url(#rsSnowGlass)"/><rect x="224" y="230" width="94" height="330" rx="4" fill="url(#rsSnowGlass)"/>
-   <path d="M86 470 q30 -26 60 -6 q20 -12 34 4 v92 h-94z M224 480 q40 -30 94 0 v80 h-94z" fill="#eef3f8" opacity=".85"/><rect x="86" y="230" width="94" height="330" fill="#fff" opacity=".12"/>
-   ${[...Array(18)].map(()=>`<circle cx="${(90+R()*226).toFixed(0)}" cy="${(240+R()*220).toFixed(0)}" r="${(1.5+R()*2).toFixed(1)}" fill="#fff" opacity="${(.5+R()*.4).toFixed(2)}"/>`).join('')}
-   <rect x="196" y="208" width="12" height="662" fill="#2a1a0e"/><rect x="184" y="560" width="8" height="60" rx="4" fill="url(#gBrass)"/><rect x="212" y="560" width="8" height="60" rx="4" fill="url(#gBrass)"/>
-   <rect x="60" y="872" width="290" height="18" rx="4" fill="#3a3226"/><ellipse cx="200" cy="900" rx="170" ry="16" fill="#cfd8e2" opacity=".16"/></g>
-  <!-- coat stand -->
-  <g><rect x="396" y="320" width="8" height="550" fill="#3a2716"/><path d="M370 330 q30 -30 60 0" stroke="#3a2716" stroke-width="7" fill="none"/><ellipse cx="400" cy="872" rx="34" ry="8" fill="#2a1a0e"/><path d="M376 336 q-14 120 0 240 l44 0 q12 -120 -4 -240z" fill="#4a4034"/></g>
-  <!-- the tree -->
-  <g id="rsTree"><ellipse cx="560" cy="876" rx="150" ry="18" fill="#000" opacity=".45" filter="url(#fSoft)"/><rect x="544" y="800" width="32" height="60" fill="#3a2716"/><path d="M506 856 h108 l-10 30 h-88z" fill="#7a3a2a"/><rect x="506" y="852" width="108" height="10" fill="#9a4a36"/>
-   ${tree}${orn}
-   <path d="M560 300 l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-18 11 l5 -20 l-15 -13 l20 -2z" fill="#d8b455"/>
-   <g id="rsBird"><path d="M592 380 v26" stroke="#d8d0c0" stroke-width="1.5"/><path d="M576 420 q10 -18 30 -10 q10 4 16 -2 q-2 14 -16 16 q-14 8 -30 -4z" fill="#bcd6e0" opacity=".92"/><path d="M576 420 l-10 4 l12 2z" fill="#c9a13a"/><path d="M596 416 q10 -2 12 6" stroke="#8a2a20" stroke-width="2" fill="none"/><circle cx="584" cy="416" r="1.6" fill="#1a1a1a"/></g>
-   <ellipse cx="560" cy="600" rx="190" ry="300" fill="#ffd58a" opacity=".06"/></g>
-  <!-- notice board -->
-  <g id="rsBoard"><rect x="752" y="282" width="216" height="186" fill="#3a2716"/><rect x="764" y="294" width="192" height="162" fill="#a8855a"/>
-   <rect x="778" y="306" width="110" height="136" fill="#efe6cf" transform="rotate(-1.5 833 374)"/><rect x="790" y="320" width="86" height="8" fill="#8a2a20" transform="rotate(-1.5 833 374)"/>${[0,1,2,3,4,5].map(i=>`<rect x="790" y="${340+i*15}" width="${[80,64,74,58,70,48][i]}" height="4" fill="#6a5a44" opacity=".7" transform="rotate(-1.5 833 374)"/>`).join('')}
-   <rect x="898" y="312" width="46" height="60" fill="#d8cbb0" transform="rotate(3 921 342)"/><rect x="896" y="386" width="48" height="52" fill="#c9d6c0" transform="rotate(-4 920 412)"/><circle cx="833" cy="310" r="4" fill="#b23a2e"/><circle cx="921" cy="316" r="4" fill="#3a5a8a"/><circle cx="920" cy="390" r="4" fill="#c9a13a"/></g>
-  <!-- key rack behind the desk -->
-  <g><rect x="1052" y="238" width="284" height="184" fill="#3a2716"/>${keys}<rect x="1052" y="238" width="284" height="184" fill="none" stroke="#6a5034" stroke-width="4"/></g>
-  <ellipse cx="1240" cy="430" rx="360" ry="260" fill="url(#gLamp)" opacity=".7"/>
-  ${this.mara(1210,430)}
-  <!-- the desk -->
-  <g id="rsDesk"><ellipse cx="1260" cy="884" rx="330" ry="16" fill="#000" opacity=".45" filter="url(#fSoft)"/>
-   <rect x="990" y="596" width="540" height="26" rx="4" fill="#6a4a30"/><rect x="990" y="596" width="540" height="7" fill="#8a6644"/><rect x="1004" y="622" width="512" height="258" fill="url(#rsPanel)"/><rect x="1004" y="622" width="512" height="258" fill="#000" opacity=".18"/><rect x="1004" y="622" width="512" height="10" fill="#000" opacity=".3"/>
-   <g id="rsRegister"><path d="M1030 594 L1166 594 L1158 566 L1042 566Z" fill="#efe6cf"/><path d="M1098 566 L1100 594" stroke="#b9ab88" stroke-width="2"/>${[0,1,2].map(i=>`<path d="M1048 ${573+i*6} h42" stroke="#6a5a44" stroke-width="1.6" opacity=".7"/>`).join('')}<path d="M1090 562 L1166 562 L1172 592 L1100 592Z" fill="#d8e0d0" transform="rotate(-3 1130 578)"/><rect x="1026" y="592" width="144" height="6" fill="#4a2420"/></g>
-   <g><ellipse cx="1300" cy="594" rx="20" ry="5" fill="#3a2a10"/><path d="M1284 592 q16 -30 32 0z" fill="url(#gBrass)"/><circle cx="1300" cy="572" r="4" fill="#ffe7a8"/></g>
-   <g id="rsRadio" transform="translate(-40 0)"><rect x="1388" y="528" width="112" height="68" rx="8" fill="#5a3f2a"/><rect x="1396" y="536" width="60" height="52" rx="4" fill="url(#pGrille)"/><circle cx="1478" cy="552" r="9" fill="url(#gBrass)"/><circle cx="1478" cy="578" r="6" fill="#2a1d12"/><rect x="1462" y="538" width="32" height="3" fill="#ffcf7a" opacity=".8"/><path d="M1490 528 L1512 480" stroke="#9a9ea4" stroke-width="2"/></g>
-   <g><rect x="1440" y="430" width="8" height="100" fill="url(#gBrass)" opacity="0"/></g></g>
-  <!-- stairs -->
-  <g id="rsStairs"><rect x="1570" y="120" width="230" height="760" fill="#000" opacity=".34"/>
-   ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${1590+i*30}" y="${820-i*62}" width="${210-i*30}" height="${62+i*62+8}" fill="${i%2?'#5a3f2a':'#62462f'}"/><rect x="${1590+i*30}" y="${820-i*62}" width="${210-i*30}" height="9" fill="#8a6644"/><rect x="${1600+i*30}" y="${829-i*62}" width="${200-i*30}" height="${53}" fill="#6a2320" opacity=".8"/>`).join('')}
-   <rect x="1562" y="560" width="26" height="320" fill="#3a2716"/><circle cx="1575" cy="548" r="20" fill="#4a3320"/><path d="M1575 566 L1800 140" stroke="#3a2716" stroke-width="16"/>${[0,1,2,3,4,5].map(i=>`<rect x="${1616+i*32}" y="${498-i*60}" width="8" height="${320}" fill="#3a2716" opacity=".85"/>`).join('')}
-   <rect x="1622" y="212" width="120" height="44" rx="4" fill="#efe6cf"/><text x="1682" y="242" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#3a2716" letter-spacing="2">ROOMS ↑</text></g>
-  ${o.daniel?this.daniel(o.daniel>1?o.daniel:1560,904):''}
-  ${o.things?this.things(700,900):''}`;
-  const W=o.lounge?2700:1800;
-  return`<svg class="pa-room" viewBox="0 0 ${W} 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
-  ${this.shell(W,'rsWallA',{wains:560})}
-  ${o.lounge?this.lounge(o)+`<g transform="translate(900 0)">${inner}</g>`:inner}
-  <rect width="${W}" height="1000" fill="url(#gDark)" opacity="${o.lounge?.16:.55}"/></svg>`},
- // ---------- the lounge corner of reception (Day 2 on): x 0-900, to the left of the front doors ----------
- lounge(o={}){const chair=(x,flip)=>`<g><ellipse cx="${x+58}" cy="884" rx="74" ry="10" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="${x}" y="596" width="116" height="230" rx="22" fill="#7a3a32"/><rect x="${x+10}" y="608" width="96" height="150" rx="14" fill="#8a463c"/><rect x="${x-8}" y="716" width="22" height="112" rx="9" fill="#6a302a"/><rect x="${x+102}" y="716" width="22" height="112" rx="9" fill="#6a302a"/><rect x="${x+4}" y="770" width="108" height="58" rx="10" fill="#8a463c"/><rect x="${x+6}" y="826" width="12" height="54" fill="#2a1a0e"/><rect x="${x+98}" y="826" width="12" height="54" fill="#2a1a0e"/></g>`;
-  return`<g id="rsLounge"><ellipse cx="520" cy="962" rx="360" ry="30" fill="url(#pRug)" opacity=".85"/>
-   ${this.sconce(470,300)}
-   <!-- folding screen, spare chairs behind it -->
-   <g><path d="M214 470 h46 v410 h-46z" fill="#3a2716"/><rect x="220" y="478" width="34" height="8" fill="#4a3320"/><rect x="220" y="520" width="34" height="8" fill="#4a3320"/><rect x="220" y="562" width="34" height="8" fill="#4a3320"/><rect x="216" y="640" width="44" height="12" fill="#7a3a32"/><rect x="216" y="666" width="44" height="12" fill="#7a3a32"/>
-    ${[0,1,2].map(i=>`<rect x="${30+i*62}" y="${330+(i%2)*10}" width="62" height="${550-(i%2)*10}" fill="${i%2?'#5a4a3a':'#66553f'}"/><rect x="${36+i*62}" y="${342+(i%2)*10}" width="50" height="${526-(i%2)*10}" fill="${i%2?'#7c8a6a':'#86946f'}"/><rect x="${30+i*62}" y="${330+(i%2)*10}" width="4" height="${550-(i%2)*10}" fill="#2a1d12"/>`).join('')}
-    <rect x="100" y="420" width="46" height="62" fill="#efe6cf" transform="rotate(-2 123 451)"/><rect x="106" y="428" width="34" height="5" fill="#8a2a20" transform="rotate(-2 123 451)"/>${[0,1,2,3].map(i=>`<rect x="106" y="${440+i*9}" width="${[32,26,30,22][i]}" height="3" fill="#6a5a44" opacity=".7" transform="rotate(-2 123 451)"/>`).join('')}<circle cx="123" cy="423" r="3" fill="#b23a2e"/></g>
-   <!-- side table -->
-   <g><rect x="262" y="700" width="84" height="12" rx="3" fill="#6a4a30"/><rect x="270" y="712" width="8" height="168" fill="#3a2716"/><rect x="330" y="712" width="8" height="168" fill="#3a2716"/>${o.script?'<rect x="278" y="688" width="52" height="12" rx="1" fill="#efe6cf" transform="rotate(-3 304 694)"/><rect x="278" y="692" width="52" height="3" fill="#c9bfa4" transform="rotate(-3 304 694)"/><circle cx="284" cy="693" r="2.4" fill="#c49a52"/>':''}</g>
-   ${chair(360)}
-   ${o.ld?this.daniel(o.ld,904):''}
-   ${chair(690)}
-   <!-- low table and breakfast things -->
-   <g><ellipse cx="582" cy="888" rx="120" ry="10" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="486" y="786" width="192" height="16" rx="6" fill="#6a4a30"/><rect x="486" y="786" width="192" height="5" rx="2" fill="#8a6644"/><rect x="500" y="802" width="10" height="80" fill="#3a2716"/><rect x="654" y="802" width="10" height="80" fill="#3a2716"/>
-    <ellipse cx="524" cy="784" rx="18" ry="5" fill="#efe6cf"/><path d="M512 768 h24 l-3 14 h-18z" fill="#f4eede"/><ellipse cx="566" cy="784" rx="18" ry="5" fill="#efe6cf"/><path d="M554 768 h24 l-3 14 h-18z" fill="#f4eede"/>
-    <rect x="596" y="762" width="24" height="24" rx="4" fill="#c9862a"/><rect x="596" y="762" width="24" height="7" fill="#e9dfc8"/><ellipse cx="628" cy="784" rx="12" ry="3.4" fill="#d8cbb0" transform="rotate(-30 628 780)"/>
-    <ellipse cx="652" cy="785" rx="22" ry="5" fill="#efe6cf"/><rect x="640" y="776" width="20" height="7" rx="2" fill="#c9a06a"/></g>
-   <!-- the lounge terminal -->
-   <g><ellipse cx="846" cy="884" rx="70" ry="9" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="786" y="640" width="120" height="14" rx="3" fill="#6a4a30"/><rect x="794" y="654" width="104" height="30" fill="url(#pVeneer)"/><rect x="796" y="684" width="10" height="196" fill="#3a2716"/><rect x="886" y="684" width="10" height="196" fill="#3a2716"/>
-    <g transform="translate(666 413) scale(.3)">${PA.pc({poweredOn:1,keyboardConnected:1}).replace(/ id="[^"]*"/g,'').replace(/class="pb-hot"/g,'').replace(/tabindex="0" role="button" aria-label="[^"]*"/g,'')}</g><ellipse cx="846" cy="560" rx="70" ry="60" fill="url(#gGlowG)" opacity=".5"/></g></g>`},
+  <rect width="1400" height="1000" fill="url(#gDark)" opacity=".35" pointer-events="none"/>`)},
+ // ---------- A · reception (1800); from Day 2 the lounge corner opens on the left (2700, reception shifted by 900) ----------
+ reception(o={}){const L=!!o.lounge,W=L?2700:1800,sx=L?0:-900,ox=L?900:0;
+  return this.svg(W,`${this.im('reception',sx,0,2700,1000)}
+  ${L&&o.script?this.im('reception_script',270,678,70,30):''}${L&&o.ld?this.daniel(o.ld,904):''}
+  ${o.daniel?this.daniel(ox+(o.daniel>1?o.daniel:1560),904,{key:!L}):''}${o.things?this.things(ox+700,900):''}
+  <rect width="${W}" height="1000" fill="url(#gDark)" opacity="${L?.16:.4}"/>`)},
  // ---------- B · guest corridor (1800). Doors 11 (yours), 12 (next door), 14. Stairs on the left, the far end on the right. ----------
  corridor(o={}){const ev=!!o.evening;
-  return`<svg class="pa-room" viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
-  ${this.shell(1800,'rsWallB',{wains:600})}
-  <rect y="900" width="1800" height="78" fill="url(#rsRunner)"/><rect y="900" width="1800" height="6" fill="#b88a4a" opacity=".6"/><rect y="972" width="1800" height="6" fill="#b88a4a" opacity=".6"/>
-  <!-- stair head -->
-  <g><rect x="0" y="150" width="250" height="730" fill="#1a130c"/><rect x="0" y="150" width="250" height="730" fill="url(#gHall)" opacity=".5"/>${[0,1,2,3,4].map(i=>`<rect x="${i*44}" y="${700+i*36}" width="${250-i*44}" height="${180-i*36}" fill="${i%2?'#3a2a1c':'#44311f'}"/>`).join('')}
-   <rect x="232" y="520" width="26" height="360" fill="#3a2716"/><circle cx="245" cy="508" r="20" fill="#4a3320"/><path d="M245 524 L0 640" stroke="#3a2716" stroke-width="16"/>${[0,1,2,3].map(i=>`<rect x="${40+i*50}" y="${622-i*24}" width="8" height="${260+i*24}" fill="#3a2716" opacity=".85"/>`).join('')}
-   <rect x="250" y="150" width="14" height="730" fill="#3a2716"/></g>
-  ${this.sconce(400,330)}${this.sconce(870,330)}${this.sconce(1330,330)}
-  ${this.door(520,250,240,620,'11',{light:.5})}
-  ${this.door(980,250,240,620,'12',{light:ev?0:.0})}
-  ${this.door(1440,250,220,620,'14',{light:.35,dark:.2})}
-  <g transform="translate(460 0)"><rect x="806" y="560" width="128" height="16" rx="4" fill="#4a3320"/><rect x="820" y="576" width="8" height="300" fill="#3a2716"/><rect x="912" y="576" width="8" height="300" fill="#3a2716"/><ellipse cx="870" cy="548" rx="26" ry="10" fill="#7a3a2a"/><path d="M852 546 q-8 -50 18 -70 q26 20 18 70z" fill="#2f5a3a"/><circle cx="862" cy="500" r="4" fill="#b23a2e"/><circle cx="878" cy="516" r="4" fill="#b23a2e"/></g>
-  ${o.things?this.things(300,902):''}
-  ${o.daniel?this.daniel(o.dx||880,904):''}
-  <rect x="1500" width="300" height="1000" fill="url(#rsEnd)"/>
-  <rect width="1800" height="1000" fill="url(#gDark)" opacity="${ev?.95:.5}"/>${ev?'<rect width="1800" height="1000" fill="#05040a" opacity=".3"/>':''}</svg>`},
+  return this.svg(1800,`${this.im('corridor',0,0,1800,1000)}${o.things?this.things(300,902):''}${o.daniel?this.daniel(o.dx||880,904,{key:1}):''}
+  <rect x="1500" width="300" height="1000" fill="url(#rsEnd)"/><rect width="1800" height="1000" fill="url(#gDark)" opacity="${ev?.9:.4}"/>${ev?'<rect width="1800" height="1000" fill="#05040a" opacity=".3"/>':''}`)},
  // ---------- C · the player's room (2200). The right-hand wall is shared with room 12. ----------
- room(st={}){const R=this.rnd(1111),ev=!!st.evening,night=!!st.night,mo=!!st.morning&&!ev,closed=st.curtains==='closed',setup=!!st.setup;
-  const lit=ev?[[1,2]]:mo?[]:[[0,0],[2,0],[1,1],[3,1],[0,2],[2,2],[1,3],[3,2]]; // lit rooms across the courtyard; one is left in the evening
-  const court=[...Array(4)].map((_,c)=>[...Array(4)].map((_,r)=>{const on=lit.some(([a,b])=>a===c&&b===r);return`<rect x="${1444+c*56}" y="${296+r*52}" width="30" height="34" fill="${on?'#ffcf7a':(ev?'#0a0e18':mo?'#56607a':'#2a3248')}" opacity="${on?.92:1}"/>${on?`<rect x="${1438+c*56}" y="${290+r*52}" width="42" height="46" fill="#ffcf7a" opacity=".12"/>`:''}`}).join('')).join('');
-  const flakes=mo?'':[...Array(ev?10:26)].map(()=>`<circle cx="${(1420+R()*240).toFixed(0)}" cy="${(250+R()*330).toFixed(0)}" r="${(1+R()*1.6).toFixed(1)}" fill="#fff" opacity="${ev?.0:(.35+R()*.45).toFixed(2)}"/>`).join('');
-  const pcT='translate(1634 328) scale(.41)';
-  return`<svg class="pa-room" viewBox="0 0 2200 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
-  ${this.shell(2200,'rsWallC',{rail:150})}
-  <ellipse cx="1050" cy="962" rx="520" ry="36" fill="url(#pRug)" opacity=".85"/><ellipse cx="1050" cy="962" rx="520" ry="36" fill="none" stroke="#c49a52" stroke-width="4" opacity=".4"/>
-  <rect width="60" height="890" fill="#000" opacity=".18"/>
-  <!-- room door -->
-  <g id="rsDoor">${this.door(70,250,230,620,'',{knobL:1})}<rect x="150" y="296" width="70" height="46" rx="4" fill="#efe6cf"/><path d="M160 310 h50 M160 320 h40 M160 330 h46" stroke="#6a5a44" stroke-width="2"/></g>
-  <!-- wardrobe -->
-  <g id="rsWard"><ellipse cx="455" cy="880" rx="140" ry="14" fill="#000" opacity=".4" filter="url(#fSoft)"/><rect x="336" y="236" width="238" height="22" fill="#3a2716"/><rect x="344" y="256" width="222" height="612" fill="url(#pVeneer)"/><rect x="344" y="256" width="222" height="612" fill="#000" opacity=".16"/>
-   <rect x="356" y="272" width="94" height="580" rx="3" fill="none" stroke="#2a1a0e" stroke-width="5" opacity=".7"/><rect x="460" y="272" width="94" height="580" rx="3" fill="none" stroke="#2a1a0e" stroke-width="5" opacity=".7"/><rect x="453" y="256" width="4" height="612" fill="#1a120a"/>
-   <circle cx="440" cy="570" r="7" fill="url(#gBrass)"/><circle cx="470" cy="570" r="7" fill="url(#gBrass)"/><rect x="350" y="866" width="14" height="16" fill="#2a1a0e"/><rect x="546" y="866" width="14" height="16" fill="#2a1a0e"/></g>
-  <!-- bathroom door -->
-  <g id="rsBath"><rect x="606" y="282" width="176" height="594" fill="#3a2716"/><rect x="620" y="296" width="148" height="574" fill="#cfc6ae"/><rect x="620" y="296" width="148" height="574" fill="#000" opacity=".08"/><rect x="638" y="318" width="112" height="230" rx="3" fill="none" stroke="#9a8e72" stroke-width="4"/><rect x="638" y="574" width="112" height="270" rx="3" fill="none" stroke="#9a8e72" stroke-width="4"/>
-   <circle cx="748" cy="590" r="10" fill="url(#gBrass)"/><rect x="664" y="340" width="60" height="26" rx="3" fill="#efe6cf"/><text x="694" y="359" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#3a2716" letter-spacing="2">BATH</text></g>
-  <!-- painting over the bed -->
-  <g id="rsPaint"><rect x="906" y="264" width="232" height="176" fill="#3a2716"/><rect x="912" y="270" width="220" height="164" fill="#8a6a34"/><rect x="924" y="282" width="196" height="140" fill="#6f8a94"/>
-   <rect x="924" y="282" width="196" height="58" fill="#a9b6b0"/><path d="M924 344 q40 -18 80 -6 q50 -14 116 4 v10 h-196z" fill="#4a5a4a"/><rect x="996" y="336" width="62" height="12" fill="#3a3a34"/><rect x="1002" y="330" width="50" height="7" fill="#2e2e2a"/>
-   <rect x="924" y="352" width="196" height="70" fill="#56707c"/><path d="M940 372 h60 M1010 388 h80 M950 404 h50" stroke="#8aa2aa" stroke-width="2" opacity=".5"/><rect x="996" y="352" width="62" height="16" fill="#3a3a34" opacity=".3"/>
-   <rect x="924" y="282" width="196" height="140" fill="none" stroke="#b08a2e" stroke-width="16" opacity=".22"/><rect x="924" y="282" width="196" height="140" fill="#c9a13a" opacity=".08"/></g>
-  <!-- bed -->
-  <g id="rsBed"><ellipse cx="1020" cy="884" rx="250" ry="16" fill="#000" opacity=".45" filter="url(#fSoft)"/>
-   <rect x="816" y="500" width="412" height="210" rx="14" fill="#4a3320"/><rect x="832" y="516" width="380" height="180" rx="8" fill="none" stroke="#2a1a0e" stroke-width="5" opacity=".6"/>
-   <rect x="806" y="700" width="432" height="120" rx="12" fill="#e6dcc4"/><rect x="806" y="736" width="432" height="96" rx="8" fill="url(#rsBlanket)"/><rect x="806" y="736" width="432" height="96" rx="8" fill="#000" opacity=".12"/><rect x="806" y="726" width="432" height="18" rx="6" fill="#efe6cf"/>
-   <rect x="836" y="664" width="150" height="56" rx="20" fill="#f2ead6"/><rect x="836" y="700" width="150" height="20" rx="8" fill="#000" opacity=".08"/>
-   <rect x="816" y="826" width="18" height="56" fill="#2a1a0e"/><rect x="1210" y="826" width="18" height="56" fill="#2a1a0e"/><rect x="806" y="822" width="432" height="12" fill="#3a2716"/>
-   <g id="rsParcel">${st.parcel?'<rect x="1034" y="716" width="66" height="26" rx="3" fill="#d8cbb0" transform="rotate(-6 1067 729)"/><path d="M1040 724 h50" stroke="#b9ab88" stroke-width="2" transform="rotate(-6 1067 729)"/>':'<rect x="1030" y="700" width="74" height="42" rx="4" fill="#b23a2e" transform="rotate(-6 1067 721)"/><rect x="1062" y="700" width="10" height="42" fill="#e9dfc8" transform="rotate(-6 1067 721)"/><rect x="1030" y="716" width="74" height="9" fill="#e9dfc8" transform="rotate(-6 1067 721)"/><path d="M1067 716 q-16 -18 -22 -4 q8 8 22 4 q16 -18 22 -4 q-8 8 -22 4" fill="#e9dfc8" transform="rotate(-6 1067 721)"/>'}</g>
-   <g id="rsProg"><rect x="1136" y="748" width="70" height="52" rx="2" fill="#efe6cf" transform="rotate(8 1171 774)"/><rect x="1136" y="748" width="35" height="52" fill="#000" opacity=".06" transform="rotate(8 1171 774)"/><path d="M1146 762 h50 M1146 772 h40 M1146 782 h46" stroke="#8a2a20" stroke-width="2" opacity=".7" transform="rotate(8 1171 774)"/></g></g>
-  <!-- luggage at the foot of the bed -->
-  ${this.things(850,948,{noBox:setup})}
-  <!-- bedside table, lamp, telephone -->
-  <g id="rsSide"><ellipse cx="1300" cy="524" rx="${night||mo?0:250}" ry="${night||mo?0:230}" fill="url(#${ev?'rsLampNight':'gLamp'})" opacity="${ev?1:.8}"/><rect x="1262" y="704" width="156" height="14" rx="3" fill="#6a4a30"/><rect x="1270" y="718" width="140" height="150" fill="url(#pVeneer)"/><rect x="1270" y="718" width="140" height="150" fill="#000" opacity=".15"/><rect x="1284" y="734" width="112" height="46" rx="3" fill="none" stroke="#2a1a0e" stroke-width="4" opacity=".7"/><circle cx="1340" cy="757" r="6" fill="url(#gBrass)"/>
-   <g id="rsLamp"><rect x="1294" y="600" width="10" height="104" fill="url(#gBrass)"/><ellipse cx="1299" cy="704" rx="26" ry="6" fill="#3a2a10"/><path d="M1260 606 L1338 606 L1322 540 L1276 540Z" fill="${night?'#6a5a44':mo?'#d9c7a2':'#f0c98a'}"/>${night||mo?'':'<path d="M1260 606 L1338 606 L1322 540 L1276 540Z" fill="#fff" opacity=".2"/>'}</g>
-   <g id="rsPhone"><path d="M1344 704 q0 -34 34 -34 q34 0 34 34z" fill="#161616"/><circle cx="1378" cy="690" r="12" fill="#2a2a2a"/><circle cx="1378" cy="690" r="5" fill="#0c0c0c"/><rect x="1338" y="658" width="80" height="14" rx="7" fill="#1e1e1e"/><circle cx="1344" cy="668" r="10" fill="#161616"/><circle cx="1412" cy="668" r="10" fill="#161616"/></g></g>
-  <!-- window over the terrace -->
-  <g id="rsWin"><rect x="1400" y="216" width="300" height="400" fill="#3a2716"/><rect x="1416" y="232" width="268" height="368" fill="url(#${ev?'rsNight':mo?'rsMorn':'rsDusk'})"/>
-   <rect x="1424" y="276" width="252" height="250" fill="${ev?'#070a12':mo?'#8a93a6':'#39415a'}"/><path d="M1424 276 l126 -30 l126 30z" fill="${ev?'#0c1018':'#e8eef4'}" opacity="${ev?1:.85}"/>${court}
-   <rect x="1416" y="526" width="268" height="74" fill="${ev?'#0d1220':'#c9d2dc'}"/><rect x="1416" y="548" width="268" height="8" fill="#2a2e38"/><rect x="1416" y="540" width="268" height="10" rx="5" fill="${ev?'#7f8894':'#f2f6fa'}"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${1430+i*40}" y="556" width="5" height="44" fill="#2a2e38"/>`).join('')}
-   ${flakes}${ev?'<circle cx="1575" cy="418" r="1.8" fill="#fff" opacity=".8"/><circle cx="1566" cy="444" r="1.4" fill="#fff" opacity=".7"/>':''}
-   <rect x="1546" y="232" width="8" height="368" fill="#3a2716"/><rect x="1416" y="408" width="268" height="8" fill="#3a2716"/><rect x="1416" y="232" width="268" height="368" fill="#9fb8d0" opacity=".06"/>
-   <rect x="1388" y="612" width="324" height="16" fill="#5a4026"/><rect x="1380" y="196" width="340" height="12" rx="6" fill="#2a1a10"/>
-   <g id="rsCurtains">${closed?'<path d="M1380 204 L1720 204 L1716 640 L1384 640Z" fill="url(#rsCurt)"/><path d="M1380 204 L1720 204 L1716 640 L1384 640Z" fill="#000" opacity=".22"/><path d="M1550 204 V640" stroke="#22332a" stroke-width="4"/>':'<path d="M1380 204 L1466 204 Q1450 420 1474 640 L1380 640Z" fill="url(#rsCurt)"/><path d="M1380 204 L1466 204 Q1450 420 1474 640 L1380 640Z" fill="#000" opacity=".22"/><path d="M1720 204 L1634 204 Q1650 420 1626 640 L1720 640Z" fill="url(#rsCurt)"/><path d="M1720 204 L1634 204 Q1650 420 1626 640 L1720 640Z" fill="#000" opacity=".22"/>'}</g></g>
-  ${mo?(closed?'<rect x="1376" y="204" width="5" height="436" fill="#fff2c8" opacity=".55"/><rect x="1719" y="204" width="5" height="436" fill="#fff2c8" opacity=".55"/><rect x="1384" y="640" width="332" height="5" fill="#fff2c8" opacity=".5"/><ellipse cx="1550" cy="430" rx="260" ry="300" fill="#fff2c8" opacity=".05"/>':'<polygon points="1416,232 1684,232 1960,900 1180,900" fill="#fff6dc" opacity=".13"/><ellipse cx="1550" cy="420" rx="420" ry="380" fill="#fff6dc" opacity=".08"/>'):''}
-  <!-- radiator -->
-  <g id="rsRad">${[...Array(11)].map((_,i)=>`<rect x="${1446+i*20}" y="664" width="14" height="110" rx="6" fill="#8a8274"/><rect x="${1448+i*20}" y="668" width="4" height="100" rx="2" fill="#b0a898" opacity=".6"/>`).join('')}<rect x="1438" y="768" width="232" height="10" fill="#6a6254"/><rect x="1660" y="700" width="30" height="8" fill="#6a6254"/></g>
-  <!-- mirror with holly, writing desk, chair, socket -->
-  <g id="rsMirror"><rect x="1826" y="268" width="150" height="200" rx="10" fill="#4a3320"/><rect x="1838" y="280" width="126" height="176" rx="6" fill="#8f9a98"/><path d="M1846 288 L1900 288 L1858 380Z" fill="#fff" opacity=".14"/>
-   <path d="M1874 270 q14 -22 28 -4 q14 -18 28 4 q-14 10 -28 0 q-14 10 -28 0z" fill="#2f5a3a"/><circle cx="1898" cy="268" r="5" fill="#b23a2e"/><circle cx="1908" cy="272" r="5" fill="#b23a2e"/></g>
-  <g id="rsSocket"><rect x="2020" y="560" width="32" height="52" rx="4" fill="#d8cbb0"/><rect x="2028" y="570" width="3" height="9" fill="#3a2a1a"/><rect x="2040" y="570" width="3" height="9" fill="#3a2a1a"/><rect x="2028" y="592" width="3" height="9" fill="#3a2a1a"/><rect x="2040" y="592" width="3" height="9" fill="#3a2a1a"/></g>
-  <g id="rsWDesk"><ellipse cx="1890" cy="884" rx="190" ry="14" fill="#000" opacity=".4" filter="url(#fSoft)"/>
-   ${setup?`<path d="M1960 590 Q2010 640 2036 598" stroke="#1a1a1a" stroke-width="5" fill="none"/><rect x="2028" y="586" width="16" height="16" rx="3" fill="#2a2a2a"/>`:''}
-   <rect x="1740" y="640" width="300" height="20" rx="4" fill="#6a4a30"/><rect x="1740" y="640" width="300" height="6" fill="#8a6644"/><rect x="1752" y="660" width="276" height="60" fill="url(#pVeneer)"/><rect x="1752" y="660" width="276" height="60" fill="#000" opacity=".14"/>
-   <rect x="1900" y="670" width="116" height="40" rx="3" fill="none" stroke="#2a1a0e" stroke-width="4" opacity=".7"/><circle cx="1958" cy="690" r="6" fill="url(#gBrass)"/>
-   <rect x="1756" y="720" width="14" height="160" fill="#4a3320"/><rect x="2010" y="720" width="14" height="160" fill="#4a3320"/>
-   ${setup?`<g transform="${pcT}">${PA.pc({poweredOn:0,keyboardConnected:1}).replace(/ id="[^"]*"/g,'').replace(/class="pb-hot"/g,'').replace(/tabindex="0" role="button" aria-label="[^"]*"/g,'')}</g>`:''}
-   ${st.card?'<g><rect x="1984" y="622" width="44" height="18" fill="#efe6cf" transform="rotate(-8 2006 631)"/><rect x="1988" y="626" width="26" height="3" fill="#8a2a20" transform="rotate(-8 2006 631)"/><rect x="1988" y="632" width="34" height="2" fill="#6a5a44" transform="rotate(-8 2006 631)"/></g>':''}
-   <g id="rsChair"><rect x="1770" y="600" width="10" height="282" fill="#3a2716"/><rect x="1862" y="600" width="10" height="282" fill="#3a2716"/><rect x="1770" y="606" width="102" height="14" rx="4" fill="#4a3320"/><rect x="1770" y="650" width="102" height="10" fill="#4a3320"/><rect x="1770" y="690" width="102" height="10" fill="#4a3320"/><rect x="1762" y="752" width="118" height="18" rx="5" fill="#7a3a32"/><rect x="1762" y="766" width="118" height="8" fill="#3a2716"/></g></g>
-  <!-- the shared wall -->
-  <g id="rsWall"><polygon points="2076,0 2200,0 2200,1000 2076,890" fill="url(#rsWallC)"/><polygon points="2076,0 2200,0 2200,1000 2076,890" fill="#000" opacity=".3"/><polygon points="2076,866 2200,972 2200,1000 2076,890" fill="#3a2716"/><rect x="2072" y="36" width="8" height="832" fill="#000" opacity=".28"/>
-   <path d="M2140 60 V900" stroke="#6a4a3c" stroke-width="1.5" opacity=".5"/><path d="M2140 470 q10 30 4 70 q-4 30 -4 60" stroke="#e2d2c2" stroke-width="5" fill="none" opacity=".75"/><path d="M2140 470 q13 32 6 72 q-5 30 -6 58" stroke="#000" stroke-width="2" fill="none" opacity=".25" transform="translate(4 0)"/></g>
+ room(st={}){const ev=!!st.evening,night=!!st.night,mo=!!st.morning&&!ev,closed=st.curtains==='closed',setup=!!st.setup;
+  return this.svg(2200,`${this.im('room',0,0,2200,1000)}
+  ${this.im(`room_win_${ev?'night':mo?'morn':'dusk'}_${closed?'closed':'open'}`,1364,186,372,466)}
+  <g id="rsParcel">${this.im(st.parcel?'room_parcel_open':'room_parcel',1010,684,110,66)}</g>
+  ${this.im('room_case',820,826,196,136)}${setup?this.im('room_pc',1736,488,228,160):this.im('room_carton',1016,786,190,176)}${st.card?this.im('room_card',1976,610,62,40):''}
+  ${night||mo?this.im('room_lamp_off',1250,530,98,84):`<ellipse cx="1300" cy="524" rx="250" ry="230" fill="url(#${ev?'rsLampNight':'gLamp'})" opacity="${ev?.9:.45}"/>`}
+  ${mo&&!closed?'<polygon points="1416,232 1684,232 1960,900 1180,900" fill="#fff6dc" opacity=".13"/><ellipse cx="1550" cy="420" rx="420" ry="380" fill="#fff6dc" opacity=".08"/>':''}
   ${ev?`<rect width="2200" height="1000" fill="#05040a" opacity="${night?.74:.34}"/>`:''}
-  <rect width="2200" height="1000" fill="url(#gDark)" opacity="${ev?.9:mo?.16:.35}"/></svg>`}};
+  <rect width="2200" height="1000" fill="url(#gDark)" opacity="${ev?.9:mo?.12:.3}"/>`)}};
+try{setTimeout(()=>{try{if(PROF.d&&PROF.d.resort)RA.preload()}catch(e){}},2500)}catch(e){}
 
 // ===== CHRISTMAS AT THE RESORT · Day 1: Check-in =====
 // From the "Compleat Christmas Day 1" handoff. Told with the prologue's own shell (PRG): painted sets, look left / right,
@@ -13091,7 +12887,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
 .rs-dlg{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:0 12px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent 50%,rgba(0,0,0,.55))}
 .rs-box{width:min(560px,100%);box-sizing:border-box;text-align:left;background:rgba(16,12,8,.95);border:1px solid #6a5434;border-radius:10px;padding:12px 16px 14px;color:#f0e6cf;font:16px/1.45 var(--type,Georgia,serif);box-shadow:0 10px 30px #000;min-height:86px;display:block;position:relative;letter-spacing:0;text-transform:none}
 .rs-box b{display:block;font:700 11px var(--disp);letter-spacing:.2em;color:#ffd58a;margin-bottom:5px;text-transform:uppercase}.rs-box.me b{color:#b6d4a1}.rs-box.nar span{font-style:italic;color:#cfc4aa}
-.rs-box span{display:block;white-space:pre-line}.rs-box i{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:11px;color:#ffd58a;opacity:.8;animation:rsMore 1.2s ease-in-out infinite}@keyframes rsMore{50%{transform:translateY(3px);opacity:.4}}
+.rs-box span{display:block;white-space:pre-line}.rs-box.pt{padding-left:104px;min-height:112px!important}.rs-face{position:absolute;left:10px;bottom:10px;width:84px;height:103px;object-fit:cover;border-radius:8px;border:1px solid #6a5434;box-shadow:0 2px 8px #000;background:#3a2c1c}.rs-box i{position:absolute;right:12px;bottom:6px;font-style:normal;font-size:11px;color:#ffd58a;opacity:.8;animation:rsMore 1.2s ease-in-out infinite}@keyframes rsMore{50%{transform:translateY(3px);opacity:.4}}
 .rs-ch{width:min(560px,100%);display:flex;flex-direction:column;gap:7px}.rs-ch button{min-height:46px;width:100%;text-align:left;padding:10px 14px;border-radius:8px;border:1px solid #6a5434;background:rgba(24,18,12,.96);color:#f0e6cf;font:15px/1.3 var(--type,Georgia,serif);letter-spacing:0;text-transform:none}
 .rs-ch button:active,.rs-ch button:focus-visible{background:#3a2a16;border-color:#ffd58a;outline:none}
 .rs-sub{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);width:min(520px,88%);z-index:7;pointer-events:none;text-align:center;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.72);color:#f0e6cf;font:italic 16px/1.4 var(--type,Georgia,serif);opacity:0;transition:opacity .35s}
@@ -13134,14 +12930,23 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  talk(on){this.talking=on;PRG.el&&PRG.el.classList.toggle('rs-talk',on)},
  dlg(){let d=PRG.el&&PRG.el.querySelector('.rs-dlg');if(!d&&PRG.el){d=document.createElement('div');d.className='rs-dlg';PRG.el.appendChild(d)}return d},
  endDlg(){const d=PRG.el&&PRG.el.querySelector('.rs-dlg');d&&d.remove();this.talk(false)},
- line(who,text,keep){const g=this.gen;return new Promise((res,rej)=>{const d=this.dlg();if(!d)return rej(this.GONE);this.talk(true);const cls=who==='me'?'me':who==='*'?'nar':who?'':'look',name=who==='me'?'You':who==='*'||!who?'':who;
-   d.innerHTML=`<button class="rs-box ${cls}">${name?`<b>${esc(name)}</b>`:''}<span>${esc(text)}</span><i>▼</i></button>`;const b=d.firstChild;if(!PRG.rm()&&!this.fast)b.animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:140});
+ FACES:{Mara:{smile:['Evening. Checking','Here you are','Sure. Good night','Comes with the room','There’s still coffee','You play cards','Go talk to Daniel','Sure. I’ll clip','Here. Your room','Morning. Sleep','Seven. You don','It works','If it starts up'],
+   sorry:['I’ll ask them to keep','I’m sorry','I can’t tell you','Your booking came'],puzzled:['All we get down','For the Christmas program?','Even after you','Talking?','He left a question','You’d have to ask','If they want'],
+   busy:['Front desk','Hang on to the letter','I’ll ask the manager','Probably','Just a read-through','Room and meals','Same copies']},
+  Daniel:{grin:['Is that a computer','Need a hand','Good. Then we can','You packed a computer','Good. I’d rather','I’ll let you get','I’m going to go ask','I’m Daniel','You eat yet'],
+   puzzled:['So did you win','What is?','Did you see how','I heard a TV','Too stiff?','Then somebody else','Did you get it','It’s jelly','No. I only asked'],
+   reading:['There is a place','Listen to this','My part.'],sheepish:['Sorry. That’s the next','Me neither','I called the number','I left it on the plate','I guess so','I don’t mind','There’s toast']}},
+ // the speaker's painted portrait, with the expression that fits the line (a third item on a line overrides the pick)
+ face(who,text,ex){const F=this.FACES[who];if(!F)return'';if(!ex||!(ex==='neutral'||F[ex])){ex='neutral';for(const k in F)if(F[k].some(p=>String(text).startsWith(p))){ex=k;break}}
+  return`<img class="rs-face" alt="" src="${RA.src('face_'+who.toLowerCase()+'_'+ex)}">`},
+ line(who,text,keep,ex){const g=this.gen;return new Promise((res,rej)=>{const d=this.dlg();if(!d)return rej(this.GONE);this.talk(true);const cls=who==='me'?'me':who==='*'?'nar':who?'':'look',name=who==='me'?'You':who==='*'||!who?'':who;
+   const fc=this.face(who,text,ex);d.innerHTML=`<button class="rs-box ${cls}${fc?' pt':''}">${fc}${name?`<b>${esc(name)}</b>`:''}<span>${esc(text)}</span><i>▼</i></button>`;const b=d.firstChild;if(!PRG.rm()&&!this.fast)b.animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:140});
    let ok=false;setTimeout(()=>ok=true,this.fast?0:180);const go=e=>{e&&e.stopPropagation&&e.stopPropagation();if(!ok)return;if(g!==this.gen)return rej(this.GONE);try{AU.ui()}catch(x){}d.onclick=null;if(!keep)this.endDlg();res()};d.onclick=go;try{b.focus({preventScroll:true})}catch(e){}})},
  // lines: [who, text]. who: a name, 'me', '*' (stage direction) or '' (what I notice)
- async say(lines){for(let i=0;i<lines.length;i++)await this.line(lines[i][0],lines[i][1],i<lines.length-1);this.endDlg()},
+ async say(lines){for(let i=0;i<lines.length;i++)await this.line(lines[i][0],lines[i][1],i<lines.length-1,lines[i][2]);this.endDlg()},
  note(t){return this.say([['',t]])},
  choose(opts,text,who){const g=this.gen;return new Promise((res,rej)=>{const d=this.dlg();if(!d)return rej(this.GONE);this.talk(true);
-   d.innerHTML=(text?`<div class="rs-box ${who==='me'?'me':who?'':'look'}" style="min-height:0">${who&&who!=='me'?`<b>${esc(who)}</b>`:''}<span>${esc(text)}</span></div>`:'')+`<div class="rs-ch">${opts.map(([k,t])=>`<button data-k="${k}">${esc(t)}</button>`).join('')}</div>`;d.onclick=null;
+   d.innerHTML=(text?`<div class="rs-box ${who==='me'?'me':who?'':'look'}${this.face(who,text)?' pt':''}" style="min-height:0">${this.face(who,text)}${who&&who!=='me'?`<b>${esc(who)}</b>`:''}<span>${esc(text)}</span></div>`:'')+`<div class="rs-ch">${opts.map(([k,t])=>`<button data-k="${k}">${esc(t)}</button>`).join('')}</div>`;d.onclick=null;
    d.querySelectorAll('.rs-ch button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(g!==this.gen)return rej(this.GONE);try{AU.ui()}catch(x){}this.endDlg();res(b.dataset.k)});try{d.querySelector('.rs-ch button').focus({preventScroll:true})}catch(e){}})},
  sub(who,text,ms=2600){if(!PRG.el)return;let s=PRG.el.querySelector('.rs-sub');if(!s){s=document.createElement('div');s.className='rs-sub';s.setAttribute('aria-live','polite');PRG.el.appendChild(s)}
   s.innerHTML=`<b>${esc(who)}</b>${esc(text)}`;requestAnimationFrame(()=>s.classList.add('on'));clearTimeout(this._subT);this._subT=setTimeout(()=>s.classList.remove('on'),ms)},
@@ -13495,7 +13300,7 @@ Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
 {const oe=GAME.onEnd.bind(GAME);GAME.onEnd=async function(){try{const c=S&&S.cfg;if(c&&c.rsd===2&&(S.winner==='me'||S.winner==='ai')&&!FAST&&!AUTO){const s=RSO.st();if(s.d2&&!s.d2.match){s.d2.match=S.winner==='me'?'win':'loss';PROF.save()}}}catch(e){console.warn('resort end',e)}return oe()}}
 // Daniel's portrait for the match screens
 {const ps=portraitSVG;portraitSVG=function(id,pal){if(String(id)!=='rs-daniel')return ps(id,pal);
-  return`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#5f6f58"/><rect y="70" width="100" height="30" fill="#4a3320"/><path d="M14 100 Q16 70 38 66 L62 66 Q84 70 86 100Z" fill="#8a4a2c"/><path d="M40 66 L45 100 L55 100 L60 66Z" fill="#e9dfc8"/><rect x="42" y="56" width="16" height="12" rx="4" fill="#efe6d2"/><ellipse cx="50" cy="40" rx="17" ry="21" fill="#9a6a46"/><path d="M29 50 Q26 12 50 12 Q74 12 71 50 L67 48 Q68 30 56 27 Q40 25 34 34 L33 48Z" fill="#241811"/><rect x="31" y="38" width="4" height="14" rx="2" fill="#241811"/><rect x="65" y="38" width="4" height="14" rx="2" fill="#241811"/><ellipse cx="44" cy="40" rx="1.8" ry="1.4" fill="#1a100a"/><ellipse cx="56" cy="40" rx="1.8" ry="1.4" fill="#1a100a"/><path d="M40 35 q4 -2 7 0 M53 35 q4 -2 7 0" stroke="#241811" stroke-width="1.4" fill="none"/><path d="M50 41 q-2 6 1 9" stroke="#6a4028" stroke-width="1.1" fill="none"/><path d="M43 52 q7 -5 14 0 q-3 2 -7 1 q-4 1 -7 -1z" fill="#241811"/><path d="M46 55 q4 2 8 0" stroke="#5a2f24" stroke-width="1.2" fill="none"/></svg>`}}
+  return`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#c79a5a"/><image href="${RA.src('face_daniel_neutral')}" x="-4" y="-14" width="108" height="132" preserveAspectRatio="xMidYMid slice"/></svg>`}}
 try{RSO.dev()}catch(e){console.warn('resort dev',e)}
 
 // <<< RESORT MODULE
