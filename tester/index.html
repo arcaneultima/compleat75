@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1003">
+<meta name="c75-build" content="1004">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -12795,8 +12795,8 @@ const RA={
  <linearGradient id="rsSnowGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2c8"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
  <linearGradient id="rsEnd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient>
  <radialGradient id="rsLampNight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset=".5" stop-color="#e8a24a" stop-opacity=".16"/><stop offset="1" stop-color="#e8a24a" stop-opacity="0"/></radialGradient>
- <linearGradient id="rsSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6b894"/><stop offset="1" stop-color="#c8936c"/></linearGradient>
- <linearGradient id="rsSkin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a57e"/><stop offset="1" stop-color="#b47f58"/></linearGradient>
+ <linearGradient id="rsSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cdb0"/><stop offset="1" stop-color="#d9a98a"/></linearGradient>
+ <linearGradient id="rsSkin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8754e"/><stop offset="1" stop-color="#84573a"/></linearGradient>
  </defs>`)},
  shell(W,wall,o={}){ // wall, cornice, wainscot (optional), baseboard, floor
   return`<rect width="${W}" height="900" fill="url(#${wall})"/>
@@ -12814,35 +12814,84 @@ const RA={
   ${o.light?`<rect x="${x}" y="${y+h-6}" width="${w}" height="6" fill="url(#gUnder)" opacity="${o.light}"/>`:''}`},
  // ---------- people: plain, period, unremarkable ----------
  mara(x,y){ // seen from the waist up behind the desk; (x,y) = chin
-  return`<g id="rsMara"><path d="M${x-78} ${y+250} L${x-74} ${y+82} Q${x-70} ${y+40} ${x-28} ${y+30} L${x+28} ${y+30} Q${x+70} ${y+40} ${x+74} ${y+82} L${x+78} ${y+250}Z" fill="#5a2e2a"/>
-   <path d="M${x-26} ${y+30} L${x} ${y+78} L${x+26} ${y+30} L${x+14} ${y+18} L${x-14} ${y+18}Z" fill="#e9dfc8"/><path d="M${x-26} ${y+30} L${x} ${y+78} L${x-8} ${y+96} L${x-40} ${y+40}Z" fill="#4a2420"/><path d="M${x+26} ${y+30} L${x} ${y+78} L${x+8} ${y+96} L${x+40} ${y+40}Z" fill="#4a2420"/>
+  return`<g id="rsMara"><path d="M${x-78} ${y+250} L${x-74} ${y+82} Q${x-70} ${y+40} ${x-28} ${y+30} L${x+28} ${y+30} Q${x+70} ${y+40} ${x+74} ${y+82} L${x+78} ${y+250}Z" fill="#2f4a3c"/>
+   <path d="M${x-26} ${y+30} L${x} ${y+78} L${x+26} ${y+30} L${x+14} ${y+18} L${x-14} ${y+18}Z" fill="#e9dfc8"/><path d="M${x-26} ${y+30} L${x} ${y+78} L${x-8} ${y+96} L${x-40} ${y+40}Z" fill="#24392f"/><path d="M${x+26} ${y+30} L${x} ${y+78} L${x+8} ${y+96} L${x+40} ${y+40}Z" fill="#24392f"/>
    <rect x="${x-12}" y="${y-8}" width="24" height="30" fill="url(#rsSkin)"/><path d="M${x-12} ${y+4} q12 10 24 0 v8 h-24z" fill="#000" opacity=".12"/>
-   <ellipse cx="${x}" cy="${y-40}" rx="33" ry="41" fill="url(#rsSkin)"/>
-   <path d="M${x-35} ${y-38} Q${x-38} ${y-88} ${x} ${y-88} Q${x+38} ${y-88} ${x+35} ${y-38} Q${x+30} ${y-66} ${x+6} ${y-70} Q${x-20} ${y-66} ${x-33} ${y-44}Z" fill="#4a3324"/><circle cx="${x+4}" cy="${y-92}" r="17" fill="#4a3324"/>
-   <ellipse cx="${x-12}" cy="${y-40}" rx="3.2" ry="2.4" fill="#2a1a12"/><ellipse cx="${x+12}" cy="${y-40}" rx="3.2" ry="2.4" fill="#2a1a12"/><path d="M${x-18} ${y-49} q6 -4 12 0 M${x+6} ${y-49} q6 -4 12 0" stroke="#4a3324" stroke-width="2" fill="none"/>
-   <path d="M${x} ${y-38} q-4 12 1 16" stroke="#b07a58" stroke-width="2" fill="none" opacity=".7"/><path d="M${x-8} ${y-14} q8 4 16 0" stroke="#8a4a3a" stroke-width="2.4" fill="none"/>
+   <ellipse cx="${x}" cy="${y-38}" rx="37" ry="40" fill="url(#rsSkin)"/>
+   <path d="M${x-35} ${y-38} Q${x-38} ${y-88} ${x} ${y-88} Q${x+38} ${y-88} ${x+35} ${y-38} Q${x+30} ${y-66} ${x+6} ${y-70} Q${x-20} ${y-66} ${x-33} ${y-44}Z" fill="#b9b3a8"/><circle cx="${x+4}" cy="${y-92}" r="17" fill="#b9b3a8"/>
+   <ellipse cx="${x-12}" cy="${y-40}" rx="3.2" ry="2.4" fill="#2a1a12"/><ellipse cx="${x+12}" cy="${y-40}" rx="3.2" ry="2.4" fill="#2a1a12"/><path d="M${x-18} ${y-49} q6 -4 12 0 M${x+6} ${y-49} q6 -4 12 0" stroke="#8f897e" stroke-width="2" fill="none"/>
+   <circle cx="${x-13}" cy="${y-40}" r="10" fill="#fff" fill-opacity=".12" stroke="#3a2420" stroke-width="2.4"/><circle cx="${x+13}" cy="${y-40}" r="10" fill="#fff" fill-opacity=".12" stroke="#3a2420" stroke-width="2.4"/><path d="M${x-3} ${y-41} h6 M${x-23} ${y-42} l-12 -4 M${x+23} ${y-42} l12 -4" stroke="#3a2420" stroke-width="2.2" fill="none"/><path d="M${x-30} ${y-18} q-6 30 8 52 M${x+30} ${y-18} q6 30 -8 52" stroke="#c9a13a" stroke-width="1.4" fill="none" opacity=".8"/><path d="M${x} ${y-38} q-4 12 1 16" stroke="#b07a58" stroke-width="2" fill="none" opacity=".7"/><path d="M${x-8} ${y-14} q8 4 16 0" stroke="#8a4a3a" stroke-width="2.4" fill="none"/>
    <rect x="${x+30}" y="${y+70}" width="30" height="12" rx="2" fill="#e9dfc8"/><rect x="${x+34}" y="${y+74}" width="18" height="2" fill="#6a5a44"/></g>`},
  daniel(x,y,o={}){ // standing; (x,y) = feet centre. About 470 tall.
   return`<g id="rsDaniel" ${o.id?`data-k="${o.id}"`:''}><ellipse cx="${x}" cy="${y+2}" rx="66" ry="10" fill="#000" opacity=".4" filter="url(#fSoft)"/>
    <path d="M${x-34} ${y-6} L${x-30} ${y-210} L${x+30} ${y-210} L${x+34} ${y-6} L${x+6} ${y-6} L${x} ${y-170} L${x-6} ${y-6}Z" fill="#3a3a44"/>
    <path d="M${x-40} ${y-4} h36 v8 h-40z M${x+4} ${y-4} h36 l4 8 h-40z" fill="#2a1a12"/>
-   <path d="M${x-58} ${y-212} L${x-54} ${y-352} Q${x-50} ${y-388} ${x-20} ${y-394} L${x+20} ${y-394} Q${x+50} ${y-388} ${x+54} ${y-352} L${x+58} ${y-212} Q${x} ${y-198} ${x-58} ${y-212}Z" fill="#4f6a7a"/>
-   <path d="M${x-58} ${y-212} Q${x} ${y-198} ${x+58} ${y-212} l0 -10 Q${x} ${y-208} ${x-58} ${y-222}Z" fill="#3d5564"/>
-   <path d="M${x-54} ${y-352} L${x-66} ${y-222} L${x-50} ${y-218} L${x-40} ${y-330}Z" fill="#456070"/><path d="M${x+54} ${y-352} L${x+64} ${y-262} L${x+44} ${y-244} L${x+40} ${y-330}Z" fill="#456070"/>
+   <path d="M${x-58} ${y-212} L${x-54} ${y-352} Q${x-50} ${y-388} ${x-20} ${y-394} L${x+20} ${y-394} Q${x+50} ${y-388} ${x+54} ${y-352} L${x+58} ${y-212} Q${x} ${y-198} ${x-58} ${y-212}Z" fill="#8a4a2c"/>
+   <path d="M${x-58} ${y-212} Q${x} ${y-198} ${x+58} ${y-212} l0 -10 Q${x} ${y-208} ${x-58} ${y-222}Z" fill="#6a3620"/>
+   <path d="M${x-54} ${y-352} L${x-66} ${y-222} L${x-50} ${y-218} L${x-40} ${y-330}Z" fill="#7a4026"/><path d="M${x+54} ${y-352} L${x+64} ${y-262} L${x+44} ${y-244} L${x+40} ${y-330}Z" fill="#7a4026"/>
    <ellipse cx="${x-58}" cy="${y-212}" rx="10" ry="12" fill="url(#rsSkin2)"/><ellipse cx="${x+50}" cy="${y-246}" rx="11" ry="12" fill="url(#rsSkin2)"/>
    <circle cx="${x+50}" cy="${y-228}" r="6" fill="none" stroke="#c49a52" stroke-width="3"/><rect x="${x+48}" y="${y-222}" width="4" height="22" fill="#c49a52"/><rect x="${x+40}" y="${y-204}" width="22" height="26" rx="3" fill="#8a2a20"/>
-   <path d="M${x-14} ${y-394} L${x} ${y-378} L${x+14} ${y-394} L${x+10} ${y-402} L${x-10} ${y-402}Z" fill="#e9dfc8"/>
+   <path d="M${x-22} ${y-394} L${x-10} ${y-300} L${x+10} ${y-300} L${x+22} ${y-394}Z" fill="#e9dfc8"/><rect x="${x-15}" y="${y-408}" width="30" height="18" rx="6" fill="#efe6d2"/>
    <rect x="${x-11}" y="${y-420}" width="22" height="26" fill="url(#rsSkin2)"/>
    <ellipse cx="${x}" cy="${y-446}" rx="31" ry="38" fill="url(#rsSkin2)"/>
-   <path d="M${x-33} ${y-448} Q${x-36} ${y-492} ${x} ${y-492} Q${x+36} ${y-492} ${x+33} ${y-448} Q${x+28} ${y-470} ${x+10} ${y-474} Q${x-18} ${y-478} ${x-30} ${y-460}Z" fill="#6a4a2c"/>
-   <ellipse cx="${x-11}" cy="${y-446}" rx="3" ry="2.3" fill="#2a1a12"/><ellipse cx="${x+11}" cy="${y-446}" rx="3" ry="2.3" fill="#2a1a12"/><path d="M${x-17} ${y-455} q6 -3 12 0 M${x+5} ${y-455} q6 -3 12 0" stroke="#5a3c22" stroke-width="2" fill="none"/>
-   <path d="M${x} ${y-444} q-4 12 1 16" stroke="#9a6a48" stroke-width="2" fill="none" opacity=".7"/><path d="M${x-8} ${y-421} q8 5 16 0" stroke="#7a3f30" stroke-width="2.4" fill="none"/></g>`},
+   <path d="M${x-38} ${y-428} Q${x-46} ${y-500} ${x} ${y-500} Q${x+46} ${y-500} ${x+38} ${y-428} L${x+30} ${y-432} Q${x+32} ${y-462} ${x+14} ${y-470} Q${x-16} ${y-474} ${x-29} ${y-456} L${x-30} ${y-432}Z" fill="#241811"/><rect x="${x-34}" y="${y-452}" width="7" height="30" rx="3" fill="#241811"/><rect x="${x+27}" y="${y-452}" width="7" height="30" rx="3" fill="#241811"/>
+   <ellipse cx="${x-11}" cy="${y-446}" rx="3" ry="2.3" fill="#2a1a12"/><ellipse cx="${x+11}" cy="${y-446}" rx="3" ry="2.3" fill="#2a1a12"/><path d="M${x-17} ${y-455} q6 -3 12 0 M${x+5} ${y-455} q6 -3 12 0" stroke="#241811" stroke-width="2" fill="none"/>
+   <path d="M${x} ${y-444} q-4 12 1 16" stroke="#9a6a48" stroke-width="2" fill="none" opacity=".7"/><path d="M${x-8} ${y-420} q8 4 16 0" stroke="#5a2f24" stroke-width="2.2" fill="none"/><path d="M${x-13} ${y-424} q13 -9 26 0 q-4 3 -13 1 q-9 2 -13 -1z" fill="#241811"/></g>`},
  things(x,y,o={}){ // the player's belongings: a suitcase and the C-075 in its carton, cables on top. (x,y) = left floor point
   return`<g id="rsThings"><ellipse cx="${x+150}" cy="${y+2}" rx="170" ry="12" fill="#000" opacity=".4" filter="url(#fSoft)"/>
    <rect x="${x}" y="${y-92}" width="150" height="92" rx="10" fill="#6a4a30"/><rect x="${x}" y="${y-92}" width="150" height="92" rx="10" fill="none" stroke="#2a1a0e" stroke-width="3"/><rect x="${x+18}" y="${y-92}" width="10" height="92" fill="#3a2716"/><rect x="${x+122}" y="${y-92}" width="10" height="92" fill="#3a2716"/><rect x="${x+52}" y="${y-108}" width="46" height="18" rx="8" fill="none" stroke="#2a1a0e" stroke-width="6"/><rect x="${x+66}" y="${y-60}" width="18" height="12" rx="2" fill="url(#gBrass)"/>
    ${o.noBox?'':`<polygon points="${x+170},${y-128} ${x+318},${y-128} ${x+338},${y-112} ${x+190},${y-110}" fill="url(#gBoxTop)"/><polygon points="${x+170},${y-128} ${x+190},${y-110} ${x+190},${y} ${x+170},${y-18}" fill="#7a5a36"/><rect x="${x+190}" y="${y-110}" width="148" height="110" fill="url(#gBox)"/>
    <rect x="${x+256}" y="${y-110}" width="18" height="110" fill="#d8c79a" opacity=".75"/><text x="${x+212}" y="${y-40}" font-family="'Share Tech Mono',monospace" font-size="20" fill="#5a4426" letter-spacing="2">C-075</text>
    <path d="M${x+204} ${y-126} q26 -26 52 -4 q-30 10 -52 4z M${x+214} ${y-124} q18 -12 34 -2" fill="none" stroke="#1a1a1a" stroke-width="5"/>`}</g>`},
+ // ---------- the player's apartment: the prologue room, with a closet alcove added on the right (2000) ----------
+ home(o={}){let r=PA.room({mo:1,asm:o.boxed?0:1});r=r.replace('viewBox="0 0 1600 1000"','viewBox="0 0 2000 1000"');
+  const lou=[...Array(26)].map((_,i)=>`<rect x="1702" y="${262+i*22}" width="112" height="5" fill="#000" opacity=".22"/><rect x="1826" y="${262+i*22}" width="112" height="5" fill="#000" opacity=".22"/>`).join('');
+  const ext=`<g id="rsCloset"><rect x="1600" width="400" height="900" fill="url(#pWall)"/><rect x="1600" width="400" height="900" fill="#000" opacity=".2"/><rect x="1600" width="26" height="900" fill="#000" opacity=".32"/>
+   <rect x="1600" y="890" width="400" height="110" fill="url(#pFloor)"/><rect x="1600" y="868" width="400" height="24" fill="#3a2716"/><rect x="1600" width="400" height="26" fill="#3a2a1a"/>
+   <rect x="1680" y="232" width="280" height="640" fill="#3a2716"/><rect x="1694" y="246" width="126" height="622" fill="#8a6c48"/><rect x="1820" y="246" width="126" height="622" fill="#84663f"/>${lou}<rect x="1818" y="246" width="4" height="622" fill="#2a1a0e"/>
+   <circle cx="1806" cy="560" r="8" fill="url(#gBrass)"/><circle cx="1834" cy="560" r="8" fill="url(#gBrass)"/>
+   ${o.packed?`<g transform="translate(-60 0)">${this.things(1640,950,{noBox:!o.boxed})}</g>`:''}
+   <rect x="1600" width="400" height="1000" fill="#ffe8b0" opacity=".04"/></g>`;
+  const k=r.lastIndexOf('</svg>');return r.slice(0,k)+ext+r.slice(k)},
+ // ---------- the street outside, at the building's mailboxes (1800) ----------
+ street(o={}){const R=this.rnd(1218);
+  const flakes=[...Array(90)].map(()=>`<circle cx="${(R()*1800).toFixed(0)}" cy="${(R()*880).toFixed(0)}" r="${(1.2+R()*2.4).toFixed(1)}" fill="#fff" opacity="${(.35+R()*.5).toFixed(2)}"/>`).join('');
+  const wins=[...Array(10)].map((_,i)=>{const c=i%5,rw=Math.floor(i/5),on=[1,4,7,8].includes(i);return`<rect x="${640+c*236}" y="${70+rw*200}" width="120" height="150" fill="#2a1d14"/><rect x="${650+c*236}" y="${80+rw*200}" width="100" height="130" fill="${on?'#ffcf7a':'#1c2638'}" opacity="${on?.9:1}"/><rect x="${698+c*236}" y="${80+rw*200}" width="4" height="130" fill="#2a1d14"/><rect x="${632+c*236}" y="${216+rw*200}" width="136" height="12" fill="#d8dde4"/>`}).join('');
+  const box=(i,x,y)=>{const mine=i===3,open=mine&&o.open;return`<g><rect x="${x}" y="${y}" width="110" height="84" rx="5" fill="${open?'#0c0a08':'#7a7f86'}"/><rect x="${x}" y="${y}" width="110" height="84" rx="5" fill="none" stroke="#3a3e44" stroke-width="4"/>
+    ${open?`${o.taken?'':`<rect x="${x+14}" y="${y+26}" width="80" height="46" rx="2" fill="#efe6cf" transform="rotate(-5 ${x+54} ${y+49})"/><circle cx="${x+54}" cy="${y+50}" r="9" fill="#c9a13a" transform="rotate(-5 ${x+54} ${y+49})"/><rect x="${x+20}" y="${y+60}" width="50" height="8" fill="#d8cbb0" transform="rotate(3 ${x+45} ${y+64})"/>`}<path d="M${x+110} ${y} l40 14 v84 l-40 -14z" fill="#8a8f96"/><path d="M${x+110} ${y} l40 14 v84 l-40 -14z" fill="none" stroke="#3a3e44" stroke-width="3"/>`
+     :`<rect x="${x+18}" y="${y+14}" width="74" height="8" rx="2" fill="#2a2d32"/><rect x="${x+30}" y="${y+36}" width="50" height="24" rx="2" fill="#efe6cf"/><text x="${x+55}" y="${y+54}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#2a1a0e">${['1A','1B','2A','2B'][i]}</text><circle cx="${x+96}" cy="${y+48}" r="5" fill="#2a2d32"/>`}</g>`};
+  return`<svg class="pa-room" viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
+  <rect width="1800" height="1000" fill="#8f9aa8"/><rect width="1800" height="560" fill="#aab4c0"/>
+  <g opacity=".55">${[...Array(9)].map((_,i)=>`<rect x="${i*62-10}" y="${330+((i*37)%90)}" width="58" height="560" fill="#6a7482"/>`).join('')}</g>
+  <rect x="560" width="1240" height="880" fill="#7a4636"/>${[...Array(30)].map((_,i)=>`<rect x="560" y="${i*30}" width="1240" height="2" fill="#000" opacity=".16"/>`).join('')}${[...Array(120)].map((_,i)=>`<rect x="${560+((i*97)%1230)}" y="${((i*53)%29)*30+2}" width="2" height="28" fill="#000" opacity=".12"/>`).join('')}
+  <rect x="548" width="16" height="880" fill="#5a3226"/>${wins}
+  <rect x="1340" y="430" width="300" height="450" fill="#2a1d14"/><rect x="1360" y="450" width="260" height="430" fill="#3f5a48"/><rect x="1384" y="476" width="212" height="170" rx="4" fill="#ffcf7a" opacity=".8"/><rect x="1488" y="476" width="4" height="170" fill="#2a1d14"/><rect x="1384" y="560" width="212" height="4" fill="#2a1d14"/>
+  <rect x="1384" y="672" width="212" height="180" rx="4" fill="none" stroke="#2a3d30" stroke-width="5"/><circle cx="1596" cy="700" r="11" fill="url(#gBrass)"/><rect x="1300" y="868" width="380" height="26" fill="#c9cfd6"/><rect x="1280" y="890" width="420" height="20" fill="#b3bac2"/>
+  <path d="M1440 400 h100 l-14 -34 h-72z" fill="#2a2d32"/><ellipse cx="1490" cy="420" rx="150" ry="110" fill="url(#gLamp)" opacity=".7"/>
+  <g id="rsMail"><rect x="930" y="540" width="268" height="212" rx="6" fill="#4a4e54"/><rect x="930" y="528" width="268" height="18" rx="4" fill="#e6ebf0"/>${box(0,944,556)}${box(1,1074,556)}${box(2,944,654)}${box(3,1074,654)}</g>
+  <path d="M0 880 Q300 850 620 872 T1800 868 V1000 H0Z" fill="#e9eef3"/><path d="M0 930 Q500 900 1000 924 T1800 916 V1000 H0Z" fill="#d5dde6"/>
+  <path d="M1100 884 q20 10 40 2 M1180 900 q20 10 40 2 M1250 884 q20 10 40 2 M1320 896 q16 8 32 2" stroke="#b9c3ce" stroke-width="5" fill="none"/>
+  <rect x="236" y="250" width="14" height="640" fill="#2a2d32"/><path d="M243 250 q0 -40 60 -40" stroke="#2a2d32" stroke-width="10" fill="none"/><ellipse cx="312" cy="216" rx="26" ry="12" fill="#2a2d32"/><ellipse cx="312" cy="300" rx="170" ry="190" fill="url(#gLamp)" opacity=".5"/>
+  <path d="M40 820 q90 -70 220 -60 q60 -50 150 -10 q60 10 80 70z" fill="#5a6470"/><path d="M40 820 q90 -78 220 -66 q60 -52 150 -12 q30 6 50 24 q-40 -10 -60 -8 q-90 -34 -140 12 q-130 -8 -220 50z" fill="#eef3f8"/><circle cx="130" cy="824" r="34" fill="#22262c"/><circle cx="400" cy="824" r="34" fill="#22262c"/>
+  ${flakes}<rect width="1800" height="1000" fill="#3a4a6a" opacity=".16"/></svg>`},
+ // ---------- packing: the open closet and the suitcase (1400 wide, everything that matters sits in the middle 460) ----------
+ GARMS:[['Sweater','#8a2a2a'],['Shirt','#4a6a8a'],['Coat','#5a4630'],['Slacks','#4a4a52']],
+ garment(i){const c=this.GARMS[i][1],h='<path d="M0 0 q0 -16 12 -16 q10 0 6 10 M-34 22 L0 0 L34 22" stroke="#9a8a6a" stroke-width="4" fill="none"/>';
+  if(i===0)return h+`<path d="M-34 22 L-62 60 L-46 120 L-34 96 L-34 190 L34 190 L34 96 L46 120 L62 60 L34 22 Q0 40 -34 22Z" fill="${c}"/><path d="M-34 176 h68 v14 h-68z" fill="#000" opacity=".2"/><path d="M-12 26 q12 12 24 0" stroke="#000" stroke-width="5" fill="none" opacity=".25"/>`;
+  if(i===1)return h+`<path d="M-34 22 L-58 56 L-44 108 L-32 90 L-32 200 L32 200 L32 90 L44 108 L58 56 L34 22 L12 30 L0 46 L-12 30Z" fill="${c}"/><path d="M0 46 V200" stroke="#000" stroke-width="2" opacity=".3"/><circle cx="0" cy="80" r="3" fill="#e9dfc8"/><circle cx="0" cy="120" r="3" fill="#e9dfc8"/><circle cx="0" cy="160" r="3" fill="#e9dfc8"/>`;
+  if(i===2)return h+`<path d="M-36 22 L-66 64 L-52 170 L-36 150 L-40 300 L40 300 L36 150 L52 170 L66 64 L36 22 L10 40 L0 80 L-10 40Z" fill="${c}"/><path d="M0 80 V300" stroke="#000" stroke-width="3" opacity=".3"/><rect x="-30" y="200" width="22" height="26" fill="#000" opacity=".18"/><rect x="8" y="200" width="22" height="26" fill="#000" opacity=".18"/>`;
+  return h+`<rect x="-36" y="20" width="72" height="10" fill="#9a8a6a"/><path d="M-32 30 L-36 270 L-4 270 L0 90 L4 270 L36 270 L32 30Z" fill="${c}"/><path d="M0 30 V90" stroke="#000" stroke-width="2" opacity=".3"/>`},
+ pack(o={}){const p=o.p||{};
+  const folded=[0,1,2,3].filter(i=>p[i]).map((i,n)=>`<rect x="${540+((n%2)*166)}" y="${742+Math.floor(n/2)*64}" width="154" height="56" rx="8" fill="${this.GARMS[i][1]}"/><rect x="${540+((n%2)*166)}" y="${742+Math.floor(n/2)*64}" width="154" height="10" rx="5" fill="#fff" opacity=".12"/>`).join('');
+  return`<svg class="pa-room" viewBox="0 0 1400 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${this.defs()}
+  <rect width="1400" height="1000" fill="url(#pWall)"/><rect width="1400" height="1000" fill="#000" opacity=".25"/>
+  <rect x="456" y="70" width="488" height="560" fill="#16110c"/><rect x="456" y="70" width="488" height="30" fill="#000" opacity=".5"/><rect x="470" y="128" width="460" height="10" rx="5" fill="#9a8a6a"/>
+  <rect x="330" y="60" width="126" height="580" fill="#8a6c48"/><rect x="944" y="60" width="126" height="580" fill="#84663f"/>${[...Array(24)].map((_,i)=>`<rect x="338" y="${78+i*23}" width="110" height="5" fill="#000" opacity=".22"/><rect x="952" y="${78+i*23}" width="110" height="5" fill="#000" opacity=".22"/>`).join('')}
+  <rect x="316" y="50" width="768" height="14" fill="#3a2716"/><rect y="640" width="1400" height="360" fill="url(#pFloor)"/><rect y="626" width="1400" height="18" fill="#3a2716"/>
+  <g id="rsCase"><ellipse cx="700" cy="916" rx="250" ry="16" fill="#000" opacity=".45" filter="url(#fSoft)"/><path d="M510 730 L536 668 L864 668 L890 730Z" fill="#5a3e28"/><path d="M522 724 L544 678 L856 678 L878 724Z" fill="#3a2716"/>
+   <rect x="506" y="724" width="388" height="170" rx="14" fill="#6a4a30"/><rect x="524" y="734" width="352" height="148" rx="8" fill="#2a1d12"/>${folded}<rect x="506" y="724" width="388" height="170" rx="14" fill="none" stroke="#2a1a0e" stroke-width="4"/><rect x="684" y="884" width="32" height="16" rx="3" fill="url(#gBrass)"/></g>
+  <g id="rsGarms">${[0,1,2,3].filter(i=>!p[i]).map(i=>`<g class="rs-g" data-g="${i}" data-x="${530+i*114}" transform="translate(${530+i*114} 150)" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}" style="cursor:grab">${this.garment(i)}<rect x="-66" y="-20" width="132" height="330" fill="#000" opacity="0"/></g>`).join('')}</g>
+  <rect width="1400" height="1000" fill="url(#gDark)" opacity=".4" pointer-events="none"/></svg>`},
  // ---------- A · reception (1800) ----------
  reception(o={}){const R=this.rnd(1225);
   const orn=[...Array(22)].map((_,i)=>{const t=.12+R()*.86,yy=372+t*440,half=20+t*118,xx=560+(R()*2-1)*half*.86,c=['#b23a2e','#c9a13a','#4a6a8a','#d8d0c0','#8a2a44'][i%5];return`<circle cx="${xx.toFixed(0)}" cy="${yy.toFixed(0)}" r="${(7+R()*4).toFixed(1)}" fill="${c}"/><circle cx="${(xx-2).toFixed(0)}" cy="${(yy-2).toFixed(0)}" r="2.4" fill="#fff" opacity=".5"/>${R()<.55?`<path d="M${(xx+1).toFixed(0)} ${(yy-1).toFixed(0)} l5 4 l-3 3z" fill="#6a6258" opacity=".7"/>`:''}`}).join('');
@@ -13025,7 +13074,7 @@ const RSND={iv:[],
 
 const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,armed:null,
  // ---------- save ----------
- def(){return{v:1,stage:'letter',rec:0,q:{},askEntry:0,help:'',cor:0,arrived:0,entered:0,setup:0,voice:0,n:0,seen:{},pc:0,atPC:0,evening:0,scrape:0,taps:0,wall:'',noise:0,curtains:'open',parcel:0,done:0}},
+ def(){return{v:1,stage:'home',home:0,pk:{},rec:0,q:{},askEntry:0,help:'',cor:0,arrived:0,entered:0,setup:0,voice:0,n:0,seen:{},pc:0,atPC:0,evening:0,scrape:0,taps:0,wall:'',noise:0,curtains:'open',parcel:0,done:0}},
  st(){const d=PROF.d;if(!d.resort||d.resort.v!==1)d.resort=this.def();return d.resort},
  set(o){Object.assign(this.st(),o);PROF.save()},
  // The tester build keeps the stay open. When this goes to players, gate it on the event's trusted calendar (HOL.openDay), never the device clock.
@@ -13038,7 +13087,7 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  async run(fn){if(this.busy)return;const g=this.gen;this.busy=true;try{await fn()}catch(e){if(e!==this.GONE)console.warn('resort',e)}finally{if(g===this.gen)this.busy=false}},
  // ---------- shell ----------
  css(){if(this._css)return;this._css=1;const st=document.createElement('style');st.textContent=`
-.pro.rs .pro-look{display:flex!important}.pro.rs.rs-still .pro-look,.pro.rs.rs-talk .pro-look,.pro.rs.rs-talk .pro-hint{visibility:hidden}.pro.rs.rs-talk .pa-hits{pointer-events:none}
+.pro.rs .pro-look{display:flex!important}.pro.rs.rs-nolook .pro-look,.pro.rs.rs-still .pro-look,.pro.rs.rs-talk .pro-look,.pro.rs.rs-talk .pro-hint{visibility:hidden}.pro.rs.rs-talk .pa-hits{pointer-events:none}
 .rs-dlg{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:0 12px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent 50%,rgba(0,0,0,.55))}
 .rs-box{width:min(560px,100%);box-sizing:border-box;text-align:left;background:rgba(16,12,8,.95);border:1px solid #6a5434;border-radius:10px;padding:12px 16px 14px;color:#f0e6cf;font:16px/1.45 var(--type,Georgia,serif);box-shadow:0 10px 30px #000;min-height:86px;display:block;position:relative;letter-spacing:0;text-transform:none}
 .rs-box b{display:block;font:700 11px var(--disp);letter-spacing:.2em;color:#ffd58a;margin-bottom:5px;text-transform:uppercase}.rs-box.me b{color:#b6d4a1}.rs-box.nar span{font-style:italic;color:#cfc4aa}
@@ -13049,25 +13098,30 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
 .rs-sub.on{opacity:1}.rs-sub b{display:block;font:700 10px var(--disp);letter-spacing:.2em;color:#b9ab88;font-style:normal;margin-bottom:3px}
 .rs-paper{width:100%;box-sizing:border-box;background:#efe6cf;color:#2a2016;border-radius:4px;padding:22px 22px 20px;font:15px/1.5 Georgia,serif;box-shadow:0 12px 40px #000;text-align:left;max-height:62vh;overflow:auto}
 .rs-paper h5{margin:0 0 10px;text-align:center;font:700 18px Georgia,serif;letter-spacing:.3em;color:#8a2a20}.rs-paper p{margin:0 0 10px;color:#2a2016;text-align:left;font:15px/1.5 Georgia,serif}.rs-paper p.c{text-align:center}.rs-paper small{display:block;text-align:center;font:11px Georgia,serif;letter-spacing:.18em;color:#6a5a44;margin-bottom:10px}
+.rs-paper.letter{background:#f4ecd6 linear-gradient(180deg,rgba(255,255,255,.5),rgba(0,0,0,.03));padding:20px 24px 18px;position:relative;max-height:70vh;border:1px solid #d8cba6}
+.rs-lh{text-align:center;border-bottom:3px double #8a2a20;padding-bottom:8px;margin-bottom:12px}.rs-lh i{display:block;color:#c9a13a;font-style:normal;font-size:16px;line-height:1}.rs-lh b{display:block;font:700 19px Georgia,serif;color:#8a2a20;letter-spacing:.06em}.rs-lh small{margin:2px 0 0;font:10px Georgia,serif;letter-spacing:.22em;color:#6a5a44}
+.rs-seal{position:absolute;right:14px;top:66px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d27a,#b8862a);color:#5a3a08;font:700 9px/1.15 Georgia,serif;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.25)}
+.rs-paper p.hw{font:21px/1.3 'Hand','Segoe Script','Bradley Hand','Snell Roundhand',cursive;color:#1f2a4a;margin:0 0 9px}.rs-paper p.hw.r{text-align:right;padding-right:70px}.rs-paper p.hw.c{text-align:center;color:#8a2a20}.rs-paper p.hw.sig{font-size:27px;margin:2px 0 0;transform:rotate(-3deg);transform-origin:left}
+.rs-card{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 30px;color:#e9dfc8;font:18px/1.5 var(--type,Georgia,serif);opacity:0;transition:opacity .6s;pointer-events:none}.rs-card.on{opacity:1}
 .rs-paper.note{background:#efe6cf;font-family:'Share Tech Mono',monospace}.rs-paper.note p{font:14px/1.5 var(--mono,monospace)}
 .fab.rs-fab b{white-space:normal;text-align:center;line-height:1.15}.fab.rs-leave{box-shadow:inset 0 0 0 2px #b6d4a1}.fab.rs-leave i{color:#b6d4a1}
 .rs-dev{position:fixed;left:50%;transform:translateX(-50%);top:calc(2px + env(safe-area-inset-top));z-index:99999;font:10px monospace;color:#fff;text-align:center}
 .rs-dev .tab{background:rgba(0,0,0,.78);border:1px solid #ffd36a;color:#ffd36a;border-radius:6px;padding:3px 8px;font:700 10px monospace}.rs-dev .pn{background:rgba(0,0,0,.94);border:1px solid #ffd36a;border-radius:8px;padding:8px;margin-top:4px;width:236px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .rs-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:7px 0;font:700 10px monospace}.rs-dev .pn small{grid-column:span 2;opacity:.75}`;document.head.appendChild(st)},
  open(set,o={}){this.css();this.gen++;this.busy=false;RSND.stop();PRG.open('pro-room rs xm-skip xm-nosnow');HUB.hide();try{if(typeof MUS!=='undefined'&&MUS.cur)MUS.play('none')}catch(e){}
-  this.setK=set;this.Wd=set==='room'?2200:set==='reception'&&this.day()===2?2700:1800;this.fast=Q.has('rsfast');this.draw(o);
+  this.setK=set;this.Wd=set==='room'?2200:set==='home'?2000:set==='pack'?1400:set==='reception'&&this.day()===2?2700:1800;this.fast=Q.has('rsfast');this.draw(o);
   PRG.ui(`<div class="pro-look"><button class="ghost2" id="pLookL" aria-label="Look left">◀</button><button class="ghost2" id="pLookR" aria-label="Look right">▶</button></div>`);
   $('pLookL').onclick=()=>this.pan(-1);$('pLookR').onclick=()=>this.pan(1);this.swipe();
-  this._rz=this._rz||(()=>{if(PRG.el&&PRG.el.classList.contains('rs')&&PRG.cam)this.setVB(this.view(PRG.cam.x+PRG.cam.w/2))});removeEventListener('resize',this._rz);addEventListener('resize',this._rz)},
+  this._rz=this._rz||(()=>{if(PRG.el&&PRG.el.classList.contains('rs')&&PRG.cam){if(this.setK==='pack')this.packView();else this.setVB(this.view(PRG.cam.x+PRG.cam.w/2))}});removeEventListener('resize',this._rz);addEventListener('resize',this._rz)},
  draw(o={}){const s=this.st(),st=$('proStage');if(!st)return;const v=PRG.cam&&PRG.svg()?{...PRG.cam}:null;
-  const svg=this.day()===2&&this.setK!=='blank'?this.scene2(o):this.setK==='room'?RA.room({evening:s.evening||o.evening,night:o.night,curtains:s.curtains,setup:s.setup,parcel:s.parcel}):this.setK==='corridor'?RA.corridor({evening:s.evening,daniel:o.daniel,dx:o.dx,things:!s.entered}):this.setK==='reception'?RA.reception({daniel:1,things:!o.noThings}):`<svg viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="1000" fill="#0a0806"/></svg>`;
+  const svg=this.day()===2&&this.setK!=='blank'?this.scene2(o):this.setK==='home'?RA.home({packed:s.home>=2,boxed:s.home>=3}):this.setK==='street'?RA.street({open:!!s.seen.mbox,taken:s.home>=1}):this.setK==='pack'?RA.pack({p:s.pk||{}}):this.setK==='room'?RA.room({evening:s.evening||o.evening,night:o.night,curtains:s.curtains,setup:s.setup,parcel:s.parcel}):this.setK==='corridor'?RA.corridor({evening:s.evening,daniel:o.daniel,dx:o.dx,things:!s.entered}):this.setK==='reception'?RA.reception({daniel:1,things:!o.noThings}):`<svg viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg"><rect width="1800" height="1000" fill="#0a0806"/></svg>`;
   st.innerHTML=svg+`<svg class="pa-hits" id="paHits" preserveAspectRatio="xMidYMid slice"></svg>`;if(v&&o.keep)this.setVB(v);this.hits()},
  view(cx){const s=$('proStage'),a=s.clientWidth/Math.max(1,s.clientHeight),W=this.Wd;let h=Math.min(940,W/a),w=h*a;PRG.el&&PRG.el.classList.toggle('rs-still',w>=W-2);return{x:Math.max(0,Math.min(W-w,cx-w/2)),y:1000-h,w,h}},
  setVB(v){PRG.setVB(v);const g=$('paHits');if(g)g.setAttribute('viewBox',`${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`)},
  look(cx,ms){const v=this.view(cx);this.awake();return new Promise(r=>{const a={...PRG.cam};if(!ms||PRG.rm()||this.fast||!PRG.svg().getAttribute('viewBox')||a.w>this.Wd){this.setVB(v);r();return}const t0=performance.now(),g=this.gen;
    const f=now=>{if(g!==this.gen)return;try{BAT.last=Date.now()}catch(e){}const u=Math.min(1,(now-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;this.setVB({x:a.x+(v.x-a.x)*e,y:a.y+(v.y-a.y)*e,w:a.w+(v.w-a.w)*e,h:a.h+(v.h-a.h)*e});if(u<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)})},
- pan(dir){if(this.talking)return;const c=PRG.cam,cx=c.x+c.w/2+dir*c.w*.7;try{AU.ui()}catch(e){}this.look(cx,450).then(()=>this.moved())},
- swipe(){const st=$('proStage');let x0=null,v0=null,mv=false;st.onpointerdown=e=>{if(this.talking)return;x0=e.clientX;v0={...PRG.cam};mv=false};
+ pan(dir){if(this.talking||this.noPan)return;const c=PRG.cam,cx=c.x+c.w/2+dir*c.w*.7;try{AU.ui()}catch(e){}this.look(cx,450).then(()=>this.moved())},
+ swipe(){const st=$('proStage');let x0=null,v0=null,mv=false;st.onpointerdown=e=>{if(this.talking||this.noPan)return;x0=e.clientX;v0={...PRG.cam};mv=false};
   st.onpointermove=e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8)mv=true;if(!mv)return;const v={...v0};v.x=Math.max(0,Math.min(this.Wd-v.w,v0.x-PRG.pxToWorld(dx)));this.setVB(v)};
   st.onpointerup=st.onpointercancel=()=>{if(mv)this.moved();x0=null};st.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)},
  moved(){const f=this.armed;if(f&&!this.busy){this.armed=null;f()}},
@@ -13096,34 +13150,30 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  async fade(to,ms=420){const f=$('proFade');if(!f)return;const g=this.gen;this.awake();await f.animate([{opacity:to?0:1},{opacity:to?1:0}],{duration:PRG.rm()||this.fast?60:ms,fill:'forwards'}).finished.catch(()=>{});if(g!==this.gen)throw this.GONE},
  async cut(fn){await this.fade(1);await fn();await this.fade(0)},
  // ---------- where the game opens ----------
- resume(){const s=this.st();if(this.day()===2)return this.room2({wake:1});if(s.stage==='letter')return this.letter();if(s.stage==='reception')return this.reception();if(s.stage==='corridor')return this.corridor();return this.room()},
- // ---------- the letter (a short bridge into the arrival; the journey itself is not shown) ----------
- letter(){this.open('blank');PRG.el.classList.add('rs-still');this.run(async()=>{await this.wait(300);
-   await this.paper(`<small>CHRISTMAS SWEEPSTAKES · PRIZE NOTIFICATION</small><h5>CONGRATULATIONS</h5><p>Dear Guest,</p><p>We are pleased to tell you that your entry has been drawn.</p><p>Your prize is a Christmas week for one at our resort. Your room and meals are included for the duration of your stay.</p><p>Please bring this letter with you and present it at reception on arrival.</p><p>With the compliments of the season,<br>The Management</p>`,'Continue');
-   await this.say([['','I don’t remember entering anything. I must have forgotten.'],['','I packed the computer and went.']]);this.set({stage:'reception'});await this.fade(1);this.reception(true)})},
+ resume(){const s=this.st();if(this.day()===2)return this.room2({wake:1});if(!s.pk)s.pk={};if(['letter','home','street','pack'].includes(s.stage)){s.stage='home';return this.home()}if(s.stage==='reception')return this.reception();if(s.stage==='corridor')return this.corridor();return this.room()},
  // ---------- A · reception ----------
- QS:[['entry','Do you know where I entered the competition?'],['desk','Is there somewhere I can set up my computer?'],['show','What’s the performance?']],
+ QS:[['entry','Do you know how I got entered in this?'],['desk','Is there a desk in the room? I brought a computer.'],['show','What’s the performance on the notice board?']],
  reception(fromBlack){const s=this.st();this.open('reception');this.setVB(this.view(1240));RSND.radio(.5,.35);RSND.crockery();RSND.pipes(.05,-.4);
   this.run(async()=>{if(fromBlack){$('proFade').style.opacity=1;await this.fade(0,700)}
-   if(s.rec<1){await this.wait(500);await this.say([['Mara','Checking in?'],['me','Yes. I have this letter.'],['*','You hand it over. Mara checks the reservation.'],['Mara','There you are. The room’s ready. Would you sign here?'],['me','Everything’s covered?'],['Mara','The room and meals. Anything extra goes on a separate bill.'],['me','Right. I wasn’t sure what I’d won.'],['Mara','Keep the letter. It has the details on the back.'],
-     ['*','She returns it with the key and a folded welcome programme.'],['Mara','Up the stairs, then left. Your room number’s on the tag. Supper starts at seven.'],['me','Thank you.']]);this.set({rec:1})}
+   if(s.rec<1){await this.wait(500);await this.say([['Mara','Evening. Checking in?'],['me','I think so. I got this in the mail.'],['*','She reads the letter, then runs a finger down the reservation sheet.'],['Mara','Here you are. One guest, through Christmas Eve. Sign right there for me.'],['me','And it’s all paid for? The whole week?'],['Mara','Room and meals. Anything from the bar goes on your own tab.'],['me','Okay. I wasn’t sure what I’d won.'],['Mara','Hang on to the letter. The details are on the back.'],
+     ['*','She slides it back across the desk with a key and a folded program.'],['Mara','Stairs are on your right, then left at the top. Room number’s on the key tag. Dinner’s at seven.'],['me','Thanks.']]);this.set({rec:1})}
    if(s.rec<2){await this.ask('That’s everything');this.set({rec:2})}
    this.hits();
    await this.look(880,700);this.hint('Pick up your things.');this.pulse('things')})},
  async ask(endLabel){const s=this.st();for(;;){const left=this.QS.filter(([k])=>!s.q[k]);if(!left.length)return;const k=await this.choose([...left,['x',endLabel]]);if(k==='x')return;s.q[k]=1;PROF.save();
-   if(k==='entry'){await this.say([['Mara','I’m afraid we only receive the reservations. Was there a company name on the letter?'],['me','I’ll have another look. I don’t remember entering.'],['Mara','I can ask the manager in the morning.']]);this.set({askEntry:1})}
-   else if(k==='desk')await this.say([['Mara','There’s a writing desk in the room, with a socket beside it. Ring down if you need anything moved.'],['me','That should be fine.']]);
-   else await this.say([['Mara','The Christmas programme. A few songs and a short play on the last evening. It’s all in the leaflet.'],['me','Do we need tickets?'],['Mara','It’s included with your stay.']])}},
+   if(k==='entry'){await this.say([['Mara','All we get down here is the reservations. Is there a company name on the letter?'],['me','Just “Prize Director.” I don’t remember entering anything.'],['Mara','I’ll ask the manager in the morning.']]);this.set({askEntry:1})}
+   else if(k==='desk')await this.say([['Mara','There’s a writing desk, and an outlet right next to it. Call down if you need anything moved.'],['me','That’ll work.']]);
+   else await this.say([['Mara','The Christmas program. Some carols, and a short play on the last night. It’s all in the leaflet.'],['me','Do I need a ticket?'],['Mara','Comes with the room.']])}},
  async pickUp(){const s=this.st();this.hint('');this.pulse('things',false);await this.look(1430,600);
-  await this.say([['Daniel','Is that a computer?'],['me','Yes.']]);
-  const k=await this.choose([['yes','Please. Take that end.'],['no','Thanks, I’ve got it.']],'Want a hand getting it upstairs?','Daniel');
-  await this.say([['Daniel',k==='yes'?'Got it. Mind the cable.':'All right. I’ll get the door.']]);
+  await this.say([['Daniel','Is that a computer in there?'],['me','Yeah.']]);
+  const k=await this.choose([['yes','Sure. Grab that end.'],['no','Thanks, I can manage.']],'Need a hand getting it up the stairs?','Daniel');
+  await this.say([['Daniel',k==='yes'?'Got it. Watch the cord.':'Okay. I’ll get the doors, at least.']]);
   this.set({help:k,stage:'corridor',cor:0});await this.fade(1);RSND.steps(5,-.2,.2);await this.wait(900);this.corridor(true)},
  // ---------- B · Daniel and the corridor ----------
  corridor(fromBlack,at){const s=this.st(),talk=s.cor<2&&!s.arrived;this.open('corridor',{daniel:talk,dx:880});this.setVB(this.view(at||(talk?760:640)));if(!s.evening)RSND.pipes(.04,-.5);
   this.run(async()=>{if(fromBlack){$('proFade').style.opacity=1;await this.fade(0,600)}
-   if(talk){await this.wait(300);await this.say([['Daniel','I’m Daniel. A few doors down.'],['*','You shake his hand.'],['Daniel','Did you win your stay too?'],['me','Apparently. I can’t remember entering anything.'],['Daniel','Neither can I. I checked the letter twice before I packed.'],['me','You still came.'],['Daniel','They answered the telephone. That helped.'],
-     ['*','At your door, he steps back to give you room.'],['Daniel','I’ll let you get settled. See you at supper, perhaps.'],['me','See you there.']]);
+   if(talk){await this.wait(300);await this.say([['Daniel','I’m Daniel, by the way. I’m just down the hall.'],['*','You shake his hand.'],['Daniel','So did you win this too?'],['me','That’s what the letter says. I don’t remember entering anything.'],['Daniel','Me neither. I read mine twice before I packed.'],['me','And you came anyway.'],['Daniel','I called the number first. Somebody picked up. That was good enough for me.'],
+     ['*','At your door he steps back to let you at the lock.'],['Daniel','I’ll let you get settled. Maybe I’ll see you at dinner.'],['me','See you there.']]);
     // he walks off down the corridor, in plain view
     const d=PRG.svg().querySelector('#rsDaniel');RSND.steps(6,.1,.85);if(d&&!PRG.rm()&&!this.fast){await d.animate([{transform:'translateX(0)'},{transform:'translateX(980px)'}],{duration:3200,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})}else await this.wait(400);
     if(this.gen&&d)d.remove();RSND.latch();PRG.cap('[A door closes down the corridor.]',2000);this.set({cor:2});this.hits();await this.wait(500)}
@@ -13145,9 +13195,11 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
  // ---------- D · the first voice ----------
  async voice(){const s=this.st();if(s.voice||s.evening)return;await this.wait(500);RSND.voice(6,{pan:.75,g:.5});this.sub('VOICE THROUGH THE WALL','It’s good to have you here.',2600);await this.wait(2900);
   RSND.scrape(false);PRG.cap('[A chair moves in the next room.]',1800);await this.wait(1900);RSND.voice(4,{pan:.75,g:.5});this.sub('VOICE THROUGH THE WALL','It’s good to have—',1500);await this.wait(1500);
-  RSND.throat();PRG.cap('[A quiet throat-clear. Then nothing.]',2200);await this.wait(1600);this.set({voice:1});this.hits()},
+  RSND.throat();PRG.cap('[Somebody clears their throat. Then nothing.]',2200);await this.wait(1600);this.set({voice:1});this.hits()},
  // ---------- hotspots ----------
  hotList(){const s=this.st();
+  if(this.setK==='home')return[...Object.entries(PRG.HOTS).filter(([k])=>k!=='parcel').map(([k,[x,y,w,h,n]])=>[k,x,y,w,h,n]),['closet',1680,232,280,650,'Closet']];
+  if(this.setK==='street')return[['car',30,720,480,150,'Parked car'],['mbox',930,528,268,224,'Mailboxes'],['door',1340,430,300,460,'Front door']];
   if(this.setK==='reception')return s.rec<2?[]:[['tree',420,290,280,590,'Christmas tree'],['board',746,276,228,198,'Notice board'],['register',1020,556,160,50,'Guest register'],['mara',1130,330,160,230,'Mara'],['things',690,770,350,140,'Your things']];
   if(this.setK==='corridor')return(s.cor<2&&!s.arrived)?[]:[['mine',502,232,276,660,'Room '+this.NO],['next',962,232,276,660,'Room '+this.NEXT],['far',1640,180,160,740,'Far end of the corridor']];
   if(this.setK==='room')return[['door',52,232,266,660,'Door'],['ward',336,236,238,650,'Wardrobe'],['bath',606,282,176,600,'Bathroom'],['paint',900,258,244,188,'Painting'],['bed',806,500,432,300,'Bed'],['parcel',1016,690,100,62,s.parcel?'Paper sleeve':'Welcome parcel'],['prog',1124,738,96,72,'Welcome programme'],
@@ -13162,14 +13214,14 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
    if(set==='room'){this.hits();this.arm()}})},
  first(k){const s=this.st();const f=!s.seen[k];if(f){s.seen[k]=1;PROF.save()}return f},
  async h_reception(k,s){
-  if(k==='tree')return this.note(this.first('tree')?'Someone has repaired one of the glass birds with thread. It’s still hanging near the top.':'The bird turns slowly in the warmth from the radiator.');
-  if(k==='board')return this.paper(`<h5>CHRISTMAS WEEK</h5><p class="c">Supper from 7.</p><p class="c">Evening games.</p><p class="c">Closing-night supper and performance.</p><p class="c">Please enquire at reception.</p>`);
-  if(k==='register')return this.note('Most of the names are covered by the reservation sheet.');
-  if(k==='mara'){if(this.QS.some(([q])=>!s.q[q])){this.hint('');await this.ask('Never mind');this.hint('Pick up your things.');return}return this.note('She has gone back to the reservations.')}
+  if(k==='tree')return this.note(this.first('tree')?'One of the glass birds broke at some point. Somebody tied it back together with thread and hung it up anyway.':'The bird turns a little in the heat off the radiator.');
+  if(k==='board')return this.paper(`<h5>CHRISTMAS WEEK</h5><p class="c">Dinner from 7.</p><p class="c">Card games every evening.</p><p class="c">Closing night: dinner and a performance.</p><p class="c">Ask at the front desk.</p>`);
+  if(k==='register')return this.note('The reservation sheet is lying over most of the names.');
+  if(k==='mara'){if(this.QS.some(([q])=>!s.q[q])){this.hint('');await this.ask('Never mind');this.hint('Pick up your things.');return}return this.note('She’s back to her paperwork.')}
   if(k==='things')return this.pickUp()},
  async h_corridor(k,s){
-  if(k==='next')return this.note(s.evening?'No light beneath the door. I don’t hear anything.':'A guest-room door like mine. No sound from inside.');
-  if(k==='far')return this.note(s.evening?'It’s late. I’ll explore properly tomorrow.':s.setup?'I’d rather finish settling in first.':'I’ll put my things down first.');
+  if(k==='next')return this.note(s.evening?'No light under the door. I can’t hear anything.':'A door like mine. Nothing from inside.');
+  if(k==='far')return this.note(s.evening?'It’s late. I’ll look around tomorrow.':s.setup?'I’d rather finish settling in.':'I should drop my stuff first.');
   if(k==='mine'){this.hint('');RSND.latch();if(!s.entered)PRG.cap('[The key turns.]',1400);await this.fade(1);this.room({fromBlack:1})}},
  async h_room(k,s){const ev=!!s.evening,count=()=>{if(!ev&&!s.voice){s.n=(s.n||0)+1;PROF.save()}};
   if(k==='door'){RSND.latch();await this.fade(1);return this.corridor(true,640)}
@@ -13178,37 +13230,37 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
    if(!s.voice&&!ev)await this.voice();
    const c=await this.choose([['y','Turn on computer'],['n','Leave it']]);if(c==='y')return this.toPC();return}
   if(k==='wall'){
-   if(!ev)return this.note(s.voice?'Quiet now.':'The wallpaper has lifted a little at the join.').then(count);
-   if(s.wall==='tap')return this.note('No answer now.');if(s.wall)return this.note('I can’t hear anyone moving.');
-   if(!s.taps)return this.note('The wallpaper has lifted a little at the join.');
-   const c=await this.choose([['tap','Tap back'],['leave','Leave it']],'Someone tapped from the other side.');
+   if(!ev)return this.note(s.voice?'Quiet now.':'The wallpaper is peeling a little at the seam.').then(count);
+   if(s.wall==='tap')return this.note('No answer.');if(s.wall)return this.note('I can’t hear anybody moving.');
+   if(!s.taps)return this.note('The wallpaper is peeling a little at the seam.');
+   const c=await this.choose([['tap','Tap back'],['leave','Leave it']],'Somebody knocked from the other side.');
    if(c==='tap'){RSND.taps(2,true);PRG.cap('[You tap twice.]',1400);await this.wait(1500);RSND.taps(2);PRG.cap('[Two taps answer.]',1800);this.set({wall:'tap'});await this.wait(1300);await this.say([['me','Sorry. Was I keeping you up?']]);await this.wait(2000)}
    else this.set({wall:'leave'});return}
-  if(k==='bed'){if(s.done)return this.note('Nothing more tonight.');if(!s.pc||!ev)return this.note('I’ll get the computer working first.');
+  if(k==='bed'){if(s.done)return this.note('Nothing else tonight.');if(!s.pc||!ev)return this.note('Computer first.');
    const c=await this.choose([['y','Turn in'],['n','Stay up']]);if(c==='y')return this.sleep();return}
   if(k==='phone')return this.phone(s).then(count);
-  if(k==='win'){if(s.curtains==='closed'){const c=await this.choose([['o','Open curtains'],['n','Leave them']],ev?'The curtains are where I left them.':'The curtains are drawn.');if(c==='o'){this.set({curtains:'open'});this.draw({keep:1})}}
-   else{const c=await this.choose([['c','Close curtains'],['n','Leave them']],ev?'One window is still lit across the courtyard. I can’t see the snow falling until it passes in front of it.':'Snow on the terrace rail. Lights in the rooms across the courtyard.');if(c==='c'){this.set({curtains:'closed'});this.draw({keep:1})}}return count()}
-  if(k==='parcel'){if(!s.parcel){await this.note('Two biscuits in a paper sleeve. A card says, “With our compliments.”');this.set({parcel:1});this.draw({keep:1})}else await this.note('The empty sleeve.');return count()}
+  if(k==='win'){if(s.curtains==='closed'){const c=await this.choose([['o','Open curtains'],['n','Leave them']],ev?'The curtains are how I left them.':'The curtains are shut.');if(c==='o'){this.set({curtains:'open'});this.draw({keep:1})}}
+   else{const c=await this.choose([['c','Close curtains'],['n','Leave them']],ev?'One window still lit across the courtyard. I can only see the snow where it falls past it.':'Snow on the terrace railing. Lights on in the rooms across the courtyard.');if(c==='c'){this.set({curtains:'closed'});this.draw({keep:1})}}return count()}
+  if(k==='parcel'){if(!s.parcel){await this.note('Two cookies in a paper sleeve. The card says “With our compliments.”');this.set({parcel:1});this.draw({keep:1})}else await this.note('An empty paper sleeve.');return count()}
   if(k==='prog'){await this.progPaper();return count()}
   const T=this.stock(k,s,ev);
   if(T){const f=this.first(k+(k==='rad'&&ev?'E':''));await this.note(T[f?0:1]);count()}},
- progPaper(){return this.paper(`<h5>WELCOME</h5><p>Your room and meals are included for the duration of your stay.</p><p>Breakfast: 8–10<br>Supper: from 7</p><p>Ask at reception about the evening card games.</p><p>Our Christmas week concludes with supper and a performance in the lounge. Seating is reserved for all resident guests.</p><p>For assistance, lift the receiver and wait for reception.</p><p>Please leave your key at the desk when checking out.</p>`)},
- stock(k,s,ev){return{lug:[s.setup?'Clothes and the letter.':'Clothes, the letter, and enough cables for the week.','I’ll unpack the rest later.'],drawer:['Hotel stationery. Two envelopes and a pencil.','Blank paper with the resort’s address at the top.'],
-   rad:ev?['Cooling now. The room is still warm.','Cooling now. The room is still warm.']:['Hot enough that I pull my hand back.','A soft ticking from inside the pipes.'],
-   paint:['A lake with a low building on the opposite bank. The varnish has yellowed around the frame.','I can’t make out what the building is.'],ward:['Empty hangers. A spare blanket on the upper shelf.','The spare blanket smells faintly of laundry soap.'],
-   bath:['Clean towels. A dripping tap. I turn it until it stops.','The tap is still off.']}[k]},
+ progPaper(){return this.paper(`<h5>WELCOME</h5><p>Your room and meals are included for your stay.</p><p>Breakfast: 8 to 10<br>Dinner: from 7</p><p>Ask at the front desk about the evening card games.</p><p>Christmas week ends with dinner and a performance in the lounge. A seat is reserved for every guest.</p><p>Need anything? Pick up the phone and wait for the front desk.</p><p>Please leave your key at the desk when you check out.</p>`)},
+ stock(k,s,ev){return{lug:[s.setup?'Clothes and the letter.':'Clothes, the letter, and more cables than I’ll need.','I’ll unpack the rest later.'],drawer:['Hotel stationery. Two envelopes and a pencil.','Blank paper with the resort’s address printed across the top.'],
+   rad:ev?['Cooling off. The room’s still warm.','Cooling off. The room’s still warm.']:['Hot. I pull my hand back.','The pipes tick while they heat.'],
+   paint:['A lake, with a long low building on the far shore. The varnish has gone yellow at the edges.','I can’t tell what the building is supposed to be.'],ward:['Empty hangers, and a spare blanket on the top shelf.','The blanket smells like laundry soap.'],
+   bath:['Clean towels. The faucet’s dripping, so I turn it until it quits.','Still off.']}[k]},
  async phone(s){try{CUE.click(.6)}catch(e){}const ev=!!s.evening,opts=[['call','Call reception']];if(ev&&s.taps&&!s.done)opts.push(['noise','Ask about the room next door']);opts.push(['x','Put receiver down']);
   const c=await this.choose(opts);if(c==='x'){try{CUE.click(.6)}catch(e){}return}
-  if(c==='noise'){if(s.noise)await this.say([['Mara','Reception.'],['me','It’s room '+this.NO+' again. About the noise.'],['Mara','If it starts again, let me know.']]);
-   else{await this.say([['Mara','Reception.'],['me','Is someone rehearsing upstairs?'],['Mara','For the Christmas programme?'],['me','I think so. I can hear them through the wall.'],['Mara','I’ll ask them to keep it down. Sorry about that.'],['me','Thanks. It wasn’t loud. I just wondered.'],['Mara','Of course. Good night.']]);this.set({noise:1})}try{CUE.click(.6)}catch(e){}return}
+  if(c==='noise'){if(s.noise)await this.say([['Mara','Front desk.'],['me','It’s room '+this.NO+' again. About the noise.'],['Mara','If it starts up again, call me.']]);
+   else{await this.say([['Mara','Front desk.'],['me','Is somebody rehearsing up here?'],['Mara','For the Christmas program?'],['me','I think so. I can hear them through the wall.'],['Mara','I’ll ask them to keep it down. Sorry about that.'],['me','Thanks. It wasn’t loud. I just wondered.'],['Mara','Sure. Good night.']]);this.set({noise:1})}try{CUE.click(.6)}catch(e){}return}
   await this.phoneCall(ev);try{CUE.click(.6)}catch(e){}},
  async phoneCall(ev){
-  await this.say([['Mara','Reception.'],['me','It’s room '+this.NO+(ev?'.':'. I’ve just come up.')],]);
-  const q=await this.choose([['fine','Everything’s fine.'],['blanket','Could I have another blanket?'],['supper','What time was supper?']],'Is everything all right?','Mara');
-  if(q==='fine')await this.say([['me','Just checking the telephone worked.'],['Mara','It does. Give us a ring if you need anything.']]);
-  else if(q==='blanket')await this.say([['Mara','There should be one on the wardrobe shelf. If that isn’t enough, I can bring another.'],['me','I’ll have a look. Thank you.']]);
-  else await this.say([['Mara','From seven. You don’t need to book a table.']]);},
+  await this.say([['Mara','Front desk.'],['me','This is room '+this.NO+(ev?'.':'. I just got in.')],]);
+  const q=await this.choose([['fine','Everything’s fine.'],['blanket','Could I get another blanket?'],['supper','What time was dinner again?']],'Everything okay up there?','Mara');
+  if(q==='fine')await this.say([['me','Just making sure the phone worked.'],['Mara','It works. Call down if you need anything.']]);
+  else if(q==='blanket')await this.say([['Mara','There should be one on the top shelf of the wardrobe. If that’s not enough, I’ll bring one up.'],['me','I’ll look. Thanks.']]);
+  else await this.say([['Mara','Seven. You don’t need a reservation.']]);},
  // ---------- E · the computer ----------
  async toPC(){try{PS.sw()}catch(e){}PRG.cap('[The computer hums on.]',1200);await this.wait(500);await this.fade(1,600);this.set({pc:1,atPC:1,stage:'room'});this.gen++;RSND.stop();PRG.close();try{if(typeof MUS!=='undefined')MUS.play('ambient')}catch(e){}HUB.show('home')},
  leavePC(){const s=this.st();if(!s.atPC&&!s.done)return;try{AU.ui()}catch(e){}document.querySelectorAll('.evm').forEach(x=>x.remove());this.set({atPC:0,stage:'room'});this.begin2();this.room({at:'desk',fromBlack:1,fromPC:1})},
@@ -13237,11 +13289,57 @@ const RSO={NO:'11',NEXT:'12',GONE:{gone:1},gen:0,busy:false,setK:'',Wd:1800,arme
 {const h0=SCR.home;SCR.home=m=>{h0(m);try{if(!RSO.live())return;const s=RSO.st();if(!s.pc)return;RSO.css();const L=m.querySelector('.h2-left'),R=m.querySelector('.h2-right');
    if(R){const b=document.createElement('button');b.className='fab rs-fab hol-fab';b.innerHTML=`<i>❄</i><b>RESORT</b><small>DAY ${RSO.day()}</small>`;b.onclick=()=>{AU.ui();RSO.panel()};R.prepend(b)}
    if(L){const b=document.createElement('button');b.className='fab rs-fab rs-leave';b.id='rsLeave';b.innerHTML=`<i>⏻</i><b>LEAVE COMPUTER</b>`;b.onclick=()=>RSO.leavePC();L.prepend(b)}}catch(e){console.warn('resort home',e)}};
- RSO.panel=function(){if(RSO.day()===2)return RSO.panel2();const s=RSO.st();const o=document.createElement('div');o.className='evm';o.innerHTML=`<div class="evm-b"><small>CHRISTMAS AT THE RESORT</small><b>${s.done?'Day 1 complete':'Settle in.'}</b><p style="margin:0;font:14px/1.45 var(--type,serif)">The holiday games begin tomorrow.</p><button class="ghost2" data-k="l">LEAVE COMPUTER</button><button class="big-btn wide sm" data-k="x">DONE</button></div>`;
+ RSO.panel=function(){if(RSO.day()===2)return RSO.panel2();const s=RSO.st();const o=document.createElement('div');o.className='evm';o.innerHTML=`<div class="evm-b"><small>CHRISTMAS AT THE RESORT</small><b>${s.done?'Day 1 complete':'Settle in.'}</b><p style="margin:0;font:14px/1.45 var(--type,serif)">The holiday games start tomorrow.</p><button class="ghost2" data-k="l">LEAVE COMPUTER</button><button class="big-btn wide sm" data-k="x">DONE</button></div>`;
   o.onclick=e=>{const b=e.target.closest('[data-k]');if(!b&&e.target!==o)return;AU.ui();o.remove();if(b&&b.dataset.k==='l')RSO.leavePC()};$('app').appendChild(o)};
  const st0=PRG.settings.bind(PRG);PRG.settings=function(){st0();try{const s=RSO.st();if(!RSO.live()||!s.pc||!$('hub').classList.contains('on'))return;const o=[...document.querySelectorAll('.evm')].pop(),B=o&&o.querySelector('.evm-b');if(!B)return;
    const add=()=>{if(B.querySelector('.rs-set'))return;const done=B.querySelector('[data-k="x"]');if(!done)return;const b=document.createElement('button');b.className='ghost2 pro-opt rs-set';b.textContent='LEAVE COMPUTER';b.onclick=e=>{e.stopPropagation();o.remove();RSO.leavePC()};B.insertBefore(b,done)};add();new MutationObserver(add).observe(B,{childList:true})}catch(e){}}}
 window.RSO=RSO;
+
+// ===== Day 1 opening: the apartment, the mailbox, the letter, packing =====
+// Starts where the prologue left the player: at home. Check the mail, read the letter, pack by hand, box the computer, leave.
+Object.assign(RSO,{
+ homeGoal(){return['Check the mail.','Go back in and pack.','Box up the computer.','Head out.'][this.st().home||0]},
+ home(o={}){const s=this.st();this.noPan=false;this.open('home');this.setVB(this.view(o.at||1380));
+  this.run(async()=>{if(o.fromBlack){$('proFade').style.opacity=1;await this.fade(0,700)}
+   if(!s.seen.h0){await this.wait(700);await this.say([['','Friday afternoon, and nothing on TV but reruns.'],['','The mail should be here by now.']]);this.first('h0')}
+   this.hint(this.homeGoal())})},
+ async h_home(k,s){const h=s.home||0;
+  if(k==='door'){if(h===0){RSND.latch();await this.fade(1);return this.street(true)}if(h<3)return this.note(h===1?'I’m not going anywhere until I pack.':'The computer’s still on the desk.');
+   const c=await this.choose([['y','Leave for the resort'],['n','Not yet']]);if(c==='y')return this.travel();return}
+  if(k==='closet'){if(h===0)return this.note('Coats, mostly. I’m only going down to the mailbox.');if(h===1)return this.packScene();return this.note('Empty hangers.')}
+  if(k==='desk'){if(h===0)return this.note('The C-075. It can wait until I’ve got the mail.');if(h===1)return this.note('That’s coming with me. Clothes first.');if(h>=3)return this.note('Boxed up and ready to go.');
+   const c=await this.choose([['y','Box up the computer'],['n','Not yet']]);if(c!=='y')return;await this.cut(async()=>{try{PS.lift()}catch(e){}this.set({home:3});this.draw({keep:1});await this.wait(600)});PRG.cap('[The computer goes back in its carton.]',2000);this.hint(this.homeGoal());return}
+  const T={window:'Gray out. It’s been trying to snow since noon.',tv:'Reruns.',radio:'Christmas music on every station. It’s been like that since Thanksgiving.',phone:'Nobody I need to call.',paper:'Yesterday’s paper.'}[k];if(T)return this.note(T)},
+ street(fromBlack){const s=this.st();this.noPan=false;this.open('street');this.setVB(this.view(1064));
+  this.run(async()=>{if(fromBlack){$('proFade').style.opacity=1;await this.fade(0,700)}PRG.cap('[Snow, and no traffic.]',2000);this.hint(this.homeGoal())})},
+ async h_street(k,s){
+  if(k==='door'){RSND.latch();await this.fade(1);return this.home({fromBlack:1,at:300})}
+  if(k==='car')return this.note('Nobody on the block has dug their car out yet.');
+  if(k==='mbox'){if(s.home>=1)return this.note('Empty now.');
+   if(!s.seen.mbox){RSND.latch();this.first('mbox');this.draw({keep:1});PRG.cap('[The little door squeaks open.]',1600);return}
+   await this.note('The gas bill, and a thick envelope with a gold seal on the flap.');await this.letter();
+   await this.say([['','I don’t remember entering anything.'],['','I must have, though. They have my address.'],['','A free week in the mountains beats Christmas here with the TV.']]);this.set({home:1});this.draw({keep:1});this.hint(this.homeGoal())}},
+ letter(){return this.paper(`<div class="rs-lh"><i>★</i><b>Christmas Week Sweepstakes</b><small>OFFICE OF THE PRIZE DIRECTOR</small></div><div class="rs-seal">GRAND<br>PRIZE<br>WINNER</div>
+   <p class="hw r">December 12, 1975</p><p class="hw">Dear Friend,</p>
+   <p class="hw"><u>Congratulations!</u> Your entry was drawn from more than nine thousand in this year’s Christmas Week Sweepstakes, and I am delighted to tell you that you have won our Grand Prize:</p>
+   <p class="hw c"><b>A full week for one at our mountain resort,<br>December 18 through Christmas Eve.</b></p>
+   <p class="hw">Your room and all of your meals are our gift to you. There is nothing to buy and nothing to mail back. Simply bring this letter with you and hand it to the front desk when you arrive. Directions and our telephone number are on the back.</p>
+   <p class="hw">The whole staff is looking forward to having you with us for the holidays.</p>
+   <p class="hw">With warmest wishes of the season,</p><p class="hw sig">Ruth Ellison</p><p class="hw" style="margin-top:-6px">Prize Director</p>`,'Put it away','letter')},
+ // packing: drag each piece of clothing from the closet rail down into the suitcase
+ packScene(){const s=this.st();this.open('pack');this.noPan=true;this.packView();PRG.el.classList.add('rs-nolook');this.hint('Drag your clothes into the suitcase.');this.bindPack()},
+ packView(){const st=$('proStage'),a=st.clientWidth/Math.max(1,st.clientHeight),h=a<1?940:900,w=h*a;this.setVB({x:700-w/2,y:a<1?60:50,w,h})},
+ pt(e){const svg=PRG.svg(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())},
+ bindPack(){const hl=$('paHits');if(hl)hl.style.pointerEvents='none';const svg=PRG.svg();if(!svg)return;svg.style.touchAction='none';
+  svg.querySelectorAll('.rs-g').forEach(g=>{const i=+g.dataset.g,bx=+g.dataset.x;let st=null,mv=false;
+   g.onpointerdown=e=>{if(this.busy||this.talking)return;e.preventDefault();e.stopPropagation();this.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}st=this.pt(e);mv=false;g.style.cursor='grabbing';g.parentNode.appendChild(g)};
+   g.onpointermove=e=>{if(!st)return;const p=this.pt(e),dx=p.x-st.x,dy=p.y-st.y;if(Math.abs(dx)+Math.abs(dy)>8)mv=true;g.setAttribute('transform',`translate(${bx+dx} ${150+dy})`)};
+   const up=e=>{if(!st)return;const p=this.pt(e);st=null;g.style.cursor='grab';if(mv&&p.y>640&&p.x>470&&p.x<930)return this.packOne(i);g.setAttribute('transform',`translate(${bx} 150)`);if(!mv)PRG.cap('Drag it down to the suitcase.',1600)};
+   g.onpointerup=up;g.onpointercancel=up;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.packOne(i)}}})},
+ packOne(i){const s=this.st();if(s.pk[i])return;s.pk[i]=1;PROF.save();try{CUE.paper()}catch(e){}this.draw({keep:1});this.bindPack();
+  if([0,1,2,3].every(n=>s.pk[n]))this.run(async()=>{this.hint('');await this.wait(600);await this.note('That’ll do for a week.');this.set({home:2});await this.fade(1);this.noPan=false;this.home({fromBlack:1,at:1700})})},
+ card(text,ms=2600){if(!PRG.el)return;const c=document.createElement('div');c.className='rs-card';c.textContent=text;PRG.el.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));setTimeout(()=>{c.classList.remove('on');setTimeout(()=>c.remove(),600)},this.k(ms))},
+ async travel(){this.hint('');RSND.latch();await this.fade(1,800);this.card('December 18. Six hours north by bus.',3200);RSND.steps(4,-.3,.3);await this.wait(4200);this.set({stage:'reception'});this.reception(true)}});
 
 // ===== CHRISTMAS AT THE RESORT · Day 2: The Opening Game =====
 // From the "Compleat Christmas Day 2" handoff. Same shell, room and save as Day 1 (PROF.d.resort); Day 2 lives in .d2.
@@ -13284,30 +13382,30 @@ Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
   if(k==='door'){RSND.latch();await this.fade(1);return this.corridor2(true,640)}
   if(k==='desk'||k==='deskb'){const c=await this.choose([['y','Turn on computer'],['n','Leave it']]);if(c==='y')return this.toPC();return}
   if(k==='card')return this.cardPaper();
-  if(k==='wall')return this.note(d.done?'Quiet now.':ev?'No voices tonight. I can hear the radiator ticking.':ph==='later'?'Quiet on the other side.':this.first2('wall')?'Nothing from next door. I can hear crockery being put out downstairs.':'Still quiet.');
-  if(k==='bed'){if(d.done)return this.note('Nothing more tonight.');if(!d.read)return this.note(d.bfast?'I’ll see Daniel before I turn in.':'The room’s warm enough now. I should go down.');
+  if(k==='wall')return this.note(d.done?'Quiet now.':ev?'No voices tonight. Just the radiator ticking.':ph==='later'?'Quiet over there.':this.first2('wall')?'Nothing from next door. Downstairs, somebody’s setting out dishes.':'Still quiet.');
+  if(k==='bed'){if(d.done)return this.note('Nothing else tonight.');if(!d.read)return this.note(d.bfast?'I’ll find Daniel before I turn in.':'The room finally warmed up. I should head down.');
    const c=await this.choose([['y','Turn in'],['n','Stay up']]);if(c==='y')return this.sleep2();return}
-  if(k==='win'){const open=s.curtains!=='closed',t=ev?'A strip of light lies across the cleared path. I can’t see which room it comes from.':'Footprints cross the snow below the terrace. Someone has cleared a path between the doors.';
-   const c=await this.choose(open?[['c','Close curtains'],['n','Leave them']]:[['o','Open curtains'],['n','Leave them']],open?t:'The curtains are where I left them.');
+  if(k==='win'){const open=s.curtains!=='closed',t=ev?'A strip of light across the shoveled path. I can’t tell which room it’s coming from.':'Footprints in the snow under the terrace. Somebody shoveled a path between the doors.';
+   const c=await this.choose(open?[['c','Close curtains'],['n','Leave them']]:[['o','Open curtains'],['n','Leave them']],open?t:'The curtains are how I left them.');
    if(c==='c'||c==='o'){this.set({curtains:c==='c'?'closed':'open'});this.draw({keep:1})}return}
-  if(k==='parcel'){if(s.parcel)return this.note('The paper sleeve is where I left it.');await this.note('Two biscuits in a paper sleeve. A card says, “With our compliments.”');this.set({parcel:1});this.draw({keep:1});return}
+  if(k==='parcel'){if(s.parcel)return this.note('The paper sleeve is right where I left it.');await this.note('Two cookies in a paper sleeve. The card says “With our compliments.”');this.set({parcel:1});this.draw({keep:1});return}
   if(k==='prog')return this.progPaper();
-  if(k==='paint')return this.note('The low building is a little clearer in daylight. I still can’t make out its windows.');
+  if(k==='paint')return this.note('The building’s a little clearer in daylight. I still can’t find its windows.');
   if(k==='phone')return this.phone2(s);
   const T=this.stock(k,s,false);if(T){const f=this.first(k);return this.note(T[f?0:1])}},
  async phone2(s){const d=s.d2;try{CUE.click(.6)}catch(e){}const opts=[['call','Call reception']];if(d.phase==='evening'&&d.read&&!d.done&&!d.q.rehCall)opts.push(['reh','Ask about the rehearsal']);opts.push(['x','Put receiver down']);
   const c=await this.choose(opts);
-  if(c==='reh'){await this.say([['Mara','Reception.'],['me','Did Daniel find whoever else was reading his part?'],['Mara','He’s left a question for the organiser. I don’t know who has the other copies.'],['me','All right. Thanks.']]);d.q.rehCall=1;PROF.save()}
+  if(c==='reh'){await this.say([['Mara','Front desk.'],['me','Did Daniel ever find out who else has his part?'],['Mara','He left a question for whoever’s running it. I don’t know who has the other copies.'],['me','Okay. Thanks.']]);d.q.rehCall=1;PROF.save()}
   else if(c==='call')await this.phoneCall(true);try{CUE.click(.6)}catch(e){}},
- cardPaper(){return this.paper(`<small>CHRISTMAS WEEK</small><h5>OPENING GAME</h5><p class="c">Opponent: Daniel<br>Featured Directive: MADNESS</p><p class="c">Enter through the holiday games on your computer.</p><p class="c">A prepared selection is available for this game.</p>`)},
+ cardPaper(){return this.paper(`<small>CHRISTMAS WEEK</small><h5>OPENING GAME</h5><p class="c">Opponent: Daniel<br>Featured Directive: MADNESS</p><p class="c">Play from the holiday games on your computer.</p><p class="c">A prepared selection is available for this game.</p>`)},
  // ---------- the corridor ----------
  corridor2(fromBlack,at){this.open('corridor');this.setVB(this.view(at||640));RSND.pipes(.04,-.5);
   this.run(async()=>{if(fromBlack){$('proFade').style.opacity=1;await this.fade(0,600)}this.goalHint()})},
  async h_corridor2(k,s){const d=s.d2;
   if(k==='mine'){RSND.latch();await this.fade(1);return this.room2({fromBlack:1})}
   if(k==='stairs'){if(d.done)return this.note('It’s late. I’ll go down in the morning.');RSND.steps(5,-.6,-.2);await this.fade(1);return this.reception2(true)}
-  if(k==='far')return this.note('More guest rooms. Daniel said he was a few doors down.');
-  if(k==='next'){if(d.knock)return this.note('I’ll leave them alone.');const c=await this.choose([['k','Knock'],['n','Leave it']],'No sound.');if(c!=='k')return;
+  if(k==='far')return this.note('More rooms. Daniel said he was down this way.');
+  if(k==='next'){if(d.knock)return this.note('I’ll leave them alone.');const c=await this.choose([['k','Knock'],['n','Leave it']],'Nothing.');if(c!=='k')return;
    RSND.taps(2,true);PRG.cap('[You knock twice.]',1500);await this.wait(2600);PRG.cap('[No answer.]',1800);this.set2({knock:1});await this.wait(900)}},
  // ---------- B, C, D, F · reception and the lounge corner ----------
  reception2(fromBlack,at){this.open('reception');this.setVB(this.view(at||this.OX+1500));RSND.crockery();RSND.pipes(.05,-.4);RSND.radio(.3,.5);
@@ -13317,45 +13415,45 @@ Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
   if(k==='stairs'){RSND.steps(5,.2,.6);await this.fade(1);return this.corridor2(true,300)}
   if(k==='mara')return this.mara2(s);
   if(k==='daniel')return this.daniel2(s);
-  if(k==='dan2'){if(!d.marm){await this.say([['me','Still regretting the marmalade?'],['Daniel','I left it on the plate. I’ll survive until breakfast.']]);this.set2({marm:1});return}return this.note('Daniel is asking about the reading.')}
-  if(k==='table')return this.note(d.bfast?'Daniel has scraped most of the marmalade onto the edge of his plate.':'Two clean cups. A pot of marmalade with the lid balanced against it.');
-  if(k==='term')return this.note('The holiday games are open on the screen. Daniel’s name is entered for the first table.');
-  if(k==='screen')return this.say([['','A folding screen, with spare chairs stacked behind it. Someone has pinned a sheet of speaking parts to the fabric.'],['','“CHRISTMAS PROGRAMME — Readers wanted.”']]);
-  if(k==='script')return this.note('A short script, held together with a brass fastener. Daniel’s name is pencilled on the cover.')},
+  if(k==='dan2'){if(!d.marm){await this.say([['me','Still mad about the marmalade?'],['Daniel','I left it on the plate. I’ll live till breakfast.']]);this.set2({marm:1});return}return this.note('Daniel is asking about the script.')}
+  if(k==='table')return this.note(d.bfast?'Daniel scraped most of the marmalade off onto the edge of his plate.':'Two clean cups. A jar of marmalade with the lid leaning against it.');
+  if(k==='term')return this.note('The holiday games are up on the screen. Daniel’s name is down for the first table.');
+  if(k==='screen')return this.say([['','A folding screen with spare chairs stacked behind it. Somebody pinned a cast sheet to the fabric.'],['','“CHRISTMAS PROGRAM. Readers wanted.”']]);
+  if(k==='script')return this.note('A short script held together with a brass fastener. Daniel’s name is penciled on the cover.')},
  async mara2(s){const d=s.d2;let fresh=false;await this.look(this.OX+1210,500);
-  if(!d.greet){fresh=true;const c=await this.choose([['ok','Well enough.'],['heard','I heard somebody next door.']],'Morning. Sleep all right?','Mara');
-   if(c==='ok')await this.say([['Mara','There’s still tea in the lounge. Help yourself.']]);
-   else if(s.noise)await this.say([['Mara','Again after you rang?'],['me','A little later, yes.'],['Mara','I’m sorry. I’ll mention it to the organiser. They can do their rehearsing downstairs.']]);
-   else await this.say([['Mara','Talking?'],['me','The same sentence, over and over. I think they were rehearsing.'],['Mara','Could have been. I’ll mention it to the organiser. They can do that downstairs.']]);
-   if(d.bfast)await this.say([['Mara','Are you interested in the card games? The first one opens today.']]);
-   else await this.say([['Mara','Are you interested in the card games? The first one opens today.'],['me','I might be.'],['Mara','Have a word with Daniel. He’s looking for somebody to play.']]);
+  if(!d.greet){fresh=true;const c=await this.choose([['ok','Well enough.'],['heard','I heard somebody next door.']],'Morning. Sleep okay?','Mara');
+   if(c==='ok')await this.say([['Mara','There’s still coffee in the lounge. Help yourself.']]);
+   else if(s.noise)await this.say([['Mara','Even after you called?'],['me','A little after, yeah.'],['Mara','I’m sorry. I’ll say something to whoever’s running the program. They can rehearse down here.']]);
+   else await this.say([['Mara','Talking?'],['me','One sentence, over and over. I figured they were rehearsing.'],['Mara','Probably. I’ll say something to whoever’s running the program. They can do that down here.']]);
+   if(d.bfast)await this.say([['Mara','You play cards at all? The first game is today.']]);
+   else await this.say([['Mara','You play cards at all? The first game is today.'],['me','I might.'],['Mara','Go talk to Daniel. He’s been looking for somebody to play.']]);
    this.set2({greet:1})}
-  for(;;){const o=[];if(d.bfast&&!d.reg)o.push(['reg','I’ll join the card game.']);if(!d.sweep)o.push(['sweep',s.askEntry?'Were you able to ask about the competition?':'Can you find out where I entered the competition?']);
-   if(!d.q.nb)o.push(['nb','Do you know who’s in the room beside mine?']);if(!d.read&&!d.q.reh)o.push(['reh','Are there rehearsals today?']);if(d.read&&!d.q.scr)o.push(['scr','Does everyone have the same script?']);
-   if(!o.length){if(fresh)return;return this.note(d.read?'Mara is going through the reading list with Daniel.':'Mara is sorting breakfast slips and a small stack of cards.')}
+  for(;;){const o=[];if(d.bfast&&!d.reg)o.push(['reg','Sign me up for the card game.']);if(!d.sweep)o.push(['sweep',s.askEntry?'Did you get a chance to ask about the sweepstakes?':'Could you find out how I got entered in the sweepstakes?']);
+   if(!d.q.nb)o.push(['nb','Who’s in the room next to mine?']);if(!d.read&&!d.q.reh)o.push(['reh','Are they rehearsing today?']);if(d.read&&!d.q.scr)o.push(['scr','Does everybody get the same script?']);
+   if(!o.length){if(fresh)return;return this.note(d.read?'Mara is going over the cast list with Daniel.':'Mara is sorting breakfast tickets and a short stack of cards.')}
    o.push(['x',fresh?'That’s everything':'Never mind']);const c=await this.choose(o);if(c==='x')return;fresh=true;
-   if(c==='sweep'){await this.say([['Mara','Your booking came through as part of the Christmas promotion. The office hasn’t sent me the entry details.'],['me','Could you ask for them?'],['Mara','Yes. I’ll leave a note with the reservation.']]);this.set2({sweep:1})}
-   else if(c==='nb'){await this.say([['Mara','I can’t give out another guest’s details. If there’s a problem, I can pass a message on.'],['me','No message. Thank you.']]);d.q.nb=1;PROF.save()}
-   else if(c==='reh'){await this.say([['Mara','Just a reading. They’re still filling a couple of parts.'],['me','Guests can take part?'],['Mara','If they want to. Daniel asked for a copy.']]);d.q.reh=1;PROF.save()}
-   else if(c==='scr'){await this.say([['Mara','Copies, yes. They’re still deciding who reads which part.'],['me','Is that all of it?'],['Mara','You’d have to ask the organiser. I’m just handing them out.']]);d.q.scr=1;PROF.save()}
-   else if(c==='reg'){await this.say([['Mara','Here you are. The room entry is on the back.'],['*','She gives you a printed event card.'],['Mara','You can play upstairs. Daniel’s at the lounge machine.'],['me','Is it a tournament?'],['Mara','Just an opening game today. You can try the new cards before the later tables.']]);
+   if(c==='sweep'){await this.say([['Mara','Your booking came in with the Christmas promotion. The office never sent me the entries.'],['me','Could you ask them?'],['Mara','Sure. I’ll clip a note to your reservation.']]);this.set2({sweep:1})}
+   else if(c==='nb'){await this.say([['Mara','I can’t tell you about other guests. If there’s a problem, I can pass along a message.'],['me','No message. Thanks.']]);d.q.nb=1;PROF.save()}
+   else if(c==='reh'){await this.say([['Mara','Just a read-through. They still have a couple of parts to fill.'],['me','Guests can be in it?'],['Mara','If they want. Daniel asked for a script.']]);d.q.reh=1;PROF.save()}
+   else if(c==='scr'){await this.say([['Mara','Same copies, yeah. They haven’t decided who’s reading what.'],['me','Is that all there is of it?'],['Mara','You’d have to ask whoever’s running it. I just hand them out.']]);d.q.scr=1;PROF.save()}
+   else if(c==='reg'){await this.say([['Mara','Here. Your room entry’s on the back.'],['*','She hands you a printed card.'],['Mara','You can play from upstairs. Daniel’s on the machine in the lounge.'],['me','Is it a tournament?'],['Mara','Just an opening game today. It lets you try the new cards before the real tables start.']]);
     await this.cardPaper();this.set2({reg:1});this.draw({keep:1});this.goalHint()}}},
  async daniel2(s){const d=s.d2;await this.look(575,500);
   if(d.match&&d.back&&!d.read)return this.reading(s);
-  if(!d.bfast){await this.say([['Daniel','Did you get breakfast?'],['me','Not yet.'],['Daniel','There’s toast left. Only marmalade, though.'],['me','What’s wrong with marmalade?'],['Daniel','Don’t like it. I should’ve brought some jam.'],['me','You’d pack a jar of jam?'],['Daniel','You brought a computer.'],['me','Fair enough.'],
-    ['Daniel','Did you get it working?'],['me','Yes.'],['Daniel','Good. We can have a game. I’m using the machine here.'],['*','He nods at the lounge terminal.'],['me','You play Compleat?']]);
-   const c=await this.choose([['yes','Let’s try it.'],['look','I’ll have a look first.'],['later','Maybe later.']],'When I get the chance. They’ve put a new set into the holiday games. I haven’t tried it yet.','Daniel');
-   await this.say([['Daniel',c==='yes'?'Get your card from Mara. I’ll be here.':c==='look'?'All right. The machine isn’t going anywhere.':'Come back when you’re ready.']]);this.set2({bfast:1,pick:c});this.goalHint();return}
-  if(!d.q.noise){const c=await this.choose([['noise','Were you practising lines last night?'],['x','Never mind']]);if(c==='x')return;
-   await this.say([['Daniel','No. I only asked about it this morning.'],['me','Someone kept repeating the same thing next door.'],['Daniel','I heard a television for a while. Couldn’t tell where it was coming from.'],['me','Could have been that.']]);d.q.noise=1;PROF.save();return}
-  return this.say([['Daniel',d.match?'Good game. Come and find me when you’ve finished upstairs.':d.reg?'I’m ready when you are. It’s in the holiday games on your computer.':'Get your card from Mara. I’ll be here.']])},
+  if(!d.bfast){await this.say([['Daniel','You eat yet?'],['me','Not yet.'],['Daniel','There’s toast. All they’ve got left is marmalade, though.'],['me','What’s wrong with marmalade?'],['Daniel','It’s jelly with the peel left in. I should’ve brought my own jam.'],['me','You’d pack a jar of jam for a week away?'],['Daniel','You packed a computer.'],['me','Fair.'],
+    ['Daniel','Did you get it hooked up?'],['me','Yeah.'],['Daniel','Good. Then we can play. I’m on the machine over there.'],['*','He nods at the lounge terminal.'],['me','You play Compleat?']]);
+   const c=await this.choose([['yes','Let’s try it.'],['look','Let me look it over first.'],['later','Maybe later.']],'When I can. They put a new set in for the holiday games. I haven’t touched it yet.','Daniel');
+   await this.say([['Daniel',c==='yes'?'Get your card from Mara. I’ll be right here.':c==='look'?'Sure. The machine’s not going anywhere.':'Whenever you’re ready.']]);this.set2({bfast:1,pick:c});this.goalHint();return}
+  if(!d.q.noise){const c=await this.choose([['noise','Were you running lines last night?'],['x','Never mind']]);if(c==='x')return;
+   await this.say([['Daniel','No. I only asked about the play this morning.'],['me','Somebody next door kept saying the same thing over and over.'],['Daniel','I heard a TV for a while. Couldn’t tell where it was coming from.'],['me','Could’ve been that.']]);d.q.noise=1;PROF.save();return}
+  return this.say([['Daniel',d.match?'Good game. Come find me when you’re done up there.':d.reg?'I’m ready when you are. It’s under the holiday games on your computer.':'Get your card from Mara. I’ll be right here.']])},
  async reading(s){const d=s.d2;
-  await this.say([['Daniel','Did you see how short it is?'],['me','The play?'],['Daniel','My part. Half a page. I said I’d read it, and she wrote my name down.'],['me','You can still say no.'],['Daniel','I don’t mind. Saves spending every evening in my room.'],['*','He straightens the pages.'],['Daniel','Listen. Does this sound all right?'],
+  await this.say([['Daniel','Did you see how short this is?'],['me','The play?'],['Daniel','My part. Half a page. I said I’d read, and she put my name down.'],['me','You can still back out.'],['Daniel','I don’t mind. Beats sitting in my room every night.'],['*','He squares up the pages.'],['Daniel','Listen to this. Tell me if it sounds okay.'],
    ['Daniel, reading','It’s good to have you here. We thought you’d taken the other road.'],['*','He looks up.']]);
-  const c=await this.choose([['heard','That’s what I heard last night.'],['fine','Sounds fine.']],'Too formal?','Daniel');
-  if(c==='heard')await this.say([['Daniel','What is?'],['me','The first bit. Through the wall.'],['Daniel','Someone else has this part, then. I can ask them how they want it read.']]);
-  else await this.say([['Daniel','Good. I’d rather get it over with than sing anything.']]);
-  await this.say([['*','He folds the script shut and starts gathering his cup and saucer.'],['Daniel','There is a place for you beside the fire.'],['*','It comes out in the same easy reading voice. He notices you looking at him.'],['Daniel','Sorry. That was the next line.'],['me','You learned it already?'],['Daniel','Must have. I’ve been looking at it all afternoon.'],['Daniel','I’m going to ask about the rest of it. See you tomorrow?'],['me','Yes.']]);
+  const c=await this.choose([['heard','That’s what I heard last night.'],['fine','Sounds fine.']],'Too stiff?','Daniel');
+  if(c==='heard')await this.say([['Daniel','What is?'],['me','The first part. Through the wall.'],['Daniel','Then somebody else has this part too. I’ll ask how they want it read.']]);
+  else await this.say([['Daniel','Good. I’d rather do this than sing.']]);
+  await this.say([['*','He folds the script shut and starts stacking his cup and saucer.'],['Daniel','There is a place for you beside the fire.'],['*','He says it in the same easy reading voice. Then he sees you looking.'],['Daniel','Sorry. That’s the next line.'],['me','You’ve got it memorized already?'],['Daniel','I guess so. I’ve been staring at it all afternoon.'],['Daniel','I’m going to go ask about the rest. See you tomorrow?'],['me','Yeah.']]);
   this.set2({read:1,heard:c,phase:'evening'});
   // he takes the script and walks over to reception, in plain view
   const el=PRG.svg().querySelector('#rsDaniel');RSND.steps(6,-.6,.3);const follow=this.look(this.OX+1080,3800);
@@ -13364,7 +13462,7 @@ Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
  // ---------- the computer on Day 2: the event entry, the trial selection, the opening game ----------
  leavePC2(){const s=this.st();this.set({atPC:0,stage:'room'});this.room2({at:'desk',fromBlack:1,fromPC:1})},
  panel2(){const s=this.st(),d=s.d2,nm=p=>PRO[p].nm;const o=document.createElement('div');o.className='evm';
-  const body=!d.reg?`<b>The opening game</b><p style="margin:0;font:14px/1.45 var(--type,serif)">Opening game — ask at reception.</p>`
+  const body=!d.reg?`<b>The opening game</b><p style="margin:0;font:14px/1.45 var(--type,serif)">The opening game. Ask at the front desk.</p>`
    :`<b>Opening game</b><p style="margin:0;font:14px/1.45 var(--type,serif)">Opponent: Daniel · Featured Directive: MADNESS${d.match?'<br>Played. You can play it again any time.':''}</p>
      <button class="big-btn wide sm" data-k="trial">${d.match?'PLAY AGAIN':'PLAY'} · PREPARED SELECTION</button><small style="text-align:center;opacity:.8">${this.TRIAL.map(nm).join(' · ')} (on loan for this game)</small>
      <button class="ghost2" data-k="own">${d.match?'PLAY AGAIN':'PLAY'} · YOUR OWN DIRECTIVES</button><button class="ghost2" data-k="cards">SEE THE MADNESS CARDS</button>`;
@@ -13374,11 +13472,11 @@ Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
  madCards(){const o=document.createElement('div');o.className='evm';o.style.zIndex=210;o.innerHTML=`<div class="evm-b" style="width:min(420px,100%);max-height:86vh"><small>FEATURED DIRECTIVE</small><b>MADNESS</b>
    <div style="overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px">${CARDS.MADNESS.map(([v,t,m,b])=>`<div style="border:1px solid #4b4434;border-radius:8px;padding:8px 10px;background:#0f0c08"><b style="font:700 15px var(--disp);color:${PRO.MADNESS.c};letter-spacing:.08em">MADNESS ${v}</b>${[['TOP',t],['MIDDLE',m],['BOTTOM',b]].filter(x=>x[1]).map(([l,x])=>`<div style="font:13px/1.4 var(--type,serif);margin-top:4px"><i style="font:700 9px var(--mono);letter-spacing:.14em;color:#b9ab88;font-style:normal;display:block">${l}</i>${esc(x)}</div>`).join('')}</div>`).join('')}</div>
    <button class="big-btn wide sm" data-k="x">BACK</button></div>`;o.onclick=e=>{if(e.target===o||e.target.closest('[data-k]')){e.stopPropagation();AU.ui();o.remove()}};$('app').appendChild(o)},
- opening(own){const d=this.st().d2;if(!d.reg)return;const first=!d.match,tail=first?' I’m going to look at that script. Come down when you’re finished.':'';try{AU.init()}catch(e){}
+ opening(own){const d=this.st().d2;if(!d.reg)return;const first=!d.match,tail=first?' I’m going to go look at that script. Come down when you’re done.':'';try{AU.init()}catch(e){}
   GAME.launch({mode:'quick',rsd:2,decks:{me:own?[...PROF.d.pick]:[...this.TRIAL],ai:[...this.DANIEL]},lvl:0,opp:{name:'DANIEL',port:'rs-daniel',pal:['#2a2f36','#c9d6dc']},aiBack:'olive',
-   intro:'DANIEL: “Ready? I haven’t used these either.”',lines:{win:'Good game. I’ll want another try at that.'+tail,lose:'Good game. Shall we leave the rematch for later?'+tail}},'home')},
+   intro:'DANIEL: “Ready? These are new to me too.”',lines:{win:'Good game. I want another shot at that.'+tail,lose:'Good game. Rematch later?'+tail}},'home')},
  // ---------- H · end of Day 2 ----------
- LINES:{tap:['Sorry. Was I keeping you up?',[2,6]],noise:['Thanks. It wasn’t loud. I just wondered.',[1,4,4]],checkin:['Right. I wasn’t sure what I’d won.',[1,6]]},
+ LINES:{tap:['Sorry. Was I keeping you up?',[2,6]],noise:['Thanks. It wasn’t loud. I just wondered.',[1,4,4]],checkin:['Okay. I wasn’t sure what I’d won.',[2,6]]},
  pattern(groups){const S=[];let t=0,i=0;for(const n of groups){for(let k=0;k<n;k++){const last=k===n-1,dur=last?.3:.13+((i*7)%3)*.035;S.push([t,dur,(last?106:118+((i*5)%4)*5)]);t+=dur+.045;i++}t+=.42}return S},
  async sleep2(){const s=this.st(),d=s.d2;if(!d.line)this.set2({line:s.wall==='tap'?'tap':s.noise?'noise':'checkin'});const[text,groups]=this.LINES[d.line];this.hint('');PRG.el.classList.add('rs-talk');
   await this.fade(1,700);try{CUE.click(.5)}catch(e){}this.draw({night:1,phase:'evening'});this.setVB(this.view(1100));const g=$('paHits');if(g)g.innerHTML='';await this.wait(500);await this.fade(0,900);await this.wait(2600);
@@ -13397,7 +13495,7 @@ Object.assign(RSO,{OX:900,BUILT:2,TESTER:true,
 {const oe=GAME.onEnd.bind(GAME);GAME.onEnd=async function(){try{const c=S&&S.cfg;if(c&&c.rsd===2&&(S.winner==='me'||S.winner==='ai')&&!FAST&&!AUTO){const s=RSO.st();if(s.d2&&!s.d2.match){s.d2.match=S.winner==='me'?'win':'loss';PROF.save()}}}catch(e){console.warn('resort end',e)}return oe()}}
 // Daniel's portrait for the match screens
 {const ps=portraitSVG;portraitSVG=function(id,pal){if(String(id)!=='rs-daniel')return ps(id,pal);
-  return`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#5f6f58"/><rect y="70" width="100" height="30" fill="#4a3320"/><path d="M14 100 Q16 70 38 66 L62 66 Q84 70 86 100Z" fill="#4f6a7a"/><path d="M40 66 L50 78 L60 66 L57 62 L43 62Z" fill="#e9dfc8"/><rect x="43" y="52" width="14" height="14" fill="#c8936c"/><ellipse cx="50" cy="40" rx="17" ry="21" fill="#d9a57e"/><path d="M32 40 Q30 15 50 15 Q70 15 68 40 Q65 27 55 25 Q40 23 33 33Z" fill="#6a4a2c"/><ellipse cx="44" cy="40" rx="1.8" ry="1.4" fill="#2a1a12"/><ellipse cx="56" cy="40" rx="1.8" ry="1.4" fill="#2a1a12"/><path d="M40 35 q4 -2 7 0 M53 35 q4 -2 7 0" stroke="#5a3c22" stroke-width="1.2" fill="none"/><path d="M50 41 q-2 6 1 9" stroke="#9a6a48" stroke-width="1.1" fill="none"/><path d="M45 54 q5 3 10 0" stroke="#7a3f30" stroke-width="1.4" fill="none"/></svg>`}}
+  return`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#5f6f58"/><rect y="70" width="100" height="30" fill="#4a3320"/><path d="M14 100 Q16 70 38 66 L62 66 Q84 70 86 100Z" fill="#8a4a2c"/><path d="M40 66 L45 100 L55 100 L60 66Z" fill="#e9dfc8"/><rect x="42" y="56" width="16" height="12" rx="4" fill="#efe6d2"/><ellipse cx="50" cy="40" rx="17" ry="21" fill="#9a6a46"/><path d="M29 50 Q26 12 50 12 Q74 12 71 50 L67 48 Q68 30 56 27 Q40 25 34 34 L33 48Z" fill="#241811"/><rect x="31" y="38" width="4" height="14" rx="2" fill="#241811"/><rect x="65" y="38" width="4" height="14" rx="2" fill="#241811"/><ellipse cx="44" cy="40" rx="1.8" ry="1.4" fill="#1a100a"/><ellipse cx="56" cy="40" rx="1.8" ry="1.4" fill="#1a100a"/><path d="M40 35 q4 -2 7 0 M53 35 q4 -2 7 0" stroke="#241811" stroke-width="1.4" fill="none"/><path d="M50 41 q-2 6 1 9" stroke="#6a4028" stroke-width="1.1" fill="none"/><path d="M43 52 q7 -5 14 0 q-3 2 -7 1 q-4 1 -7 -1z" fill="#241811"/><path d="M46 55 q4 2 8 0" stroke="#5a2f24" stroke-width="1.2" fill="none"/></svg>`}}
 try{RSO.dev()}catch(e){console.warn('resort dev',e)}
 
 // <<< RESORT MODULE
