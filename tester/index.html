@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1011">
+<meta name="c75-build" content="1012">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13044,11 +13044,11 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
 #ns *{box-sizing:border-box}#ns button{font:inherit;color:inherit;cursor:pointer}
 #nsTop{position:absolute;left:0;right:0;top:0;z-index:30;display:flex;gap:8px;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;pointer-events:none}
 #nsTop button{pointer-events:auto;background:#0d1518cc;border:1px solid #5a6a66;border-radius:6px;padding:7px 10px;font-size:12px;letter-spacing:.08em;min-height:36px}
-#nsObj{flex:1;text-align:center;font-size:12px;letter-spacing:.04em;color:#e2b05e;text-shadow:0 1px 3px #000;min-height:16px}
+#nsObj{flex:0 1 auto;margin:0 auto;text-align:center;font-size:12px;letter-spacing:.04em;color:#e2b05e;text-shadow:0 1px 3px #000;min-height:16px;background:#0d1518b8;padding:4px 10px;border-radius:4px}#nsObj:empty{visibility:hidden}
 #nsView{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1518}
 #nsCv{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#17272d}
 .ns-new{animation:nsNew 1.4s ease-in-out infinite}@keyframes nsNew{50%{box-shadow:0 0 0 3px #e2b05e,0 0 18px #e2b05e}}
-#nsStill{position:absolute;inset:0;display:none}#nsStill svg{width:100%;height:100%;display:block}
+#nsStill{position:absolute;inset:0;display:none;overflow:hidden}#nsStill svg{width:100%;height:100%;display:block}
 #ns.still #nsStill{display:block}#ns.still #nsCv,#ns.still #nsPad{display:none}
 .ns-hit{fill:#000;opacity:0;cursor:pointer}.ns-hit:focus-visible{opacity:.18;outline:none}
 .ns-look{position:absolute;top:50%;z-index:12;width:44px;height:64px;margin-top:-32px;background:#0d151899;border:1px solid #5a6a66;border-radius:8px;font-size:18px}.ns-look.l{left:6px}.ns-look.r{right:6px}.ns-look i{display:block;margin:auto;width:0;height:0;border:9px solid transparent;border-left:0;border-right:13px solid #f1ead6}.ns-look.r i{border-right:0;border-left:13px solid #f1ead6}.ns-look[hidden]{display:none}
@@ -13129,7 +13129,7 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
  // ---------- first-person stills: a wide picture you look across, with things to touch ----------
  // o={W,H,body(svg markup),hots:[[key,x,y,w,h,label]],at(x centre),on(key)}
  still(o){this.mode='still';try{NSW.stop()}catch(e){}this.el.classList.add('still');this.S=o;const H=o.H||1000;
-  $('nsStill').innerHTML=`<svg id="nsSvg" viewBox="0 0 ${o.W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="${o.W}" height="${H}" fill="#0d1518"/><g id="nsBody">${o.body()}</g><g id="nsHits"></g></svg>`;
+  $('nsStill').innerHTML=`<svg id="nsSvg" viewBox="0 0 ${o.W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="${o.W}" height="${H}" fill="#0d1518"/>${o.zoom?`<defs><linearGradient id="nsBt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0708" stop-opacity=".7"/><stop offset="1" stop-color="#0a0708" stop-opacity="0"/></linearGradient><linearGradient id="nsBb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0a0708" stop-opacity=".7"/><stop offset="1" stop-color="#0a0708" stop-opacity="0"/></linearGradient></defs><rect x="0" y="-400" width="${o.W}" height="401" fill="${(o.band||[])[0]||'#0d1518'}"/><rect x="0" y="${H-1}" width="${o.W}" height="401" fill="${(o.band||[])[1]||'#0d1518'}"/>`:''}<g id="nsBody">${o.body()}</g>${o.zoom?`<rect x="0" y="-400" width="${o.W}" height="400" fill="url(#nsBt)" pointer-events="none"/><rect x="0" y="${H}" width="${o.W}" height="400" fill="url(#nsBb)" pointer-events="none"/>`:''}<g id="nsHits"></g></svg>`;
   this.stillHits();this.cx=o.at!=null?o.at:o.W/2;this.frame();this.onResize=()=>this.frame();$('nsLL').onclick=()=>this.pan(-1);$('nsLR').onclick=()=>this.pan(1);this.swipe();
   this.onKey=e=>{if(e.key==='ArrowLeft')this.pan(-1);if(e.key==='ArrowRight')this.pan(1)};this.onKeyUp=null},
  back(label,fn){const b=$('nsBk');if(!b)return;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{if(!this.talking){this.sfx('click');fn()}}},
@@ -13138,7 +13138,12 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
   h.querySelectorAll('.ns-hit').forEach(r=>{const go=e=>{e.stopPropagation();this.awake();if(this.talking||this._moved)return;this.sfx('click');o.on(r.dataset.k)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}})},
  frame(){const v=$('nsView'),sv=$('nsSvg');if(!v||!sv||!this.S||!$('nsLL'))return;const o=this.S,H=o.H||1000,a=v.clientWidth/Math.max(1,v.clientHeight),w=Math.min(o.W,H*a);this.vw=w;this.cx=Math.max(w/2,Math.min(o.W-w/2,this.cx));
   if(o.fixed){const full=a>=o.W/H;sv.setAttribute('preserveAspectRatio',full?'xMidYMid meet':'xMidYMid slice');if(full){const F=o.focus||[0,0,o.W,H];sv.setAttribute('viewBox',F.join(' '));$('nsLL').hidden=$('nsLR').hidden=true;return}}
-  sv.setAttribute('viewBox',`${this.cx-w/2} 0 ${w} ${H}`);const can=w<o.W-2&&!o.fixed;$('nsLL').hidden=!can||this.cx<=w/2+2;$('nsLR').hidden=!can||this.cx>=o.W-w/2-2},
+  if(o.fixed){sv.setAttribute('viewBox',`${this.cx-w/2} 0 ${w} ${H}`);$('nsLL').hidden=$('nsLR').hidden=true;return}
+  // a room you look across: the whole picture is laid out once and slid sideways (no redrawing while it moves). Held upright it sits a little
+  // further back, with a strip of ceiling above and floor below.
+  const vwp=v.clientWidth,vhp=Math.max(1,v.clientHeight),z=o.zoom&&a<1?o.zoom:1,HH=H/z,pad=(HH-H)/2,sc=vhp/HH,ww=Math.min(o.W,HH*a);this.vw=ww;this.cx=Math.max(ww/2,Math.min(o.W-ww/2,this.cx));const key=[o.W,HH,vwp,vhp].join();
+  if(sv._k!==key){sv._k=key;sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('viewBox',`0 ${-pad} ${o.W} ${HH}`);sv.style.width=o.W*sc+'px';sv.style.height=vhp+'px';sv.style.maxWidth='none';sv.style.willChange='transform'}
+  sv.style.transform=`translate3d(${(-(this.cx-ww/2)*sc+Math.max(0,(vwp-o.W*sc)/2)).toFixed(2)}px,0,0)`;const can=ww<o.W-2;$('nsLL').hidden=!can||this.cx<=ww/2+2;$('nsLR').hidden=!can||this.cx>=o.W-ww/2-2},
  pan(d){if(this.talking||(this.S&&this.S.fixed))return;const from=this.cx,to=Math.max(this.vw/2,Math.min(this.S.W-this.vw/2,this.cx+d*this.vw*.6)),t0=performance.now(),g=this.gen;const f=n=>{if(g!==this.gen||this.mode!=='still')return;const u=Math.min(1,(n-t0)/(this.fast?1:260));this.cx=from+(to-from)*(1-(1-u)*(1-u));this.frame();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
  lookAt(x){this.cx=x;this.frame()},
  swipe(){const sv=$('nsSvg');let st=null;sv.onpointerdown=e=>{this.awake();if(this.talking)return;st={x:e.clientX,cx:this.cx};this._moved=false};
@@ -13359,8 +13364,8 @@ const NSD={ex:{},
   NS.sfx('shutter');const f=$('nsFade');if(f){f.style.transitionDuration='60ms';f.style.background='#fff';f.style.opacity=.8;await NS.wait(90);f.style.opacity=0;await NS.wait(120);f.style.background='#000'}
   s.film--;s.shots[key]=title;NS.flag('shot');NS.save();await NS.say([['*',title],['*',`Photograph taken. ${s.film} exposures remaining.`]]);this.goal();return true},
  camBtn(){const b=$('nsCam');if(!b)return;b.hidden=!this.hasCam();b.onclick=async()=>{if(NS.talking||NSW.busy)return;const m=NSW.m,p=NSW.p,z=(m.photo||[]).find(z=>p.x>=z[0]&&p.y>=z[1]&&p.x<z[0]+z[2]&&p.y<z[1]+z[3]);NSW.busy=true;if(z)await this.shoot(z[4],z[5]);else await NS.note('Nothing here is asking to be photographed. Try the marked spots: the tree, the train, the front of the hotel.');NSW.busy=false}},
- goal(){const s=NS.st(),f=s.f;let t='';if(s.step!=='hotel')t='';else if(!f.key)t='Check in at the front desk.';else if(!s.room.unpacked)t='Find Room 207 and unpack.';else if(!s.inv.cam)t='Open the package on the desk.';else if(!f.shot)t='Take a photograph.';
-  else if(!f.mailed)t=s.pc?'Mail Q’s postcard in the lobby.':'Send Q a postcard from the gift shop.';else if(!f.camdep)t='Leave your camera in the box by your door.';else t='Turn in when you’re ready.';NS.obj(t);this.camBtn()}};
+ goal(){const s=NS.st(),f=s.f;let t='';if(s.step!=='hotel')t='';else if(!f.key)t='Check in at the front desk.';else if(!s.room.unpacked)t=s.inRoom?'Put your clothes in the wardrobe.':'Find Room 207 and unpack.';else if(!s.room.pcset)t='Set up the computer.';else if(!s.inv.cam)t='Open the package on the desk.';else if(!f.shot)t='Take a photograph.';
+  else if(!f.mailed)t=s.pc?'Mail Q’s postcard in the lobby.':'Send Q a postcard from the gift shop.';else if(!f.camdep)t='Leave your camera in the box by your door.';else if(!s.room.shower)t='Have a shower before bed.';else t='Turn in when you’re ready.';NS.obj(t);this.camBtn()}};
 // ---------- maps ----------
 {const E=NSD.ex,C=NSD.CAST,npc=(k,name,x,y,dir,o)=>Object.assign({k,name,x,y,dir,app:C[o&&o.app||k]},o||{});
  const lit=()=>!!NS.st().f.eve;
@@ -13392,7 +13397,7 @@ const NSD={ex:{},
    // the little mountain the train runs through, on the left of the oval
    const M=[[78,95,2],[76,97,6],[74,99,10],[72,102,14],[70,106,18],[69,110,20],[68,115,22],[68,120,22]];for(const[x,y,w]of M){g.fillStyle=K;g.fillRect(x-1,y-1,w+2,7)}for(const[x,y,w]of M){g.fillStyle='#7f8a92';g.fillRect(x,y,w,6);g.fillStyle='#69747c';g.fillRect(x+w-3,y,3,6)}
    g.fillStyle='#f4ecd8';g.fillRect(77,95,4,2);g.fillRect(75,97,7,2);g.fillRect(74,99,5,2);g.fillRect(80,99,3,3);g.fillRect(73,102,3,2);g.fillStyle=K;g.fillRect(74,107,9,12);g.fillRect(75,105,7,2);g.fillStyle='#2a343a';g.fillRect(75,108,7,10)},
-  onEnter(){const s=NS.st();if(s.f.mailed&&!s.f.eve){NS.flag('eve')}NSD.goal();if(!s.f.lobbyIn){NS.flag('lobbyIn');NS.tune('C C G G A A G2 F F E E D D C2',{beat:.3,g:.02,type:'triangle'})}}});
+  onEnter(){const s=NS.st();if(s.f.mailed&&!s.f.eve){NS.flag('eve')}NSD.goal();if(!s.f.lobbyIn)NS.flag('lobbyIn')}});
  // The rooms off the lobby. Every wall is two tiles high; each room is only as big as its job needs.
  NSW.add('shop',['                ','                ','                ','   ##########   ','   ##########   ','   ##########   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   ####ee####   ','                ','                ','                '],{dusk:1,pal:{wall:'#5f7f6a'},
   objs:()=>[['shelf',4,6,{k:'souv',name:'Souvenirs'}],['shelf',6,6,{k:'souv',name:'Souvenirs'}],['rack',8,6,{k:'rack',name:'Postcard rack'}],['counter',9,8,{k:'shopk',name:'Shopkeeper'}],['table',5,8,{k:'globes',name:'Snow globes'}],['plant',4,9],['sconce',10,4,{on:lit()}],['wreath',7,4]],
@@ -13534,7 +13539,7 @@ Object.assign(NSD,{
  async journey(){const s=NS.st(),CAP=['A suitcase beside a station wagon.','A snowy interstate.','A roadside diner decorated with Christmas lights.','A winding mountain road.','WELCOME TO NORTHSTAR.','The hotel, between enormous pine trees.'],
    R=[null,[['RADIO','And for those of you heading out of town this weekend, take it easy on those roads.']],[['RADIO','We’ve got another four inches expected overnight, with considerably more up in the mountains.']],null,[['RADIO','Wherever you’re spending the holidays, we hope you’re spending them somewhere warm.']],null];
   await NS.fade(1);NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#17272d"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');await NS.fade(0);
-  NS.tune('E E E2 E E E2 E G C D E4',{beat:.3,g:.018,type:'triangle'});
+
   for(let i=0;i<6;i++){$('nsModal').className='on';$('nsModal').innerHTML=`<div class="ns-card photo" style="transform:rotate(${[-2,1.5,-1,2,-1.5,1][i]}deg)"><img src="${NS.src('j'+(i+1))}" alt="${esc(CAP[i])}"><p style="text-align:center;margin:8px 0 0;font-size:13px">${esc(CAP[i])}</p></div>`;NS.sfx('paper');
    if(R[i])await NS.say(R[i]);else await NS.line('*',i===5?'You pull into the driveway.':'…');}
   $('nsModal').className='';$('nsModal').innerHTML='';
@@ -13555,49 +13560,43 @@ Object.assign(NSD,{
    +(r.pillow?NS.img('r207_pillow',1516,636,176,80):'')+this.treeSvg(r.tree)+(r.blanket?'<circle cx="1905" cy="792" r="6" fill="#ff8a2a"/><circle cx="1905" cy="792" r="14" fill="#ff8a2a" opacity=".3"/>':'')
    +(r.tv?`<rect x="276" y="578" width="122" height="126" rx="16" fill="${{2:'#c9a878',5:'#8fb8d8',8:'#7a9a8a',12:'#d8b070'}[r.ch]||'#aaa'}" opacity=".85"/><rect x="276" y="578" width="122" height="126" rx="16" fill="url(#nsScan)" opacity=".25"/>`:'')
    +`<defs><pattern id="nsScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000"/></pattern><radialGradient id="nsLamp"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>`
-   +(eve?`<rect width="2480" height="1000" fill="#070818" opacity="${dark?.6:.3}" pointer-events="none"/>`+(r.lamp?'<ellipse cx="1960" cy="600" rx="330" ry="300" fill="url(#nsLamp)" pointer-events="none"/><ellipse cx="840" cy="560" rx="240" ry="220" fill="url(#nsLamp)" pointer-events="none"/>':''):'')},
- room(first){const s=NS.st();NS.set({inRoom:1});this.goal();$('nsCam').hidden=true;NS.still({W:2480,at:first?1640:(this._rx||1640),body:()=>this.roomBody(),
-   hots:()=>[['bath',40,232,200,640,'Bathroom'],['tv',250,470,220,400,'Television'],['win',520,190,360,400,'Window'],...(s.inv.cam?[]:[['parcel',684,570,132,84,'Package']]),(s.room.pcset?['pc',496,536,184,104,'Computer']:['carton',540,716,190,170,'Carton']),['desk',496,640,408,70,'Writing desk'],['heater',930,800,84,70,'Electric heater'],['tree',980,320,172,560,'Christmas tree'],['chair',1160,640,132,240,'Armchair'],['paint',1500,236,260,212,'Painting'],
-    ['bed',1380,640,540,220,'Bed'],['night',1930,716,150,156,'Nightstand'],['lamp',1916,536,84,170,'Lamp'],['phone',2000,650,84,60,'Telephone'],['ward',2112,256,196,580,'Wardrobe'],['case',2104,846,200,130,'Suitcase'],['mirror',2338,250,112,600,'Mirror']],
+   +(eve?`<rect y="-400" width="2480" height="1800" fill="#070818" opacity="${dark?.6:.3}" pointer-events="none"/>`+(r.lamp?'<ellipse cx="1960" cy="600" rx="330" ry="300" fill="url(#nsLamp)" pointer-events="none"/><ellipse cx="840" cy="560" rx="240" ry="220" fill="url(#nsLamp)" pointer-events="none"/>':''):'')},
+ room(first){const s=NS.st();NS.set({inRoom:1});this.goal();$('nsCam').hidden=true;NS.still({W:2480,zoom:.8,band:['#3f2d1f','#783136'],at:first?1640:(this._rx||1640),body:()=>this.roomBody(),
+   hots:()=>[['bath',40,232,200,640,'Bathroom'],['tv',250,470,220,400,'Television'],['win',520,190,360,400,'Window'],...(s.inv.cam?[]:[['parcel',684,570,132,84,'Package']]),(s.room.pcset?['pc',496,536,184,104,'Computer']:['carton',540,716,190,170,'Carton']),['tree',980,320,172,560,'Christmas tree'],['paint',1500,236,260,212,'Painting'],
+    ['bed',1380,640,540,220,'Bed'],['night',1930,716,150,156,'Nightstand'],['lamp',1916,536,84,170,'Lamp'],['phone',2000,650,84,60,'Telephone'],['ward',2112,256,196,580,'Wardrobe'],['case',2104,846,200,130,'Suitcase']],
    on:async k=>{this._rx=NS.cx;if(this.rb)return;this.rb=true;try{await this.R[k].call(this)}catch(e){console.warn('NS room',k,e)}this.rb=false;if(NS.mode==='still'&&NS.S&&NS.S.W===2480){NS.redraw();this.goal();$('nsCam').hidden=true}}});
   NS.back('LEAVE ROOM',()=>{NS.set({inRoom:0});NS.back('',null);NS.cut(async()=>NSW.go('hall',16,6,0),150)});
-  if(first&&!s.f.r207){NS.flag('r207');NS.say([['*','Room 207. Home for the holidays.'],['*','Look left and right with the arrows or by dragging. Touch anything in the room.']])}},
+  if(first&&!s.f.r207){NS.flag('r207');NS.say([['*','Room 207. Home for the holidays.'],['*','Look left and right with the arrows or by dragging. Before bed: clothes in the wardrobe, the computer set up, and a shower.']])}},
  R:{
-  heater(){return NS.note('An electric heater. It ticks as it warms up.')},chair(){return NS.note('An upholstered armchair. Somebody has sat in it a great deal.')},desk(){const s=NS.st();return NS.note(s.inv.cam?'A writing desk. Hotel stationery in the drawer, and a view of the mountains.':'A writing desk. Someone has left a package on it.')},
-  ward(){return NS.note(NS.st().room.unpacked?'Your clothes hang in a row. The drawers smell of cedar.':'A walnut wardrobe. Empty hangers.')},
+  ward(){if(!NS.st().room.unpacked)return NSD.unpackScene();return NS.note('Your clothes hang in a row. The drawers smell of cedar.')},
   lamp(){const r=NS.st().room;r.lamp=r.lamp?0:1;NS.save();NS.sfx('click');return NS.note(r.lamp?'You switch the lamps on.':'You switch the lamps off.')},
-  mirror(){const r=NS.st().room;return NS.note('You look a little tired from the drive.'+(r.socks?' At least your feet are warm.':''))},
   async paint(){await NS.card(`<img src="${NS.src('winter')}" alt="A winter landscape"><p style="text-align:center;margin:10px 0 0">WINTER AFTERNOON<br>Oil on canvas<br>E. Bell, 1948</p>`,[['ex','Examine'],['ok','Step back',1]],'photo').then(k=>k==='ex'?NS.note('You can see individual brushstrokes in the snow.'):NS.note('A pleasant winter landscape. There’s a little brass plaque beneath the frame.'))},
   async parcel(){const s=NS.st();await NS.say([['*','A rectangular package wrapped in red and tied with a gold ribbon.'],['*','There’s a tag attached. “A little something to remember us by!”']]);const k=await NS.ask([['y','Unwrap'],['n','Leave it']],'','');if(k!=='y')return;NS.sfx('paper');s.inv.cam=1;NS.save();NS.redraw();
    await NS.say([['*','A compact pocket cartridge-film camera.'],['*','Received Northstar Holiday Camera.\n24 exposures remaining.']]);
    await NS.card('<h3>MAKE A MEMORY!</h3><p>Your complimentary holiday camera comes loaded and ready to use.</p><p>Leave your camera in the collection box outside your room before retiring. Our photography department will return it with your prints the following morning.</p><p>All developing and printing is included with your stay. Happy snapping!</p>',[['ok','Close']]);
    await NS.say([['*','Select the camera at marked locations to take a photograph. Photographs will appear in your album after development. Some locations may offer different views throughout your stay.']]);
    const a=await NS.ask([['y','Take photograph'],['n','Later']],'','The room, from where you stand.');if(a==='y')await NSD.shoot('room','A Room of My Own')},
-  async bed(){const s=NS.st(),r=s.room;for(;;){const o=[];if(r.choc)o.push(['choc','Take the chocolate']);o.push(['try','Try the bed'],['blk',r.blanket?'Turn off the electric blanket':'Turn on the electric blanket']);if(NSD.hasCam()&&!s.shots.room)o.push(['pic','Take photograph']);o.push(['sleep','Go to sleep'],['x','Step back']);
+  async bed(){const s=NS.st(),r=s.room;for(;;){const o=[];if(r.choc)o.push(['choc','Take the chocolate']);o.push(['blk',r.blanket?'Turn off the electric blanket':'Turn on the electric blanket']);if(NSD.hasCam()&&!s.shots.room)o.push(['pic','Take photograph']);o.push(['sleep','Go to sleep'],['x','Step back']);
     const k=await NS.ask(o,'',r.choc?'A large bed with a heavy green quilt. There’s a little chocolate resting on the pillow.':'A large bed with a heavy green quilt.');
-    if(k==='x')return;if(k==='choc'){r.choc=0;s.inv.choc=1;NS.save();NS.redraw();await NS.note('Received Foil-Wrapped Chocolate.')}if(k==='try')await NS.note('You sit down. The mattress sinks considerably farther than expected.');if(k==='pic')await NSD.shoot('room','A Room of My Own');
+    if(k==='x')return;if(k==='choc'){r.choc=0;s.inv.choc=1;NS.save();NS.redraw();await NS.note('Received Foil-Wrapped Chocolate.')}if(k==='pic')await NSD.shoot('room','A Room of My Own');
     if(k==='blk'){r.blanket=r.blanket?0:1;NS.save();NS.redraw();await NS.note(r.blanket?'A small orange indicator illuminates. The blanket begins to warm up.':'The indicator goes dark.')}
     if(k==='sleep'){if(await NSD.sleep())return}}},
-  async night(){const s=NS.st(),r=s.room;await NS.note('There’s a small drawer beneath the telephone.');for(;;){const k=await NS.ask([['m','Matchbook'],['s','Sewing kit'],['p','Stationery'],['b','Ballpoint pen'],['t','Television guide'],['x','Close drawer']],'','Hotel stationery, a ballpoint pen, a sewing kit, a complimentary matchbook and a spare television guide.');
+  async night(){const s=NS.st(),r=s.room;await NS.note('There’s a small drawer beneath the telephone.');for(;;){const k=await NS.ask([['m','Matchbook'],['b','Ballpoint pen'],['x','Close drawer']],'','A ballpoint pen and a complimentary matchbook.');
     if(k==='x')return;if(k==='m'){await NS.note('NORTHSTAR GRAND HOTEL. Come back and see us!');if(!r.match){const a=await NS.ask([['y','Keep matchbook'],['n','Put it back']],'','');if(a==='y'){r.match=1;NS.save();await NS.note('Received Northstar Matchbook.')}}}
-    if(k==='s')await NS.note('Two needles, three buttons and several colors of thread.');if(k==='p')await NS.note('The hotel has its own letterhead. Very fancy.');if(k==='t')await NS.note('Channel 12 is the hotel’s own. Everything else is forty miles away and sounds it.');
     if(k==='b'){if(r.pen){await NS.note('It’s in your pocket.');continue}await NS.note('You briefly consider whether taking this would constitute theft.');const a=await NS.ask([['y','Take it anyway'],['n','Leave it']],'','');if(a==='y'){r.pen=1;NS.save();await NS.note('Received Hotel Pen.')}}}},
-  async win(){const s=NS.st(),r=s.room,eve=!!s.f.eve;for(;;){const k=await NS.ask([['look','Look outside'],['open','Open window'],['cur',r.curtains==='closed'?'Open curtains':'Draw curtains'],['x','Step back']],'','A window facing the mountains.');if(k==='x')return;
-    if(k==='open'){await NS.say([['*','A gust of wind.'],['YOU','Good Lord, it’s cold.']]);await NS.ask([['c','Close window']],'','');await NS.note('That’s better.')}
+  async win(){const s=NS.st(),r=s.room,eve=!!s.f.eve;for(;;){const k=await NS.ask([['look','Look outside'],['cur',r.curtains==='closed'?'Open curtains':'Draw curtains'],['x','Step back']],'','A window facing the mountains.');if(k==='x')return;
     if(k==='cur'){r.curtains=r.curtains==='closed'?'open':'closed';NS.save();NS.redraw();await NS.note(r.curtains==='closed'?'The light grows warmer and dimmer.':'The mountains come back.')}
     if(k==='look'){if(r.curtains==='closed'){await NS.note('The curtains are drawn.');continue}return NSD.lookMountains(1)}}},
   async tv(){const s=NS.st(),r=s.room,CH={2:[['*','Channel 2 · Local cooking show'],['PRESENTER','Now, the secret to a good fruitcake is giving it plenty of time to mature.'],['PRESENTER','Preferably somewhere your husband can’t find it.'],['*','Canned laughter.']],
      5:[['*','Channel 5 · Christmas special. A stop-motion wooden soldier is trying to deliver a letter.'],['WOODEN SOLDIER','But if I don’t get this to the North Pole, how will he know where to stop?'],['*','A little animated snowman points toward a distant mountain.']],
      8:[['*','Channel 8 · Weather'],['WEATHERMAN','A cold one tonight, folks. We’re expecting temperatures to drop into the lower teens, with scattered snowfall continuing through the evening.'],['WEATHERMAN','Tomorrow should be considerably clearer. A fine day to get outside and enjoy yourselves.']]};
-   for(;;){const o=r.tv?[['2','Channel 2'],['5','Channel 5'],['8','Channel 8'],['12','Channel 12'],['ant','Adjust antenna'],['vu','Volume up'],['vd','Volume down'],['off','Turn off'],['x','Step back']]:[['on','Turn on'],['x','Step back']];
+   for(;;){const o=r.tv?[['2','Channel 2'],['5','Channel 5'],['8','Channel 8'],['12','Channel 12'],['off','Turn off'],['x','Step back']]:[['on','Turn on'],['x','Step back']];
     const k=await NS.ask(o,'',r.tv?`A box television with rabbit ears. Channel ${r.ch}.`:'A box television with rabbit ears. Dials for power, volume and tuning.');if(k==='x')return;
     if(k==='on'){r.tv=1;NS.save();NS.sfx('tv');NS.redraw();await NS.note('A brief flash, and the picture gradually resolves.')}if(k==='off'){r.tv=0;NS.save();NS.redraw();await NS.note('The screen collapses into a small white dot before disappearing.')}
-    if(k==='ant')await NS.note('The picture improves slightly.');if(k==='vu')await NS.note('You can hear it perfectly well from the bathroom.');if(k==='vd')await NS.note('That’s a little better.');
     if(CH[k]){r.ch=+k;NS.save();NS.sfx('click');NS.redraw();await NS.say(CH[k])}
     if(k==='12'){r.ch=12;NS.save();NS.sfx('click');NS.redraw();await NS.card('<h3>WELCOME TO NORTHSTAR!</h3><p style="text-align:center">We hope you enjoy your stay.</p><p><b>TONIGHT’S DINNER</b><br>Roast turkey, mashed potatoes, green beans, cranberry sauce, apple pie.</p><p><b>TOMORROW · ANNUAL WINTER CARNIVAL</b><br>12:00 PM – 5:00 PM<br>Fun for the whole family!</p>',[['ok','Keep watching']]);
      await NS.say([['*','A live picture of the entrance. A couple walks past. A car arrives. The bellhop carries a suitcase inside.'],['*','Then the photographs come round again.']])}}},
-  async phone(){const s=NS.st(),r=s.room;for(;;){const k=await NS.ask([['0','0 · Front desk'],['1','1 · Room service'],['2','2 · Housekeeping'],['3','3 · Wake-up service'],['9','9 · Outside line'],['7','Another extension'],['x','Hang up']],'','A rotary telephone. A card under the receiver lists the services.');if(k==='x')return;NS.sfx('dial');await NS.wait(500);
-    if(k==='7')await NS.say([['OPERATOR','I’m sorry, that extension isn’t in service.']]);
+  async phone(){const s=NS.st(),r=s.room;for(;;){const k=await NS.ask([['0','0 · Front desk'],['1','1 · Room service'],['2','2 · Housekeeping'],['3','3 · Wake-up service'],['9','9 · Outside line'],['x','Hang up']],'','A rotary telephone. A card under the receiver lists the services.');if(k==='x')return;NS.sfx('dial');await NS.wait(500);
     if(k==='0')await NSD.menu('MRS. HAWBERK','Front desk. How may I help you?',[['Everything’s fine.',['Glad to hear it, dear.'],1],['What’s happening tomorrow?',['The winter carnival starts at noon. I’d get there early if you’re fond of the doughnuts.']],['How does the camera work?',['Just leave it in the little box beside your door tonight. We’ll have your pictures ready in the morning.']],['I forgot my room number.',['Well, you’re calling me from two-oh-seven. I’d imagine that’s a fairly safe bet.']]],'Goodbye.');
     if(k==='1'){await NS.say([['ROOM SERVICE','Good afternoon. What can we get for you?']]);const it=await NS.ask([['Hot chocolate','Hot chocolate'],['Coffee','Coffee'],['Christmas cookies','Christmas cookies'],['Turkey sandwich','Turkey sandwich'],['Apple pie','Apple pie'],['Milk','Milk'],['x','Nothing, thank you.']],'ROOM SERVICE','');if(it==='x')continue;let m='';
      if(it==='Hot chocolate'){await NS.say([['ROOM SERVICE','Certainly. Would you like marshmallows with that?']]);m=await NS.ask([['y','Yes, please.'],['n','No, thank you.'],['max','As many as you can fit.']],'ROOM SERVICE','');if(m==='max')await NS.say([['ROOM SERVICE','I’ll see what I can do.']])}else await NS.say([['ROOM SERVICE','Certainly. Right away.']]);
@@ -13613,12 +13612,9 @@ Object.assign(NSD,{
     if(k==='plug'){T.on=T.on?0:1;NS.save();NS.redraw();NS.sfx('click')}if(k==='pic')await NSD.shoot('rtree','A Little Christmas');
     if(k==='dec'){const Q=[['lights','Lights',[['multi','Multicolored'],['warm','Warm white'],['red','Red']]],['garland','Garland',[['silver','Silver tinsel'],['gold','Gold tinsel'],['popcorn','Popcorn']]],['orn','Ornaments',[['red','Red glass'],['gold','Gold glass'],['mix','Assorted']]],['top','Topper',[['star','Star'],['angel','Angel'],['bow','Decorative bow']]],['base','Base',[['red','Red skirt'],['green','Green skirt'],['snow','Artificial snow']]]];
      for(const[key,label,opts]of Q){T[key]=await NS.ask(opts,'',label);NS.save();NS.redraw()}NS.flag('tree');await NS.note('There. Feels a little more like Christmas now.');return this.R.tree.call(this)}}},
-  async case(){const s=NS.st(),r=s.room;if(!r.unpacked){const k=await NS.ask([['y','Unpack'],['n','Later']],'','Your suitcase has been left beside the wardrobe.');if(k!=='y')return;r.unpacked=1;NS.save();await NS.say([['*','You place spare clothes, a toothbrush, a paperback, playing cards, wool socks and a small package of personal belongings in the drawers.'],['*','Everything’s put away.']]);NSD.goal();return}
-   for(;;){const o=[['book','Paperback']];if(!r.socks)o.push(['socks','Put on wool socks']);o.push(['x','Step back']);const k=await NS.ask(o,'','An empty suitcase. You’ve got the whole week ahead of you.');if(k==='x')return;
-    if(k==='book'){await NS.note('You brought this along with every intention of finishing it.');const a=await NS.ask([['y','Read a little'],['n','Put it down']],'','');if(a==='y')await NS.note('You manage twelve pages before losing your place.')}if(k==='socks'){r.socks=1;NS.save();await NS.note('Much better.')}}},
-  async bath(){const r=NS.st().room,T={sink:'The hot water takes a moment to come through.',tub:'Somebody’s left a little bottle of pine-scented bath oil.',towel:'Thick white towels embroidered with the hotel initials.',soap:'Individually wrapped. Smells like lavender.',curt:'Opens and closes normally.',cab:'Contains complimentary toiletries.',robe:'One size fits most, apparently.',mir:r.bath?'The mirror has fogged up.':'You probably ought to get some sleep tonight.'};
-   for(;;){const k=await NS.ask([['sink','Sink'],['tub','Bathtub'],['towel','Towels'],['soap','Soap'],['curt','Shower curtain'],['cab','Medicine cabinet'],['robe','Bathrobe'],['mir','Bathroom mirror'],['bath','Take a bath'],['x','Back to the room']],'','The bathroom. White tile, and a window too small to climb out of.');if(k==='x')return;
-    if(k==='bath'){await NS.fade(1);await NS.wait(600);r.bath=1;NS.save();await NS.fade(0);await NS.note('You feel considerably better.')}else await NS.note(T[k])}}},
+  async case(){const s=NS.st(),r=s.room;if(!r.unpacked)return NSD.unpackScene();if(r.socks)return NS.note('An empty suitcase. You’ve got the whole week ahead of you.');
+   const k=await NS.ask([['socks','Put on wool socks'],['x','Step back']],'','An empty suitcase, apart from the wool socks.');if(k==='socks'){r.socks=1;NS.save();await NS.note('Much better.')}},
+  async bath(){const r=NS.st().room;if(r.shower)return NS.note('Towels on the rail, and the mirror still fogged over.');return NSD.showerScene()}},
  // ---------- the mountains, from the window (1) or the overlook ----------
  lookMountains(win){const s=NS.st(),eve=!!s.f.eve,back=()=>{NS.back('',null);if(win)this.room();else NS.cut(async()=>NSW.go('over',7,4,3),120)};
   NS.still({W:1600,at:920,body:()=>NS.img('mtn',0,0,1600,1000)+(eve?'<rect width="1600" height="1000" fill="#0a1238" opacity=".5"/>':'')+(win?'<rect y="930" width="1600" height="70" fill="#5f4429"/><rect y="920" width="1600" height="14" fill="#8a6440"/>':'<rect y="900" width="1600" height="18" fill="#5a4028"/><rect y="952" width="1600" height="14" fill="#5a4028"/>'+Array.from({length:14},(_,i)=>`<rect x="${40+i*118}" y="880" width="22" height="120" fill="#6a4e30"/>`).join('')),
@@ -13636,10 +13632,10 @@ Object.assign(NSD,{
   await NS.card(`<div style="position:relative;min-height:170px"><div style="position:absolute;right:0;top:0;width:54px;height:62px;border:2px dashed #b9a476;display:flex;align-items:center;justify-content:center;font-size:32px" id="nsStampBox"></div><p class="hand" style="white-space:pre-line;margin:0;padding-right:64px">${esc(this.MSGS[ms][1])}\n— ${esc(NS.gname())}</p></div>`,[['press','Press the stamp in the corner']]);
   NS.sfx('click');await NS.card(`<div style="position:relative;min-height:170px"><div style="position:absolute;right:0;top:0;width:54px;height:62px;border:2px solid #7c2b33;background:#f8f1dc;display:flex;align-items:center;justify-content:center;font-size:32px;transform:rotate(3deg)">${this.STAMPS[st][1]}</div><p class="hand" style="white-space:pre-line;margin:0;padding-right:64px">${esc(this.MSGS[ms][1])}\n— ${esc(NS.gname())}</p></div>`,[['ok','Take it to the red mailbox']]);this.goal()},
  // ---------- turning in ----------
- async sleep(){const s=NS.st(),f=s.f,r=s.room;if(!r.unpacked){await NS.note('You should probably unpack first.');return false}if(!r.pcset){await NS.note('The computer is still in its carton. Q will want to hear you arrived.');return false}const need=[];if(!s.inv.cam)need.push('There’s still a package on the desk.');else if(!f.shot)need.push('You haven’t taken a single photograph yet.');if(!f.mailed)need.push('You promised Q a postcard.');if(s.inv.cam&&f.shot&&!f.camdep)need.push('Be sure to leave your camera outside for development.');
+ async sleep(){const s=NS.st(),f=s.f,r=s.room;if(!r.unpacked){await NS.note('You should probably unpack first.');return false}if(!r.pcset){await NS.note('The computer is still in its carton. Q will want to hear you arrived.');return false}if(!r.shower){await NS.note('You’ve been in a car since noon. A shower first.');return false}const need=[];if(!s.inv.cam)need.push('There’s still a package on the desk.');else if(!f.shot)need.push('You haven’t taken a single photograph yet.');if(!f.mailed)need.push('You promised Q a postcard.');if(s.inv.cam&&f.shot&&!f.camdep)need.push('Be sure to leave your camera outside for development.');
   if(need.length){await NS.say(need.map(t=>['*',t]));return false}const k=await NS.ask([['y','Go to sleep'],['n','Stay up a little longer']],'','Ready to call it a night?');if(k!=='y')return false;
-  await NS.say([['*',`You’ve unpacked.${f.dined||f.rs?' You’ve had a good meal.':''} You’ve even remembered to send Q a postcard.`],['*','Not a bad start to the holidays.']]);
-  s.fri={room:JSON.parse(JSON.stringify(r)),shots:{...s.shots},dined:!!f.dined,clock:'11:46',at:Date.now()};r.lamp=0;NS.save();NS.redraw();await NS.wait(700);await NS.fade(1,900);
+  await NS.say([['*',`You’ve unpacked and washed the road off.${f.dined||f.rs?' You’ve had a good meal.':''} You’ve even remembered to send Q a postcard.`],['*','Not a bad start to the holidays.']]);
+  s.fri={room:JSON.parse(JSON.stringify(r)),shots:{...s.shots},dined:!!f.dined,clock:'11:46',at:Date.now()};r.lamp=0;NS.save();NS.redraw();try{NSM.play('sleep')}catch(e){}await NS.wait(700);await NS.fade(1,900);
   s.done[1]=1;s.day=2;s.step='day2';s.inRoom=0;NS.save();
   $('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';NS.S=null;NS.back('');await NS.fade(0,500);
   await NS.card('<div style="text-align:center"><div style="font:italic 700 26px/1.2 Georgia,serif;color:#245648">Merry Christmas from Northstar!</div><p>December 19th · A Room of My Own</p><p style="font-size:13px">Saturday souvenir album started. Your photographs will be ready in the morning!</p><p><b>Tomorrow · Excellent Visibility</b></p></div>',[['ok','Return to Compleat']]);
@@ -13681,7 +13677,7 @@ Object.assign(NS,{
  pt(e){const sv=$('nsSvg'),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())},
  // a close-up that does not pan; the scene binds its own handles after every redraw
  hands(o){this.still(Object.assign({W:1400,at:700,fixed:true,hots:[],on(){}},o))},
- DARK:'<rect width="2600" height="1400" fill="#1a1420" opacity=".12" pointer-events="none"/>',
+ DARK:'<rect y="-400" width="2600" height="2200" fill="#1a1420" opacity=".12" pointer-events="none"/>',
  // wait for one tap anywhere on the scene (or the A button)
  tapAny(){return new Promise(res=>{const sv=$('nsSvg'),g=this.gen;if(!sv)return res();this.talking=true;const h=()=>{sv.removeEventListener('click',h);this._tap=null;this.talking=false;res()};setTimeout(()=>{if(g!==this.gen)return res();sv.addEventListener('click',h);this._tap=h},this.fast?0:180)})}});
 {const st=NS.still,rd=NS.redraw,bind=()=>{try{const sv=$('nsSvg');if(NS.S&&NS.S.bind&&sv){sv.style.touchAction='none';NS.S.bind(sv)}}catch(e){console.warn('northstar bind',e)}};
@@ -13706,8 +13702,8 @@ Object.assign(NSD,{
    +NS.img('apt_case',1676,822,200,140)
    +(d.open?NS.img('apt_hall',112,236,300,640)+(f.env?'':NS.img('apt_env',200,800,120,64))+`<g id="aptLeaf" transform="translate(112 236) scale(${d.k} 1)">${NS.img('apt_leaf',0,0,300,640)}<rect width="300" height="640" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')+NS.DARK},
  apartment(first,at){const s=NS.st(),f=s.f;if(s.step==='tx')NS.set({step:'apt'});this._dr={open:0,k:1};NS.obj(this.aptGoal());NS.back('',null);$('nsCam')&&($('nsCam').hidden=true);
-  NS.still({W:2000,at:at||(first||!f.tx?1400:(this._ax||1400)),body:()=>this.aptBody(),
-   hots:()=>{const d=this._dr;return[['pc',1300,526,220,170,f.boxed?'Carton':'Computer'],['win',500,212,340,420,'Window'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['mug',1270,640,60,50,'Coffee mug'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
+  NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:at||(first||!f.tx?1400:(this._ax||1400)),body:()=>this.aptBody(),
+   hots:()=>{const d=this._dr;return[['pc',1300,526,220,170,f.boxed?'Carton':'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
      ...(d.open&&!f.env?[['env',190,790,140,84,'Envelope']]:[]),['door',d.open?112:112,236,d.open?70:300,640,'Front door']]},
    on:async k=>{this._ax=NS.cx;if(this.ab)return;this.ab=true;try{await this.aptOn(k)}catch(e){console.warn('NS apartment',k,e)}this.ab=false;if(NS.el&&NS.mode==='still'&&NS.S&&NS.S.W===2000)NS.obj(this.aptGoal())}});
   if(first&&!f.tx&&!f.apt0){NS.flag('apt0');NS.say([['*','Friday afternoon. Snow since breakfast, and nothing on television.'],['*','The terminal on the desk is making a noise it doesn’t usually make.']])}},
@@ -13842,6 +13838,46 @@ Object.assign(NSD.R,{
  async pc(){const a=await NS.ask([['use','Use the computer'],['x','Step back']],'','The C-075, plugged in under the window. Compleat is where you left it.');if(a==='use'){await NS.note('The screen warms up.');NS.exit()}}});
 // the controller ring inside Northstar starts on the choice, the thing to drag, or the first thing to touch
 if(typeof PAD!=='undefined'&&!PAD._nsDef){PAD._nsDef=1;const d0=PAD.def;PAD.def=function(C,R){try{if(R&&R.id==='ns'&&C.length){for(const s of['#nsModal .ns-btns button','#nsModal .ok','#nsOpts button','.ns-pulse','.ns-grab','#d7Door','.ns-hit','#nsEx']){const c=C.find(c=>c.vis&&c.el.matches(s));if(c)return c.el}return C[0].el}}catch(e){}return d0.call(this,C,R)}}
+
+// ===== NORTHSTAR · Room 207 by hand: clothes into the wardrobe, and the shower. Both are needed before bed, along with the computer. =====
+Object.assign(NSD,{
+ // the suitcase lies open on the carpet; each piece is dragged up onto the rail
+ unpackScene(){const s=NS.st();s.up=s.up||{};NS.back('STEP BACK',()=>{NS.back('',null);this.room()});NS.obj('Drag your clothes up into the wardrobe.');
+  NS.hands({focus:[400,30,600,940],body:()=>{const p=s.up;return NS.img('unpack',0,0,1400,1000)+[0,1,2,3].filter(i=>p[i]).map(i=>NS.img('garm_'+this.GARMS[i][1],455+i*114,124,150,350)).join('')
+     +[0,1,2,3].filter(i=>!p[i]).map((i,n)=>{const x=532+(n%2)*166,y=736+Math.floor(n/2)*66;return`<g class="ns-grab" data-g="${i}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}. Drag it up into the wardrobe.">${NS.img('fold_'+this.GARMS[i][1],0,0,170,70)}<rect x="-8" y="-8" width="186" height="86" fill="#000" opacity="0"/></g>`}).join('')+NS.DARK},
+   bind:sv=>sv.querySelectorAll('.ns-grab').forEach(g=>{const i=+g.dataset.g,bx=+g.dataset.x,by=+g.dataset.y;let st=null,mv=false;
+    g.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false;g.style.cursor='grabbing';NS.sfx('grab')};
+    g.onpointermove=e=>{if(!st)return;const p=NS.pt(e),dx=p.x-st.x,dy=p.y-st.y;if(Math.abs(dx)+Math.abs(dy)>8)mv=true;g.setAttribute('transform',`translate(${bx+dx} ${by+dy})`)};
+    const up=e=>{if(!st)return;const p=NS.pt(e);st=null;g.style.cursor='';if(mv&&p.y<630&&p.x>440&&p.x<960)return this.unpackOne(i);g.setAttribute('transform',`translate(${bx} ${by})`);if(!mv)NS.toast('Drag it up into the wardrobe.')};
+    g.onpointerup=up;g.onpointercancel=up;g.onclick=e=>{e.stopPropagation();if(e.detail===0)this.unpackOne(i)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.unpackOne(i)}}})})},
+ unpackOne(i){const s=NS.st();if(s.up[i])return;s.up[i]=1;NS.save();NS.sfx('drop');NS.redraw();
+  if([0,1,2,3].every(n=>s.up[n])){const g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;s.room.unpacked=1;NS.save();NS.sfx('item');await NS.note('Everything on a hanger. The wardrobe smells of cedar.');await NS.fade(1,260);this.room();NS.lookAt(2100);await NS.fade(0,300)})()}},
+ // the shower: hot tap, cold tap, curtain. u = {h,c: 0 or 1, k: how far the curtain is drawn (.2 open, 1 closed)}
+ shGoal(){const u=this.sh;return!u.h?'Turn the hot tap.':!u.c?'Far too hot. Turn the cold tap.':'Pull the curtain across.'},
+ shBody(){const u=this.sh,on=u.h||u.c,R={h:u.ra||0,c:u.rb||0};let o=NS.img('bath',0,0,1400,1000)+'<defs><filter id="nsStm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter></defs>';
+  if(on){o+='<g pointer-events="none" stroke="#f4fbff" stroke-linecap="round" fill="none">';for(let i=-5;i<=5;i++)o+=`<path d="M${700+i*12} 204 Q${700+i*19} 440 ${700+i*27} 700" stroke-width="3" opacity=".5" stroke-dasharray="26 18"><animate attributeName="stroke-dashoffset" from="44" to="0" dur="${(.24+((i+5)%3)*.05).toFixed(2)}s" repeatCount="indefinite"/></path>`;o+='</g>'}
+  if(u.h)o+=`<g pointer-events="none" filter="url(#nsStm)" opacity="${u.c?.5:.75}"><ellipse cx="640" cy="560" rx="150" ry="110" fill="#fff"><animate attributeName="cy" values="600;470;600" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="790" cy="420" rx="130" ry="100" fill="#fff"><animate attributeName="cy" values="430;330;430" dur="6.5s" repeatCount="indefinite"/></ellipse></g>`;
+  for(const[k,x,n]of[['h',610,'Hot tap'],['c',790,'Cold tap']])o+=`<g id="nsTap_${k}" class="ns-grab${!u[k]&&(k==='h'||u.h)?' ns-pulse':''}" data-t="${k}" transform="translate(${x} 550) rotate(${R[k]})" tabindex="0" role="button" aria-label="${n}. Turn it.">${NS.img('bath_tap_'+k,-65,-65,130,130)}<circle r="74" fill="#000" opacity="0"/></g>`;
+  o+=`<g id="nsCurt" transform="translate(482 46) scale(${u.k} 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g><rect id="nsCurtH" class="ns-grab${u.h&&u.c&&u.k<.92?' ns-pulse':''}" x="${482+520*u.k-90}" y="60" width="130" height="860" fill="#000" opacity="0" tabindex="0" role="button" aria-label="Shower curtain. Pull it across."/>`;return o+NS.DARK},
+ showerScene(){this.sh={h:0,c:0,k:.2};NS.back('STEP BACK',()=>{NS.back('',null);this.water(0);this.room()});NS.obj(this.shGoal());
+  NS.hands({focus:[380,0,700,1000],body:()=>this.shBody(),bind:sv=>this.shBind(sv)})},
+ water(on){try{if(typeof NSM!=='undefined')NSM.water(on)}catch(e){}},
+ shTurn(k){const u=this.sh;if(u[k])return;if(k==='c'&&!u.h){NS.toast('Hot first, or you’ll never get in.');return}u[k]=1;u[k==='h'?'ra':'rb']=135;NS.sfx('tap');this.water(1);NS.redraw();NS.obj(this.shGoal());NS.toast(k==='h'?'Scalding.':'Just right.')},
+ shBind(sv){const u=this.sh;
+  sv.querySelectorAll('[data-t]').forEach(g=>{const k=g.dataset.t,cx=k==='h'?610:790,cy=550;let st=null,rot=0,la=0,mv=false;
+   g.onpointerdown=e=>{if(NS.talking||u[k])return;e.preventDefault();e.stopPropagation();NS.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}const p=NS.pt(e);st=1;rot=0;mv=false;la=Math.atan2(p.y-cy,p.x-cx)};
+   g.onpointermove=e=>{if(!st)return;const p=NS.pt(e);if(Math.hypot(p.x-cx,p.y-cy)<14)return;const a=Math.atan2(p.y-cy,p.x-cx);let d=a-la;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;la=a;rot+=d*180/Math.PI;if(Math.abs(rot)>6)mv=true;g.setAttribute('transform',`translate(${cx} ${cy}) rotate(${rot.toFixed(1)})`);if(Math.abs(rot)>=110){st=null;this.shTurn(k)}};
+   const up=()=>{if(!st)return;st=null;g.setAttribute('transform',`translate(${cx} ${cy}) rotate(0)`);if(!mv)NS.toast('Turn it: drag in a circle round the tap.')};g.onpointerup=up;g.onpointercancel=up;
+   g.onclick=e=>{e.stopPropagation();if(e.detail===0)this.shTurn(k)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.shTurn(k)}}});
+  const h=sv.querySelector('#nsCurtH'),c=sv.querySelector('#nsCurt');if(!h||!c)return;let st=null;const set=k=>{u.k=Math.max(.2,Math.min(1,k));c.setAttribute('transform',`translate(482 46) scale(${u.k.toFixed(3)} 1)`);h.setAttribute('x',482+520*u.k-90)},ready=()=>{if(u.h&&u.c)return true;NS.toast('Water first.');return false};
+  h.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();if(!ready())return;try{h.setPointerCapture(e.pointerId)}catch(x){}st={x:NS.pt(e).x,k:u.k};NS.sfx('grab')};
+  h.onpointermove=e=>{if(!st)return;set(st.k+(NS.pt(e).x-st.x)/520)};const up=()=>{if(!st)return;st=null;if(u.k>.92){set(1);this.shDone()}else NS.redraw()};h.onpointerup=up;h.onpointercancel=up;
+  h.onclick=e=>{e.stopPropagation();if(e.detail===0&&ready()){set(1);this.shDone()}};h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&ready()){e.preventDefault();set(1);this.shDone()}}},
+ shDone(){if(this.sh.done)return;this.sh.done=1;const g=NS.gen;NS.sfx('curtain');(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;await NS.fade(1,700);await NS.wait(1500);if(g!==NS.gen)return;this.water(0);const r=NS.st().room;r.shower=1;r.bath=1;NS.save();this.room();NS.lookAt(300);await NS.fade(0,500);NS.sfx('item');
+   await NS.note('Hot water, and nobody waiting on it. You feel like a person again.')})()}});
+// things that only ever said one line and did nothing else are no longer things you can examine
+for(const k of['bank','wreath','auto','clock','piano','trolley','cigs','souv','globes','wtable','lbooks','urn','bench','kitchen','wagon','snowman','hsign','sleeper'])delete NSD.ex[k];
+{const th=NSW.thing;NSW.thing=function(x,y){const t=th.call(this,x,y);if(t&&!t.npc&&t.k&&this.m&&!((this.m.ex||{})[t.k]||NSD.ex[t.k]))return null;return t}}
 
 // ===== NORTHSTAR · the picture tube. The walking world is drawn at 256x224, pushed into a flat twenty-colour palette
 // (the sixteen EGA colours plus two flesh tones, a dark brown and a dark green, the way the early Ultimas looked on a PC),
@@ -13982,10 +14018,10 @@ Object.assign(NSCRT,{FONT:'AAAAAAAAAAAYPDwYGAAYADY2AAAAAAAANjZ/Nn82NgAMPgMeMB8MA
  // a tap: finish the line, turn the page, or say that there is no more
  next(){const d=this.dlg,now=performance.now();if(!d)return true;if(this.typed(now)<this.count()){d.t0=-1e9;return false}if(d.pg<d.pages.length-1){d.pg++;d.t0=now;return false}return true},
  setOpts(L){const d=this.dlg;if(!d)return;d.opts=L.map(l=>this.wrap(this.clean(l),this.COLS-2));d.cur=0;d.rows=null},
- move(k){const d=this.dlg;if(!d||!d.opts)return;d.cur=(d.cur+k+d.opts.length)%d.opts.length;d.b0=performance.now();NS.sfx('click')},
- pick(i){const d=this.dlg,o=$('nsOpts');if(!d||!d.opts||!o)return;const b=o.children[i==null?d.cur:i];if(b)b.click()},
+ move(k){const d=this.dlg;if(!d||!d.opts)return;d.cur=(d.cur+k+d.opts.length)%d.opts.length;d.b0=performance.now();NS.sfx('move')},
+ pick(i){const d=this.dlg,o=$('nsOpts');if(!d||!d.opts||!o)return;const b=o.children[i==null?d.cur:i];if(b){NS.sfx('pick');b.click()}},
  // a tap on the menu: the row under the finger takes the cursor; the row that already has it is chosen
- menuTap(Y){const d=this.dlg;if(!d||!d.rows)return;let best=-1,bd=1e9;d.rows.forEach(([a,b],i)=>{const m=Y<a?a-Y:Y>b?Y-b:0;if(m<bd){bd=m;best=i}});if(best<0||bd>10)return;if(best===d.cur)this.pick();else{d.cur=best;d.b0=performance.now();NS.sfx('click')}},
+ menuTap(Y){const d=this.dlg;if(!d||!d.rows)return;let best=-1,bd=1e9;d.rows.forEach(([a,b],i)=>{const m=Y<a?a-Y:Y>b?Y-b:0;if(m<bd){bd=m;best=i}});if(best<0||bd>10)return;if(best===d.cur)this.pick();else{d.cur=best;d.b0=performance.now();NS.sfx('move')}},
  box(g,y,h){g.fillStyle='#000000';g.fillRect(0,y,256,h);const ln=(c,i)=>{g.fillStyle=c;g.fillRect(i+1,y+i,254-2*i,1);g.fillRect(i+1,y+h-1-i,254-2*i,1);g.fillRect(i,y+i+1,1,h-2-2*i);g.fillRect(255-i,y+i+1,1,h-2-2*i)};ln('#0000AA',1);ln('#5555FF',2);ln('#5555FF',3);ln('#0000AA',4)},
  ui(g,now){const SH=this.SH,over=SH<=224,at=h=>{if(!over)return SH-h;const pl=NSW.p,py=pl.fy*16-NSW.cam().y;return py>SH-h-30?0:SH-h},d=this.live()?this.dlg:null,T=(s,x,y,c)=>this.text(g,s,x,y,c),blink=Math.floor(now/380)%2===0;if(this.rm==null)this.rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(d&&d.opts){ // a question: the window grows up over the map to hold every answer
@@ -13995,7 +14031,7 @@ Object.assign(NSCRT,{FONT:'AAAAAAAAAAAYPDwYGAAYADY2AAAAAAAANjZ/Nn82NgAMPgMeMB8MA
   const m=NSW.m,room=m?this.clean(m.name||this.ROOM[m.id]||''):'',tg=this.clean(this.tg||'').slice(0,27-room.length),ts=this.tst&&now<this.tst.until?this.tst:null;if(m&&m.id!==this._rm){this._rm=m.id;this.wakeT=now+3500}
   if(over&&!d&&!ts&&!(now<this.wakeT)){if(tg){const y=at(18);this.box(g,y,18);T(room,12,y+5,'#55FFFF');T('\x7f'+tg,244-(tg.length+1)*8,y+5,'#FFFF55')}return}
   const y0=at(this.CH);this.box(g,y0,this.CH);
-  const LP=this.LP;if(d){let y=y0+9;const n=this.typed(now);if(d.who){T(d.who+':',12,y,'#FFFF55');y+=LP+2}let k=n;for(const l of d.pages[d.pg]){if(k<=0)break;T(l.slice(0,k),12,y,d.narr?'#55FFFF':'#FFFFFF');k-=l.length;y+=LP}
+  const LP=this.LP;if(d){let y=y0+9;const n=this.typed(now);if(n>(d._n||0)){if(d._n!=null&&n<this.count()&&typeof NSM!=='undefined')NSM.blip(d);d._n=n}if(d.who){T(d.who+':',12,y,'#FFFF55');y+=LP+2}let k=n;for(const l of d.pages[d.pg]){if(k<=0)break;T(l.slice(0,k),12,y,d.narr?'#55FFFF':'#FFFFFF');k-=l.length;y+=LP}
    if(n>=this.count()&&(blink||this.rm)){g.fillStyle='#000000';g.fillRect(118,y0+this.CH-6,20,6);T('\x80',124,y0+this.CH-9,'#FFFF55')}return}
   // nobody talking: where you are, what is in front of you, what to do next
   T(room,12,y0+9,'#55FFFF');if(tg)T('\x7f'+tg,244-(tg.length+1)*8,y0+9,'#FFFF55');
@@ -14009,6 +14045,66 @@ Object.assign(NSCRT,{FONT:'AAAAAAAAAAAYPDwYGAAYADY2AAAAAAAANjZ/Nn82NgAMPgMeMB8MA
  NS.ask=function(){const p=ak.apply(this,arguments);if(NSCRT.live()){NSCRT.setDlg(($('nsWho')||{}).textContent,($('nsTx')||{}).textContent,!($('nsWho')||{}).textContent);NSCRT.setOpts([...$('nsOpts').children].map(b=>b.textContent));setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#nsOpts')&&NSCRT.live())a.blur()},60)}return p};
  NS.obj=function(t){ob.apply(this,arguments);if((t||'')!==NSCRT.objT)NSCRT.wakeT=performance.now()+4500;NSCRT.objT=t||'';NSCRT.objL=t?NSCRT.wrap(NSCRT.clean(t),NSCRT.COLS):[]};
  NS.toast=function(t,ms=1800){to.apply(this,arguments);NSCRT.tst={lines:NSCRT.wrap(NSCRT.clean(t),NSCRT.COLS),until:performance.now()+Math.max(900,this.k(ms))}}}
+
+// ===== NORTHSTAR · sound. Music and effects in the voice of an old home computer: one square-wave lead with a faint echo,
+// a triangle bass, short blips for everything you do. The tunes are public-domain carols written out note by note (mk_snd.py), plus
+// two short originals. Music goes through the game's music channel and effects through its effects channel, so the game's own
+// sound settings govern both. =====
+const NSM={cur:null,want:null,node:null,timer:0,i:0,t0:0,wat:null,lastBlip:0,sn:0,
+ T:{"deck":{"u":0.2,"tr":12,"m":"G4*3 F4*1 E4 D4 C4 D4 E4 C4 D4*1 E4*1 F4*1 D4*1 E4*3 D4*1 C4 B3 C4*4 G4*3 F4*1 E4 D4 C4 D4 E4 C4 D4*1 E4*1 F4*1 D4*1 E4*3 D4*1 C4 B3 C4*4 D4*3 E4*1 F4 D4 E4*3 F4*1 G4 D4 E4*1 F#4*1 G4 A4*1 B4*1 C5 B4 A4 G4*4 G4*3 F4*1 E4 D4 C4 D4 E4 C4 A4*1 A4*1 A4*1 A4*1 G4*3 F4*1 E4 D4 C4*4","c":"C*4 G*4 C*4 A*4 G*4 C*2 G*2 C*2 G*2 C*4 C*4 G*4 C*4 A*4 G*4 C*2 G*2 C*2 G*2 C*4 G*4 G*4 C*4 G*4 G*4 D*4 D*4 G*4 C*4 G*4 C*4 A*4 F*4 C*2 G*2 C*2 G*2 C*4","st":"oom"},"silent":{"u":0.31,"tr":12,"m":"G4*3 A4*1 G4 E4*6 G4*3 A4*1 G4 E4*6 D5*4 D5 B4*6 C5*4 C5 G4*6 A4*4 A4 C5*3 B4*1 A4 G4*3 A4*1 G4 E4*6 A4*4 A4 C5*3 B4*1 A4 G4*3 A4*1 G4 E4*6 D5*4 D5 F5*3 D5*1 B4 C5*6 E5*6 C5*3 G4*1 E4 G4*3 F4*1 D4 C4*6 r*6","c":"C*6 C*6 C*6 C*6 G*6 G*6 C*6 C*6 F*6 F*6 C*6 C*6 F*6 F*6 C*6 C*6 G*6 G*6 C*6 C*6 C*6 G*6 C*6 C*6","st":"wz"},"wenc":{"u":0.26,"tr":12,"m":"G4 G4 G4 A4 G4 G4 D4*4 E4 D4 E4 F#4 G4*4 G4*4 G4 G4 G4 A4 G4 G4 D4*4 E4 D4 E4 F#4 G4*4 G4*4 D5 C5 B4 A4 B4 A4 G4*4 E4 D4 E4 F#4 G4*4 G4*4 D4 D4 E4 F#4 G4 G4 A4*4 D5 C5 B4 A4 G4*4 C5*4 G4*8","c":"G*4 G*4 G*4 D*4 C*4 D*4 G*8 G*4 G*4 G*4 D*4 C*4 D*4 G*8 G*4 D*4 G*2 D*2 G*4 C*4 D*4 G*8 G*4 D*4 G*4 D*4 G*4 D*4 G*4 C*4 G*8","st":"oom"},"wish":{"u":0.2,"tr":12,"m":"D4 G4 G4*1 A4*1 G4*1 F#4*1 E4 E4 E4 A4 A4*1 B4*1 A4*1 G4*1 F#4 D4 D4 B4 B4*1 C5*1 B4*1 A4*1 G4 E4 D4*1 D4*1 E4 A4 F#4 G4*4 D4 G4 G4 G4 F#4*4 F#4 G4 F#4 E4 D4*4 A4 B4 A4 G4 D5 D4 D4*1 D4*1 E4 A4 F#4 G4*4","c":"r*2 G*6 C*6 A*6 D*6 B*6 E*6 C*2 D*4 G*6 G*6 D*6 C*6 D*6 G*6 E*6 C*2 D*4 G*4","st":"wz"},"angels":{"u":0.24,"tr":12,"m":"E4 E4 E4 G4 G4*3 F4*1 E4*4 E4 D4 E4 G4 E4*3 D4*1 C4*4 E4 E4 E4 G4 G4*3 F4*1 E4*4 E4 D4 E4 G4 E4*3 D4*1 C4*4 G4*4 A4*1 G4*1 F4*1 E4*1 F4*4 G4*1 F4*1 E4*1 D4*1 E4*4 F4*1 E4*1 D4*1 C4*1 D4*3 G3*1 G3*4 C4 D4 E4 F4 E4*4 D4*4 G4*4 A4*1 G4*1 F4*1 E4*1 F4*4 G4*1 F4*1 E4*1 D4*1 E4*4 F4*1 E4*1 D4*1 C4*1 D4*3 G3*1 G3*4 C4 D4 E4 F4 E4*4 D4*4 C4*8","c":"C*4 C*4 C*4 C*4 C*4 C*4 G*4 C*4 C*4 C*4 C*4 C*4 C*4 C*4 G*4 C*4 C*4 A*4 D*4 G*4 C*4 F*4 G*8 C*4 F*4 C*4 G*4 C*4 A*4 D*4 G*4 C*4 F*4 G*8 C*4 F*4 C*4 G*4 C*8","st":"oom"},"emm":{"u":0.34,"tr":0,"vol":0.8,"m":"E4 G4 B4 B4 B4 A4 C5 B4 A4 G4*6 A4 B4 G4 E4 G4 A4 F#4 E4 D4 E4*6 A4 A4 E4 E4 F#4 G4*4 F#4 E4 D4*6 G4 A4 B4 B4 B4 A4 C5 B4 A4 G4*6 D5 D5*6 B4 B4*6 B4 A4 C5 B4 A4 G4*6 A4 B4 G4 E4 G4 A4 F#4 E4 D4 E4*6","c":"r*2 E*8 A*8 E*8 E*8 D*8 E*8 A*8 E*8 D*8 G*8 A*8 E*8 G*8 G*8 A*8 E*8 E*8 D*8 E*6","st":"root"},"noel":{"u":0.29,"tr":12,"vol":0.8,"m":"E4*1 D4*1 C4*3 D4*1 E4*1 F4*1 G4*4 A4*1 B4*1 C5 B4 A4 G4*4 A4*1 B4*1 C5 B4 A4 G4 A4 B4 C5 G4 F4 E4*4 E4*1 D4*1 C4*3 D4*1 E4*1 F4*1 G4*4 A4*1 B4*1 C5 B4 A4 G4*4 A4*1 B4*1 C5 B4 A4 G4 A4 B4 C5 G4 F4 E4*4 E4*1 D4*1 C4*3 D4*1 E4*1 F4*1 G4*4 C5*1 B4*1 A4*4 A4 G4*6 C5 B4 A4 G4 A4 B4 C5 G4 F4 E4*4","c":"r*2 C*6 C*6 F*6 C*6 F*6 G*6 C*6 C*6 C*6 C*6 F*6 C*6 F*6 G*6 C*6 C*6 C*6 C*6 F*6 C*6 F*6 G*6 C*6 C*4","st":"wz"},"jingle":{"u":0.175,"tr":0,"m":"E5 E5 E5*4 E5 E5 E5*4 E5 G5 C5*3 D5*1 E5*8 F5 F5 F5*3 F5*1 F5 E5 E5 E5*1 E5*1 E5 D5 D5 E5 D5*4 G5*4 E5 E5 E5*4 E5 E5 E5*4 E5 G5 C5*3 D5*1 E5*8 F5 F5 F5*3 F5*1 F5 E5 E5 E5*1 E5*1 G5 G5 F5 D5 C5*8","c":"C*8 C*8 C*8 C*8 F*8 C*8 D*4 G*4 G*8 C*8 C*8 C*8 C*8 F*8 C*8 G*8 C*8","st":"oom"},"home":{"u":0.3,"tr":0,"vol":0.7,"m":"E5*8 r*4 C5*4 G4*8 r*4 B4*4 E5*8 r*4 A4*4 G4*6 E4 D4*8","c":"A*8 F*8 C*8 G*8 A*8 F*8 C*8 G*8","st":"arp"},"sleep":{"u":0.2,"tr":0,"once":1,"m":"G4*1 C5*1 E5*1 G5*1 E5*2 C5*2 A4*1 C5*1 F5*1 A5*1 F5*2 D5*2 G5*2 E5*2 D5*2 B4*2 C5*8","c":"C*8 F*8 G*8 C*8","st":"root"}},
+ PC:{C:0,D:2,E:4,F:5,G:7,A:9,B:11},
+ hz(m){return 440*Math.pow(2,(m-69)/12)},
+ midi(n){const m=/^([A-G])([#b]?)(\d)$/.exec(n);return 12*(+m[3]+1)+this.PC[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)},
+ // a tune as events: [start, length (both in eighth notes), midi note, voice 0 lead / 1 bass / 2 arpeggio]
+ events(id){const t=this.T[id];if(t.E)return t.E;const E=[];let p=0;
+  for(const k of t.m.split(' ')){const m=/^(r|[A-G][#b]?\d)(?:\*(\d+))?$/.exec(k),n=+(m[2]||2);if(m[1]!=='r')E.push([p,n,this.midi(m[1])+(t.tr||0),0]);p+=n}t.len=p;p=0;
+  for(const k of t.c.split(' ')){const m=/^(r|[A-G][#b]?)\*(\d+)$/.exec(k),n=+m[2];if(m[1]!=='r'){const pc=this.PC[m[1][0]]+(m[1][1]==='#'?1:m[1][1]==='b'?-1:0),r=43+((pc-7+12)%12);
+    if(t.st==='root')E.push([p,n,r,1]);else if(t.st==='arp')[0,7,12,14,19,14,12,7].forEach((d,i)=>{if(i<n)E.push([p+i,1,r+d,2])});
+    else for(let q=0;q<n;q+=2)E.push([p+q,Math.min(2,n-q),q%(t.st==='wz'?6:4)===0?r:r+7,1])}p+=n}
+  E.sort((a,b)=>a[0]-b[0]);return t.E=E},
+ one(c,dest,ev,t,T0){const[p,n,m,v]=ev,u=t.u,at=T0+p*u,d=Math.max(.05,n*u*(v?.96:.9)),G=[.06,.12,.07][v]*(t.vol||1),mk=(when,g)=>{const o=c.createOscillator(),e=c.createGain();o.type=v?'triangle':'square';o.frequency.value=this.hz(m);
+    e.gain.setValueAtTime(0,when);e.gain.linearRampToValueAtTime(g,when+.008);e.gain.linearRampToValueAtTime(g*.55,when+Math.max(.02,d-.03));e.gain.linearRampToValueAtTime(0,when+d);o.connect(e);e.connect(dest);o.start(when);o.stop(when+d+.03)};
+  mk(at,G);if(v===0&&!t.once)mk(at+u*1.5,G*.26)},
+ forMap(id){const eve=!!NS.st().f.eve;return({drive:eve?'silent':'wenc',court:eve?'silent':'wenc',over:'silent',lobby:'deck',shop:'wish',dining:'angels',lounge:'radio',east:'emm',hall:'emm'})[id]||null},
+ play(id){if(id===this.cur&&this.node)return;this.stop();this.want=id||null;if(!id||!this.T[id])return;try{if(!AU.ok())return;const c=AU.ctx,t=this.T[id],g=c.createGain(),f=c.createBiquadFilter();
+   if(t.radio){f.type='bandpass';f.frequency.value=1500;f.Q.value=.9}else{f.type='lowpass';f.frequency.value=4200;f.Q.value=.3}g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(1,c.currentTime+.25);g.connect(f);f.connect(AU.mus);
+   this.node=g;this.filt=f;this.cur=id;this.E=this.events(id);this.i=0;this.t0=c.currentTime+.15;this.tick();this.timer=setInterval(()=>this.tick(),110)}catch(e){console.warn('northstar music',e)}},
+ tick(){try{if(!this.node||!this.cur)return;if(!NS.el||!AU.ok()){this.stop();return}const c=AU.ctx,t=this.T[this.cur],E=this.E,hor=c.currentTime+.55;let guard=0;
+   while(guard++<400){if(this.i>=E.length){if(t.once){clearInterval(this.timer);this.timer=0;return}this.i=0;this.t0+=t.len*t.u;if(this.t0<c.currentTime)this.t0=c.currentTime+.05}
+    const ev=E[this.i],st=this.t0+ev[0]*t.u;if(st>hor)break;if(st>=c.currentTime-.02)this.one(c,this.node,ev,t,this.t0);this.i++}}catch(e){}},
+ stop(){clearInterval(this.timer);this.timer=0;const g=this.node,f=this.filt;this.node=null;this.filt=null;this.cur=null;if(g){try{const c=AU.ctx,n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.3);setTimeout(()=>{try{g.disconnect();f&&f.disconnect()}catch(e){}},900)}catch(e){}}},
+ // the sound comes on with the first touch if it was not ready when the tune was asked for
+ kick(){if(this.want&&!this.node)this.play(this.want)},
+ // running water
+ water(on){try{if(!on){const w=this.wat;this.wat=null;if(w){const n=AU.ctx.currentTime;w.g.gain.setTargetAtTime(0,n,.15);setTimeout(()=>{try{w.s.stop()}catch(e){}},700)}return}
+   if(this.wat||!AU.ok())return;const c=AU.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.nb;s.loop=true;f.type='bandpass';f.frequency.value=3000;f.Q.value=.4;g.gain.value=0;g.gain.setTargetAtTime(.07,c.currentTime,.3);s.connect(f);f.connect(g);g.connect(AU.sfx);s.start();this.wat={s,g}}catch(e){}},
+ // effects: square blips and noise ticks
+ sfx(n,a){if(!AU.ok())return false;const o=AU.out(0,0),S=(f,t,d,g,f2)=>AU.osc(o,{type:'square',f,f2,t:t||0,dur:d,g:g||.05,a:.002}),Z=q=>AU.nz(o,q);
+  const F={click:()=>S(1175,0,.035,.04),move:()=>S(880,0,.03,.04),pick:()=>{S(988,0,.04,.045);S(1480,.045,.07,.045)},back:()=>{S(660,0,.04,.04);S(440,.045,.07,.04)},
+   blip:()=>S(a||760,0,.022,.028),step:()=>{this.sn^=1;Z({type:'lowpass',f:this.sn?520:420,dur:.03,g:.11})},bump:()=>S(92,0,.07,.07),
+   door:()=>{S(196,0,.07,.05);S(147,.07,.1,.05);Z({t:.02,f:600,q:1,dur:.08,g:.1})},stairs:()=>[262,330,392,523].forEach((f,i)=>S(f,i*.055,.05,.04)),
+   item:()=>[523,659,784,1047].forEach((f,i)=>S(f,i*.075,i===3?.22:.07,.05)),quest:()=>{S(784,0,.08,.04);S(1047,.09,.16,.04)},
+   shutter:()=>{Z({type:'highpass',f:3500,dur:.02,g:.4});S(2093,.06,.03,.03);Z({t:.08,f:1800,q:2,dur:.05,g:.3})},coin:()=>{S(988,0,.06,.05);S(1319,.065,.2,.05)},
+   key:()=>{S(1568,0,.03,.04);S(2093,.05,.03,.04);Z({t:.14,f:900,q:2,dur:.06,g:.25})},knock:()=>[0,.22,.44].forEach(t=>{S(82,t,.06,.09);Z({t,f:500,q:1,dur:.04,g:.15})}),
+   ring:()=>{for(let i=0;i<8;i++)S(i%2?1397:1175,i*.05,.045,.04)},dial:()=>{for(let i=0;i<6;i++)S(1800,i*.05,.012,.03)},paper:()=>Z({type:'highpass',f:2200,dur:.09,g:.1}),
+   tv:()=>{Z({f:3000,f2:800,q:.5,dur:.3,g:.14});S(15734/4,0,.3,.006)},bell:()=>{S(1760,0,.45,.04);S(2637,0,.35,.02)},grab:()=>S(520,0,.05,.04,780),drop:()=>{S(300,0,.07,.05,150);Z({f:400,q:1,dur:.05,g:.12})},
+   tap:()=>S(1500,0,.09,.03,900),curtain:()=>Z({f:1200,f2:3200,q:.8,dur:.28,g:.14}),no:()=>{S(150,0,.08,.06);S(150,.12,.08,.06)}}[n];if(!F)return false;F();return true},
+ blip(d){const n=performance.now();if(n-this.lastBlip<52)return;this.lastBlip=n;let h=0;for(const ch of d.who||'')h=(h*31+ch.charCodeAt(0))>>>0;NS.sfx('blip',d.narr||!d.who?560:640+(h%7)*70)},
+ // for checking a tune by ear or by machine: the whole thing rendered to samples
+ async render(id,sec=8,sr=22050){const t=this.T[id],c=new OfflineAudioContext(1,Math.floor(sr*sec),sr);for(const ev of this.events(id))if(ev[0]*t.u<sec)this.one(c,c.destination,ev,Object.assign({},t,{once:1}),0);const b=await c.startRendering();return Array.from(b.getChannelData(0))}};
+NSM.T.radio=Object.assign({},NSM.T.silent,{radio:1,vol:.7});
+{const s0=NS.sfx;NS.sfx=function(n,a){try{if(NSM.sfx(n,a))return}catch(e){}return s0.call(this,n)};
+ const go=NSW.go;NSW.go=function(id){const r=go.apply(this,arguments);try{NSM.play(NSM.forMap(id))}catch(e){}return r};
+ const rm=NSD.room;NSD.room=function(){try{NSM.play('noel')}catch(e){}return rm.apply(this,arguments)};
+ const ap=NSD.apartment;NSD.apartment=function(){try{NSM.play('home')}catch(e){}return ap.apply(this,arguments)};
+ const jn=NSD.journey;NSD.journey=function(){try{NSM.play('jingle')}catch(e){}return jn.apply(this,arguments)};
+ const tm=NSD.tomorrow;NSD.tomorrow=function(){try{NSM.stop();NSM.want=null}catch(e){}return tm.apply(this,arguments)};
+ const ex=NS.exit;NS.exit=function(){try{NSM.stop();NSM.want=null;NSM.water(0)}catch(e){}return ex.apply(this,arguments)};
+ const op=NS.open;NS.open=function(){const had=!!this.el;op.apply(this,arguments);if(!had&&this.el)this.el.addEventListener('pointerdown',()=>NSM.kick(),true)};
+ const ob=NS.obj;NS.obj=function(t){const was=NSCRT.objT;ob.apply(this,arguments);if(t&&was&&t!==was&&this.el)NS.sfx('quest')};
+ const ln=NS.line;NS.line=function(who,text){if(/^Received /.test(text||''))NS.sfx('item');return ln.apply(this,arguments)};
+ const st=NSW.stepTo;let lb=0;NSW.stepTo=function(d,now){const r=st.apply(this,arguments);if(r)NS.sfx('step');else if(this.held>=0){const n=performance.now();if(n-lb>380){lb=n;NS.sfx('bump')}}return r};
+ const pc=NSD.pc;NSD.pc=function(mode){try{if(mode==='tx'||mode==='q'){NSM.stop();NSM.want=null}}catch(e){}return pc.apply(this,arguments)}}
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
