@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1010">
+<meta name="c75-build" content="1011">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13011,7 +13011,7 @@ const NSC=(()=>{
  return{CAT,TABS,LABEL,SWATCH,HAIR,INK,def,clean,key,rnd,sheet,figure,portrait,col,sh,mix,hash,surf}})();
 
 // ===== NORTHSTAR · Wish You Were Here · core: save, screen, dialogue, sound, guest registration =====
-// The event runs in its own full-screen layer above ordinary Compleat. EXIT always returns to the normal game. Nothing here writes the collection.
+// The event runs in its own full-screen layer above ordinary Compleat. There is no exit button: the way back to Compleat is the computer in your room. Nothing here writes the collection.
 const NS={el:null,gen:0,talking:false,mode:'',fast:false,
  def(){return{v:1,day:1,step:'tx',guest:null,draft:null,f:{},inv:{},film:24,shots:{},pos:null,vouch:0,wake:'',pc:null,fri:null,
   room:{unpacked:0,camera:0,choc:1,blanket:0,curtains:'open',tv:0,ch:12,tree:{lights:'',garland:'',orn:'',top:'',base:'',on:0},lamp:1,socks:0,bath:0,tray:'',pillow:0,pen:0,match:0},done:{}}},
@@ -13051,11 +13051,7 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
 #nsStill{position:absolute;inset:0;display:none}#nsStill svg{width:100%;height:100%;display:block}
 #ns.still #nsStill{display:block}#ns.still #nsCv,#ns.still #nsPad{display:none}
 .ns-hit{fill:#000;opacity:0;cursor:pointer}.ns-hit:focus-visible{opacity:.18;outline:none}
-.ns-look{position:absolute;top:50%;z-index:12;width:44px;height:64px;margin-top:-32px;background:#0d151899;border:1px solid #5a6a66;border-radius:8px;font-size:18px}.ns-look.l{left:6px}.ns-look.r{right:6px}.ns-look[hidden]{display:none}
-#nsPad{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 18px calc(10px + env(safe-area-inset-bottom));min-height:150px}
-.ns-dp{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,44px);gap:2px}.ns-dp button{background:#1c2d33;border:1px solid #44595a;border-radius:8px;font-size:16px;opacity:.9}.ns-dp button:active,.ns-dp button.on{background:#2f4a50}
-.ns-act{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.ns-act button{min-width:112px;min-height:48px;border-radius:10px;border:1px solid #c9a04a;background:#245648;font-size:13px;letter-spacing:.08em}.ns-act button.cam{background:#1c2d33;border-color:#5a6a66}.ns-act button[disabled]{opacity:.35}
-#nsTgt{font-size:12px;color:#f1ead6;min-height:16px;text-align:right;opacity:.85}
+.ns-look{position:absolute;top:50%;z-index:12;width:44px;height:64px;margin-top:-32px;background:#0d151899;border:1px solid #5a6a66;border-radius:8px;font-size:18px}.ns-look.l{left:6px}.ns-look.r{right:6px}.ns-look i{display:block;margin:auto;width:0;height:0;border:9px solid transparent;border-left:0;border-right:13px solid #f1ead6}.ns-look.r i{border-right:0;border-left:13px solid #f1ead6}.ns-look[hidden]{display:none}
 #nsDlg{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:46;display:none;background:#17272d;border:3px solid #f1ead6;border-radius:4px;box-shadow:0 0 0 2px #17272d,0 6px 20px #000a;padding:10px 12px 12px;max-height:62%;overflow:auto;-webkit-overflow-scrolling:touch}
 #nsDlg.on{display:block}#nsDlg.up{bottom:auto;top:calc(52px + env(safe-area-inset-top))}
 #nsDlg b.who{display:block;font-size:12px;letter-spacing:.12em;color:#e2b05e;margin-bottom:3px}#nsDlg p{margin:0;white-space:pre-line;font-size:15px;line-height:1.45}#nsDlg p.n{color:#cfe0dc}
@@ -13069,7 +13065,7 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
 .ns-card.photo{background:#fbf8ef;padding:10px 10px 30px}.ns-card.photo img,.ns-card.photo canvas{width:100%;display:block;filter:sepia(.35) saturate(.8) contrast(.95)}
 .ns-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}.ns-btns button{background:#245648;color:#f4ecd8!important;border:1px solid #17272d;border-radius:5px;padding:10px 14px;min-height:44px;font:14px 'Share Tech Mono',monospace;letter-spacing:.06em}.ns-btns button.alt{background:#f4ecd8;color:#245648!important;border-color:#245648}
 #nsToast{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);z-index:48;background:#f1ead6;color:#17272d;border-radius:4px;padding:6px 12px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:86%;text-align:center}
-@media (orientation:landscape){#ns{flex-direction:row}#nsPad{flex-direction:column;justify-content:center;gap:16px;min-height:0;min-width:190px;padding:50px 14px 10px}#nsDlg{left:auto;width:46%;right:8px}}
+@media (orientation:landscape){#nsDlg{left:auto;width:46%;right:8px}}
 /* guest registration */
 .reg{--pv:2;background:#1c4438;background-image:radial-gradient(#ffffff0d 1px,transparent 1.4px);background-size:5px 5px;border-radius:9px;padding:7px;width:100%;max-width:440px;max-height:100%;display:flex;box-shadow:0 14px 36px #000,inset 0 0 0 1px #0d2a22;color:#2a1c14;font:14px 'Special Elite','Courier New',monospace}
 .reg .rp{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:3px;border:1px solid #c9a04a;padding:10px 14px 8px;background:#f5ecd4;background-image:radial-gradient(ellipse at 50% 30%,#fbf5e4 0,#f5ecd4 55%,#eadcb9 100%)}
@@ -13098,13 +13094,13 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
 .regw{width:100%;height:calc(100% + 40px);margin-top:-40px;display:flex;align-items:center;justify-content:center}
 `;document.head.appendChild(s)},
  open(){this.css();this.awake();if(this.el)return;this.gen++;this.fast=Q.has('nsfast');const o=document.createElement('div');o.id='ns';o.className='xm-nosnow xm-skip';
-  o.innerHTML=`<div id="nsTop"><button id="nsExit" aria-label="Exit to Compleat">EXIT</button><div id="nsObj" aria-live="polite"></div><button id="nsBk" hidden></button></div>
-  <div id="nsView"><canvas id="nsCv" width="256" height="224"></canvas><div id="nsStill"></div><button class="ns-look l" id="nsLL" aria-label="Look left" hidden>◀</button><button class="ns-look r" id="nsLR" aria-label="Look right" hidden>▶</button></div>
-  <div id="nsPad"><div class="ns-dp" id="nsDp"><span></span><button data-d="3" aria-label="Up">▲</button><span></span><button data-d="1" aria-label="Left">◀</button><span></span><button data-d="2" aria-label="Right">▶</button><span></span><button data-d="0" aria-label="Down">▼</button><span></span></div>
-   <div class="ns-act"><div id="nsTgt"></div><button id="nsEx">EXAMINE</button><button id="nsCam" class="cam" hidden>📷 PHOTO</button></div></div>
+  o.innerHTML=`<div id="nsTop"><div id="nsObj" aria-live="polite"></div><button id="nsBk" hidden></button></div>
+  <div id="nsView"><canvas id="nsCv" width="256" height="224"></canvas><div id="nsStill"></div><button class="ns-look l" id="nsLL" aria-label="Look left" hidden><i></i></button><button class="ns-look r" id="nsLR" aria-label="Look right" hidden><i></i></button></div>
+  <div id="nsPad"><div class="ns-l"><div class="ns-dp" id="nsDp"><i class="hub"></i><button data-d="3" class="u" aria-label="Up"><i></i></button><button data-d="1" class="l" aria-label="Left"><i></i></button><button data-d="2" class="r" aria-label="Right"><i></i></button><button data-d="0" class="d" aria-label="Down"><i></i></button></div></div>
+   <div class="ns-r"><div id="nsTgt" aria-live="polite"></div><div class="ns-act"><button id="nsCam" class="cam" hidden aria-label="Take a photograph"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.6-2.4h6.8L17 8h4v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i><span>PHOTO</span></button><button id="nsEx" aria-label="Examine"><i></i><span>EXAMINE</span></button></div></div><div class="ns-grille" aria-hidden="true"></div></div>
   <div id="nsDlg" role="dialog" aria-live="polite"><b class="who" id="nsWho"></b><p id="nsTx"></p><div id="nsOpts"></div><i class="more" id="nsMore">▼</i></div>
   <div id="nsModal"></div><div id="nsToast"></div><div id="nsFade"></div>`;
-  document.body.appendChild(o);this.el=o;$('nsExit').onclick=()=>this.exit();
+  document.body.appendChild(o);this.el=o;
   o.addEventListener('click',e=>{this.awake();if(this.talking&&this._tap&&!e.target.closest('#nsDlg,#nsModal,#nsTop'))this._tap()});
   try{this._mus=typeof MUS!=='undefined'?MUS.cur:null;if(this._mus)MUS.play('none')}catch(e){}
   this._key=e=>{if(!this.el)return;this.awake();if(this.talking){if((e.key==='Enter'||e.key===' ')&&this._tap&&!$('nsOpts').children.length&&document.activeElement.tagName!=='INPUT'){e.preventDefault();this._tap()}return}if(this.onKey)this.onKey(e)};addEventListener('keydown',this._key);
@@ -13659,6 +13655,7 @@ Object.assign(NSD,{
 if(typeof PAD!=='undefined'&&!PAD._ns){PAD._ns=1;const pi=PAD.input;PAD.input=function(n,down){try{
   if(NS.el){const modal=$('nsModal')&&$('nsModal').classList.contains('on'),opts=$('nsOpts')&&$('nsOpts').children.length,KD={down:0,left:1,right:2,up:3};
    if(n==='b'){if(down)NS.goBack();return}
+   if(opts&&!modal&&typeof NSCRT!=='undefined'&&NSCRT.menu()){if(down){if(n==='up')NSCRT.move(-1);else if(n==='down')NSCRT.move(1);else if(n==='a')NSCRT.pick()}if(this.on)this.off();return}
    if(modal||opts){const box=modal?$('nsModal'):$('nsOpts');if(down&&(n in KD||n==='a')&&!(this.on&&this.el&&box.contains(this.el))){const f=[...box.querySelectorAll('button,input')].find(b=>!b.hidden&&b.offsetParent!==null);if(f){this.wake();this.setFocus(f);return}}}
    if(!modal&&!opts){NS.awake();
     if(NS.talking){if(n in KD||n==='a'){if(down&&n==='a'&&NS._tap)NS._tap();return}}
@@ -13670,7 +13667,7 @@ if(typeof PAD!=='undefined'&&!PAD._ns){PAD._ns=1;const pi=PAD.input;PAD.input=fu
   return pi.call(this,n,down)}}
 // the phone's back button: step back inside Northstar instead of falling through to the hub underneath
 NS.goBack=function(){if(!this.el)return false;const m=$('nsModal'),bk=$('nsBk');if(m&&m.classList.contains('on')){const b=m.querySelector('#rgB,[data-k="x"],[data-k="back"],[data-k="n"]');if(b)b.click();return true}
- if(this.talking)return true;if(bk&&!bk.hidden){bk.click();return true}this.toast('Use EXIT to return to Compleat.');return true};
+ if(this.talking)return true;if(bk&&!bk.hidden){bk.click();return true}this.toast(NSD.wayOut(),2600);return true};
 {const ab=window.__androidBack;window.__androidBack=function(){try{if(NS.el)return NS.goBack()}catch(e){}return ab?ab.apply(this,arguments):false}}
 
 // ===== NORTHSTAR · hands-on scenes: the terminal on its desk, the front door, packing by hand, boxing and setting up the computer, the key to 207 =====
@@ -13696,6 +13693,8 @@ Object.assign(NSD,{
   // the maps were redrawn to scale: a save from an older build wakes up somewhere it can stand
   const SAFE={drive:[5,9],lobby:[7,11],shop:[7,9],dining:[7,11],lounge:[7,10],east:[1,7],hall:[1,7],court:[1,7],over:[3,7]};let p=s.pos&&NSW.maps[s.pos.map]?s.pos:{map:'drive',x:5,y:9,dir:0};
   if(s.mapv!==2||NSW.SOLID[NSW.at(NSW.maps[p.map],p.x,p.y)]){const q=SAFE[p.map]||SAFE.drive;p={map:p.map,x:q[0],y:q[1],dir:0}}s.mapv=2;NS.save();NSW.go(p.map,p.x,p.y,p.dir)},
+ // there is no exit button. Compleat lives on the computer, wherever the computer is.
+ wayOut(){const s=NS.st(),f=s.f;if(s.step==='tx'||s.step==='apt')return f.boxed?'The computer is boxed up. Compleat will have to wait for the hotel.':'Compleat is on your terminal.';return s.room&&s.room.pcset?'Compleat is on the computer in Room 207.':'Compleat is on your computer. Set it up in Room 207.'},
  // a door leaf swinging on its left hinge
  swing(id,x,y,from,to,ms=700){const g=NS.gen,t0=performance.now(),D=NS.k(ms);NS.sfx('door');return new Promise(r=>{const f=n=>{if(g!==NS.gen)return r();const u=Math.min(1,(n-t0)/D),e=u<.5?2*u*u:1-2*(1-u)*(1-u),k=from+(to-from)*e,el=$(id);
     if(el){el.setAttribute('transform',`translate(${x} ${y}) scale(${k.toFixed(3)} 1)`);const sh=el.querySelector('rect');sh&&sh.setAttribute('opacity',((1-k)*.5).toFixed(2))}if(u<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)})},
@@ -13724,9 +13723,9 @@ Object.assign(NSD,{
    const a=await NS.ask([['go','Pack your bags'],['stay','Stay home for now']],'','You haven’t made any plans for Christmas. A week in the mountains might be nice.');
    if(a==='stay'){await NS.note('The invitation will keep.');return NS.exit()}return this.packScene()}
   if(k==='pc'){if(f.boxed)return NS.note('Boxed up and ready to go.');if(!f.tx)return this.pc('tx');
-   const o=[];if(f.inv)o.push(['q',f.q0?'Contact Q again':'Contact Q']);o.push(['tx','Read the message again']);if(f.inv&&f.q0)o.push(['box','Box up the computer']);o.push(['x','Step away']);
+   const o=[];if(f.inv)o.push(['q',f.q0?'Contact Q again':'Contact Q']);o.push(['tx','Read the message again']);if(f.inv&&f.q0)o.push(['box','Box up the computer']);o.push(['play','Play Compleat'],['x','Step away']);
    const a=await NS.ask(o,'',f.inv&&!f.q0?'The C-075. Q is usually on the line at this hour.':'The C-075. The message is still on the screen.');
-   if(a==='q')return this.pc('q');if(a==='tx')return this.pc('tx');if(a==='box'){if(!f.packed)return NS.note('Clothes first. The computer goes in last.');return this.plugScene('box',true)}}},
+   if(a==='q')return this.pc('q');if(a==='tx')return this.pc('tx');if(a==='play')return NS.exit();if(a==='box'){if(!f.packed)return NS.note('Clothes first. The computer goes in last.');return this.plugScene('box',true)}}},
  async envelope(){const s=NS.st();
   await NS.card(`<h3>YOU’RE INVITED!</h3><p style="text-align:center"><i>Spend Christmas in the mountains with us!</i></p><p>This holiday season, leave the cooking, cleaning and Christmas shopping to somebody else. Enjoy seven unforgettable days of fine dining, winter recreation and old-fashioned Christmas hospitality.</p><p>Your accommodations, transportation, meals and entertainment have already been arranged.</p><p><b>All you need to bring is yourself!</b></p><p>Warmest wishes,<br>The Management<br>Northstar Grand Hotel &amp; Winter Resort</p>`,[['ok','Next']]);
   await NS.card(`<h3>PREPAID TRAVEL VOUCHER</h3><p style="text-align:center">Northstar Grand Hotel<br>Seven days · six nights</p><p style="text-align:center">Christmas night on the house for guests taking the Friday car.</p>`,[['ok','Next']]);
@@ -13787,7 +13786,7 @@ Object.assign(NSD,{
   if(u.rev){o+=I(u.carton&&!u.pc?'plug_carton_open':'plug_carton_closed',500,690,400,300,u.carton?'':'id="nsCarton" class="ns-grab'+(now?'':' ns-pulse')+'" tabindex="0" role="button" aria-label="Carton"');if(live)o+=lift(342,'Computer. Lower it into the carton.')}
   else if(!u.pc){o+=u.carton?I('plug_carton_open',500,690,400,300)+lift(694,'Computer. Lift it onto the desk.'):I('plug_carton_closed',500,690,400,300,'id="nsCarton" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="Carton"')}
   o+=cabs.filter(k=>k==='kbd').map(P).join('')+cabs.map(k=>{const C=this.CAB[k],[x,y]=pos(k),on=k===now&&(u.rev||u.pc);return`<g id="nsPl_${k}" ${on?`class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="${C.name}"`:''} transform="translate(${x} ${y})">${I(C.im,-45,-65,90,110)}<circle r="62" fill="#000" opacity="0"/></g>`}).join('');
-  if(!u.rev&&u.pc&&now){const C=this.CAB[now];o+=`<g id="nsTgt" tabindex="0" role="button" aria-label="${C.sock}" transform="translate(${C.tgt[0]} ${C.tgt[1]})" style="cursor:pointer"><circle r="46" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8" opacity=".9"><animate attributeName="r" values="42;50;42" dur="1.4s" repeatCount="indefinite"/></circle><circle r="60" fill="#000" opacity="0"/></g>`}
+  if(!u.rev&&u.pc&&now){const C=this.CAB[now];o+=`<g id="nsSock" tabindex="0" role="button" aria-label="${C.sock}" transform="translate(${C.tgt[0]} ${C.tgt[1]})" style="cursor:pointer"><circle r="46" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8" opacity=".9"><animate attributeName="r" values="42;50;42" dur="1.4s" repeatCount="indefinite"/></circle><circle r="60" fill="#000" opacity="0"/></g>`}
   return o+NS.DARK},
  plugBind(sv){const u=this.su;if(!u)return;const now=this.plugNow(),key=(el,f)=>{el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};el.onclick=e=>{e.stopPropagation();if(e.detail===0||el.id==='nsCarton'||el.id==='nsTgt')f()}},again=()=>{NS.redraw()};
   const cablesDone=!now,C=now&&this.CAB[now];
@@ -13802,7 +13801,7 @@ Object.assign(NSD,{
    const up=()=>{if(!st)return;st=null;if(u.rev?dy>150:dy<-150)return done();lf.setAttribute('transform','translate(0 0)');NS.toast(u.rev?(dy>8?'Lower. Down into the carton.':'Drag it down into the carton.'):(dy<-8?'Higher. Up onto the desk.':'Drag it up out of the carton.'))};
    lf.onpointerup=up;lf.onpointercancel=up;key(lf,done);return}
   // 3. the leads
-  if(!C||(!u.rev&&!u.pc))return;NS.obj(C.ui[u.rev?1:0]);const plug=sv.querySelector('#nsPl_'+now),path=sv.querySelector('#nsCp_'+now),tgt=sv.querySelector('#nsTgt');if(!plug)return;
+  if(!C||(!u.rev&&!u.pc))return;NS.obj(C.ui[u.rev?1:0]);const plug=sv.querySelector('#nsPl_'+now),path=sv.querySelector('#nsCp_'+now),tgt=sv.querySelector('#nsSock');if(!plug)return;
   let pos=[...(u.rev?C.seat:C.rest)],sel=false,st=null,mv=false,won=false;const home=[...pos];
   const place=(x,y)=>{pos=[x,y];plug.setAttribute('transform',`translate(${x} ${y})`);path&&path.setAttribute('d',this.cabD(C,x,y))};
   const win=()=>{if(won)return;won=true;NS.sfx('key');u.done[now]=1;const g=NS.gen;if(!u.rev)place(...C.seat);setTimeout(()=>{if(g!==NS.gen||this.su!==u)return;again();if(!u.rev&&!this.plugNow())this.plugEnd()},NS.k(340))};
@@ -13841,8 +13840,8 @@ Object.assign(NSD,{
 Object.assign(NSD.R,{
  async carton(){const a=await NS.ask([['y','Set up the computer'],['n','Later']],'','The C-075, still in its carton. There’s room on the writing desk.');if(a==='y')NSD.plugScene('setup',false)},
  async pc(){const a=await NS.ask([['use','Use the computer'],['x','Step back']],'','The C-075, plugged in under the window. Compleat is where you left it.');if(a==='use'){await NS.note('The screen warms up.');NS.exit()}}});
-// the controller ring never starts on EXIT inside Northstar: it starts on the choice, the thing to drag, or the first thing to touch
-if(typeof PAD!=='undefined'&&!PAD._nsDef){PAD._nsDef=1;const d0=PAD.def;PAD.def=function(C,R){try{if(R&&R.id==='ns'&&C.length){for(const s of['#nsModal .ns-btns button','#nsModal .ok','#nsOpts button','.ns-pulse','.ns-grab','#d7Door','.ns-hit','#nsEx']){const c=C.find(c=>c.vis&&c.el.matches(s));if(c)return c.el}return(C.find(c=>c.el.id!=='nsExit')||C[0]).el}}catch(e){}return d0.call(this,C,R)}}
+// the controller ring inside Northstar starts on the choice, the thing to drag, or the first thing to touch
+if(typeof PAD!=='undefined'&&!PAD._nsDef){PAD._nsDef=1;const d0=PAD.def;PAD.def=function(C,R){try{if(R&&R.id==='ns'&&C.length){for(const s of['#nsModal .ns-btns button','#nsModal .ok','#nsOpts button','.ns-pulse','.ns-grab','#d7Door','.ns-hit','#nsEx']){const c=C.find(c=>c.vis&&c.el.matches(s));if(c)return c.el}return C[0].el}}catch(e){}return d0.call(this,C,R)}}
 
 // ===== NORTHSTAR · the picture tube. The walking world is drawn at 256x224, pushed into a flat twenty-colour palette
 // (the sixteen EGA colours plus two flesh tones, a dark brown and a dark green, the way the early Ultimas looked on a PC),
@@ -13858,56 +13857,158 @@ const NSCRT={PAL:["#000000", "#0000AA", "#00AA00", "#00AAAA", "#AA0000", "#AA00A
  quant(src){const x=src.getContext('2d',{willReadFrequently:true}),im=x.getImageData(0,0,256,224),d=new Uint32Array(im.data.buffer),T=this.lut(),P=this.P32;
   for(let i=0;i<d.length;i++){const v=d[i];d[i]=P[T[((v&0xf8)<<7)|(((v>>>8)&0xf8)<<2)|((v>>>19)&0x1f)]]}return im},
  // where the glass bends a point: screen position (0..1) -> picture position (0..1). The shader and the tap handler share it.
- KX:4.6,KY:3.9,OV:1.035,   // OV: a little overscan margin so the curve never eats the edge tiles
+ KX:4.6,KY:4.3,OV:1.012,SH:296,   // OV: a little overscan margin so the curve never eats the edge tiles
 
  curve(u,v){let x=u*2-1,y=v*2-1;const ox=Math.abs(y)/this.KX,oy=Math.abs(x)/this.KY;x+=x*ox*ox;y+=y*oy*oy;return[x*this.OV*.5+.5,y*this.OV*.5+.5]},
- FS:`precision mediump float;uniform sampler2D T;uniform vec2 R;uniform float t;uniform float mo;uniform vec2 K;varying vec2 v;
-vec2 curve(vec2 uv){uv=uv*2.-1.;vec2 o=abs(uv.yx)/K;uv=uv+uv*o*o;return uv*1.035*.5+.5;}
+ FS:`precision mediump float;uniform sampler2D T;uniform vec2 R;uniform float t;uniform float mo;uniform vec2 K;uniform vec2 S;varying vec2 v;
+vec2 curve(vec2 uv){uv=uv*2.-1.;vec2 o=abs(uv.yx)/K;uv=uv+uv*o*o;return uv*1.012*.5+.5;}
 float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 uv=curve(v);if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}
- vec2 S=vec2(256.,224.),px=uv*S;
+ vec2 px=uv*S;
  float jit=mo*(rnd(vec2(floor(px.y),floor(t*24.)))-.5)*.35*step(.985,rnd(vec2(floor(t*7.),floor(px.y/9.))));px.x+=jit;
- vec2 f=fract(px),i=floor(px);float sc=R.y/224.;vec2 s=clamp((f-.5)*sc+.5,0.,1.);vec2 q=(i+s)/S;
- float ab=(.3+1.9*dot(v-.5,v-.5))/256.;
+ vec2 f=fract(px),i=floor(px);float sc=R.y/S.y;vec2 s=clamp((f-.5)*sc+.5,0.,1.);vec2 q=(i+s)/S;
+ float ab=(.18+.85*dot(v-.5,v-.5))/256.;
  vec3 c=vec3(texture2D(T,q+vec2(ab,0.)).r,texture2D(T,q).g,texture2D(T,q-vec2(ab,0.)).b);
- vec3 g=(texture2D(T,q+vec2(1.6/256.,0.)).rgb+texture2D(T,q-vec2(1.6/256.,0.)).rgb+texture2D(T,q+vec2(0.,1.6/224.)).rgb+texture2D(T,q-vec2(0.,1.6/224.)).rgb)*.25;
- c=mix(c,max(c,g),.22)+g*.10;
+ vec3 g=(texture2D(T,q+vec2(1.6/256.,0.)).rgb+texture2D(T,q-vec2(1.6/256.,0.)).rgb+texture2D(T,q+vec2(0.,1.6/S.y)).rgb+texture2D(T,q-vec2(0.,1.6/S.y)).rgb)*.25;
+ c=mix(c,max(c,g),.16)+g*.08;
  c*=.74+.26*sin((px.y-.25)*6.2832);
  float m=mod(gl_FragCoord.x,3.);vec3 mask=vec3(m<1.?1.:.78,(m>=1.&&m<2.)?1.:.78,m>=2.?1.:.78);c*=mix(vec3(1.),mask,.55*step(2.2,sc));
- vec2 e=uv*(1.-uv);c*=pow(e.x*e.y*16.,.26);
+ vec2 e=uv*(1.-uv);c*=pow(e.x*e.y*16.,.19);
  c+=mo*(rnd(gl_FragCoord.xy+t*61.)-.5)*.07;c+=mo*.05*smoothstep(.9,1.,sin(uv.y*2.6-t*.9))*vec3(.9,1.,.95);c*=1.+mo*.02*sin(t*50.);
  c*=1.32;c*=smoothstep(0.,.012,uv.x)*smoothstep(0.,.012,1.-uv.x)*smoothstep(0.,.014,uv.y)*smoothstep(0.,.014,1.-uv.y);
  gl_FragColor=vec4(c,1.);}`,
  VS:'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}',
  css(){if(this._css)return;this._css=1;const s=document.createElement('style');s.textContent=`
 #nsCv{display:none!important}
-#nsTube{position:relative;flex:none;padding:11px 11px 13px;border-radius:26px;background:linear-gradient(160deg,#34373b,#17191c 55%,#0c0d0f);box-shadow:inset 0 1px 0 #5a5e63,inset 0 0 0 2px #0a0b0c,0 10px 26px #000a}
-#nsTube::before{content:'';position:absolute;inset:6px 6px 8px;border-radius:21px;background:#050606;box-shadow:inset 0 0 10px #000}
+/* the set: a walnut cabinet, the tube, and a control deck under it. Nothing on it leaves the hotel. */
+#ns:not(.still){background:#2a160c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .11' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .23 0 0 0 0 .12 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='420' height='260' fill='%232a160c'/%3E%3Crect width='420' height='260' filter='url(%23w)'/%3E%3C/svg%3E");background-size:420px 260px}
+#ns:not(.still) #nsView{flex:none;background:none;padding:calc(6px + env(safe-area-inset-top)) 0 0}
+/* in the hotel every word is drawn on the screen. The page copies stay for screen readers, out of sight. */
+#ns:not(.still) #nsTop{display:none}
+#ns:not(.still) #nsDlg,#ns:not(.still) #nsToast,#nsTgt{display:block!important;position:absolute!important;left:0;top:auto;bottom:0;width:1px!important;height:1px!important;min-height:0;max-height:none;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+#nsTube{position:relative;flex:none;padding:8px 8px 10px;border-radius:20px;background:linear-gradient(160deg,#34373b,#17191c 55%,#0c0d0f);box-shadow:inset 0 1px 0 #5a5e63,inset 0 0 0 2px #0a0b0c,0 6px 14px #000b}
+#nsTube::before{content:'';position:absolute;inset:4px 4px 6px;border-radius:17px;background:#050606;box-shadow:inset 0 0 10px #000}
 #nsCrt{position:relative;display:block;border-radius:7.5%/8.5%;background:#000;touch-action:manipulation}
-#nsTube::after{content:'';position:absolute;left:11px;right:11px;top:11px;bottom:13px;border-radius:7.5%/8.5%;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 30% 12%,#ffffff24,#fff0 70%),radial-gradient(ellipse at 50% 50%,#0000 62%,#0007 100%);box-shadow:inset 0 0 22px #000c,inset 0 0 3px #fff3}
+#nsTube::after{content:'';position:absolute;left:8px;right:8px;top:8px;bottom:10px;border-radius:7.5%/8.5%;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 30% 12%,#ffffff24,#fff0 70%),radial-gradient(ellipse at 50% 50%,#0000 62%,#0007 100%);box-shadow:inset 0 0 22px #000c,inset 0 0 3px #fff3}
 #nsTube.flat #nsCrt{image-rendering:pixelated}#nsTube.flat::after{background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px),radial-gradient(ellipse at 50% 50%,#0000 60%,#0008 100%)}
-#ns.still #nsTube{display:none}`;document.head.appendChild(s)},
- mount(){this.css();const cv=$('nsCv');if(!cv||$('nsTube'))return;const t=document.createElement('div');t.id='nsTube';t.innerHTML='<canvas id="nsCrt" width="512" height="448" aria-label="The Northstar, on a television screen"></canvas>';cv.parentNode.insertBefore(t,cv);this.gl=null;this.ok=true},
+#ns.still #nsTube{display:none}
+/* the deck */
+#nsPad,.ns-l,.ns-r{--pl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),linear-gradient(#1d1e21,#111214)}
+#nsPad{flex:1;min-height:0;margin:8px 8px calc(8px + env(safe-area-inset-bottom));padding:10px 10px 12px;border-radius:16px;background:var(--pl);box-shadow:inset 0 1px 0 #45484d,inset 0 0 0 1px #000,inset 0 -2px 0 #000,0 3px 8px #000a;display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto;justify-content:space-evenly;align-items:center;justify-items:center;gap:8px 0}
+.ns-l,.ns-r{display:contents}
+.ns-dp{--u:clamp(44px,14vw,62px);grid-column:1;grid-row:1;position:relative;width:calc(var(--u)*3 + 20px);height:calc(var(--u)*3 + 20px);border-radius:50%;background:radial-gradient(circle at 50% 46%,#060607 0 60%,#131416 68%,#1d1e21 71%);box-shadow:inset 0 4px 9px #000,inset 0 -1px 0 #3a3c40;touch-action:none}
+.ns-dp button,.ns-dp .hub{position:absolute;width:var(--u);height:var(--u);padding:0;border:0;background:linear-gradient(#383b40,#26282c);display:flex;align-items:center;justify-content:center}
+.ns-dp .hub{left:calc(var(--u) + 10px);top:calc(var(--u) + 10px);background:radial-gradient(circle,#1b1c1f 0 24%,#2c2e33 27%,#2f3136 100%)}
+.ns-dp .u{left:calc(var(--u) + 10px);top:10px;border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #5a5e64,inset 2px 0 0 #43464b,inset -2px 0 0 #1a1b1e}
+.ns-dp .d{left:calc(var(--u) + 10px);top:calc(var(--u)*2 + 10px);border-radius:0 0 10px 10px;box-shadow:inset 0 -3px 0 #141517,inset 2px 0 0 #43464b,inset -2px 0 0 #1a1b1e}
+.ns-dp .l{left:10px;top:calc(var(--u) + 10px);border-radius:10px 0 0 10px;box-shadow:inset 0 2px 0 #5a5e64,inset 2px 0 0 #43464b,inset 0 -3px 0 #141517}
+.ns-dp .r{left:calc(var(--u)*2 + 10px);top:calc(var(--u) + 10px);border-radius:0 10px 10px 0;box-shadow:inset 0 2px 0 #5a5e64,inset -2px 0 0 #1a1b1e,inset 0 -3px 0 #141517}
+.ns-dp button i{width:0;height:0;border:8px solid transparent}
+.ns-dp .u i{border-top:0;border-bottom:11px solid #8f949b}.ns-dp .d i{border-bottom:0;border-top:11px solid #8f949b}.ns-dp .l i{border-left:0;border-right:11px solid #8f949b}.ns-dp .r i{border-right:0;border-left:11px solid #8f949b}
+.ns-dp button.on{background:linear-gradient(#26282c,#1c1d20)}.ns-dp .u.on i{border-bottom-color:#ffb347}.ns-dp .d.on i{border-top-color:#ffb347}.ns-dp .l.on i{border-right-color:#ffb347}.ns-dp .r.on i{border-left-color:#ffb347}
+.ns-act{grid-column:2;grid-row:1;display:flex;align-items:flex-end;gap:clamp(8px,3.4vw,16px)}
+.ns-act button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent}
+.ns-act button i{display:flex;align-items:center;justify-content:center;border-radius:50%;width:clamp(64px,19.5vw,80px);height:clamp(64px,19.5vw,80px);background:radial-gradient(circle at 36% 28%,#ff8a7a,#d02a30 42%,#8a1418 78%,#5e0c10);box-shadow:0 0 0 5px #08090a,0 0 0 6px #44474c,0 6px 7px #000d,inset 0 -6px 9px #0007,inset 0 2px 2px #ffffff55;transition:transform .05s}
+.ns-act button:active i{transform:translateY(2px) scale(.97);box-shadow:0 0 0 5px #08090a,0 0 0 6px #44474c,0 2px 3px #000d,inset 0 -3px 6px #0009}
+.ns-act button span{font-size:10px;letter-spacing:.2em;color:#c9c3b2;text-shadow:0 1px 0 #000}
+#nsCam{margin-bottom:clamp(14px,5vw,26px)}
+#nsCam i{width:clamp(50px,14.6vw,60px);height:clamp(50px,14.6vw,60px);color:#3a2c1c;background:radial-gradient(circle at 36% 28%,#fffef6,#ece2c6 45%,#b3a680 82%,#8a7d5a)}#nsCam svg{width:54%;height:54%}
+#nsCam[hidden]{display:flex;opacity:.26;pointer-events:none}
+.ns-act button:focus-visible i,.ns-dp button:focus-visible{outline:2px solid #ffb347;outline-offset:3px}
+.ns-grille{grid-column:1/3;grid-row:2;display:none;width:78%;height:30px;border-radius:5px;background:repeating-linear-gradient(#040405 0 4px,#2c2e32 4px 5px,#0000 5px 9px)}
+@media (orientation:portrait) and (min-height:780px){.ns-grille{display:block}}
+@media (orientation:landscape){
+ #ns:not(.still){flex-direction:row;align-items:center}
+ #ns:not(.still) #nsView{order:1;padding:0}
+ #ns:not(.still) #nsPad{display:contents}
+ .ns-l,.ns-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;flex:1 1 0;align-self:stretch;margin:8px;padding:10px 8px;border-radius:16px;background:var(--pl);box-shadow:inset 0 1px 0 #45484d,inset 0 0 0 1px #000,inset 0 -2px 0 #000,0 3px 8px #000a}
+ .ns-l{order:0;margin-left:calc(8px + env(safe-area-inset-left))}.ns-r{order:2;margin-right:calc(8px + env(safe-area-inset-right))}
+ .ns-dp{--u:max(34px,min(13.2vh,56px,(var(--side,200px) - 52px)/3))}.ns-act button i{width:clamp(56px,18.5vh,76px);height:clamp(56px,18.5vh,76px)}#nsCam i{width:clamp(44px,14vh,58px);height:clamp(44px,14vh,58px)}#nsCam{margin-bottom:clamp(10px,5vh,24px)}
+}`;document.head.appendChild(s)},
+ mount(){this.css();const cv=$('nsCv');if(!cv||$('nsTube'))return;const t=document.createElement('div');t.id='nsTube';t.innerHTML='<canvas id="nsCrt" width="512" height="592" aria-label="The Northstar, on a television screen"></canvas>';cv.parentNode.insertBefore(t,cv);this.gl=null;this.ok=true},
  init(){const c=$('nsCrt');if(!c)return null;let gl=null;try{gl=c.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false})||c.getContext('experimental-webgl')}catch(e){}
   if(!gl){this.ok=false;$('nsTube').classList.add('flat');return null}
   const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
   try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,this.VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,this.FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');gl.useProgram(pr);
    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
    const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-   this.u={R:gl.getUniformLocation(pr,'R'),t:gl.getUniformLocation(pr,'t'),mo:gl.getUniformLocation(pr,'mo'),K:gl.getUniformLocation(pr,'K')};gl.uniform2f(this.u.K,this.KX,this.KY);
+   this.u={R:gl.getUniformLocation(pr,'R'),t:gl.getUniformLocation(pr,'t'),mo:gl.getUniformLocation(pr,'mo'),K:gl.getUniformLocation(pr,'K'),S:gl.getUniformLocation(pr,'S')};gl.uniform2f(this.u.K,this.KX,this.KY);
    this.still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);c.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=null});return this.gl=gl}
   catch(e){console.warn('northstar crt',e);this.ok=false;$('nsTube').classList.add('flat');return null}},
- // show one frame
+ // show one frame: the map in palette, the text window under it, then the glass
  present(now){const src=$('nsCv'),c=$('nsCrt');if(!src||!c)return;let im;try{im=this.quant(src)}catch(e){return}
-  if(this.ok){const gl=this.gl||this.init();if(gl){gl.viewport(0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,224,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(im.data.buffer));gl.uniform2f(this.u.R,c.width,c.height);gl.uniform1f(this.u.t,(now/1000)%600);gl.uniform1f(this.u.mo,this.still?0:1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return}}
-  // no WebGL: the same palette on a flat screen with scan lines
-  if(c.width!==256){c.width=256;c.height=224}const x=c.getContext('2d');x&&x.putImageData(im,0,0)},
- fit(){const v=$('nsView'),t=$('nsTube'),c=$('nsCrt');if(!v||!t||!c)return;const W=v.clientWidth-8,H=v.clientHeight-8,pw=22,ph=24;let w=Math.min(W-pw,(H-ph)*256/224);w=Math.max(160,Math.floor(w));const h=Math.round(w*224/256);c.style.width=w+'px';c.style.height=h+'px';
+  if(!this.scr||this.scr.height!==this.SH)this.scr=Object.assign(document.createElement('canvas'),{width:256,height:this.SH});const sc=this.scr,g=sc.getContext('2d');g.putImageData(im,0,0);try{this.ui(g,now)}catch(e){if(!this._ue){this._ue=1;console.warn('northstar text',e)}}
+  if(this.ok){const gl=this.gl||this.init();if(gl){gl.viewport(0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sc);gl.uniform2f(this.u.R,c.width,c.height);gl.uniform2f(this.u.S,256,this.SH);gl.uniform1f(this.u.t,(now/1000)%600);gl.uniform1f(this.u.mo,this.still?0:1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return}}
+  // no WebGL: the same picture on a flat screen with scan lines
+  if(c.width!==256||c.height!==this.SH){c.width=256;c.height=this.SH}const x=c.getContext('2d');x&&x.drawImage(sc,0,0)},
+ // the tube takes the full width of a phone held upright and the full height of one held sideways; the deck gets what is left
+ fit(){const R=NS.el,v=$('nsView'),t=$('nsTube'),c=$('nsCrt');if(!R||!v||!t||!c)return;const W=R.clientWidth,H=R.clientHeight,cs=getComputedStyle(t),px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);let w;this.SH=W>H?224:224+this.CH;   // held sideways there is no room under the map: the text window lies over it instead
+
+  if(W>H)w=Math.min((H-py-8)*256/this.SH,W-px-2*170);else{const top=parseFloat(getComputedStyle(v).paddingTop)||0;w=Math.min(W-px,(H-top-py-222)*256/this.SH)}
+  w=Math.max(160,Math.floor(w));const h=Math.round(w*this.SH/256);c.style.width=w+'px';c.style.height=h+'px';R.style.setProperty('--side',Math.max(0,(W-w-px)/2)+'px');
   if(this.ok){const d=Math.min(2.5,window.devicePixelRatio||1),bw=Math.round(w*d),bh=Math.round(h*d);if(c.width!==bw||c.height!==bh){c.width=bw;c.height=bh}}}};
 {const o=NS.open;NS.open=function(){const had=!!this.el;o.apply(this,arguments);if(!had||!$('nsTube'))NSCRT.mount()};
  const f=NSW.fit;NSW.fit=function(){f.call(this);NSCRT.fit()};
+ const tg=NSW.tgt;NSW.tgt=function(){tg.call(this);const e=$('nsTgt');NSCRT.tg=e?e.textContent:''};
  const dr=NSW.draw;NSW.draw=function(now){dr.call(this,now);NSCRT.present(now||performance.now())};
- const b=NSW.bind;NSW.bind=function(){b.call(this);const c=$('nsCrt');if(!c)return;c.onclick=e=>{NS.awake();if(NS.talking||NS.mode!=='world')return;const r=c.getBoundingClientRect(),[u,v]=NSCRT.ok?NSCRT.curve((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height):[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];if(u<0||u>1||v<0||v>1)return;const cam=this.cam();this.tap(Math.floor((u*256+cam.x)/16),Math.floor((v*224+cam.y)/16))}}}
+ const b=NSW.bind;NSW.bind=function(){b.call(this);const dp=$('nsDp');
+  if(dp){const B=[...dp.querySelectorAll('button')],set=d=>{if(d>=0&&this.held!==d){this.path=null;this.after=null}this.held=d;B.forEach(x=>x.classList.toggle('on',+x.dataset.d===d))},
+    at=e=>{const r=dp.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)<r.width*.1)return this.held;return Math.abs(x)>Math.abs(y)?(x<0?1:2):(y<0?3:0)};let pid=null;
+   B.forEach(x=>{x.onpointerdown=x.onpointerup=x.onpointerleave=x.onpointercancel=null;x.onclick=e=>e.preventDefault()});
+   dp.onpointerdown=e=>{e.preventDefault();NS.awake();if(NSCRT.menu()){const d=at(e);if(d===3)NSCRT.move(-1);else if(d===0)NSCRT.move(1);return}pid=e.pointerId;try{dp.setPointerCapture(pid)}catch(_){}set(at(e))};dp.onpointermove=e=>{if(e.pointerId===pid)set(at(e))};
+   const up=e=>{if(e.pointerId!==pid)return;pid=null;set(-1)};dp.onpointerup=up;dp.onpointercancel=up;dp.onlostpointercapture=up;dp.oncontextmenu=e=>e.preventDefault()}
+  const c=$('nsCrt');if(!c)return;c.onclick=e=>{NS.awake();if(NS.mode!=='world')return;const r=c.getBoundingClientRect(),[u,v]=NSCRT.ok?NSCRT.curve((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height):[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+   if(NSCRT.menu()){e.stopPropagation();NSCRT.menuTap(v*NSCRT.SH);return}if(NS.talking||u<0||u>1||v<0||v>1)return;const Y=v*NSCRT.SH;if(Y>=224)return;NSCRT.wakeT=0;const cam=this.cam();this.tap(Math.floor((u*256+cam.x)/16),Math.floor((Y+cam.y)/16))};
+  const ex=$('nsEx');if(ex){const h=ex.onclick;ex.onclick=e=>{if(NSCRT.menu()){e.stopPropagation();NSCRT.pick();return}h&&h(e)}}}}
+
+// ===== NORTHSTAR · words on the screen. In the walking world nothing is written on the page: speech, choices, the room you are in,
+// what you are facing and what to do next are all drawn on the tube in the PC's own 8x8 letters, in a blue-framed window under the map,
+// the way the early Ultimas kept their text. The font is the public-domain IBM 8x8 set (font8x8, Daniel Hepper / Marcel Sondaar). =====
+Object.assign(NSCRT,{FONT:'AAAAAAAAAAAYPDwYGAAYADY2AAAAAAAANjZ/Nn82NgAMPgMeMB8MAABjMxgMZmMAHDYcbjszbgAGBgMAAAAAABgMBgYGDBgABgwYGBgMBgAAZjz/PGYAAAAMDD8MDAAAAAAAAAAMDAYAAAA/AAAAAAAAAAAADAwAYDAYDAYDAQA+Y3N7b2c+AAwODAwMDD8AHjMwHAYzPwAeMzAcMDMeADg8NjN/MHgAPwMfMDAzHgAcBgMfMzMeAD8zMBgMDAwAHjMzHjMzHgAeMzM+MBgOAAAMDAAADAwAAAwMAAAMDAYYDAYDBgwYAAAAPwAAPwAABgwYMBgMBgAeMzAYDAAMAD5je3t7Ax4ADB4zMz8zMwA/ZmY+ZmY/ADxmAwMDZjwAHzZmZmY2HwB/RhYeFkZ/AH9GFh4WBg8APGYDA3NmfAAzMzM/MzMzAB4MDAwMDB4AeDAwMDMzHgBnZjYeNmZnAA8GBgZGZn8AY3d/f2tjYwBjZ297c2NjABw2Y2NjNhwAP2ZmPgYGDwAeMzMzOx44AD9mZj42ZmcAHjMHDjgzHgA/LQwMDAweADMzMzMzMz8AMzMzMzMeDABjY2Nrf3djAGNjNhwcNmMAMzMzHgwMHgB/YzEYTGZ/AB4GBgYGBh4AAwYMGDBgQAAeGBgYGBgeAAgcNmMAAAAAAAAAAAAAAP8MDBgAAAAAAAAAHjA+M24ABwYGPmZmOwAAAB4zAzMeADgwMD4zM24AAAAeMz8DHgAcNgYPBgYPAAAAbjMzPjAfBwY2bmZmZwAMAA4MDAweADAAMDAwMzMeBwZmNh42ZwAODAwMDAweAAAAM39/a2MAAAAfMzMzMwAAAB4zMzMeAAAAO2ZmPgYPAABuMzM+MHgAADtuZgYPAAAAPgMeMB8ACAw+DAwsGAAAADMzMzNuAAAAMzMzHgwAAABja39/NgAAAGM2HDZjAAAAMzMzPjAfAAA/GQwmPwA4DAwHDAw4ABgYGAAYGBgABwwMOAwMBwBuOwAAAAAAAA==',CH:72,LP:10,COLS:29,dlg:null,tg:'',objT:'',tst:null,wakeT:0,
+ XG:['X.......XXX.....XXXXX...XXXXXXX.XXXXX...XXX.....X...............','........XXXXXXX.XXXXXXX..XXXXX....XXX......X....................','..........................XX......XX............................','..............XX.....XX.XX..XX...XXXX.....XX....................'],
+ live(){return!!(NS.el&&NS.mode==='world'&&!NS.el.classList.contains('still')&&$('nsTube'))},
+ menu(){return!!(this.dlg&&this.dlg.opts&&this.live())},
+ // letters: one strip per colour
+ atlas(col){this._at=this._at||{};if(this._at[col])return this._at[col];if(!this._fb){const b=atob(this.FONT),a=new Uint8Array(99*8);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);this.XG.forEach((s,k)=>{for(let r=0;r<8;r++){let v=0;for(let x=0;x<8;x++)if(s[r*8+x]==='X')v|=1<<x;a[(95+k)*8+r]=v}});this._fb=a}
+  const c=document.createElement('canvas');c.width=99*8;c.height=8;const g=c.getContext('2d'),im=g.createImageData(99*8,8),d=new Uint32Array(im.data.buffer),[r,gg,b]=this.hx(col),px=(255<<24|b<<16|gg<<8|r)>>>0;
+  for(let i=0;i<99;i++)for(let y=0;y<8;y++){const v=this._fb[i*8+y];for(let x=0;x<8;x++)if(v>>x&1)d[y*792+i*8+x]=px}g.putImageData(im,0,0);return this._at[col]=c},
+ text(g,s,x,y,col){const A=this.atlas(col);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i)-32;if(c>0&&c<99)g.drawImage(A,c*8,0,8,8,x+i*8,y,8,8)}},
+ clean(t){return String(t==null?'':t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s*—\s*/g,' - ').replace(/–/g,'-').replace(/…/g,'...').replace(/·/g,'\x81').replace(/✓/g,'\x82').replace(/[^\x20-\x7e\x81\x82\n]/g,'').replace(/[ \t]+/g,' ')},
+ wrap(t,n){const out=[];for(const para of String(t).split('\n')){let l='';for(let w of para.trim().split(' ')){while(w.length>n){if(l){out.push(l);l=''}out.push(w.slice(0,n));w=w.slice(n)}if(!l)l=w;else if(l.length+1+w.length<=n)l+=' '+w;else{out.push(l);l=w}}out.push(l)}while(out.length>1&&!out[out.length-1])out.pop();return out},
+ // speech and narration, a window at a time
+ setDlg(who,text,narr){who=this.clean(who);const W=this.wrap(this.clean(text),this.COLS),per=who?4:5,pages=[];for(let i=0;i<W.length;i+=per)pages.push(W.slice(i,i+per));if(!pages.length)pages.push([]);this.dlg={who,all:W,pages,pg:0,t0:performance.now(),narr:!!narr,opts:null,cur:0}},
+ count(){const d=this.dlg;return d?d.pages[d.pg].join('').length:0},
+ typed(now){const d=this.dlg;if(!d)return 0;const n=this.count();if(NS.fast||this.rm||d.opts)return n;return Math.max(0,Math.min(n,Math.floor((now-d.t0)/18)))},
+ // a tap: finish the line, turn the page, or say that there is no more
+ next(){const d=this.dlg,now=performance.now();if(!d)return true;if(this.typed(now)<this.count()){d.t0=-1e9;return false}if(d.pg<d.pages.length-1){d.pg++;d.t0=now;return false}return true},
+ setOpts(L){const d=this.dlg;if(!d)return;d.opts=L.map(l=>this.wrap(this.clean(l),this.COLS-2));d.cur=0;d.rows=null},
+ move(k){const d=this.dlg;if(!d||!d.opts)return;d.cur=(d.cur+k+d.opts.length)%d.opts.length;d.b0=performance.now();NS.sfx('click')},
+ pick(i){const d=this.dlg,o=$('nsOpts');if(!d||!d.opts||!o)return;const b=o.children[i==null?d.cur:i];if(b)b.click()},
+ // a tap on the menu: the row under the finger takes the cursor; the row that already has it is chosen
+ menuTap(Y){const d=this.dlg;if(!d||!d.rows)return;let best=-1,bd=1e9;d.rows.forEach(([a,b],i)=>{const m=Y<a?a-Y:Y>b?Y-b:0;if(m<bd){bd=m;best=i}});if(best<0||bd>10)return;if(best===d.cur)this.pick();else{d.cur=best;d.b0=performance.now();NS.sfx('click')}},
+ box(g,y,h){g.fillStyle='#000000';g.fillRect(0,y,256,h);const ln=(c,i)=>{g.fillStyle=c;g.fillRect(i+1,y+i,254-2*i,1);g.fillRect(i+1,y+h-1-i,254-2*i,1);g.fillRect(i,y+i+1,1,h-2-2*i);g.fillRect(255-i,y+i+1,1,h-2-2*i)};ln('#0000AA',1);ln('#5555FF',2);ln('#5555FF',3);ln('#0000AA',4)},
+ ui(g,now){const SH=this.SH,over=SH<=224,at=h=>{if(!over)return SH-h;const pl=NSW.p,py=pl.fy*16-NSW.cam().y;return py>SH-h-30?0:SH-h},d=this.live()?this.dlg:null,T=(s,x,y,c)=>this.text(g,s,x,y,c),blink=Math.floor(now/380)%2===0;if(this.rm==null)this.rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(d&&d.opts){ // a question: the window grows up over the map to hold every answer
+   const pr=d.all.filter((l,i)=>l||i),LP=this.LP,head=(d.who?LP+2:0)+pr.length*LP+(pr.length?5:0);let h=18+head;for(const o of d.opts)h+=o.length*LP+3;h=Math.min(SH,Math.max(this.CH,Math.ceil(h/8)*8));const y0=over?Math.max(0,Math.min(SH-h,at(h))):SH-h;this.box(g,y0,h);let y=y0+9;
+   if(d.who){T(d.who+':',12,y,'#FFFF55');y+=LP+2}for(const l of pr){T(l,12,y,d.who?'#FFFFFF':'#55FFFF');y+=LP}if(pr.length)y+=5;d.rows=[];
+   d.opts.forEach((o,i)=>{const on=i===d.cur,y1=y;if(on&&(blink||now-(d.b0||0)<300||this.rm))T('\x7f',12,y,'#FFFF55');for(const l of o){T(l,28,y,on?'#FFFF55':'#FFFFFF');y+=LP}d.rows.push([y1-2,y]);y+=3});return}
+  const m=NSW.m,room=m?this.clean(m.name||this.ROOM[m.id]||''):'',tg=this.clean(this.tg||'').slice(0,27-room.length),ts=this.tst&&now<this.tst.until?this.tst:null;if(m&&m.id!==this._rm){this._rm=m.id;this.wakeT=now+3500}
+  if(over&&!d&&!ts&&!(now<this.wakeT)){if(tg){const y=at(18);this.box(g,y,18);T(room,12,y+5,'#55FFFF');T('\x7f'+tg,244-(tg.length+1)*8,y+5,'#FFFF55')}return}
+  const y0=at(this.CH);this.box(g,y0,this.CH);
+  const LP=this.LP;if(d){let y=y0+9;const n=this.typed(now);if(d.who){T(d.who+':',12,y,'#FFFF55');y+=LP+2}let k=n;for(const l of d.pages[d.pg]){if(k<=0)break;T(l.slice(0,k),12,y,d.narr?'#55FFFF':'#FFFFFF');k-=l.length;y+=LP}
+   if(n>=this.count()&&(blink||this.rm)){g.fillStyle='#000000';g.fillRect(118,y0+this.CH-6,20,6);T('\x80',124,y0+this.CH-9,'#FFFF55')}return}
+  // nobody talking: where you are, what is in front of you, what to do next
+  T(room,12,y0+9,'#55FFFF');if(tg)T('\x7f'+tg,244-(tg.length+1)*8,y0+9,'#FFFF55');
+  const L=ts?ts.lines:this.objL||[];let y=y0+9+(L.length>3?LP+1:LP*2);for(const l of L.slice(0,4)){T(l,12,y,ts?'#FFFF55':'#FFFFFF');y+=LP}},
+ ROOM:{drive:'Front drive',lobby:'Lobby',shop:'Gift shop',dining:'Dining room',lounge:'Lounge',east:'East passage',hall:'Second floor',court:'Courtyard',over:'Overlook'}});
+{const sh=NS._show,hd=NS._hide,ln=NS.line,ak=NS.ask,ob=NS.obj,to=NS.toast;
+ NS._show=function(who,text,cls){sh.apply(this,arguments);if(NSCRT.live())NSCRT.setDlg(($('nsWho')||{}).textContent,($('nsTx')||{}).textContent,cls==='n');else NSCRT.dlg=null};
+ NS._hide=function(){hd.apply(this,arguments);NSCRT.dlg=null};
+ NS.line=function(who,text,keep){if(!NSCRT.live())return ln.call(this,who,text,keep);const g=this.gen;return new Promise(res=>{this._show(who==='*'?'':who,text,who==='*'||!who?'n':'');let ok=false;setTimeout(()=>{ok=true},this.fast?0:160);
+   const done=()=>{if(!ok||g!==this.gen)return;this.sfx('click');if(!NSCRT.next())return;this._tap=null;if(!keep)this._hide();res()};this._tap=done;const d=$('nsDlg');if(d)d.onclick=done})};
+ NS.ask=function(){const p=ak.apply(this,arguments);if(NSCRT.live()){NSCRT.setDlg(($('nsWho')||{}).textContent,($('nsTx')||{}).textContent,!($('nsWho')||{}).textContent);NSCRT.setOpts([...$('nsOpts').children].map(b=>b.textContent));setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#nsOpts')&&NSCRT.live())a.blur()},60)}return p};
+ NS.obj=function(t){ob.apply(this,arguments);if((t||'')!==NSCRT.objT)NSCRT.wakeT=performance.now()+4500;NSCRT.objT=t||'';NSCRT.objL=t?NSCRT.wrap(NSCRT.clean(t),NSCRT.COLS):[]};
+ NS.toast=function(t,ms=1800){to.apply(this,arguments);NSCRT.tst={lines:NSCRT.wrap(NSCRT.clean(t),NSCRT.COLS),until:performance.now()+Math.max(900,this.k(ms))}}}
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
