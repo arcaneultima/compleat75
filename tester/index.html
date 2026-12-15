@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1009">
+<meta name="c75-build" content="1010">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13226,7 +13226,7 @@ const NSW={T:16,VW:256,VH:224,STEP:160,maps:{},m:null,p:{x:0,y:0,dir:0,fx:0,fy:0
     if(o.run){const a=f%2;R(g,x,y,[[97,20-a,4,3,'#dfe6ea'],[102,16-a*2,5,4,'#dfe6ea'],[108,11,4,4,'#eef3f6']])}}],
   pine:[2,1,1,(g,x,y,f,o={})=>{const cx=x+16;R(g,x,y,[[13,6,6,9,K],[14,6,4,8,'#4a3220']]);for(const[t,hw,hh]of[[-8,15,16],[-21,12,15],[-33,9,14],[-43,5,11]]){for(let i=0;i<hh;i++){const w=Math.round(hw*(i+1)/hh);g.fillStyle=K;g.fillRect(cx-w-1,y+t+i,w*2+2,2)}for(let i=0;i<hh;i++){const w=Math.round(hw*(i+1)/hh);g.fillStyle=i>hh-4?'#16382e':'#1c4438';g.fillRect(cx-w,y+t+i,w*2,1);if(i<Math.max(3,hh*.45)){g.fillStyle=SN;g.fillRect(cx-w,y+t+i,Math.max(1,Math.round(w*1.5)),1)}}}
     R(g,cx,y,[[-10,2,5,2,SN],[4,-4,6,2,SN],[-7,-14,4,2,SN],[3,-26,4,2,SN]])}],
-  lamp:[1,1,1,(g,x,y,f,o={})=>{if(o.on){g.fillStyle='#ffe9a0';g.globalAlpha=.16;g.beginPath();g.arc(x+8,y-22,20,0,7);g.fill();g.globalAlpha=1}R(g,x,y,[[6,-18,4,32,K],[7,-17,2,30,'#3a444b'],[4,13,8,3,K],[3,-28,10,11,K],[4,-27,8,9,o.on?'#ffe9a0':'#8a8f96'],[7,-27,2,9,K],[2,-30,12,3,K],[3,-31,10,2,SN]])}],
+  lamp:[1,1,1,(g,x,y,f,o={})=>{if(o.on)R(g,x,y,[[7,-35,2,2,'#ffe9a0'],[-1,-24,2,2,'#ffe9a0'],[15,-24,2,2,'#ffe9a0'],[1,-32,1,1,'#ffe9a0'],[14,-32,1,1,'#ffe9a0']]);R(g,x,y,[[6,-18,4,32,K],[7,-17,2,30,'#3a444b'],[4,13,8,3,K],[3,-28,10,11,K],[4,-27,8,9,o.on?'#ffe9a0':'#8a8f96'],[7,-27,2,9,K],[2,-30,12,3,K],[3,-31,10,2,SN]])}],
   snowman:[1,1,1,(g,x,y,f,o={})=>{R(g,x,y,[[0,0,16,15,K],[1,1,14,13,'#f3f8fb'],[1,11,14,3,'#d5e2ec'],[2,-9,12,11,K],[3,-8,10,9,'#f3f8fb'],[4,-17,8,9,K],[5,-16,6,7,'#f3f8fb'],[6,-14,1,1,K],[9,-14,1,1,K],[7,-12,4,1,o.nose||'#e07a2c'],[7,-5,2,2,K],[7,-1,2,2,K],[-3,-6,5,1,'#5a4028'],[14,-7,5,1,'#5a4028']]);
     if(o.btn)R(g,x,y,[[7,4,2,2,'#2a1c14']]);if(o.mint)R(g,x,y,[[7,-12,4,1,'#f3f8fb'],[8,-12,1,1,'#d8362c'],[10,-12,1,1,'#d8362c']])}],
   sign:[2,1,1,(g,x,y)=>R(g,x,y,[[1,-10,30,18,K],[2,-9,28,16,'#f1ead6'],[5,-5,22,1,'#7c2b33'],[7,-1,18,1,'#245648'],[9,3,14,1,K],[6,8,3,7,K],[23,8,3,7,K],[2,-11,28,2,SN]])],
@@ -13268,7 +13268,7 @@ const NSW={T:16,VW:256,VH:224,STEP:160,maps:{},m:null,p:{x:0,y:0,dir:0,fx:0,fy:0
   radio:[1,1,1,(g,x,y)=>R(g,x,y,[[0,-12,16,28,K],[1,-11,14,26,'#6b3f2a'],[1,-11,14,2,'#8a5c36'],[3,-8,10,6,'#d8c9a0'],[4,-6,8,1,K],[8,-8,1,3,'#c0302a'],[3,1,10,11,'#3a2016'],[4,2,1,9,'#5a3a26'],[7,2,1,9,'#5a3a26'],[10,2,1,9,'#5a3a26'],[4,-1,2,2,'#e2b05e'],[10,-1,2,2,'#e2b05e']])],
   phone:[1,1,0,(g,x,y)=>R(g,x,y,[[3,-6,10,16,K],[4,-5,8,14,'#1f1c20'],[5,-3,6,6,'#3a3a40'],[7,-1,2,2,'#cfd6da'],[2,-8,12,4,K],[3,-7,10,2,'#2a2a30'],[5,9,1,6,K],[6,14,3,1,K]])],
   nboard:[2,1,0,(g,x,y)=>R(g,x,y,[[2,-9,28,18,K],[3,-8,26,16,'#b98a55'],[5,-6,8,6,'#f1ead6'],[6,-4,6,1,K],[15,-6,6,9,'#f4ecd8'],[16,-4,4,1,'#7c2b33'],[16,-2,4,1,K],[23,-5,5,5,'#e2b05e'],[6,2,7,4,'#a4bfd0'],[8,-6,1,1,'#c0302a'],[17,-6,1,1,'#c0302a']])],
-  sconce:[1,1,0,(g,x,y,f,o={})=>{if(o.on){g.fillStyle='#ffe9a0';g.globalAlpha=.18;g.beginPath();g.arc(x+8,y,14,0,7);g.fill();g.globalAlpha=1}R(g,x,y,[[7,2,2,5,'#b98a4a'],[4,-5,8,8,K],[5,-4,6,6,o.on?'#ffe9a0':'#d8c9a0'],[5,1,6,1,'#b98a4a']])}],
+  sconce:[1,1,0,(g,x,y,f,o={})=>{if(o.on)R(g,x,y,[[7,-9,2,2,'#ffe9a0'],[1,-3,2,1,'#ffe9a0'],[13,-3,2,1,'#ffe9a0']]);R(g,x,y,[[7,2,2,5,'#b98a4a'],[4,-5,8,8,K],[5,-4,6,6,o.on?'#ffe9a0':'#d8c9a0'],[5,1,6,1,'#b98a4a']])}],
   hstand:[1,1,1,(g,x,y)=>R(g,x,y,[[2,-6,12,21,K],[3,-5,10,19,'#6b3f2a'],[1,-9,14,5,K],[2,-8,12,3,'#8a5c36'],[4,-8,8,2,'#f1ead6'],[5,0,6,6,'#5a3323'],[7,2,2,2,'#e2b05e']])],
   urn:[2,1,1,(g,x,y)=>R(g,x,y,[[0,0,32,15,K],[1,1,30,6,'#f4ecd8'],[1,7,30,7,'#d8cfb8'],[1,7,30,1,'#b9ad92'],[5,-11,10,13,K],[6,-10,8,11,'#cfd6da'],[6,-10,8,2,'#eef3f6'],[9,-3,2,2,K],[7,-13,6,3,K],[18,-3,5,5,K],[19,-2,3,3,'#f1ead6'],[24,-3,5,5,K],[25,-2,3,3,'#f1ead6'],[21,-6,4,4,K],[22,-5,2,2,'#f1ead6']])],
   box207:[1,1,0,(g,x,y)=>R(g,x,y,[[3,-3,10,12,K],[4,-2,8,10,'#8a6644'],[4,-2,8,2,'#a8845c'],[6,2,4,1,K],[5,4,6,3,'#f1ead6']])],
@@ -13843,6 +13843,71 @@ Object.assign(NSD.R,{
  async pc(){const a=await NS.ask([['use','Use the computer'],['x','Step back']],'','The C-075, plugged in under the window. Compleat is where you left it.');if(a==='use'){await NS.note('The screen warms up.');NS.exit()}}});
 // the controller ring never starts on EXIT inside Northstar: it starts on the choice, the thing to drag, or the first thing to touch
 if(typeof PAD!=='undefined'&&!PAD._nsDef){PAD._nsDef=1;const d0=PAD.def;PAD.def=function(C,R){try{if(R&&R.id==='ns'&&C.length){for(const s of['#nsModal .ns-btns button','#nsModal .ok','#nsOpts button','.ns-pulse','.ns-grab','#d7Door','.ns-hit','#nsEx']){const c=C.find(c=>c.vis&&c.el.matches(s));if(c)return c.el}return(C.find(c=>c.el.id!=='nsExit')||C[0]).el}}catch(e){}return d0.call(this,C,R)}}
+
+// ===== NORTHSTAR · the picture tube. The walking world is drawn at 256x224, pushed into a flat twenty-colour palette
+// (the sixteen EGA colours plus two flesh tones, a dark brown and a dark green, the way the early Ultimas looked on a PC),
+// and shown on a bulging CRT: curved glass, scan lines, a shadow mask, a little colour fringing and static. =====
+const NSCRT={PAL:["#000000", "#0000AA", "#00AA00", "#00AAAA", "#AA0000", "#AA00AA", "#AA5500", "#AAAAAA", "#555555", "#5555FF", "#55FF55", "#55FFFF", "#FF5555", "#FF55FF", "#FFFF55", "#FFFFFF", "#FFAA55", "#FFD8A8", "#552A00", "#005500"],OVR:{"#a4bfd0": "#FFFFFF", "#e8f2f8": "#FFFFFF", "#93b0c4": "#55FFFF", "#8ea8ba": "#AAAAAA", "#7f9aad": "#AAAAAA", "#dfeaf2": "#FFFFFF", "#b9cfdd": "#55FFFF", "#d5e2ec": "#55FFFF", "#f3f8fb": "#FFFFFF", "#1c4438": "#005500", "#16382e": "#005500", "#245648": "#00AA00", "#2f6a4a": "#00AA00", "#3f8a62": "#55FF55", "#17272d": "#000000", "#bd8855": "#FFAA55", "#b47f4f": "#FFAA55", "#c08c59": "#FFAA55", "#96663f": "#AA5500", "#a8734a": "#FFAA55", "#b0794a": "#FFAA55", "#e2b05e": "#FFFF55", "#f4ecd8": "#FFFFFF", "#f1ead6": "#FFFFFF", "#d8cfb8": "#AAAAAA", "#6b4433": "#AA0000", "#3a444b": "#555555", "#8a5238": "#AA5500", "#6e3f2b": "#552A00", "#923b39": "#AA0000", "#7c2b33": "#AA0000", "#f6d3bd": "#FFD8A8", "#eec2a0": "#FFD8A8", "#e3ac84": "#FFAA55", "#cf9766": "#FFAA55", "#b97a45": "#AA5500", "#9a5f30": "#AA5500", "#7a4a26": "#552A00", "#573420": "#552A00", "#5f7f6a": "#00AAAA", "#4f6a5c": "#005500", "#3d5a6a": "#0000AA", "#b89a6a": "#FFD8A8"},SAT:2.0,CON:1.2,T:null,P32:null,gl:null,ok:true,
+ hx(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]},
+ lut(){if(this.T)return this.T;const P=this.PAL.map(c=>this.hx(c)),T=new Uint8Array(32768),cl=v=>Math.max(0,Math.min(255,(v-128)*this.CON+128));
+  for(let r5=0;r5<32;r5++)for(let g5=0;g5<32;g5++)for(let b5=0;b5<32;b5++){let r=r5*8+4,g=g5*8+4,b=b5*8+4;const L=.3*r+.59*g+.11*b;r=cl(L+(r-L)*this.SAT);g=cl(L+(g-L)*this.SAT);b=cl(L+(b-L)*this.SAT);
+   let best=0,bd=1e12;for(let i=0;i<P.length;i++){const d=3*(r-P[i][0])**2+4*(g-P[i][1])**2+2*(b-P[i][2])**2;if(d<bd){bd=d;best=i}}T[r5*1024+g5*32+b5]=best}
+  for(const s in this.OVR){const[r,g,b]=this.hx(s);T[(r>>3)*1024+(g>>3)*32+(b>>3)]=this.PAL.indexOf(this.OVR[s])}
+  this.P32=new Uint32Array(P.map(([r,g,b])=>(255<<24|b<<16|g<<8|r)>>>0));return this.T=T},
+ // the frame, in palette
+ quant(src){const x=src.getContext('2d',{willReadFrequently:true}),im=x.getImageData(0,0,256,224),d=new Uint32Array(im.data.buffer),T=this.lut(),P=this.P32;
+  for(let i=0;i<d.length;i++){const v=d[i];d[i]=P[T[((v&0xf8)<<7)|(((v>>>8)&0xf8)<<2)|((v>>>19)&0x1f)]]}return im},
+ // where the glass bends a point: screen position (0..1) -> picture position (0..1). The shader and the tap handler share it.
+ KX:4.6,KY:3.9,OV:1.035,   // OV: a little overscan margin so the curve never eats the edge tiles
+
+ curve(u,v){let x=u*2-1,y=v*2-1;const ox=Math.abs(y)/this.KX,oy=Math.abs(x)/this.KY;x+=x*ox*ox;y+=y*oy*oy;return[x*this.OV*.5+.5,y*this.OV*.5+.5]},
+ FS:`precision mediump float;uniform sampler2D T;uniform vec2 R;uniform float t;uniform float mo;uniform vec2 K;varying vec2 v;
+vec2 curve(vec2 uv){uv=uv*2.-1.;vec2 o=abs(uv.yx)/K;uv=uv+uv*o*o;return uv*1.035*.5+.5;}
+float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 uv=curve(v);if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+ vec2 S=vec2(256.,224.),px=uv*S;
+ float jit=mo*(rnd(vec2(floor(px.y),floor(t*24.)))-.5)*.35*step(.985,rnd(vec2(floor(t*7.),floor(px.y/9.))));px.x+=jit;
+ vec2 f=fract(px),i=floor(px);float sc=R.y/224.;vec2 s=clamp((f-.5)*sc+.5,0.,1.);vec2 q=(i+s)/S;
+ float ab=(.3+1.9*dot(v-.5,v-.5))/256.;
+ vec3 c=vec3(texture2D(T,q+vec2(ab,0.)).r,texture2D(T,q).g,texture2D(T,q-vec2(ab,0.)).b);
+ vec3 g=(texture2D(T,q+vec2(1.6/256.,0.)).rgb+texture2D(T,q-vec2(1.6/256.,0.)).rgb+texture2D(T,q+vec2(0.,1.6/224.)).rgb+texture2D(T,q-vec2(0.,1.6/224.)).rgb)*.25;
+ c=mix(c,max(c,g),.22)+g*.10;
+ c*=.74+.26*sin((px.y-.25)*6.2832);
+ float m=mod(gl_FragCoord.x,3.);vec3 mask=vec3(m<1.?1.:.78,(m>=1.&&m<2.)?1.:.78,m>=2.?1.:.78);c*=mix(vec3(1.),mask,.55*step(2.2,sc));
+ vec2 e=uv*(1.-uv);c*=pow(e.x*e.y*16.,.26);
+ c+=mo*(rnd(gl_FragCoord.xy+t*61.)-.5)*.07;c+=mo*.05*smoothstep(.9,1.,sin(uv.y*2.6-t*.9))*vec3(.9,1.,.95);c*=1.+mo*.02*sin(t*50.);
+ c*=1.32;c*=smoothstep(0.,.012,uv.x)*smoothstep(0.,.012,1.-uv.x)*smoothstep(0.,.014,uv.y)*smoothstep(0.,.014,1.-uv.y);
+ gl_FragColor=vec4(c,1.);}`,
+ VS:'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}',
+ css(){if(this._css)return;this._css=1;const s=document.createElement('style');s.textContent=`
+#nsCv{display:none!important}
+#nsTube{position:relative;flex:none;padding:11px 11px 13px;border-radius:26px;background:linear-gradient(160deg,#34373b,#17191c 55%,#0c0d0f);box-shadow:inset 0 1px 0 #5a5e63,inset 0 0 0 2px #0a0b0c,0 10px 26px #000a}
+#nsTube::before{content:'';position:absolute;inset:6px 6px 8px;border-radius:21px;background:#050606;box-shadow:inset 0 0 10px #000}
+#nsCrt{position:relative;display:block;border-radius:7.5%/8.5%;background:#000;touch-action:manipulation}
+#nsTube::after{content:'';position:absolute;left:11px;right:11px;top:11px;bottom:13px;border-radius:7.5%/8.5%;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 30% 12%,#ffffff24,#fff0 70%),radial-gradient(ellipse at 50% 50%,#0000 62%,#0007 100%);box-shadow:inset 0 0 22px #000c,inset 0 0 3px #fff3}
+#nsTube.flat #nsCrt{image-rendering:pixelated}#nsTube.flat::after{background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px),radial-gradient(ellipse at 50% 50%,#0000 60%,#0008 100%)}
+#ns.still #nsTube{display:none}`;document.head.appendChild(s)},
+ mount(){this.css();const cv=$('nsCv');if(!cv||$('nsTube'))return;const t=document.createElement('div');t.id='nsTube';t.innerHTML='<canvas id="nsCrt" width="512" height="448" aria-label="The Northstar, on a television screen"></canvas>';cv.parentNode.insertBefore(t,cv);this.gl=null;this.ok=true},
+ init(){const c=$('nsCrt');if(!c)return null;let gl=null;try{gl=c.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false})||c.getContext('experimental-webgl')}catch(e){}
+  if(!gl){this.ok=false;$('nsTube').classList.add('flat');return null}
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+  try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,this.VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,this.FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');gl.useProgram(pr);
+   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   this.u={R:gl.getUniformLocation(pr,'R'),t:gl.getUniformLocation(pr,'t'),mo:gl.getUniformLocation(pr,'mo'),K:gl.getUniformLocation(pr,'K')};gl.uniform2f(this.u.K,this.KX,this.KY);
+   this.still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);c.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=null});return this.gl=gl}
+  catch(e){console.warn('northstar crt',e);this.ok=false;$('nsTube').classList.add('flat');return null}},
+ // show one frame
+ present(now){const src=$('nsCv'),c=$('nsCrt');if(!src||!c)return;let im;try{im=this.quant(src)}catch(e){return}
+  if(this.ok){const gl=this.gl||this.init();if(gl){gl.viewport(0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,224,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(im.data.buffer));gl.uniform2f(this.u.R,c.width,c.height);gl.uniform1f(this.u.t,(now/1000)%600);gl.uniform1f(this.u.mo,this.still?0:1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return}}
+  // no WebGL: the same palette on a flat screen with scan lines
+  if(c.width!==256){c.width=256;c.height=224}const x=c.getContext('2d');x&&x.putImageData(im,0,0)},
+ fit(){const v=$('nsView'),t=$('nsTube'),c=$('nsCrt');if(!v||!t||!c)return;const W=v.clientWidth-8,H=v.clientHeight-8,pw=22,ph=24;let w=Math.min(W-pw,(H-ph)*256/224);w=Math.max(160,Math.floor(w));const h=Math.round(w*224/256);c.style.width=w+'px';c.style.height=h+'px';
+  if(this.ok){const d=Math.min(2.5,window.devicePixelRatio||1),bw=Math.round(w*d),bh=Math.round(h*d);if(c.width!==bw||c.height!==bh){c.width=bw;c.height=bh}}}};
+{const o=NS.open;NS.open=function(){const had=!!this.el;o.apply(this,arguments);if(!had||!$('nsTube'))NSCRT.mount()};
+ const f=NSW.fit;NSW.fit=function(){f.call(this);NSCRT.fit()};
+ const dr=NSW.draw;NSW.draw=function(now){dr.call(this,now);NSCRT.present(now||performance.now())};
+ const b=NSW.bind;NSW.bind=function(){b.call(this);const c=$('nsCrt');if(!c)return;c.onclick=e=>{NS.awake();if(NS.talking||NS.mode!=='world')return;const r=c.getBoundingClientRect(),[u,v]=NSCRT.ok?NSCRT.curve((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height):[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];if(u<0||u>1||v<0||v>1)return;const cam=this.cam();this.tap(Math.floor((u*256+cam.x)/16),Math.floor((v*224+cam.y)/16))}}}
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
