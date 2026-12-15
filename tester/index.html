@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1008">
+<meta name="c75-build" content="1009">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -12866,6 +12866,7 @@ const NSC=(()=>{
    if(!hs.none){
     if(hs.round){const rx=6+v+(v>1?0:.5),y0=hatted?7:6-top,y1=6+Math.min(hs.side,9),cy=(y0+y1)/2,ry=(y1-y0)/2+.4;hg.el(12,cy,rx,ry,H,(x,y)=>back||!(x>=7&&x<=16&&y>=6+fr0)&&!(hatted&&y<7));
      if(!back&&!hatted){hg.r(7,6,10,fr0,H)}if(back)hg.r(6,6,12,9,H)}
+    else if(back&&hs.thin){const M=mix(S,H,.55);hg.r(7,6,10,1,M);hg.r(6,7,12,3,M);hg.r(6,10,12,1,mix(S,H,.3))}
     else if(back){for(let y=6-top;y<=15;y++){const cut=y===6-top?1:0,low=y>=14?y-13:0;hg.r(6-v+cut+low,y,12+2*v-2*(cut+low),1,H)}if(hs.back>10)hg.r(7-(v?1:0),16,10+(v?2:0),Math.min(hs.back,20)-10,H);
      if(hs.pony){hg.r(11,13,2,7,H);hg.r(11,13,2,1,K)}if(hs.bun&&!hatted){hg.r(10,2-top+2,4,3,H)}}
     else{for(let y=6-top;y<6+fr0;y++){const cut=y===6-top?1:0;hg.r(6-v+cut,y,12+2*v-2*cut,1,H)}
@@ -12873,16 +12874,16 @@ const NSC=(()=>{
      if(hs.part==='side'&&fr0>1){hg.clr(10,5+fr0,7,1);g.r(10,5+fr0,7,1,S)}if(hs.part==='mid'&&fr0>1){hg.clr(10,5+fr0,4,1);g.r(10,5+fr0,4,1,S)}
      if(hs.thin){hg.r(7,6,10,1,mix(S,H,.55));hg.r(6,7,1,2,mix(S,H,.55));hg.r(17,7,1,2,mix(S,H,.55))}
      if(hs.bun&&!hatted)hg.r(10,3-top,4,3,H);if(hs.tex==='messy'&&!hatted){for(const x of[7,11,15])hg.p(x,5-top,H);hg.p(9,6+fr0,H);hg.p(14,6+fr0,H)}
-     if(hs.tex==='flip'){hg.p(5-v,5+sl,H);hg.p(18+v,5+sl,H)}}
+     }
     // shading and texture, then onto the figure
     hg.tex((x,y)=>{if(hs.thin)return null;if(x>=16+(back?0:1)&&!hg.on(x+1,y))return Hd;if(!hg.on(x,y-1)&&x<12&&x>6-v)return Hl;return null});
     if(!hs.thin&&!back){if(hs.part==='side')hg.r(9,6-top,1,top+fr0,Hd);if(hs.part==='mid')hg.r(12,6-top,1,top+fr0,Hd)}
     if(hs.tex==='rows')hg.tex((x,y)=>x%2?Hd:null);if(hs.tex==='strand')hg.tex((x,y)=>(y>8||back)&&x%2===0?Hd:null);curl(hg);
     g.x.drawImage(hg.c,0,0)}
    if(!back){ // glasses sit over the fringe
-    const G=a.glasses;if(G!=='none'){const fc=G==='round'||G==='aviator'?'#e0aa2c':G==='shades'?'#15151a':'#2a2a30';
+    const G=a.glasses;if(G!=='none'){const fc=G==='round'||G==='aviator'?'#e0aa2c':G==='shades'?'#15151a':'#7a5236';
      if(G==='shades'){g.r(8,10,3,2,fc);g.r(13,10,3,2,fc);g.r(11,10,2,1,fc);g.p(8,10,'#5a5a66');g.p(13,10,'#5a5a66')}
-     else{for(const e of[9,14]){g.p(e-1,10,fc);g.p(e+1,10,fc);g.p(e,9,fc);if(G!=='half'){g.p(e-1,11,fc);g.p(e+1,11,fc);g.p(e,12,fc)}if(G==='square'){g.p(e-1,9,fc);g.p(e+1,9,fc);g.p(e-1,12,fc);g.p(e+1,12,fc)}if(G==='aviator')g.p(e,13,fc)}g.r(11,10,2,1,fc);g.p(7,10,fc);g.p(16,10,fc)}}}
+     else{for(const e of[9,14]){g.p(e-1,10,fc);g.p(e+1,10,fc);g.p(e,9,fc);if(G!=='half'){g.p(e-1,11,fc);g.p(e+1,11,fc);g.p(e,12,fc)}if(G==='square'){g.p(e-1,9,fc);g.p(e+1,9,fc);g.p(e-1,12,fc);g.p(e+1,12,fc)}if(G==='half'){g.p(e-1,9,fc);g.p(e+1,9,fc)}if(G==='aviator')g.p(e,13,fc)}g.r(11,10,2,1,fc);g.p(7,10,fc);g.p(16,10,fc)}}}
    hatDraw(g,hat,K,back,0);
   }else{ // ================= side view, drawn facing left and mirrored for right
    const st=fr===1?1:fr===2?-1:0,w=hb+2,x0=9;
@@ -12898,11 +12899,11 @@ const NSC=(()=>{
    const F=a.face,stc=sh(S,.7);if(F==='stubble'){g.p(8,14,stc);g.p(10,14,stc);g.p(12,13,stc);g.p(11,15,stc)}if(F==='mous'||F==='handle'||F==='goatee'){g.r(7,12,3,1,H);if(F==='goatee')g.r(8,14,2,2,H);if(F==='handle')g.p(9,13,H)}if(F==='short'){g.r(7,13,7,2,H);g.r(9,15,5,1,H)}if(F==='full'){g.r(7,12,8,3,H);g.r(8,15,7,1,H);g.r(9,16,5,1,Hd);g.p(7,12,S);g.p(8,12,S)}if(F==='chops'){g.r(12,10,2,4,H)}
    if(!hs.none){
     if(hs.round){const y0=hatted?7:6-top,y1=6+Math.min(hs.side,9),cy=(y0+y1)/2,ry=(y1-y0)/2+.4;hg.el(13+v*.3,cy,5.6+v*.5,ry,H,(x,y)=>!(x<=12&&y>=6+fr0)&&!(hatted&&y<7));if(!hatted)hg.r(8,6,6,fr0,H)}
-    else{for(let y=6-top;y<6+fr0;y++){const cut=y===6-top?1:0;hg.r(7+cut-(v>1?1:0),y,11+v-cut*2+(v>1?1:0),1,H)}hg.r(12,6,6+v,Math.min(hs.back,9),H);hg.r(11,6,1,Math.min(hs.side,5),H);hg.clr(17+v,14,1,1);
-     if(hs.thin){hg.r(8,6,9,1,mix(S,H,.55));hg.r(13,7,5,2,mix(S,H,.55))}if(hs.bun&&!hatted)hg.r(16,4-top,3,3,H);if(hs.tex==='messy'&&!hatted){hg.p(9,5-top,H);hg.p(13,5-top,H);hg.p(8,6+fr0,H)}if(hs.tex==='flip')hg.p(18+v,5+Math.min(hs.back,9),H)}
+    else{for(let y=6-top;y<6+fr0;y++){const cut=y===6-top?1:0;hg.r(7+cut-(v>1?1:0),y,11+v-cut*2+(v>1?1:0),1,H)}if(hatted){hg.r(14,8,4+v,Math.max(0,Math.min(hs.back,9)-2),H)}else{hg.r(12,6,6+v,Math.min(hs.back,9),H);hg.r(11,6,1,Math.min(hs.side,5),H)}hg.clr(17+v,14,1,1);
+     if(hs.thin){hg.r(8,6,9,1,mix(S,H,.55));hg.r(13,7,5,2,mix(S,H,.55))}if(hs.bun&&!hatted)hg.r(16,4-top,3,3,H);if(hs.tex==='messy'&&!hatted){hg.p(9,5-top,H);hg.p(13,5-top,H);hg.p(8,6+fr0,H)}}
     hg.tex((x,y)=>{if(hs.thin)return null;if(!hg.on(x+1,y)&&x>13)return Hd;if(!hg.on(x,y-1)&&x<14)return Hl;return null});
     if(hs.tex==='rows')hg.tex((x,y)=>x%2?Hd:null);if(hs.tex==='strand')hg.tex((x,y)=>y>8&&x%2===0?Hd:null);curl(hg);g.x.drawImage(hg.c,0,0)}
-   const G=a.glasses;if(G!=='none'){const fc=G==='round'||G==='aviator'?'#e0aa2c':G==='shades'?'#15151a':'#2a2a30';if(G==='shades')g.r(8,10,3,2,fc);else{g.p(8,10,fc);g.p(10,10,fc);g.p(9,9,fc);if(G!=='half'){g.p(8,11,fc);g.p(10,11,fc);g.p(9,12,fc)}}g.r(11,10,3,1,fc)}
+   const G=a.glasses;if(G!=='none'){const fc=G==='round'||G==='aviator'?'#e0aa2c':G==='shades'?'#15151a':'#7a5236';if(G==='shades')g.r(8,10,3,2,fc);else{g.p(8,10,fc);g.p(10,10,fc);g.p(9,9,fc);if(G!=='half'){g.p(8,11,fc);g.p(10,11,fc);g.p(9,12,fc)}}g.r(11,10,3,1,fc)}
    hatDraw(g,hat,K,false,1);
   }
   g.outline();
@@ -12919,8 +12920,9 @@ const NSC=(()=>{
   if(hat==='cap'){g.r(x0,4,w,3,'#2c3e66');g.r(x0+1,3,w-2,1,'#2c3e66');g.r(x0,6,w,1,'#1d2a48');if(!back)g.r(side?4:6,7,side?7:12,1,INK);if(!back&&!side)g.p(11,5,'#e2b05e')}}
  // 72x128 sheet: columns rest, step A, step B; rows front, left, right, back
  const cache=new Map();
- function sheet(a,o={}){const k=key(a)+(o.bird?'+b':'');if(cache.has(k))return cache.get(k);const c=document.createElement('canvas');c.width=72;c.height=128;const x=c.getContext('2d');
-  for(let d=0;d<4;d++)for(let f=0;f<3;f++)x.drawImage(figure(a,d,f,o),f*24,d*32);if(cache.size>200)cache.clear();cache.set(k,c);return c}
+ function small(c){const m=surf(24,32),x=m.x;x.drawImage(c,0,0,24,19,0,6,24,19);x.drawImage(c,0,22,24,4,0,25,24,4);x.drawImage(c,0,29,24,3,0,29,24,3);return m.c}
+ function sheet(a,o={}){const k=key(a)+(o.bird?'+b':'')+(o.small?'+s':'');if(cache.has(k))return cache.get(k);const c=document.createElement('canvas');c.width=72;c.height=128;const x=c.getContext('2d');
+  for(let d=0;d<4;d++)for(let f=0;f<3;f++){const im=figure(a,d,f,o);x.drawImage(o.small?small(im):im,f*24,d*32)}if(cache.size>200)cache.clear();cache.set(k,c);return c}
 
  // ---------- the ID portrait: 64x64. Eye line (y=31) and shoulder crop stay fixed for every guest; plain blue backdrop ----------
  function portrait(a,o={}){const g=surf(64,64),hg=surf(64,64),S=col('skin',a.skin),Sd=sh(S,.84),Sdd=sh(S,.68),Sl=sh(S,1.1),H=col('hairc',a.hairc),Hd=sh(H,.7),Hl=mix(H,'#fff3dc',.15),C=col('coatc',a.coatc),Cd=sh(C,.72),Cl=sh(C,1.2),K=col('scarfc',a.scarfc),Kd=sh(K,.72),Kl=sh(K,1.18),CREAM='#efe4c8',CRd='#d4c5a0',
@@ -12979,7 +12981,7 @@ const NSC=(()=>{
    else{const line=x=>{const d=Math.abs(x+.5-HX)/RX;let y=FY-2+4*d*d;if(hs.part==='side')y+=x>26?-2+(x-26)*.12:1.5;if(hs.part==='mid')y+=d<.25?-3:(d<.5?-1:1);if(hs.round)y=FY-3+5*d*d;return y};
     if(hs.round){for(let y=13;y<34;y++){const e=hw(y);if(e<0)continue;for(let x=Math.round(HX-e)-1;x<=Math.round(HX+e);x++)if(y<line(x))hg.p(x,y,H)}}
     else{const cy=20-top*1.3,rx=14+v*1.4,ry=7.5+top*1.3;for(let y=Math.floor(cy-ry);y<34;y++){const e1=g.half(32,cy,rx,ry,y),e2=hw(y),e=Math.max(e1,e2>=0?e2+1.5:-1);if(e<0)continue;for(let x=Math.round(HX-e);x<Math.round(HX+e);x++)if(y<line(x))hg.p(x,y,H)}
-     const sl=Math.min(hs.side*3,40);for(let y=FY-2;y<17+sl;y++){const e=y<44?hw(y):12-(y-44)*.1;if(e<0)continue;const t=3+v+(y>40?1:0);hg.r(Math.round(HX-e)-1-v,y,t,1,H);hg.r(Math.round(HX+e)+1+v-t,y,t,1,H)}
+     const sl=Math.min(hs.side*3,40),end=21+sl;for(let y=FY-2;y<end;y++){const e=y<44?hw(y):12-(y-44)*.1;if(e<0)continue;const t=3+v+(hs.side>=6?2:0)+(y>44?1:0)-Math.max(0,y-(end-3));if(t<1)continue;hg.r(Math.round(HX-e)-1-v,y,t,1,H);hg.r(Math.round(HX+e)+1+v-t,y,t,1,H)}
      if(hs.tex==='flip'){const y=16+sl;hg.r(Math.round(HX-hw(Math.min(y,43)))-5-v,y-2,4,3,H);hg.r(Math.round(HX+hw(Math.min(y,43)))+1+v,y-2,4,3,H)}
      if(hs.tex==='messy'&&!hatted){for(const[x,w]of[[20,3],[27,2],[34,3],[41,2]])hg.r(x,Math.floor(cy-ry)-2+(x%3),w,4,H);hg.r(25,FY,2,3,H);hg.r(36,FY-1,2,3,H)}
      if(hs.pony)hg.r(44,20,3,6,H)}
@@ -13045,6 +13047,7 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
 #nsObj{flex:1;text-align:center;font-size:12px;letter-spacing:.04em;color:#e2b05e;text-shadow:0 1px 3px #000;min-height:16px}
 #nsView{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1518}
 #nsCv{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#17272d}
+.ns-new{animation:nsNew 1.4s ease-in-out infinite}@keyframes nsNew{50%{box-shadow:0 0 0 3px #e2b05e,0 0 18px #e2b05e}}
 #nsStill{position:absolute;inset:0;display:none}#nsStill svg{width:100%;height:100%;display:block}
 #ns.still #nsStill{display:block}#ns.still #nsCv,#ns.still #nsPad{display:none}
 .ns-hit{fill:#000;opacity:0;cursor:pointer}.ns-hit:focus-visible{opacity:.18;outline:none}
@@ -13138,11 +13141,12 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
  stillHits(){const h=$('nsHits'),o=this.S;if(!h)return;const L=typeof o.hots==='function'?o.hots():o.hots;h.innerHTML=L.map(([k,x,y,w,hh,l])=>`<rect class="ns-hit" data-k="${k}" x="${x}" y="${y}" width="${w}" height="${hh}" tabindex="0" role="button" aria-label="${esc(l||k)}"/>`).join('');
   h.querySelectorAll('.ns-hit').forEach(r=>{const go=e=>{e.stopPropagation();this.awake();if(this.talking||this._moved)return;this.sfx('click');o.on(r.dataset.k)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}})},
  frame(){const v=$('nsView'),sv=$('nsSvg');if(!v||!sv||!this.S||!$('nsLL'))return;const o=this.S,H=o.H||1000,a=v.clientWidth/Math.max(1,v.clientHeight),w=Math.min(o.W,H*a);this.vw=w;this.cx=Math.max(w/2,Math.min(o.W-w/2,this.cx));
-  sv.setAttribute('viewBox',`${this.cx-w/2} 0 ${w} ${H}`);const can=w<o.W-2;$('nsLL').hidden=!can||this.cx<=w/2+2;$('nsLR').hidden=!can||this.cx>=o.W-w/2-2},
- pan(d){if(this.talking)return;const from=this.cx,to=Math.max(this.vw/2,Math.min(this.S.W-this.vw/2,this.cx+d*this.vw*.6)),t0=performance.now(),g=this.gen;const f=n=>{if(g!==this.gen||this.mode!=='still')return;const u=Math.min(1,(n-t0)/(this.fast?1:260));this.cx=from+(to-from)*(1-(1-u)*(1-u));this.frame();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
+  if(o.fixed){const full=a>=o.W/H;sv.setAttribute('preserveAspectRatio',full?'xMidYMid meet':'xMidYMid slice');if(full){const F=o.focus||[0,0,o.W,H];sv.setAttribute('viewBox',F.join(' '));$('nsLL').hidden=$('nsLR').hidden=true;return}}
+  sv.setAttribute('viewBox',`${this.cx-w/2} 0 ${w} ${H}`);const can=w<o.W-2&&!o.fixed;$('nsLL').hidden=!can||this.cx<=w/2+2;$('nsLR').hidden=!can||this.cx>=o.W-w/2-2},
+ pan(d){if(this.talking||(this.S&&this.S.fixed))return;const from=this.cx,to=Math.max(this.vw/2,Math.min(this.S.W-this.vw/2,this.cx+d*this.vw*.6)),t0=performance.now(),g=this.gen;const f=n=>{if(g!==this.gen||this.mode!=='still')return;const u=Math.min(1,(n-t0)/(this.fast?1:260));this.cx=from+(to-from)*(1-(1-u)*(1-u));this.frame();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
  lookAt(x){this.cx=x;this.frame()},
  swipe(){const sv=$('nsSvg');let st=null;sv.onpointerdown=e=>{this.awake();if(this.talking)return;st={x:e.clientX,cx:this.cx};this._moved=false};
-  sv.onpointermove=e=>{if(!st)return;const dx=e.clientX-st.x;if(Math.abs(dx)>8)this._moved=true;if(this._moved){this.cx=st.cx-dx*(this.vw/Math.max(1,$('nsView').clientWidth));this.frame()}};
+  sv.onpointermove=e=>{if(!st||(this.S&&this.S.fixed))return;const dx=e.clientX-st.x;if(Math.abs(dx)>8)this._moved=true;if(this._moved){this.cx=st.cx-dx*(this.vw/Math.max(1,$('nsView').clientWidth));this.frame()}};
   const up=()=>{st=null;setTimeout(()=>{this._moved=false},40)};sv.onpointerup=up;sv.onpointercancel=up;sv.onpointerleave=up},
  img(n,x,y,w,h,a=''){return`<image href="art/northstar/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${a}/>`},
  src(n){return`art/northstar/${n}.webp`},
@@ -13180,29 +13184,63 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
 // ===== NORTHSTAR · the top-down hotel: 256x224, 16x16 tiles, one tile every 160 ms, tap-to-walk, d-pad, one EXAMINE button =====
 const NSW={T:16,VW:256,VH:224,STEP:160,maps:{},m:null,p:{x:0,y:0,dir:0,fx:0,fy:0,t0:0,mv:false,fr:0},run:false,held:-1,path:null,after:null,npcs:[],tick:0,
  // ---------- tiles ----------
- SOLID:{'#':1,' ':1,'B':1,'T':1,'F':1,'~':1,'c':1},
- tile(g,ch,x,y,tx,ty,up){const r=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)},h=(tx*7+ty*13)%5;
+ // One tile is one step: about two and a half feet. A guest is one tile wide and a little over a tile and a half tall,
+ // so doors are a tile wide and nearly two tall, walls are two tiles high everywhere, and furniture is sized against the guest.
+ SOLID:{'#':1,' ':1,'B':1,'T':1,'F':1,'~':1,'c':1,'o':1,'H':1,'M':1,'r':1,'b':1},
+ FLOOR:'LWCRcKe=',
+ shade(c,k){const n=parseInt(c.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0');return'#'+f(n>>16)+f(n>>8&255)+f(n&255)},
+ tile(g,ch,x,y,tx,ty,N){const r=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(x+a,y+b,w,h)},h=(tx*7+ty*13)%5,P=this.pal||{},F=this.FLOOR,nb=typeof N==='function'?N:()=>' ',up=nb(0,-1),dn=nb(0,1),wallish=c=>c==='#'||c==='d'||c==='o';
   if(ch==='L'){r(0,0,16,16,'#bd8855');r(0,0,16,8,(tx+ty)%2?'#b47f4f':'#c08c59');r(0,7,16,1,'#96663f');r(0,15,16,1,'#96663f');r(ty%2?4:12,0,1,7,'#96663f');r(ty%2?12:4,8,1,7,'#96663f')}
-  else if(ch==='W'){r(0,0,16,16,'#b0794a');r(0,15,16,1,'#8a5c36');r((tx*5+ty*3)%12+2,0,1,15,'#996840')}
-  else if(ch==='C'||ch==='R'||ch==='c'){r(0,0,16,16,'#923b39');r(7,7,2,2,'#e2b05e');r(8,6,1,1,'#e2b05e');r(8,9,1,1,'#e2b05e');r(6,8,1,1,'#e2b05e');r(9,8,1,1,'#e2b05e');if(ch==='R'){r(0,0,16,1,'#e2b05e');r(0,15,16,1,'#e2b05e')}}
-  else if(ch==='#'){r(0,0,16,16,'#8a5238');for(const a of[0,8])r(a,0,1,16,'#6e3f2b');r(4,0,1,16,'#7c4832');r(12,0,1,16,'#7c4832');if(up!=='#'){r(0,0,16,3,'#5c3424');r(0,3,16,1,'#6e3f2b')}}
+  else if(ch==='W'){const c=P.floor||'#b0794a';r(0,0,16,16,c);r(0,15,16,1,this.shade(c,.78));r((tx*5+ty*3)%12+2,0,1,15,this.shade(c,.87))}
+  else if(ch==='C'||ch==='c'){r(0,0,16,16,'#923b39');r(7,7,2,2,'#e2b05e');r(8,6,1,1,'#e2b05e');r(8,9,1,1,'#e2b05e');r(6,8,1,1,'#e2b05e');r(9,8,1,1,'#e2b05e')}
+  else if(ch==='R'){r(0,0,16,16,'#7c2b33');for(const[a,b]of[[8,3],[7,4],[9,4],[6,5],[10,5],[7,6],[9,6],[8,7]])r(a,b+3,1,1,'#e2b05e');r(8,8,1,1,'#b98a4a');if(!F.includes(up)||up!=='R'){r(0,0,16,1,'#17272d');r(0,1,16,1,'#e2b05e')}if(dn!=='R'){r(0,15,16,1,'#17272d');r(0,14,16,1,'#e2b05e')}}
+  else if(ch==='d'&&(up==='B'||nb(-1,0)==='B'||nb(1,0)==='B')){this.tile(g,'B',x,y,tx,ty,N);const l=nb(-1,0)!=='d';r(0,-13,16,29,'#17272d');r(l?2:0,-11,l?14:14,27,'#2f5a48');r(l?4:2,-9,10,11,'#f0c060');r(l?4:2,-4,10,1,'#2f5a48');r(l?8:6,-9,2,11,'#2f5a48');r(l?4:2,5,10,8,'#245648');r(l?12:2,3,2,3,'#e2b05e');r(0,14,16,2,'#8ea8ba')}
+  else if(wallish(ch)){const W=P.wall||'#8a5238',lower=F.includes(dn)||ch!=='#',face=lower||(wallish(dn)&&F.includes(nb(0,2)));
+   if(!face){r(0,0,16,16,'#231712');if(wallish(dn)&&(F.includes(nb(0,2))||F.includes(nb(0,3))))r(0,13,16,3,'#3a2418');if(F.includes(nb(1,0)))r(13,0,3,16,'#3a2418');if(F.includes(nb(-1,0)))r(0,0,3,16,'#3a2418');if(F.includes(up))r(0,0,16,3,'#3a2418')}
+   else{r(0,0,16,16,W);for(const a of[0,8])r(a,0,1,16,this.shade(W,.8));r(4,0,1,16,this.shade(W,.9));r(12,0,1,16,this.shade(W,.9));
+    if(!lower){r(0,0,16,3,this.shade(W,.66));r(0,3,16,1,this.shade(W,.8))}
+    else{const D=P.dado||'#6e3f2b';r(0,7,16,9,D);r(0,7,16,1,this.shade(D,1.3));for(const a of[0,8])r(a,8,1,8,this.shade(D,.78));r(0,14,16,2,this.shade(D,.6))}
+    if(ch!=='#'){const tall=wallish(up),t=tall?-11:0,DC=ch==='o'?'#7a4a30':'#96603f';r(0,t,16,16-t,'#17272d');r(2,t+2,12,14-t,this.shade(DC,.9));r(3,t+3,10,12-t,DC);if(tall){r(5,-6,6,4,'#e2b05e');r(5,-3,6,1,'#b98a4a')}r(4,5,8,1,this.shade(DC,.8));r(11,3+(tall?0:4),2,2,'#f4ecd8');r(3,14,10,1,this.shade(DC,.7))}}}
+  else if(ch==='e'){r(0,0,16,16,'#231712');r(1,0,14,12,P.floor||'#b0794a');r(2,1,12,9,'#7c2b33');r(2,1,12,1,'#e2b05e');r(2,9,12,1,'#e2b05e');r(0,12,16,4,'#17272d');r(5,13,6,1,'#3a2418')}
+  else if(ch==='='){for(let i=0;i<4;i++){r(0,i*4,16,2,'#f4ecd8');r(0,i*4+2,16,2,'#e2b05e');r(0,i*4+3,16,1,'#b98a4a')}r(0,0,1,16,'#8e553b');r(15,0,1,16,'#8e553b')}
   else if(ch==='S'||ch==='T'||ch==='~'){r(0,0,16,16,'#a4bfd0');if(h<2)r(h*5+2,(tx*3)%11+2,1,1,'#e8f2f8');if(h===3)r(9,5,2,1,'#93b0c4');
-   if(ch==='T'){r(7,12,2,3,'#3f2a1c');g.fillStyle='#1c4438';for(let i=0;i<5;i++)g.fillRect(x+7-i,y+2+i*2,2+i*2,2);r(6,2,3,1,'#e8f2f8');r(4,6,3,1,'#e8f2f8');r(9,8,4,1,'#e8f2f8')}
+   if(ch==='T'){r(2,9,12,6,'#17272d');r(3,6,10,8,'#1c4438');r(3,4,10,4,'#e8f2f8');r(5,3,6,2,'#e8f2f8');r(4,10,3,1,'#245648');r(9,11,3,1,'#245648')}
    if(ch==='~'){r(1,5,14,11,'#dfeaf2');r(3,3,10,2,'#dfeaf2');r(2,14,13,2,'#b9cfdd')}}
   else if(ch==='P'){r(0,0,16,16,'#8ea8ba');if(h===1)r(4,9,3,2,'#7f9aad');if(h===4)r(10,4,2,2,'#7f9aad')}
-  else if(ch==='D'){r(0,0,16,16,'#3a444b');if(h<2)r(3+h*4,6,4,1,'#56636b');if(ty%2===0&&tx%2===0)r(4,7,8,1,'#8a949a')}
+  else if(ch==='D'){r(0,0,16,16,'#3a444b');if(h<2)r(3+h*4,6,4,1,'#56636b');if(P.lane===ty&&tx%2===0)r(3,7,10,2,'#cfd6da')}
   else if(ch==='G'){r(0,0,16,16,'#9c9a92');r(0,15,16,1,'#7f7d76');r(tx%2?7:15,0,1,16,'#7f7d76')}
-  else if(ch==='K'){r(0,0,16,16,'#8a6a44');r(0,5,16,1,'#6a4e30');r(0,11,16,1,'#6a4e30');r((tx*7)%13,0,1,5,'#6a4e30')}
-  else if(ch==='F'){r(0,0,16,16,'#a4bfd0');r(0,6,16,2,'#5a4028');r(0,11,16,2,'#5a4028');r(3,3,2,13,'#6a4e30');r(11,3,2,13,'#6a4e30')}
-  else if(ch==='B'){r(0,0,16,16,'#5a3a2a');r(0,5,16,1,'#46291d');r(0,11,16,1,'#46291d');r((ty%2)*8+3,0,1,5,'#46291d');r(((ty+1)%2)*8+3,6,1,5,'#46291d')}
-  else if(ch==='='){for(let i=0;i<4;i++){r(0,i*4,16,2,'#f4ecd8');r(0,i*4+2,16,2,'#e2b05e');r(0,i*4+3,16,1,'#b98a4a')}r(0,0,1,16,'#8e553b')}
-  else if(ch==='d'){if(up==='#'){r(0,-11,16,27,'#17272d');r(2,-9,12,25,'#8a5238');r(3,-8,10,23,'#96603f');r(5,-6,6,4,'#e2b05e');r(5,-3,6,1,'#b98a4a');r(11,3,2,2,'#f4ecd8');r(3,14,10,1,'#6e3f2b')}else{r(0,0,16,16,'#4a2a1c');r(2,1,12,15,'#7c5a3a');r(4,3,8,5,'#5f422b');r(4,10,8,5,'#5f422b');r(11,9,2,2,'#e2b05e')}}
+  else if(ch==='K'){r(0,0,16,16,'#8a6a44');r(0,5,16,1,'#6a4e30');r(0,11,16,1,'#6a4e30');r((tx*7)%13,0,1,5,'#6a4e30');r((tx*5+6)%13,6,1,5,'#6a4e30')}
+  else if(ch==='F'){r(0,0,16,16,'#a4bfd0');r(0,5,16,3,'#17272d');r(0,6,16,1,'#8a6644');r(0,11,16,3,'#17272d');r(0,12,16,1,'#6a4e30');r(2,1,4,15,'#17272d');r(3,2,2,13,'#6a4e30');r(10,1,4,15,'#17272d');r(11,2,2,13,'#6a4e30');r(2,0,4,2,'#e8f2f8');r(10,0,4,2,'#e8f2f8');r(0,4,16,1,'#e8f2f8')}
+  else if(ch==='H'){r(0,0,16,16,'#a4bfd0');r(0,3,16,13,'#17272d');r(0,4,16,11,'#1c4438');r(0,1,16,5,'#e8f2f8');r(2,0,5,2,'#e8f2f8');r(10,0,4,2,'#e8f2f8');r(3,8,2,2,'#245648');r(10,10,3,2,'#245648');r(7,12,2,2,'#245648')}
+  else if(ch==='B'){const c=P.brick||'#6b4433';r(0,0,16,16,c);r(0,5,16,1,this.shade(c,.72));r(0,11,16,1,this.shade(c,.72));r((ty%2)*8+3,0,1,5,this.shade(c,.72));r(((ty+1)%2)*8+3,6,1,5,this.shade(c,.72));r((ty%2)*8+11,12,1,4,this.shade(c,.72));if(F.includes(dn)||'SPD'.includes(dn)){r(0,13,16,3,'#3a2a24');r(0,15,16,1,'#e8f2f8')}}
+  else if(ch==='r'){r(0,0,16,16,'#3a2016');r(0,0,16,9,'#e8f2f8');r(0,9,16,2,'#b9cfdd');r(0,11,16,1,'#17272d');r(3+h,10,2,3,'#dfeaf2');r(11-h,10,1,4,'#dfeaf2')}
+  else if(ch==='b'){r(0,0,16,16,'#a4bfd0')}
+  else if(ch==='M'){r(0,0,16,16,'#b9cfe0')}
   else r(0,0,16,16,'#17272d')},
- // ---------- props: [w,h in tiles, solid, painter(g,x,y,frame)] ----------
- O:(()=>{const R=(g,x,y,L)=>{for(const[a,b,w,h,c]of L){g.fillStyle=c;g.fillRect(x+a,y+b,w,h)}},K='#17272d';return{
-  car:[3,1,1,(g,x,y,f,o={})=>{const c=o.c||'#8a6a3a';R(g,x,y-8,[[2,8,44,13,K],[3,9,42,11,c],[8,1,26,9,K],[9,2,24,7,'#9fc0d2'],[20,2,2,7,K],[3,14,42,3,'#6a4a2a'],[3,13,42,1,'#d8c9a0'],[1,15,3,3,'#e8d27a'],[44,15,3,3,'#b83a2e'],[7,19,8,5,K],[33,19,8,5,K],[9,20,4,3,'#8a8f96'],[35,20,4,3,'#8a8f96'],[9,0,24,2,'#e8f2f8']]);if(o.run&&f%2)R(g,x,y,[[47,10,3,2,'#dfe6ea'],[51,7,3,3,'#dfe6ea']]);else if(o.run)R(g,x,y,[[48,8,3,3,'#dfe6ea'],[53,5,2,2,'#dfe6ea']])}],
-  snowman:[1,1,1,(g,x,y,f,o={})=>{R(g,x,y-10,[[3,14,10,11,K],[4,15,8,9,'#f3f8fb'],[4,6,8,9,K],[5,7,6,7,'#f3f8fb'],[6,9,1,1,K],[9,9,1,1,K],[8,11,3,1,o.nose||'#e07a2c'],[7,17,1,1,K],[7,20,1,1,K]]);if(o.btn)R(g,x,y-10,[[7,22,2,1,'#2a1c14']]);if(o.mint)R(g,x,y-10,[[8,11,3,1,'#f3f8fb'],[9,11,1,1,'#d8362c']])}],
-  sign:[2,1,1,(g,x,y)=>R(g,x,y-6,[[2,2,28,13,K],[3,3,26,11,'#f1ead6'],[5,6,22,1,'#7c2b33'],[7,9,18,1,'#245648'],[6,15,2,7,'#5a4028'],[24,15,2,7,'#5a4028']])],
+ // ---------- props: [w,h in tiles, solid, painter(g,x,y,frame,opts)]. (x,y) is the top-left of the footprint; tall things are drawn upward from it ----------
+ O:(()=>{const R=(g,x,y,L)=>{for(const[a,b,w,h,c]of L){g.fillStyle=c;g.fillRect(x+a,y+b,w,h)}},K='#17272d',SN='#e8f2f8';return{
+  car:[6,2,1,(g,x,y,f,o={})=>{const c=o.c||'#8f3a2e',d=o.wood===0?c:'#8a6a3a';R(g,x,y,[[2,10,92,17,K],[3,11,90,15,c],[3,22,90,4,'#0002'],[18,-4,64,16,K],[19,-3,62,14,c],[22,-1,16,10,K],[23,0,14,8,'#9fc0d2'],[40,-1,18,10,K],[41,0,16,8,'#9fc0d2'],[60,-1,18,10,K],[61,0,16,8,'#9fc0d2'],[24,1,5,3,'#cfe0ea'],[42,1,6,3,'#cfe0ea'],
+     [10,15,76,7,K],[11,16,74,5,d],[11,16,74,1,'#b98a55'],[18,-8,64,5,K],[19,-7,62,4,SN],[4,8,12,3,SN],
+     [0,20,5,5,K],[1,21,3,3,'#cfd6da'],[91,20,5,5,K],[92,21,3,3,'#cfd6da'],[2,13,3,4,'#ffe9a0'],[91,13,3,5,'#b83a2e'],
+     [12,21,16,11,K],[14,23,12,7,'#2a2f36'],[18,25,4,3,'#8a8f96'],[66,21,16,11,K],[68,23,12,7,'#2a2f36'],[72,25,4,3,'#8a8f96']]);
+    if(o.run){const a=f%2;R(g,x,y,[[97,20-a,4,3,'#dfe6ea'],[102,16-a*2,5,4,'#dfe6ea'],[108,11,4,4,'#eef3f6']])}}],
+  pine:[2,1,1,(g,x,y,f,o={})=>{const cx=x+16;R(g,x,y,[[13,6,6,9,K],[14,6,4,8,'#4a3220']]);for(const[t,hw,hh]of[[-8,15,16],[-21,12,15],[-33,9,14],[-43,5,11]]){for(let i=0;i<hh;i++){const w=Math.round(hw*(i+1)/hh);g.fillStyle=K;g.fillRect(cx-w-1,y+t+i,w*2+2,2)}for(let i=0;i<hh;i++){const w=Math.round(hw*(i+1)/hh);g.fillStyle=i>hh-4?'#16382e':'#1c4438';g.fillRect(cx-w,y+t+i,w*2,1);if(i<Math.max(3,hh*.45)){g.fillStyle=SN;g.fillRect(cx-w,y+t+i,Math.max(1,Math.round(w*1.5)),1)}}}
+    R(g,cx,y,[[-10,2,5,2,SN],[4,-4,6,2,SN],[-7,-14,4,2,SN],[3,-26,4,2,SN]])}],
+  lamp:[1,1,1,(g,x,y,f,o={})=>{if(o.on){g.fillStyle='#ffe9a0';g.globalAlpha=.16;g.beginPath();g.arc(x+8,y-22,20,0,7);g.fill();g.globalAlpha=1}R(g,x,y,[[6,-18,4,32,K],[7,-17,2,30,'#3a444b'],[4,13,8,3,K],[3,-28,10,11,K],[4,-27,8,9,o.on?'#ffe9a0':'#8a8f96'],[7,-27,2,9,K],[2,-30,12,3,K],[3,-31,10,2,SN]])}],
+  snowman:[1,1,1,(g,x,y,f,o={})=>{R(g,x,y,[[0,0,16,15,K],[1,1,14,13,'#f3f8fb'],[1,11,14,3,'#d5e2ec'],[2,-9,12,11,K],[3,-8,10,9,'#f3f8fb'],[4,-17,8,9,K],[5,-16,6,7,'#f3f8fb'],[6,-14,1,1,K],[9,-14,1,1,K],[7,-12,4,1,o.nose||'#e07a2c'],[7,-5,2,2,K],[7,-1,2,2,K],[-3,-6,5,1,'#5a4028'],[14,-7,5,1,'#5a4028']]);
+    if(o.btn)R(g,x,y,[[7,4,2,2,'#2a1c14']]);if(o.mint)R(g,x,y,[[7,-12,4,1,'#f3f8fb'],[8,-12,1,1,'#d8362c'],[10,-12,1,1,'#d8362c']])}],
+  sign:[2,1,1,(g,x,y)=>R(g,x,y,[[1,-10,30,18,K],[2,-9,28,16,'#f1ead6'],[5,-5,22,1,'#7c2b33'],[7,-1,18,1,'#245648'],[9,3,14,1,K],[6,8,3,7,K],[23,8,3,7,K],[2,-11,28,2,SN]])],
+  hsign:[8,1,0,(g,x,y)=>{R(g,x,y,[[2,-1,124,15,K],[3,0,122,13,'#f1ead6'],[4,1,120,1,'#c9a04a'],[4,11,120,1,'#c9a04a'],[2,-3,124,2,SN]]);g.fillStyle='#7c2b33';g.font='bold 8px monospace';g.textBaseline='top';g.textAlign='center';g.fillText('NORTHSTAR GRAND HOTEL',x+64,y+3);g.textAlign='left'}],
+  win:[1,1,0,(g,x,y,f,o={})=>R(g,x,y,[[0,-8,16,22,K],[1,-7,14,20,'#4a2a1c'],[3,-5,10,16,o.dark?'#26344a':'#f0c060'],[7,-5,2,16,'#4a2a1c'],[3,2,10,2,'#4a2a1c'],...(o.dark?[]:[[4,-4,2,5,'#fbe2a0']]),[0,13,16,3,K],[0,12,16,2,SN]])],
+  winin:[3,1,0,(g,x,y,f,o={})=>R(g,x,y,[[2,-10,44,24,K],[3,-9,42,22,'#5a3323'],[6,-7,36,17,o.dark?'#1f2a44':'#f2c890'],...(o.dark?[[10,-3,2,2,'#e8f2f8'],[30,0,1,1,'#e8f2f8']]:[[6,3,36,7,'#c9d6e2'],[14,-2,8,5,'#dfe6ea'],[24,0,10,3,'#dfe6ea']]),[23,-7,2,17,'#5a3323'],[6,1,36,1,'#5a3323'],[3,-9,6,22,'#7c2b33'],[39,-9,6,22,'#7c2b33'],[5,-9,1,22,'#5a1f26'],[41,-9,1,22,'#5a1f26'],[1,12,46,3,K],[2,12,44,2,'#8a5c36']])],
+  wreath:[1,1,0,(g,x,y)=>R(g,x,y,[[3,-4,10,10,K],[4,-3,8,8,'#245648'],[6,-1,4,4,'#4a2a1c'],[7,4,2,4,'#c0302a'],[5,-3,2,2,'#d8362c'],[10,2,1,1,'#d8362c']])],
+  lights:[4,1,0,(g,x,y,f,o={})=>{g.fillStyle='#2a1c14';g.fillRect(x,y+3,64,1);const C=['#d8362c','#e2b05e','#2f6a4a','#5f8fb8'];for(let i=0;i<10;i++){g.fillStyle=o.on?((i+f)%2?C[i%4]:'#fff6c8'):'#55606a';g.fillRect(x+3+i*6,y+4+(i%2),2,2)}}],
+  gate:[2,1,1,(g,x,y)=>R(g,x,y,[[0,-10,32,25,K],[1,-9,14,23,'#6a4e30'],[17,-9,14,23,'#6a4e30'],[1,-9,14,2,'#8a6644'],[17,-9,14,2,'#8a6644'],[4,-7,1,21,'#4a341e'],[8,-7,1,21,'#4a341e'],[12,-7,1,21,'#4a341e'],[20,-7,1,21,'#4a341e'],[24,-7,1,21,'#4a341e'],[28,-7,1,21,'#4a341e'],[1,3,30,2,'#4a341e'],[14,0,4,4,'#e2b05e'],[15,1,2,2,K],[0,-12,32,3,SN]])],
+  bench:[2,1,1,(g,x,y)=>R(g,x,y,[[0,-4,32,6,K],[1,-3,30,4,'#8a6644'],[0,3,32,8,K],[1,4,30,3,'#a87c4c'],[1,8,30,2,'#6a4e30'],[2,11,3,4,K],[27,11,3,4,K],[1,-4,30,1,SN]])],
+  viewer:[1,1,1,(g,x,y,f,o={})=>R(g,x,y,[[6,-2,4,16,K],[7,-1,2,14,'#5a666e'],[3,13,10,3,K],[1,-14,14,13,K],[2,-13,12,11,o.cover?'#8a7a5e':'#8a8f96'],[2,-13,12,3,o.cover?'#a8987a':'#cfd6da'],...(o.cover?[[1,-4,14,2,'#6a5a44']]:[[4,-9,3,3,K],[9,-9,3,3,K]])])],
+  board:[1,1,1,(g,x,y)=>R(g,x,y,[[0,-12,16,18,K],[1,-11,14,16,'#f1ead6'],[3,-8,10,1,K],[3,-5,10,1,'#7c2b33'],[3,-2,7,1,K],[3,1,9,1,K],[7,6,2,9,K],[0,-13,16,2,SN]])],
+  button:[1,1,0,(g,x,y)=>R(g,x,y,[[7,9,2,2,'#2a1c14']])],
+  // ----- indoors
   tree:[2,2,1,(g,x,y,f,o={})=>{const cx=x+16,K2='#17272d',tier=(y0,y1,w0,w1)=>{for(let yy=y0;yy<=y1;yy++){const t=(yy-y0)/(y1-y0),w=Math.round((w0+(w1-w0)*t)/2);g.fillStyle=K2;g.fillRect(cx-w-1,y+yy-1,w*2+2,3);}for(let yy=y0;yy<=y1;yy++){const t=(yy-y0)/(y1-y0),w=Math.round((w0+(w1-w0)*t)/2);g.fillStyle=yy>y1-3?'#2f6a4a':'#1c4438';g.fillRect(cx-w,y+yy,w*2,1);if(yy===y1-4){g.fillStyle='#245648';g.fillRect(cx-w+2,y+yy,w*2-4,1)}}};
     R(g,x,y,[[13,14,6,7,K2],[14,14,4,6,'#5a4028']]);tier(-4,19,34,48);tier(-18,2,22,36);tier(-29,-13,6,24);
     const B=[[-3,-17],[4,-15],[-7,-3],[0,-5],[8,-2],[-13,13],[-5,11],[3,14],[11,12],[17,15],[-18,16]],C=['#e2b05e','#f4ecd8','#e2b05e','#d8362c'];B.forEach(([a,b],i)=>{g.fillStyle=(f+i)%5===0?'#fff6c8':C[i%4];g.fillRect(cx+a,y+b,2,2)});
@@ -13210,8 +13248,8 @@ const NSW={T:16,VW:256,VH:224,STEP:160,maps:{},m:null,p:{x:0,y:0,dir:0,fx:0,fy:0
     R(g,cx-16,y,[[14,-38,4,10,K2],[11,-35,10,4,K2],[15,-37,2,8,'#e2b05e'],[12,-34,8,2,'#e2b05e'],[15,-34,2,2,'#fff6c8']])}],
   hearth:[2,3,1,(g,x,y,f)=>R(g,x,y,[[2,0,27,48,K],[4,2,23,44,'#8a5238'],[4,2,23,5,'#a46a48'],[4,7,23,1,'#6e3f2b'],[7,14,17,28,K],[9,16,13,26,'#221814'],[11,33-f%2,3,9+f%2,'#e07a2c'],[14,29+(f+1)%2,4,13,'#e2b05e'],[18,34,3,8,'#e07a2c'],[15,35,2,7,'#fff6c8'],[9,40,13,2,'#5a3a2a'],[4,43,23,3,'#6e3f2b']])],
   tray:[1,1,1,(g,x,y)=>R(g,x,y-6,[[3,6,10,3,K],[4,7,8,1,'#cfd6da'],[5,4,2,3,'#f4ecd8'],[9,5,3,2,'#d8362c'],[7,9,2,9,K],[4,18,8,2,K]])],
-  desk:[3,1,1,(g,x,y)=>R(g,x,y,[[0,2,48,14,K],[1,3,46,6,'#d8a860'],[1,9,46,6,'#8a5c36'],[4,4,9,4,'#f1ead6'],[5,5,7,1,K],[38,4,5,3,'#e2b05e']])],
-  clock:[1,1,1,(g,x,y)=>R(g,x,y-14,[[3,0,10,30,K],[4,1,8,28,'#6b3f2a'],[5,3,6,6,'#f1ead6'],[8,4,1,3,K],[6,12,4,13,'#3a2016'],[7,14+0,2,6,'#e2b05e']])],
+  desk:[3,1,1,(g,x,y)=>R(g,x,y,[[0,-2,48,18,K],[1,-1,46,7,'#d8a860'],[1,6,46,9,'#8a5c36'],[1,6,46,1,'#6e3f2b'],[4,0,9,4,'#f1ead6'],[5,1,7,1,K],[38,0,5,4,'#e2b05e'],[40,-2,1,2,'#e2b05e'],[16,8,16,5,'#6e3f2b']])],
+  clock:[1,1,1,(g,x,y)=>R(g,x,y-14,[[3,0,10,30,K],[4,1,8,28,'#6b3f2a'],[5,3,6,6,'#f1ead6'],[8,4,1,3,K],[6,12,4,13,'#3a2016'],[7,14,2,6,'#e2b05e']])],
   piano:[2,1,1,(g,x,y)=>R(g,x,y-8,[[0,2,32,22,K],[1,3,30,12,'#2a1c14'],[1,15,30,4,'#f1ead6'],[1,19,30,4,'#2a1c14'],[12,5,8,6,'#f1ead6'],[13,6,6,1,K],[13,8,6,1,K],...[4,8,12,16,20,24,28].map(a=>[a,15,1,3,K])])],
   chair:[1,1,1,(g,x,y,f,o={})=>R(g,x,y-4,[[1,2,14,17,K],[2,3,12,15,o.c||'#2f6a4a'],[4,9,8,7,'#3f8a62'],[2,3,12,3,'#245648']])],
   mailbox:[1,1,1,(g,x,y)=>R(g,x,y-8,[[2,2,12,22,K],[3,3,10,20,'#c0302a'],[5,7,6,2,K],[5,12,6,5,'#f1ead6'],[6,14,4,1,'#7c2b33']])],
@@ -13220,26 +13258,26 @@ const NSW={T:16,VW:256,VH:224,STEP:160,maps:{},m:null,p:{x:0,y:0,dir:0,fx:0,fy:0
   dish:[1,1,1,(g,x,y)=>R(g,x,y,[[4,6,8,5,K],[5,7,6,3,'#cfe0dc'],[6,6,2,2,'#d8362c'],[9,7,2,1,'#f1ead6']])],
   book:[1,1,1,(g,x,y)=>R(g,x,y,[[2,4,12,9,K],[3,5,5,7,'#f1ead6'],[8,5,5,7,'#f1ead6'],[4,7,3,1,K],[9,7,3,1,K],[4,9,3,1,K]])],
   rack:[1,1,1,(g,x,y)=>R(g,x,y-10,[[2,0,12,26,K],[3,1,10,24,'#8a6644'],[4,3,3,4,'#5f8fb8'],[9,3,3,4,'#d8362c'],[4,10,3,4,'#f1ead6'],[9,10,3,4,'#245648'],[4,17,3,4,'#e2b05e'],[9,17,3,4,'#a4bfd0']])],
-  shelf:[2,1,1,(g,x,y)=>R(g,x,y-10,[[0,0,32,26,K],[1,1,30,24,'#6b3f2a'],[1,9,30,1,'#3a2016'],[1,17,30,1,'#3a2016'],[3,3,4,6,'#a4bfd0'],[9,4,5,5,'#c0302a'],[17,3,4,6,'#f1ead6'],[24,4,4,5,'#e2b05e'],[4,11,5,6,'#245648'],[12,12,4,5,'#a4bfd0'],[20,11,6,6,'#7c2b33'],[5,19,5,6,'#e2b05e'],[14,20,6,5,'#f1ead6'],[23,19,4,6,'#5f8fb8']])],
-  counter:[3,1,1,(g,x,y)=>R(g,x,y,[[0,1,48,15,K],[1,2,46,5,'#cfe0dc'],[1,7,46,8,'#6b3f2a'],[6,3,8,3,'#f1ead6'],[30,2,10,4,'#3a444b']])],
-  table:[1,1,1,(g,x,y,f,o={})=>R(g,x,y,[[1,2,14,13,K],[2,3,12,11,'#f1ead6'],[6,6,4,4,o.set?'#cfe0dc':'#f1ead6'],[7,1,2,3,'#c0302a']])],
-  bench:[2,1,1,(g,x,y)=>R(g,x,y,[[0,3,32,10,K],[1,4,30,3,'#8a6644'],[1,8,30,4,'#6a4e30'],[2,13,3,3,K],[27,13,3,3,K],[1,4,30,1,'#e8f2f8']])],
-  lamp:[1,1,1,(g,x,y,f,o={})=>R(g,x,y-16,[[7,8,2,24,K],[4,2,8,7,K],[5,3,6,5,o.on?'#ffe9a0':'#8a8f96'],[5,30,6,2,K]])],
-  viewer:[1,1,1,(g,x,y,f,o={})=>R(g,x,y-8,[[6,10,4,14,K],[3,2,10,9,K],[4,3,8,7,o.cover?'#8a7a5e':'#8a8f96'],[4,3,8,2,o.cover?'#a8987a':'#cfd6da'],[4,22,8,2,K]])],
-  board:[1,1,1,(g,x,y)=>R(g,x,y-6,[[1,0,14,14,K],[2,1,12,12,'#f1ead6'],[4,3,8,1,K],[4,6,8,1,'#7c2b33'],[4,9,6,1,K],[7,14,2,8,'#5a4028']])],
-  box207:[1,1,1,(g,x,y)=>R(g,x,y,[[3,4,10,11,K],[4,5,8,9,'#8a6644'],[4,5,8,2,'#a8845c'],[6,9,4,1,K]])],
-  phone:[1,1,1,(g,x,y)=>R(g,x,y,[[2,6,12,9,K],[3,7,10,7,'#6b3f2a'],[5,3,6,5,K],[6,4,4,3,'#1a1a1e'],[4,2,8,2,'#1a1a1e']])],
-  plant:[1,1,1,(g,x,y)=>R(g,x,y-6,[[5,14,6,7,'#7c3a2a'],[3,2,10,13,'#245648'],[5,0,6,3,'#2f6a4a'],[6,6,2,2,'#d8362c']])],
-  gate:[2,1,1,(g,x,y)=>R(g,x,y,[[0,2,32,13,K],[1,3,30,11,'#6a4e30'],[4,3,1,11,'#4a341e'],[10,3,1,11,'#4a341e'],[16,3,1,11,'#4a341e'],[22,3,1,11,'#4a341e'],[27,3,1,11,'#4a341e'],[14,7,4,3,'#e2b05e'],[1,3,30,1,'#e8f2f8']])],
-  lights:[4,1,0,(g,x,y,f,o={})=>{g.fillStyle='#2a1c14';g.fillRect(x,y+3,64,1);const C=['#d8362c','#e2b05e','#2f6a4a','#5f8fb8'];for(let i=0;i<10;i++){g.fillStyle=o.on?((i+f)%2?C[i%4]:'#fff6c8'):'#55606a';g.fillRect(x+3+i*6,y+4+(i%2),2,2)}}],
-  button:[1,1,0,(g,x,y)=>R(g,x,y,[[7,9,2,2,'#2a1c14']])],
-  wreath:[1,1,0,(g,x,y)=>R(g,x,y,[[4,3,8,8,'#245648'],[6,5,4,4,'#4a2a1c'],[7,10,2,3,'#c0302a']])],
-  hsign:[6,1,0,(g,x,y)=>{R(g,x,y,[[0,2,96,11,K],[1,3,94,9,'#f1ead6']]);g.fillStyle='#7c2b33';g.font='7px monospace';g.textBaseline='top';g.fillText('NORTHSTAR GRAND HOTEL',x+5,y+4)}],
-  win:[1,1,0,(g,x,y,f,o={})=>R(g,x,y,[[2,2,12,12,K],[3,3,10,10,o.dark?'#2a3a50':'#f0c060'],[7,3,2,10,K],[3,7,10,2,K]])]}})(),
+  shelf:[2,1,1,(g,x,y)=>R(g,x,y-12,[[0,0,32,28,K],[1,1,30,26,'#6b3f2a'],[1,9,30,1,'#3a2016'],[1,18,30,1,'#3a2016'],[3,3,4,6,'#a4bfd0'],[9,4,5,5,'#c0302a'],[17,3,4,6,'#f1ead6'],[24,4,4,5,'#e2b05e'],[4,12,5,6,'#245648'],[12,13,4,5,'#a4bfd0'],[20,12,6,6,'#7c2b33'],[5,20,5,6,'#e2b05e'],[14,21,6,5,'#f1ead6'],[23,20,4,6,'#5f8fb8']])],
+  counter:[3,1,1,(g,x,y)=>R(g,x,y,[[0,-4,48,20,K],[1,-3,46,7,'#d8a860'],[1,4,46,11,'#6b3f2a'],[4,6,24,7,'#9fc0d2'],[4,6,24,1,'#cfe0ea'],[10,8,3,3,'#f1ead6'],[18,8,4,4,'#d8362c'],[32,-12,12,10,K],[33,-11,10,8,'#5a666e'],[35,-9,6,2,'#cfe0dc'],[34,-5,8,1,'#3a444b']])],
+  table:[1,1,1,(g,x,y,f,o={})=>R(g,x,y,[[0,2,16,13,K],[1,3,14,5,'#a87c4c'],[1,8,14,6,'#6a4e30'],[2,-3,5,6,K],[3,-2,3,4,'#cfe0ea'],[3,1,3,1,'#c0302a'],[9,-2,5,5,K],[10,-1,3,3,'#cfe0ea'],[10,1,3,1,'#245648']])],
+  dtable:[2,1,1,(g,x,y,f,o={})=>R(g,x,y,[[0,-3,32,19,K],[1,-2,30,10,'#f4ecd8'],[1,8,30,7,'#d8cfb8'],[1,8,30,1,'#b9ad92'],[4,0,7,5,'#cfe0ea'],[6,1,3,3,'#f4ecd8'],[21,0,7,5,'#cfe0ea'],[23,1,3,3,'#f4ecd8'],[15,-6,2,7,'#2f6a4a'],[14,-8,4,3,'#c0302a'],[12,3,1,3,'#8a8f96'],[19,3,1,3,'#8a8f96']])],
+  dchair:[1,1,1,(g,x,y,f,o={})=>{const l=o.d!=='r';R(g,x,y,[[l?1:3,3,12,11,K],[l?2:4,4,10,6,'#7c2b33'],[l?2:4,10,10,3,'#5a1f26'],[l?0:11,-7,5,20,K],[l?1:12,-6,3,18,'#6b3f2a'],[l?1:12,-6,3,2,'#8a5c36']])}],
+  sofa:[3,1,1,(g,x,y)=>R(g,x,y,[[0,-8,48,24,K],[1,-7,46,9,'#245648'],[1,-7,46,2,'#2f6a4a'],[1,2,46,9,'#2f6a4a'],[1,11,46,4,'#1c4438'],[1,0,5,14,'#1c4438'],[42,0,5,14,'#1c4438'],[16,2,1,9,'#1c4438'],[31,2,1,9,'#1c4438'],[8,4,5,4,'#e2b05e']])],
+  ctable:[1,1,1,(g,x,y)=>R(g,x,y,[[0,3,16,11,K],[1,4,14,5,'#a87c4c'],[1,9,14,4,'#6a4e30'],[4,5,6,3,'#f1ead6'],[5,6,4,1,'#7c2b33'],[11,5,3,3,'#cfe0ea']])],
+  radio:[1,1,1,(g,x,y)=>R(g,x,y,[[0,-12,16,28,K],[1,-11,14,26,'#6b3f2a'],[1,-11,14,2,'#8a5c36'],[3,-8,10,6,'#d8c9a0'],[4,-6,8,1,K],[8,-8,1,3,'#c0302a'],[3,1,10,11,'#3a2016'],[4,2,1,9,'#5a3a26'],[7,2,1,9,'#5a3a26'],[10,2,1,9,'#5a3a26'],[4,-1,2,2,'#e2b05e'],[10,-1,2,2,'#e2b05e']])],
+  phone:[1,1,0,(g,x,y)=>R(g,x,y,[[3,-6,10,16,K],[4,-5,8,14,'#1f1c20'],[5,-3,6,6,'#3a3a40'],[7,-1,2,2,'#cfd6da'],[2,-8,12,4,K],[3,-7,10,2,'#2a2a30'],[5,9,1,6,K],[6,14,3,1,K]])],
+  nboard:[2,1,0,(g,x,y)=>R(g,x,y,[[2,-9,28,18,K],[3,-8,26,16,'#b98a55'],[5,-6,8,6,'#f1ead6'],[6,-4,6,1,K],[15,-6,6,9,'#f4ecd8'],[16,-4,4,1,'#7c2b33'],[16,-2,4,1,K],[23,-5,5,5,'#e2b05e'],[6,2,7,4,'#a4bfd0'],[8,-6,1,1,'#c0302a'],[17,-6,1,1,'#c0302a']])],
+  sconce:[1,1,0,(g,x,y,f,o={})=>{if(o.on){g.fillStyle='#ffe9a0';g.globalAlpha=.18;g.beginPath();g.arc(x+8,y,14,0,7);g.fill();g.globalAlpha=1}R(g,x,y,[[7,2,2,5,'#b98a4a'],[4,-5,8,8,K],[5,-4,6,6,o.on?'#ffe9a0':'#d8c9a0'],[5,1,6,1,'#b98a4a']])}],
+  hstand:[1,1,1,(g,x,y)=>R(g,x,y,[[2,-6,12,21,K],[3,-5,10,19,'#6b3f2a'],[1,-9,14,5,K],[2,-8,12,3,'#8a5c36'],[4,-8,8,2,'#f1ead6'],[5,0,6,6,'#5a3323'],[7,2,2,2,'#e2b05e']])],
+  urn:[2,1,1,(g,x,y)=>R(g,x,y,[[0,0,32,15,K],[1,1,30,6,'#f4ecd8'],[1,7,30,7,'#d8cfb8'],[1,7,30,1,'#b9ad92'],[5,-11,10,13,K],[6,-10,8,11,'#cfd6da'],[6,-10,8,2,'#eef3f6'],[9,-3,2,2,K],[7,-13,6,3,K],[18,-3,5,5,K],[19,-2,3,3,'#f1ead6'],[24,-3,5,5,K],[25,-2,3,3,'#f1ead6'],[21,-6,4,4,K],[22,-5,2,2,'#f1ead6']])],
+  box207:[1,1,0,(g,x,y)=>R(g,x,y,[[3,-3,10,12,K],[4,-2,8,10,'#8a6644'],[4,-2,8,2,'#a8845c'],[6,2,4,1,K],[5,4,6,3,'#f1ead6']])],
+  plant:[1,1,1,(g,x,y)=>R(g,x,y-8,[[4,15,8,8,K],[5,16,6,6,'#7c3a2a'],[2,1,12,15,K],[3,2,10,13,'#245648'],[5,0,6,3,'#2f6a4a'],[4,5,2,2,'#2f6a4a'],[9,8,3,2,'#2f6a4a'],[7,4,2,2,'#d8362c']])],
+  ladder:[1,1,1,(g,x,y)=>R(g,x,y,[[3,-22,2,37,'#8a6644'],[11,-22,2,37,'#8a6644'],[3,-18,10,1,'#6a4e30'],[3,-12,10,1,'#6a4e30'],[3,-6,10,1,'#6a4e30'],[3,0,10,1,'#6a4e30'],[3,6,10,1,'#6a4e30'],[3,12,10,1,'#6a4e30']])]}})(),
  // ---------- maps ----------
  add(id,rows,o){const W=rows[0].length;rows.forEach((r,i)=>{if(r.length!==W)console.warn('NSW map row',id,i,r.length,W)});this.maps[id]=Object.assign({id,rows,W,H:rows.length,objs:[],npcs:[],exits:[],out:0},o)},
  at(m,x,y){return y<0||y>=m.H||x<0||x>=m.W?' ':m.rows[y][x]},
- build(m){const c=document.createElement('canvas');c.width=m.W*16;c.height=m.H*16;const g=c.getContext('2d');for(let y=0;y<m.H;y++)for(let x=0;x<m.W;x++)this.tile(g,m.rows[y][x],x*16,y*16,x,y,y?m.rows[y-1][x]:' ');m.bg=c;
+ build(m){this.pal=m.pal||{};const c=document.createElement('canvas');c.width=m.W*16;c.height=m.H*16;const g=c.getContext('2d');for(let y=0;y<m.H;y++)for(let x=0;x<m.W;x++)this.tile(g,m.rows[y][x],x*16,y*16,x,y,(dx,dy)=>this.at(m,x+dx,y+dy));m.bg=c;
   m.solid=new Set();for(const o of this.objs(m)){const d=this.O[o[0]];if(d&&d[2])for(let a=0;a<d[0];a++)for(let b=0;b<d[1];b++)m.solid.add((o[1]+a)+','+(o[2]+b))}},
  objs(m){return typeof m.objs==='function'?m.objs():m.objs},
  blocked(x,y,ig){const m=this.m;if(this.SOLID[this.at(m,x,y)]||m.solid.has(x+','+y))return true;return this.npcs.some(n=>n!==ig&&!n.hide&&n.x===x&&n.y===y)||(ig&&this.p.x===x&&this.p.y===y)},
@@ -13293,12 +13331,11 @@ const NSW={T:16,VW:256,VH:224,STEP:160,maps:{},m:null,p:{x:0,y:0,dir:0,fx:0,fy:0
   g.restore();
   if(m.out){const s=NS.st();if(s.f.eve){g.fillStyle='#0a1238';g.globalAlpha=.42;g.fillRect(0,0,256,224);g.globalAlpha=1}g.fillStyle='#f3f8fb';for(let i=0;i<26;i++){const x=(i*53+Math.floor(now/60)*((i%3)+1)*.4)%256,y=(i*37+now/(28+i%5*6))%224;g.fillRect(x,y,1,1+(i%2))}}
   else if(NS.st().f.eve&&m.dusk){g.fillStyle='#1a1030';g.globalAlpha=.14;g.fillRect(0,0,256,224);g.globalAlpha=1}},
- actor(g,app,fx,fy,dir,fr,o={}){const sh=NSC.sheet(app,{bird:o.bird}),x=Math.round(fx*16+8-12),y=Math.round(fy*16+15-31);g.fillStyle='#17272d';g.globalAlpha=.25;g.fillRect(x+6,y+30,12,2);g.globalAlpha=1;
-  if(o.small)g.drawImage(sh,fr*24,dir*32,24,32,x+3,y+7,19,25);else if(o.sit)g.drawImage(sh,0,dir*32,24,26,x,y+3,24,26);else g.drawImage(sh,fr*24,dir*32,24,32,x,y,24,32);
+ actor(g,app,fx,fy,dir,fr,o={}){const sh=NSC.sheet(app,{bird:o.bird,small:o.small}),x=Math.round(fx*16+8-12),y=Math.round(fy*16+15-31);g.fillStyle='#17272d';g.globalAlpha=.25;g.fillRect(x+6,y+30,12,2);g.globalAlpha=1;
+  if(o.sit)g.drawImage(sh,0,dir*32,24,26,x,y+3,24,26);else g.drawImage(sh,fr*24,dir*32,24,32,x,y,24,32);
   if(o.over)o.over(g,x,y)}};
 
 // ===== NORTHSTAR · Day 1 · the hotel maps, the cast and what everything says when examined =====
-NSW.SOLID.o=1;{const t0=NSW.tile.bind(NSW);NSW.tile=function(g,ch,x,y,tx,ty,up){return t0(g,ch==='o'?'d':ch,x,y,tx,ty,up)}}
 {const th=NSW.thing.bind(NSW);NSW.thing=function(x,y){const n=this.npcs.find(n=>!n.hide&&n.x===x&&n.y===y);if(n)return{k:n.k,name:n.name,npc:n};const z=(this.m.zones||[]).find(z=>x>=z[0]&&y>=z[1]&&x<z[0]+z[2]&&y<z[1]+z[3]);return z?{k:z[4],name:z[5]}:th(x,y)}}
 const NSD={ex:{},
  CAST:{haw:{build:'m',skin:'s2',hair:'bun',hairc:'h8',face:'none',coat:'cord',coatc:'c4',trou:'slacks',scarf:'none',scarfc:'k1',glasses:'half',hat:'none'},
@@ -13330,16 +13367,19 @@ const NSD={ex:{},
   else if(!f.mailed)t=s.pc?'Mail Q’s postcard in the lobby.':'Send Q a postcard from the gift shop.';else if(!f.camdep)t='Leave your camera in the box by your door.';else t='Turn in when you’re ready.';NS.obj(t);this.camBtn()}};
 // ---------- maps ----------
 {const E=NSD.ex,C=NSD.CAST,npc=(k,name,x,y,dir,o)=>Object.assign({k,name,x,y,dir,app:C[o&&o.app||k]},o||{});
- NSW.add('drive',['BBBBBBBBBBBBBBBB','BBBBBBBBBBBBBBBB','BBBBBBBBBBBBBBBB','BBBBBBBddBBBBBBB','SSSSSSSPPSSSSSSS','SSSSSSSPPSS~SSSS','SSTSSSSPPSSSSSSS','SSSSSSSPPPPPPPPP','SSSSSSPPPSSSSSTS','SSSSSPPPSSSSSSSS','DDDDDDDDDDDDDDDD','DDDDDDDDDDDDDDDD','SSSSSSSSSSSSSSSS','TSTSSTSSTSSSTSTS'],{out:1,
-  objs:()=>[['hsign',5,1],['win',1,1],['win',3,1],['win',12,1],['win',14,1],['win',2,2,{dark:1}],['win',13,2],['wreath',6,3],['wreath',9,3],['car',1,10,{k:'wagon',name:'Station wagon',run:1}],['car',11,10,{k:'auto',name:'Parked automobile',c:'#5a7a8a'}],['snowman',13,5,{k:'snowman',name:'Snowman',mint:1}],['sign',2,5,{k:'hsign',name:'Hotel sign'}],['lamp',5,4,{on:NS.has('eve')}],['lamp',10,4,{on:NS.has('eve')}]],
-  npcs:()=>[npc('walt','Driver',4,9,2),npc('bell','Bellhop',9,5,1)],zones:[[6,3,1,1,'wreath','Christmas wreath'],[9,3,1,1,'wreath','Christmas wreath'],[11,5,1,1,'bank','Snowbank'],[0,12,16,2,'road','Road']],
+ const lit=()=>!!NS.st().f.eve;
+ // The front of the hotel. One tile is one step, so the station wagon is six tiles long and the pines stand well over a guest's head.
+ NSW.add('drive',['rrrrrrrrrrrrrrrr','BBBBBBBBBBBBBBBB','BBBBBBBBBBBBBBBB','BBBBBBBddBBBBBBB','SSSSSSPPPPSSSSSS','SSSSSSSPPSSS~SSS','SSSSSSSPPSSSSSSS','SSSSSSSPPPPPPPPP','SSSSSSSPPSSSSSSS','PPPPPPPPPPPPPPPP','DDDDDDDDDDDDDDDD','DDDDDDDDDDDDDDDD','DDDDDDDDDDDDDDDD','TSSTSSSTSSTSSSTS'],{out:1,pal:{lane:12},
+  objs:()=>[['hsign',4,1],['win',1,2],['win',3,2],['win',12,2,{dark:1}],['win',14,2],['wreath',6,3],['wreath',9,3],['lamp',5,4,{on:lit()}],['lamp',10,4,{on:lit()}],['sign',2,5,{k:'hsign',name:'Hotel sign'}],
+    ['pine',0,7],['pine',4,6],['pine',14,5],['pine',13,8],['snowman',11,6,{k:'snowman',name:'Snowman',mint:1}],['car',1,10,{k:'wagon',name:'Station wagon',run:1,c:'#8a6a3a'}],['car',10,10,{k:'auto',name:'Parked automobile',c:'#5a7a8a',wood:0}]],
+  npcs:()=>[npc('walt','Driver',3,9,0),npc('bell','Bellhop',9,5,1)],zones:[[6,3,1,1,'wreath','Christmas wreath'],[9,3,1,1,'wreath','Christmas wreath'],[12,5,1,1,'bank','Snowbank'],[0,12,16,1,'road','Road']],
   exits:[[7,3,'lobby',7,12,3],[8,3,'lobby',8,12,3],[15,7,'court',1,7,2]],photo:[[5,4,6,5,'hotel','The Northstar Grand']],onEnter(){NSD.goal()}});
  // The lobby follows the guide's blocking study (pp. 1, 3, 10): one 16x14 screen, hearth left, tree and train centre, desk right, red mailbox, stair upper right, enter from the bottom.
- NSW.add('lobby',[' ############## ',' #d###d###d##d# ',' LLLLLLLLLLLL== ',' LLLLLLLLLLLL== ',' LCCCCCCCCCCCCL ',' LCCCccccccCCCL ',' LCCCccccccCCCL ',' LCCCccccccCCCL ',' LCCCccccccCCCL ',' LCCCCCCCCCCCCL ',' LCCCCCCCCCCCCL ',' LLLLLLCCLLLLLL ',' LLLLLLCCLLLLLL ','       CC       '],{dusk:1,
+ NSW.add('lobby',[' ############## ',' #d###d###d##d# ',' LLLLLLLLLLLL== ',' LLLLLLLLLLLL== ',' LCCCCCCCCCCCCLR',' LCCCccccccCCCL ',' LCCCccccccCCCL ',' LCCCccccccCCCL ',' LCCCccccccCCCL ',' LCCCCCCCCCCCCL ',' LCCCCCCCCCCCCL ',' LLLLLLCCLLLLLL ',' LLLLLLCCLLLLLL ','       CC       '],{dusk:1,
   objs:()=>[['tree',7,6],['hearth',1,5,{k:'hearth',name:'Fireplace'}],['desk',11,6,{k:'desk',name:'Front desk'}],['rack',3,2],['tray',5,2],['piano',8,2,{k:'piano',name:'Piano'}],['clock',11,2,{k:'clock',name:'Lobby clock'}],['cigs',12,2,{k:'cigs',name:'Cigarette machine'}],['mailbox',13,10,{k:'mailbox',name:'Red mailbox'}],['trolley',10,11,{k:'trolley',name:'Luggage trolley'}],['chair',3,3],['chair',5,3],['chair',3,10],['chair',5,10,{k:'sleeper',name:'Man in the armchair',c:'#7c2b33'}]],
   npcs:()=>[npc('haw','Mrs. Hawberk',12,5,0),npc('news','Man with newspaper',4,3,0),npc('knit','Woman knitting',4,10,0),npc('child','Child',11,9,1,{small:1,walk:[[11,9],[5,9]],pause:900})],
   zones:[[11,6,1,1,'register','Guest register'],[13,6,1,1,'dish','Candy dish'],[5,5,6,4,'xtree','Christmas tree'],[2,0,1,1,'dshop','Gift shop'],[6,0,1,1,'ddine','Dining room'],[10,0,1,1,'dlounge','Recreation lounge']],
-  exits:[[2,1,'shop',7,9,3],[6,1,'dining',7,9,3],[10,1,'lounge',7,9,3],[13,2,'hall',1,7,3],[14,2,'hall',2,7,3],[13,3,'hall',1,7,3],[14,3,'hall',2,7,3],[7,13,'drive',7,4,0],[8,13,'drive',8,4,0]],
+  exits:[[2,1,'shop',7,9,3],[6,1,'dining',7,11,3],[10,1,'lounge',7,10,3],[13,2,'hall',1,7,3],[14,2,'hall',1,7,3],[13,3,'hall',1,7,3],[14,3,'hall',1,7,3],[15,4,'east',1,7,2],[7,13,'drive',7,4,0],[8,13,'drive',8,4,0]],
   photo:[[4,9,8,2,'xtree','Christmas at Northstar'],[3,5,2,4,'train','The Northstar Express'],[11,7,3,2,'train','The Northstar Express']],
   paint(g,f,now){const K='#17272d',CX=128,CY=112,RX=50,RY=30;
    // string of lights along the upper wall
@@ -13357,24 +13397,43 @@ const NSD={ex:{},
    const M=[[78,95,2],[76,97,6],[74,99,10],[72,102,14],[70,106,18],[69,110,20],[68,115,22],[68,120,22]];for(const[x,y,w]of M){g.fillStyle=K;g.fillRect(x-1,y-1,w+2,7)}for(const[x,y,w]of M){g.fillStyle='#7f8a92';g.fillRect(x,y,w,6);g.fillStyle='#69747c';g.fillRect(x+w-3,y,3,6)}
    g.fillStyle='#f4ecd8';g.fillRect(77,95,4,2);g.fillRect(75,97,7,2);g.fillRect(74,99,5,2);g.fillRect(80,99,3,3);g.fillRect(73,102,3,2);g.fillStyle=K;g.fillRect(74,107,9,12);g.fillRect(75,105,7,2);g.fillStyle='#2a343a';g.fillRect(75,108,7,10)},
   onEnter(){const s=NS.st();if(s.f.mailed&&!s.f.eve){NS.flag('eve')}NSD.goal();if(!s.f.lobbyIn){NS.flag('lobbyIn');NS.tune('C C G G A A G2 F F E E D D C2',{beat:.3,g:.02,type:'triangle'})}}});
- const room=(doorTo,o)=>NSW.add(o.id,['                ','                ','                ','   ##########   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   ####dd####   ','                ','                ','                '],Object.assign({exits:[[7,10,'lobby',doorTo,2,0],[8,10,'lobby',doorTo,2,0]],dusk:1,onEnter(){NSD.goal()}},o));
- room(2,{id:'shop',objs:[['shelf',4,4,{k:'souv',name:'Souvenirs'}],['shelf',6,4,{k:'souv',name:'Souvenirs'}],['rack',8,4,{k:'rack',name:'Postcard rack'}],['counter',9,6,{k:'shopk',name:'Shopkeeper'}],['table',4,7,{k:'globes',name:'Snow globes'}],['plant',11,9]],npcs:()=>[npc('shop','Shopkeeper',10,5,0)]});
- room(6,{id:'dining',objs:()=>[['table',4,5,{set:1}],['table',7,5,{set:1}],['table',10,5,{k:'wtable',name:'Table by the window',set:1}],['table',4,8,{set:1}],['table',10,8,{set:1}],['win',10,3,{dark:NS.has('eve')}],['win',5,3,{dark:NS.has('eve')}],['plant',11,9]],
-  npcs:()=>[npc('host','Hostess',8,8,0),npc('wait','Waiter',6,6,0),npc('din1','Diner',4,6,3),npc('din2','Diner',5,8,1)],photo:[[3,4,9,6,'dining','Supper Is Served']]});
- room(10,{id:'lounge',objs:[['phone',4,4,{k:'lphone',name:'Lounge telephone'}],['chair',6,5],['chair',9,5,{c:'#7c2b33'}],['board',11,4,{k:'lboard',name:'Notice board'}],['plant',4,9],['piano',9,8,{k:'lradio',name:'Console radio'}]],npcs:[]});
- NSW.add('east',['                ','   ####         ','   #==#         ','   #LL#         ','####LL#         ','#oRRRL#         ','####LL#         ','   #LL#         ','   #LL#         ','   #LL#         ','   #dd#         ','                ','                ','                '],{dusk:1,objs:[['plant',5,7]],npcs:[],
-  zones:[[1,5,1,1,'linen','Linen closet']],exits:[[4,10,'lobby',12,3,0],[5,10,'lobby',12,3,0],[4,2,'hall',1,5,2],[5,2,'hall',1,5,2]],onEnter(){NSD.goal()}});
- NSW.add('hall',['                        ','                        ','                        ','########################','####o###o###o#####d#####','=RRRRRRRRRRRRRRRRRRRRRR#','LRRRRRRRRRRRRRRRRRRRRRRo','LRRRRRRRRRRRRRRRRRRRRRR#','#==#o###o###o###########','                        ','                        ','                        ','                        ','                        '],{dusk:1,
-  objs:[['box207',19,5,{k:'cambox',name:'Collection box'}],['plant',22,7],['lamp',6,5,{on:1}],['lamp',15,5,{on:1}]],npcs:[],
-  zones:[[4,4,1,1,'d201','Room 201'],[8,4,1,1,'d203','Room 203'],[12,4,1,1,'d205','Room 205'],[4,8,1,1,'d202','Room 202'],[8,8,1,1,'d204','Room 204'],[12,8,1,1,'d206','Room 206'],[23,6,1,1,'enddoor','End door'],[0,5,1,1,'estair','East staircase']],
-  exits:[[1,8,'lobby',13,4,0],[2,8,'lobby',13,4,0],[0,5,'east',4,3,0],[18,4,()=>NSD.door207()]],onEnter(){NSD.goal()}});
- NSW.add('court',['BBBBBBBBBBBBBBBB','BBBBBBBBBBBBBBBB','SSSSSSSSFFSSSSSS','SSSSSSSSSSSSSSSS','STSSSSSSSSSSSSTS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','PPPPPPPPPPPPSSSS','SSSSSSSSSSSPPPPP','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','STSSSSSSSSSSTSSS','SSSSSSSSSSSSSSSS','TSSTSSTSSSTSSTST'],{out:1,
-  objs:()=>{const s=NS.st();return[['win',2,1],['win',5,1],['win',11,1],['win',14,1],['gate',8,2,{k:'gate',name:'Gate'}],['snowman',9,4,{k:'george',name:'Snowman',btn:s.f.george}],['bench',3,9,{k:'bench',name:'Bench'}],...(s.f.george||s.inv.button?[]:[['button',5,10,{k:'button',name:'Something small and dark'}]]),['lights',10,2,{on:s.f.worker2||s.f.eve}],['lamp',6,6,{on:s.f.eve}],['lamp',13,6,{on:s.f.eve}],['sign',13,9,{k:'osign',name:'Signpost'}]]},
-  npcs:()=>[npc('kid1','Child',8,5,2,{small:1}),npc('kid2','Child',10,5,1,{small:1}),npc('harold','Harold',11,10,0),npc('wife','Harold’s wife',12,10,0),npc('work','Maintenance worker',13,3,3)],
-  exits:[[0,7,'drive',14,7,1],[15,8,'over',1,8,2]],photo:[[4,3,9,5,'court','First Snow']],onEnter(){NSD.goal()}});
- NSW.add('over',['SSSSSSSSSSSSSSSS','TSTSSTSSSSSSSSSS','SSSSSSSFFFFFFFFS','STSSSSSKKKKKKKFS','SSSSSSSKKKKKKKFS','TSSSTSSKKKKKKKFS','SSSSSSSKKKKKKKFS','SSTSSSSKKKKKKKFS','PPPPPPPKKKKKKKFS','SSSSTSSFFFFFFFFS','STSSSSTSSSTSSSTS','SSSTSSSSSTSSSSSS','TSSSSTSSSSSSTSST','STSTSSSTSSTSSSTS'],{out:1,
-  objs:[['viewer',12,3,{k:'viewer',name:'Binoculars',cover:1}],['board',8,3,{k:'oboard',name:'Information sign'}],['bench',10,6,{k:'obench',name:'Bench'}]],npcs:[],zones:[[7,2,8,1,'rail','Railing'],[14,3,1,6,'rail','Railing']],
-  exits:[[0,8,'court',14,8,1]],onEnter(){NS.flag('overlook');NSD.goal()}});
+ // The rooms off the lobby. Every wall is two tiles high; each room is only as big as its job needs.
+ NSW.add('shop',['                ','                ','                ','   ##########   ','   ##########   ','   ##########   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   #WWWWWWWW#   ','   ####ee####   ','                ','                ','                '],{dusk:1,pal:{wall:'#5f7f6a'},
+  objs:()=>[['shelf',4,6,{k:'souv',name:'Souvenirs'}],['shelf',6,6,{k:'souv',name:'Souvenirs'}],['rack',8,6,{k:'rack',name:'Postcard rack'}],['counter',9,8,{k:'shopk',name:'Shopkeeper'}],['table',5,8,{k:'globes',name:'Snow globes'}],['plant',4,9],['sconce',10,4,{on:lit()}],['wreath',7,4]],
+  npcs:()=>[npc('shop','Shopkeeper',10,7,0)],exits:[[7,10,'lobby',2,2,0],[8,10,'lobby',2,2,0]],onEnter(){NSD.goal()}});
+ NSW.add('dining',['################','################','#######o########','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#######ee#######','                '],{dusk:1,pal:{wall:'#b89a6a',floor:'#a8734a'},
+  objs:()=>[['winin',2,1,{dark:lit()}],['winin',11,1,{dark:lit()}],['sconce',6,1,{on:lit()}],['sconce',9,1,{on:lit()}],
+    ['dchair',2,4],['dtable',3,4],['dchair',5,4,{d:'r'}],['dchair',10,4],['dtable',11,4,{k:'wtable',name:'Table by the window'}],['dchair',13,4,{d:'r'}],
+    ['dchair',2,7],['dtable',3,7],['dchair',5,7,{d:'r'}],['dchair',10,7],['dtable',11,7],['dchair',13,7,{d:'r'}],['dchair',2,10],['dtable',3,10],['dchair',5,10,{d:'r'}],['hstand',10,10],['plant',1,3],['plant',14,3],['plant',14,11]],
+  npcs:()=>[npc('host','Hostess',10,9,0),npc('wait','Waiter',8,6,0),npc('din1','Diner',2,4,2,{sit:1}),npc('din2','Diner',5,7,1,{sit:1})],zones:[[7,2,1,1,'kitchen','Kitchen door']],
+  exits:[[7,12,'lobby',6,2,0],[8,12,'lobby',6,2,0]],photo:[[6,4,4,7,'dining','Supper Is Served']],onEnter(){NSD.goal()}});
+ NSW.add('lounge',['                ','                ','  ############  ','  ############  ','  ############  ','  #WWWWWWWWWW#  ','  #WWWWWWWWWW#  ','  #WWWWWWWWWW#  ','  #WWWWWWWWWW#  ','  #WWWWWWWWWW#  ','  #WWWWWWWWWW#  ','  #####ee#####  ','                ','                '],{dusk:1,pal:{wall:'#4f6a5c'},
+  objs:()=>[['phone',4,4,{k:'lphone',name:'Lounge telephone'}],['nboard',6,4,{k:'lboard',name:'Notice board'}],['sconce',11,3,{on:lit()}],['shelf',9,5,{k:'lbooks',name:'Bookcase'}],['radio',12,5,{k:'lradio',name:'Console radio'}],['plant',3,5],
+    ['sofa',6,7],['ctable',7,8],['chair',5,8,{c:'#7c2b33'}],['chair',9,8,{c:'#7c2b33'}],['plant',12,10]],npcs:[],
+  paint(g){g.fillStyle='#17272d';g.fillRect(63,105,98,56);g.fillStyle='#3d5a6a';g.fillRect(64,106,96,54);g.fillStyle='#e2b05e';g.fillRect(66,108,92,1);g.fillRect(66,157,92,1);g.fillRect(66,108,1,50);g.fillRect(157,108,1,50)},
+  exits:[[7,11,'lobby',10,2,0],[8,11,'lobby',10,2,0]],onEnter(){NSD.goal()}});
+ // The short passage east of the lobby: burgundy carpet, gold diamonds, and a linen closet where it stops.
+ NSW.add('east',['                ','                ','                ','                ','################','################','###########o####','RRRRRRRRRRRRR###','RRRRRRRRRRRRR###','################','                ','                ','                ','                '],{dusk:1,
+  objs:()=>[['sconce',3,5,{on:lit()}],['sconce',8,5,{on:lit()}],['plant',12,8]],npcs:[],zones:[[11,6,1,1,'linen','Linen closet']],exits:[[0,7,'lobby',14,4,1],[0,8,'lobby',14,4,1]],onEnter(){NSD.goal()}});
+ // Upstairs. The stairs come up onto the landing at the west end; odd rooms run east along the mountain side. 207 is the fourth door.
+ NSW.add('hall',['                      ','                      ','                      ','######################','######################','####o###o###o###d###o#','LLRRRRRRRRRRRRRRRRRRR#','LLRRRRRRRRRRRRRRRRRRR#','==####################','                      ','                      ','                      ','                      ','                      '],{dusk:1,
+  objs:()=>[['sconce',2,4,{on:lit()}],['sconce',6,4,{on:lit()}],['sconce',10,4,{on:lit()}],['sconce',14,4,{on:lit()}],['sconce',18,4,{on:lit()}],['urn',2,6,{k:'urn',name:'Refreshments'}],['box207',17,5,{k:'cambox',name:'Collection box'}],['plant',19,6]],npcs:[],
+  zones:[[4,5,1,1,'d201','Room 201'],[8,5,1,1,'d203','Room 203'],[12,5,1,1,'d205','Room 205'],[20,5,1,1,'enddoor','End door']],
+  exits:[[0,8,'lobby',13,4,0],[1,8,'lobby',13,4,0],[16,5,()=>NSD.door207()]],onEnter(){NSD.goal()}});
+ // The courtyard beside the east wing: the path runs west to the driveway and east to the overlook, and the gate behind George stays shut until Saturday.
+ NSW.add('court',['rrrrrSSSSSSSSSSS','BBBBBSSSSSSSSSSS','BBBBBFFFFFFFFFFF','SSSSSSSSSPPSSSSS','SSSSSSSSSPPSSSSS','SSSSSSSSSPPSSSSS','SSSSSSSSSPPSSSSS','PPPPPPPPPPPPPPPP','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','HHHHHHHHHHHHHHHH'],{out:1,
+  objs:()=>{const s=NS.st();return[['win',1,2],['win',3,2],['pine',12,1],['pine',14,1],['gate',9,2,{k:'gate',name:'Gate'}],['lights',5,2,{on:s.f.worker2||s.f.eve}],['ladder',6,3],['snowman',12,4,{k:'george',name:'Snowman',btn:s.f.george}],
+    ['lamp',8,6,{on:lit()}],['lamp',11,8,{on:lit()}],['bench',3,9,{k:'bench',name:'Bench'}],...(s.f.george||s.inv.button?[]:[['button',5,10,{k:'button',name:'Something small and dark'}]]),['sign',13,8,{k:'osign',name:'Signpost'}],['pine',0,10],['pine',6,11],['pine',14,11],['pine',1,5]]},
+  npcs:()=>[npc('kid1','Child',11,4,2,{small:1}),npc('kid2','Child',13,5,1,{small:1}),npc('harold','Harold',9,10,0),npc('wife','Harold’s wife',10,10,0),npc('work','Maintenance worker',5,3,2)],
+  exits:[[0,7,'drive',14,7,1],[15,7,'over',1,7,2]],photo:[[3,3,10,5,'court','First Snow']],onEnter(){NSD.goal()}});
+ // The overlook: a deck at the edge of the drop, the range beyond the rail.
+ NSW.add('over',['MMMMMMMMMMMMMMMM','MMMMMMMMMMMMMMMM','MMMMMMMMMMMMMMMM','bbFFFFFFFFFFFFbb','SSKKKKKKKKKKKKSS','SSKKKKKKKKKKKKSS','SSKKKKKKKKKKKKSS','PPKKKKKKKKKKKKSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','SSSSSSSSSSSSSSSS','TSSTSSTSSSTSSTST'],{out:1,
+  objs:[['board',4,4,{k:'oboard',name:'Information sign'}],['viewer',11,4,{k:'viewer',name:'Binoculars',cover:1}],['bench',7,6,{k:'obench',name:'Bench'}],['pine',0,5],['pine',14,5],['pine',3,10],['pine',9,11],['pine',13,9]],npcs:[],zones:[[2,3,12,1,'rail','Railing']],
+  paint(g){const eve=!!NS.st().f.eve,B=eve?['#1a2140','#27305a','#3a3a66','#5a4a6a']:['#9db8d6','#b4cbe2','#cfdcea','#e9ddd0'];B.forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*10,256,12)});
+   const tri=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()},far=eve?'#141a2c':'#7088a8',lit2=eve?'#2a3350':'#f1e2d2',mid=eve?'#10172a':'#5c7691';
+   tri([[0,34],[22,24],[48,30],[78,20],[100,30],[122,6],[148,26],[176,4],[204,28],[230,22],[256,30],[256,48],[0,48]],far);tri([[122,6],[134,20],[128,19],[126,26],[118,14]],lit2);tri([[176,4],[190,20],[183,19],[181,27],[171,13]],lit2);
+   tri([[0,40],[40,33],[80,38],[128,32],[150,35],[180,31],[220,37],[256,34],[256,48],[0,48]],mid);g.fillStyle=eve?'#0c1814':'#1c3a30';for(let x=0;x<256;x+=6){const h2=5+((x*7)%5);g.fillRect(x,48-h2,5,h2);g.fillRect(x+2,46-h2,1,2)}},
+  exits:[[0,7,'court',14,7,1]],onEnter(){NS.flag('overlook');NSD.goal()}});
  // ---------- driveway ----------
  E.walt=()=>NSD.menu('DRIVER',NS.has('walt')?'':'Here we are. Northstar Grand. Take your time getting out. That last step’s a little slippery.',[['Thank you.',['My pleasure. I’ll see you after Christmas.']],['Quite a drive.',['Should’ve seen it before they paved the road.']],['When do we leave?',['Morning of the twenty-sixth. Ten o’clock sharp. I’ll be right here.']]]).then(()=>NS.flag('walt'));
  E.bell=async()=>{if(NS.has('bell')){await NS.say([['BELLHOP','Straight through those doors. You can’t miss the desk.']]);return}await NS.say([['BELLHOP','Afternoon! Checking in?']]);const k=await NS.ask([['y','Yes.'],['n','I can carry them.']],'BELLHOP','');
@@ -13419,6 +13478,7 @@ const NSD={ex:{},
  // ---------- lounge, east passage, upstairs ----------
  N('lphone','A house telephone. Dial nine for an outside line. Zero will get you the front desk.');N('lboard','TOMORROW · ANNUAL WINTER CARNIVAL · 12:00 PM – 5:00 PM · Fun for the whole family!');N('lradio','A console radio. Somebody has left it on a station playing carols, very low.');
  N('linen','LINEN. The passage ends here, at the closet door. It’s locked.');N('estair','The east staircase. It comes out by the dining room.');N('enddoor','The door at the end of the hall. It’s shut.');
+ N('kitchen','KITCHEN. Staff only. Something in there smells like cinnamon.');N('urn','Coffee, cocoa and a plate of shortbread. Complimentary.');N('lbooks','Paperback westerns, a road atlas and four years of Reader’s Digest.');
  for(const n of[201,202,203,204,205,206])N('d'+n,`Room ${n}. ${n===201?'It overlooks the east landing.':'Somebody else’s holiday.'}`);
  E.cambox=async()=>{const s=NS.st();if(!s.inv.cam){await NS.note('A little wooden box beside your door, with a padded compartment.');return}if(s.f.camdep){await NS.note('Your camera is inside. Your photographs will be delivered in the morning.');return}
   if(!s.f.shot){await NS.note('A little wooden box for your camera. You haven’t taken a picture yet.');return}const k=await NS.ask([['y','Deposit camera'],['n','Not yet']],'','A little wooden box beside your door.');if(k!=='y')return;
@@ -13483,7 +13543,7 @@ Object.assign(NSD,{
    if(R[i])await NS.say(R[i]);else await NS.line('*',i===5?'You pull into the driveway.':'…');}
   $('nsModal').className='';$('nsModal').innerHTML='';
   await NS.card('<div style="text-align:center;padding:26px 0"><div style="font:italic 700 34px/1.1 Georgia,serif;color:#b83a2e">Wish You Were Here</div><p style="margin:12px 0 0">An unforgettable Christmas vacation.</p></div>',[['ok','Step out of the car']]);
-  NS.set({step:'hotel',inRoom:0});await NS.cut(async()=>NSW.go('drive',5,9,0),150);NSD.goal();
+  NS.set({step:'hotel',inRoom:0,mapv:2});await NS.cut(async()=>NSW.go('drive',5,9,0),150);NSD.goal();
   await NS.say([['DRIVER','Here we are. Northstar Grand. Take your time getting out. That last step’s a little slippery.'],['*','Walk with the arrows or tap where you want to go. Stand next to a person or a thing and press EXAMINE.']]);NS.flag('walt')},
  // ---------- Room 207 ----------
  async door207(){const s=NS.st();if(!s.inv.key){await NS.note('207. You’ll need to check in at the front desk first.');return}const k=await NS.ask([['y','Unlock'],['n','Not now']],'','207 · Use your room key?');if(k!=='y')return;NS.sfx('key');await NS.wait(350);await NS.cut(async()=>this.room(1),200)},
@@ -13495,16 +13555,16 @@ Object.assign(NSD,{
   if(T.top==='star')o+='<path d="M1066 318l7 16 17 1-13 11 5 17-16-10-16 10 5-17-13-11 17-1z" fill="#e8c24a" stroke="#8a6a1c" stroke-width="2"/>';if(T.top==='angel')o+='<path d="M1066 330l-16 30h32z" fill="#f4eede" stroke="#b9ab88" stroke-width="2"/><circle cx="1066" cy="324" r="8" fill="#f1cda8"/><path d="M1050 342q-16-12-6 10M1082 342q16-12 6 10" fill="#f4eede" stroke="#b9ab88" stroke-width="2"/>';
   if(T.top==='bow')o+='<path d="M1066 342l-22-14v24zM1066 342l22-14v24z" fill="#c0302a" stroke="#7c1c18" stroke-width="2"/><circle cx="1066" cy="342" r="6" fill="#e0362c"/>';return o},
  roomBody(){const s=NS.st(),r=s.room,eve=!!s.f.eve,dark=eve&&!r.lamp;
-  return NS.img('r207',0,0,2480,1000)+NS.img(`r207_win_${eve?'n':'d'}${r.curtains==='closed'?'c':'o'}`,492,170,416,470)+NS.img('winter',1512,248,236,166)+(s.inv.cam?'':NS.img('r207_parcel',606,580,120,70))+(r.choc?NS.img('r207_choc',1476,668,46,32):'')+(r.tray?NS.img('r207_tray',724,590,124,52):'')+NS.img('r207_case',2104,846,200,136)
-   +(r.pillow?'<ellipse cx="1600" cy="676" rx="70" ry="26" fill="#f4eede" stroke="#cfc6b0" stroke-width="3"/>':'')+this.treeSvg(r.tree)+(r.blanket?'<circle cx="1905" cy="792" r="6" fill="#ff8a2a"/><circle cx="1905" cy="792" r="14" fill="#ff8a2a" opacity=".3"/>':'')
+  return NS.img('r207',0,0,2480,1000)+NS.img(`r207_win_${eve?'n':'d'}${r.curtains==='closed'?'c':'o'}`,492,170,416,470)+NS.img('winter',1512,248,236,166)+(r.pcset?NS.img('r207_pc_'+(eve&&r.lamp?'on':'off'),488,528,204,340):NS.img('r207_carton',536,712,200,176))+(s.inv.cam?'':NS.img('r207_parcel',690,580,120,70))+(r.choc?NS.img('r207_choc',1476,668,46,32):'')+(r.tray?NS.img('r207_tray',724,590,124,52):'')+NS.img('r207_case',2104,846,200,136)
+   +(r.pillow?NS.img('r207_pillow',1516,636,176,80):'')+this.treeSvg(r.tree)+(r.blanket?'<circle cx="1905" cy="792" r="6" fill="#ff8a2a"/><circle cx="1905" cy="792" r="14" fill="#ff8a2a" opacity=".3"/>':'')
    +(r.tv?`<rect x="276" y="578" width="122" height="126" rx="16" fill="${{2:'#c9a878',5:'#8fb8d8',8:'#7a9a8a',12:'#d8b070'}[r.ch]||'#aaa'}" opacity=".85"/><rect x="276" y="578" width="122" height="126" rx="16" fill="url(#nsScan)" opacity=".25"/>`:'')
    +`<defs><pattern id="nsScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000"/></pattern><radialGradient id="nsLamp"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>`
    +(eve?`<rect width="2480" height="1000" fill="#070818" opacity="${dark?.6:.3}" pointer-events="none"/>`+(r.lamp?'<ellipse cx="1960" cy="600" rx="330" ry="300" fill="url(#nsLamp)" pointer-events="none"/><ellipse cx="840" cy="560" rx="240" ry="220" fill="url(#nsLamp)" pointer-events="none"/>':''):'')},
  room(first){const s=NS.st();NS.set({inRoom:1});this.goal();$('nsCam').hidden=true;NS.still({W:2480,at:first?1640:(this._rx||1640),body:()=>this.roomBody(),
-   hots:()=>[['bath',40,232,200,640,'Bathroom'],['tv',250,470,220,400,'Television'],['win',520,190,360,400,'Window'],...(s.inv.cam?[]:[['parcel',596,570,140,90,'Package']]),['desk',496,640,408,70,'Writing desk'],['heater',930,800,84,70,'Electric heater'],['tree',980,320,172,560,'Christmas tree'],['chair',1160,640,132,240,'Armchair'],['paint',1500,236,260,212,'Painting'],
+   hots:()=>[['bath',40,232,200,640,'Bathroom'],['tv',250,470,220,400,'Television'],['win',520,190,360,400,'Window'],...(s.inv.cam?[]:[['parcel',684,570,132,84,'Package']]),(s.room.pcset?['pc',496,536,184,104,'Computer']:['carton',540,716,190,170,'Carton']),['desk',496,640,408,70,'Writing desk'],['heater',930,800,84,70,'Electric heater'],['tree',980,320,172,560,'Christmas tree'],['chair',1160,640,132,240,'Armchair'],['paint',1500,236,260,212,'Painting'],
     ['bed',1380,640,540,220,'Bed'],['night',1930,716,150,156,'Nightstand'],['lamp',1916,536,84,170,'Lamp'],['phone',2000,650,84,60,'Telephone'],['ward',2112,256,196,580,'Wardrobe'],['case',2104,846,200,130,'Suitcase'],['mirror',2338,250,112,600,'Mirror']],
    on:async k=>{this._rx=NS.cx;if(this.rb)return;this.rb=true;try{await this.R[k].call(this)}catch(e){console.warn('NS room',k,e)}this.rb=false;if(NS.mode==='still'&&NS.S&&NS.S.W===2480){NS.redraw();this.goal();$('nsCam').hidden=true}}});
-  NS.back('LEAVE ROOM',()=>{NS.set({inRoom:0});NS.back('',null);NS.cut(async()=>NSW.go('hall',18,5,0),150)});
+  NS.back('LEAVE ROOM',()=>{NS.set({inRoom:0});NS.back('',null);NS.cut(async()=>NSW.go('hall',16,6,0),150)});
   if(first&&!s.f.r207){NS.flag('r207');NS.say([['*','Room 207. Home for the holidays.'],['*','Look left and right with the arrows or by dragging. Touch anything in the room.']])}},
  R:{
   heater(){return NS.note('An electric heater. It ticks as it warms up.')},chair(){return NS.note('An upholstered armchair. Somebody has sat in it a great deal.')},desk(){const s=NS.st();return NS.note(s.inv.cam?'A writing desk. Hotel stationery in the drawer, and a view of the mountains.':'A writing desk. Someone has left a package on it.')},
@@ -13564,7 +13624,7 @@ Object.assign(NSD,{
    for(;;){const k=await NS.ask([['sink','Sink'],['tub','Bathtub'],['towel','Towels'],['soap','Soap'],['curt','Shower curtain'],['cab','Medicine cabinet'],['robe','Bathrobe'],['mir','Bathroom mirror'],['bath','Take a bath'],['x','Back to the room']],'','The bathroom. White tile, and a window too small to climb out of.');if(k==='x')return;
     if(k==='bath'){await NS.fade(1);await NS.wait(600);r.bath=1;NS.save();await NS.fade(0);await NS.note('You feel considerably better.')}else await NS.note(T[k])}}},
  // ---------- the mountains, from the window (1) or the overlook ----------
- lookMountains(win){const s=NS.st(),eve=!!s.f.eve,back=()=>{NS.back('',null);if(win)this.room();else NS.cut(async()=>NSW.go('over',10,4,3),120)};
+ lookMountains(win){const s=NS.st(),eve=!!s.f.eve,back=()=>{NS.back('',null);if(win)this.room();else NS.cut(async()=>NSW.go('over',7,4,3),120)};
   NS.still({W:1600,at:920,body:()=>NS.img('mtn',0,0,1600,1000)+(eve?'<rect width="1600" height="1000" fill="#0a1238" opacity=".5"/>':'')+(win?'<rect y="930" width="1600" height="70" fill="#5f4429"/><rect y="920" width="1600" height="14" fill="#8a6440"/>':'<rect y="900" width="1600" height="18" fill="#5a4028"/><rect y="952" width="1600" height="14" fill="#5a4028"/>'+Array.from({length:14},(_,i)=>`<rect x="${40+i*118}" y="880" width="22" height="120" fill="#6a4e30"/>`).join('')),
    hots:[['v',0,0,1600,900,'The mountains']],on:async()=>{const o=[];if(NSD.hasCam()&&!s.shots[win?'mtn_win':'mtn_over'])o.push(['pic','Take photograph']);o.push(['more','Keep looking'],['x','Step back']);
     const k=await NS.ask(o,'',win?'The snow has begun to settle on the branches. You can just make out the road you came in on.':'The last of the afternoon sunlight is catching the peaks.');if(k==='pic')await NSD.shoot(win?'mtn_win':'mtn_over',win?'The Mountains':'A Beautiful View');if(k==='x')back()}});
@@ -13580,7 +13640,7 @@ Object.assign(NSD,{
   await NS.card(`<div style="position:relative;min-height:170px"><div style="position:absolute;right:0;top:0;width:54px;height:62px;border:2px dashed #b9a476;display:flex;align-items:center;justify-content:center;font-size:32px" id="nsStampBox"></div><p class="hand" style="white-space:pre-line;margin:0;padding-right:64px">${esc(this.MSGS[ms][1])}\n— ${esc(NS.gname())}</p></div>`,[['press','Press the stamp in the corner']]);
   NS.sfx('click');await NS.card(`<div style="position:relative;min-height:170px"><div style="position:absolute;right:0;top:0;width:54px;height:62px;border:2px solid #7c2b33;background:#f8f1dc;display:flex;align-items:center;justify-content:center;font-size:32px;transform:rotate(3deg)">${this.STAMPS[st][1]}</div><p class="hand" style="white-space:pre-line;margin:0;padding-right:64px">${esc(this.MSGS[ms][1])}\n— ${esc(NS.gname())}</p></div>`,[['ok','Take it to the red mailbox']]);this.goal()},
  // ---------- turning in ----------
- async sleep(){const s=NS.st(),f=s.f,r=s.room;if(!r.unpacked){await NS.note('You should probably unpack first.');return false}const need=[];if(!s.inv.cam)need.push('There’s still a package on the desk.');else if(!f.shot)need.push('You haven’t taken a single photograph yet.');if(!f.mailed)need.push('You promised Q a postcard.');if(s.inv.cam&&f.shot&&!f.camdep)need.push('Be sure to leave your camera outside for development.');
+ async sleep(){const s=NS.st(),f=s.f,r=s.room;if(!r.unpacked){await NS.note('You should probably unpack first.');return false}if(!r.pcset){await NS.note('The computer is still in its carton. Q will want to hear you arrived.');return false}const need=[];if(!s.inv.cam)need.push('There’s still a package on the desk.');else if(!f.shot)need.push('You haven’t taken a single photograph yet.');if(!f.mailed)need.push('You promised Q a postcard.');if(s.inv.cam&&f.shot&&!f.camdep)need.push('Be sure to leave your camera outside for development.');
   if(need.length){await NS.say(need.map(t=>['*',t]));return false}const k=await NS.ask([['y','Go to sleep'],['n','Stay up a little longer']],'','Ready to call it a night?');if(k!=='y')return false;
   await NS.say([['*',`You’ve unpacked.${f.dined||f.rs?' You’ve had a good meal.':''} You’ve even remembered to send Q a postcard.`],['*','Not a bad start to the holidays.']]);
   s.fri={room:JSON.parse(JSON.stringify(r)),shots:{...s.shots},dined:!!f.dined,clock:'11:46',at:Date.now()};r.lamp=0;NS.save();NS.redraw();await NS.wait(700);await NS.fade(1,900);
@@ -13592,8 +13652,8 @@ Object.assign(NSD,{
   const k=await NS.card('<div style="text-align:center"><h3>Tomorrow · Excellent Visibility</h3><p>Your photographs will be ready in the morning!</p><p style="font-size:13px">Day 2 isn’t in this test build yet.</p></div>',[['room','Revisit Room 207',1],['ok','Return to Compleat']]);if(k==='room'){NS.flag('eve');return this.room()}NS.exit()}});
 // ---------- ordinary Compleat: the event tile on Home, and the first transmission ----------
 {const h0=SCR.home;SCR.home=m=>{h0(m);try{if(!NS.live())return;NS.css();const s=NS.st(),R=m.querySelector('.h2-right');
-   if(R&&!R.querySelector('.ns-fab')){const b=document.createElement('button');b.className='fab hol-fab ns-fab';b.innerHTML=`<i>❄</i><b>NORTHSTAR</b><small>${s.step==='tx'?'TRANSMISSION':'DAY '+(s.done[1]?2:1)}</small>`;b.onclick=()=>{try{AU.ui()}catch(e){}NSD.enter()};R.prepend(b)}
-   if(s.step==='tx'&&!NS._auto&&!Q.has('nons')){NS._auto=1;setTimeout(()=>{try{if(!NS.el&&$('hub')&&$('hub').classList.contains('on'))NSD.enter()}catch(e){}},900)}}catch(e){console.warn('northstar home',e)}}}
+   if(R&&!R.querySelector('.ns-fab')){const b=document.createElement('button');b.className='fab hol-fab ns-fab'+(s.step==='tx'?' ns-new':'');b.innerHTML=`<i>❄</i><b>NORTHSTAR</b><small>${s.step==='tx'?'1 NEW MESSAGE':'DAY '+(s.done[1]?2:1)}</small>`;b.onclick=()=>{try{AU.ui()}catch(e){}NSD.enter()};R.prepend(b)}
+}catch(e){console.warn('northstar home',e)}}}
 
 // ---------- controller and keyboard: walk with the d-pad, A examines or advances, X takes a photo ----------
 if(typeof PAD!=='undefined'&&!PAD._ns){PAD._ns=1;const pi=PAD.input;PAD.input=function(n,down){try{
@@ -13612,6 +13672,177 @@ if(typeof PAD!=='undefined'&&!PAD._ns){PAD._ns=1;const pi=PAD.input;PAD.input=fu
 NS.goBack=function(){if(!this.el)return false;const m=$('nsModal'),bk=$('nsBk');if(m&&m.classList.contains('on')){const b=m.querySelector('#rgB,[data-k="x"],[data-k="back"],[data-k="n"]');if(b)b.click();return true}
  if(this.talking)return true;if(bk&&!bk.hidden){bk.click();return true}this.toast('Use EXIT to return to Compleat.');return true};
 {const ab=window.__androidBack;window.__androidBack=function(){try{if(NS.el)return NS.goBack()}catch(e){}return ab?ab.apply(this,arguments):false}}
+
+// ===== NORTHSTAR · hands-on scenes: the terminal on its desk, the front door, packing by hand, boxing and setting up the computer, the key to 207 =====
+// Every piece of art in these scenes is a painting in the same gouache as the rooms. The only drawn-on-top things are light and the text a screen shows.
+{const css=document.createElement('style');css.textContent=`
+.ns-grab{cursor:grab;touch-action:none}.ns-grab:focus-visible{outline:none;filter:drop-shadow(0 0 8px #ffd58a)}
+.ns-pulse{animation:nsPulse 1.5s ease-in-out infinite}@keyframes nsPulse{50%{filter:drop-shadow(0 0 12px #ffd58a)}}
+.ns-crt text{font:17px 'Courier New',monospace;fill:#8dffb0;letter-spacing:.2px}.ns-cur{fill:#8dffb0;animation:nsCur 1s steps(1) infinite}@keyframes nsCur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ns-pulse,.ns-cur{animation:none}}`;document.head.appendChild(css)}
+Object.assign(NS,{
+ pt(e){const sv=$('nsSvg'),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())},
+ // a close-up that does not pan; the scene binds its own handles after every redraw
+ hands(o){this.still(Object.assign({W:1400,at:700,fixed:true,hots:[],on(){}},o))},
+ DARK:'<rect width="2600" height="1400" fill="#1a1420" opacity=".12" pointer-events="none"/>',
+ // wait for one tap anywhere on the scene (or the A button)
+ tapAny(){return new Promise(res=>{const sv=$('nsSvg'),g=this.gen;if(!sv)return res();this.talking=true;const h=()=>{sv.removeEventListener('click',h);this._tap=null;this.talking=false;res()};setTimeout(()=>{if(g!==this.gen)return res();sv.addEventListener('click',h);this._tap=h},this.fast?0:180)})}});
+{const st=NS.still,rd=NS.redraw,bind=()=>{try{const sv=$('nsSvg');if(NS.S&&NS.S.bind&&sv){sv.style.touchAction='none';NS.S.bind(sv)}}catch(e){console.warn('northstar bind',e)}};
+ NS.still=function(o){st.call(this,o);bind()};NS.redraw=function(){rd.call(this);bind()}}
+Object.assign(NSD,{
+ async enter(){NS.open();const s=NS.st();NS.guest();NS.obj('');
+  if(s.step==='tx'||s.step==='apt')return this.apartment(s.step==='tx');if(s.step==='day2')return this.tomorrow();
+  if(s.inRoom)return this.room();
+  // the maps were redrawn to scale: a save from an older build wakes up somewhere it can stand
+  const SAFE={drive:[5,9],lobby:[7,11],shop:[7,9],dining:[7,11],lounge:[7,10],east:[1,7],hall:[1,7],court:[1,7],over:[3,7]};let p=s.pos&&NSW.maps[s.pos.map]?s.pos:{map:'drive',x:5,y:9,dir:0};
+  if(s.mapv!==2||NSW.SOLID[NSW.at(NSW.maps[p.map],p.x,p.y)]){const q=SAFE[p.map]||SAFE.drive;p={map:p.map,x:q[0],y:q[1],dir:0}}s.mapv=2;NS.save();NSW.go(p.map,p.x,p.y,p.dir)},
+ // a door leaf swinging on its left hinge
+ swing(id,x,y,from,to,ms=700){const g=NS.gen,t0=performance.now(),D=NS.k(ms);NS.sfx('door');return new Promise(r=>{const f=n=>{if(g!==NS.gen)return r();const u=Math.min(1,(n-t0)/D),e=u<.5?2*u*u:1-2*(1-u)*(1-u),k=from+(to-from)*e,el=$(id);
+    if(el){el.setAttribute('transform',`translate(${x} ${y}) scale(${k.toFixed(3)} 1)`);const sh=el.querySelector('rect');sh&&sh.setAttribute('opacity',((1-k)*.5).toFixed(2))}if(u<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)})},
+ // ---------- the apartment ----------
+ aptGoal(){const f=NS.st().f;return!f.tx?'The terminal is flashing.':!f.env?'Someone knocked.':!f.inv?'Open the envelope.':!f.q0?'Tell Q about it. Use the terminal.':!f.packed?'Pack your bags.':!f.boxed?'Box up the computer.':'Head out when you’re ready.'},
+ aptBody(){const f=NS.st().f,d=this._dr||{open:0,k:1};
+  return NS.img('apt',0,0,2000,1000)+`<defs><filter id="nsBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter></defs>`
+   +(f.boxed?NS.img('apt_carton',1400,716,210,180):NS.img('apt_pc',1284,520,330,290)+(f.tx?'':'<ellipse cx="1388" cy="602" rx="70" ry="56" fill="#9dffc0" opacity=".1" filter="url(#nsBlur)" pointer-events="none"><animate attributeName="opacity" values=".08;.6;.08" dur="1.5s" repeatCount="indefinite"/></ellipse>'))
+   +NS.img('apt_case',1676,822,200,140)
+   +(d.open?NS.img('apt_hall',112,236,300,640)+(f.env?'':NS.img('apt_env',200,800,120,64))+`<g id="aptLeaf" transform="translate(112 236) scale(${d.k} 1)">${NS.img('apt_leaf',0,0,300,640)}<rect width="300" height="640" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')+NS.DARK},
+ apartment(first,at){const s=NS.st(),f=s.f;if(s.step==='tx')NS.set({step:'apt'});this._dr={open:0,k:1};NS.obj(this.aptGoal());NS.back('',null);$('nsCam')&&($('nsCam').hidden=true);
+  NS.still({W:2000,at:at||(first||!f.tx?1400:(this._ax||1400)),body:()=>this.aptBody(),
+   hots:()=>{const d=this._dr;return[['pc',1300,526,220,170,f.boxed?'Carton':'Computer'],['win',500,212,340,420,'Window'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['mug',1270,640,60,50,'Coffee mug'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
+     ...(d.open&&!f.env?[['env',190,790,140,84,'Envelope']]:[]),['door',d.open?112:112,236,d.open?70:300,640,'Front door']]},
+   on:async k=>{this._ax=NS.cx;if(this.ab)return;this.ab=true;try{await this.aptOn(k)}catch(e){console.warn('NS apartment',k,e)}this.ab=false;if(NS.el&&NS.mode==='still'&&NS.S&&NS.S.W===2000)NS.obj(this.aptGoal())}});
+  if(first&&!f.tx&&!f.apt0){NS.flag('apt0');NS.say([['*','Friday afternoon. Snow since breakfast, and nothing on television.'],['*','The terminal on the desk is making a noise it doesn’t usually make.']])}},
+ async aptOn(k){const s=NS.st(),f=s.f,d=this._dr;
+  if(k==='win')return NS.note('It’s been snowing since breakfast.');if(k==='tv')return NS.note('A Christmas commercial is playing.');if(k==='cal')return NS.note('December 19th. Six days until Christmas.');if(k==='mug')return NS.note('Cold.');
+  if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
+  if(k==='door'){if(!f.tx)return NS.note('Nobody out there. The terminal is still going, though.');
+   if(d.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key');return}
+   if(!f.env){d.open=1;d.k=1;NS.redraw();await this.swing('aptLeaf',112,236,1,.16);d.k=.16;NS.redraw();return NS.note('An empty hallway. Someone’s left something on the doorstep.')}
+   if(!f.inv)return NS.note('An empty hallway.');if(!f.packed)return NS.note('You haven’t packed anything yet.');if(!f.q0)return NS.note('Q ought to hear about this before you disappear for a week.');if(!f.boxed)return NS.note('The computer’s still on the desk. It’s coming with you.');
+   const a=await NS.ask([['go','Leave for the Northstar'],['n','Not yet']],'','Suitcase. Carton. Invitation.');if(a==='go')return this.depart();return}
+  if(k==='case'||k==='closet'){if(!f.inv)return NS.note(k==='case'?'Haven’t had much use for this lately.':'Coats, mostly.');if(f.packed)return NS.note(k==='case'?'Packed. The lid took a little sitting on.':'Empty hangers.');
+   const a=await NS.ask([['go','Pack your bags'],['stay','Stay home for now']],'','You haven’t made any plans for Christmas. A week in the mountains might be nice.');
+   if(a==='stay'){await NS.note('The invitation will keep.');return NS.exit()}return this.packScene()}
+  if(k==='pc'){if(f.boxed)return NS.note('Boxed up and ready to go.');if(!f.tx)return this.pc('tx');
+   const o=[];if(f.inv)o.push(['q',f.q0?'Contact Q again':'Contact Q']);o.push(['tx','Read the message again']);if(f.inv&&f.q0)o.push(['box','Box up the computer']);o.push(['x','Step away']);
+   const a=await NS.ask(o,'',f.inv&&!f.q0?'The C-075. Q is usually on the line at this hour.':'The C-075. The message is still on the screen.');
+   if(a==='q')return this.pc('q');if(a==='tx')return this.pc('tx');if(a==='box'){if(!f.packed)return NS.note('Clothes first. The computer goes in last.');return this.plugScene('box',true)}}},
+ async envelope(){const s=NS.st();
+  await NS.card(`<h3>YOU’RE INVITED!</h3><p style="text-align:center"><i>Spend Christmas in the mountains with us!</i></p><p>This holiday season, leave the cooking, cleaning and Christmas shopping to somebody else. Enjoy seven unforgettable days of fine dining, winter recreation and old-fashioned Christmas hospitality.</p><p>Your accommodations, transportation, meals and entertainment have already been arranged.</p><p><b>All you need to bring is yourself!</b></p><p>Warmest wishes,<br>The Management<br>Northstar Grand Hotel &amp; Winter Resort</p>`,[['ok','Next']]);
+  await NS.card(`<h3>PREPAID TRAVEL VOUCHER</h3><p style="text-align:center">Northstar Grand Hotel<br>Seven days · six nights</p><p style="text-align:center">Christmas night on the house for guests taking the Friday car.</p>`,[['ok','Next']]);
+  const k=await NS.card(`<img src="${NS.src('j6')}" alt="A glossy photograph of the hotel between tall pines">`,[['turn','Turn over the photograph'],['ok','Put it down',1]],'photo');
+  if(k==='turn')await NS.card(`<p style="min-height:120px;padding-top:26px" class="hand">The photographs really don’t do it justice.</p><div style="height:26px;background:#d8cbb0;margin:0 -18px -14px"></div>`,[['ok','Put it down']]);
+  NS.flag('inv');const a=await NS.ask([['reg','Fill in the guest registration'],['later','Later']],'','A registration form is clipped to the invitation.');if(a==='reg'){await NS.register();NS.unmodal()}},
+ // ---------- the terminal, close up. Text on the screen is the screen's own. ----------
+ CRT:{x:478,y:451,w:443,h:355,cols:39,rows:15},
+ wrapT(t,n,ind=''){const out=[];let l='';for(const w of String(t).split(' ')){if((l+(l?' ':'')+w).length>n-(out.length?ind.length:0)){out.push((out.length?ind:'')+l);l=w}else l+=(l?' ':'')+w}if(l)out.push((out.length?ind:'')+l);return out},
+ ctr(t){return' '.repeat(Math.max(0,(this.CRT.cols-t.length)>>1))+t},
+ crtSvg(L){const C=this.CRT,n=L.length;return`<g class="ns-crt" filter="url(#nsCrt)">${L.map((t,i)=>`<text x="${C.x+22}" y="${C.y+34+i*21.2}" xml:space="preserve">${esc(t)}</text>`).join('')}<rect class="ns-cur" x="${C.x+22+(n?L[n-1].length:0)*10.3+4}" y="${C.y+20+Math.max(0,n-1)*21.2}" width="10" height="17"/></g>`},
+ pcBody(){return NS.img('pc',0,0,1400,1300)+`<defs><filter id="nsCrt" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="nsBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter></defs>
+   <ellipse cx="700" cy="628" rx="230" ry="180" fill="#7dffa0" opacity=".1" filter="url(#nsBlur)" pointer-events="none"/><g id="nsCrtG">${this.crtSvg(this._crt||[])}</g>`+NS.DARK},
+ crtSet(L){this._crt=L.slice(-this.CRT.rows);const g=$('nsCrtG');if(g)g.innerHTML=this.crtSvg(this._crt)},
+ async crtType(L){this.typing=true;try{for(const l of L){if(!NS.el)break;this.crtSet([...(this._crt||[]),l]);if(l.trim())NS.sfx('step');await NS.wait(l.trim()?85:25)}}finally{this.typing=false}},
+ async pc(mode){const s=NS.st(),f=s.f;this._crt=[];NS.back('',null);NS.obj('');await NS.fade(1,220);NS.hands({H:1300,focus:[370,360,790,660],body:()=>this.pcBody()});await NS.fade(0,260);
+  if(mode==='tx'){for(;;){this.crtSet([]);NS.tune('G1.5 F.5 E D C D E C D.5 E.5 F.5 D.5 E1.5 D.5 C b C2',{beat:.24,g:.03});
+    await this.crtType(['INCOMING TRANSMISSION','',...this.TREE.split('\n').map(l=>' '.repeat(12)+l),'',this.ctr('CONGRATULATIONS!'),'',this.ctr('YOU HAVE BEEN SELECTED AS ONE OF'),this.ctr('OUR LUCKY WINNERS!'),'',this.ctr('THE 1975 CHRISTMAS HOLIDAY DRAWING'),'',this.ctr('PRESS ANY KEY TO CONTINUE')]);
+    await NS.tapAny();if(!NS.el)return;this.crtSet([]);
+    await this.crtType([`DEAR ${NS.code()},`,'',...this.wrapT('IT IS OUR PLEASURE TO INFORM YOU THAT YOUR ENTRY HAS BEEN SELECTED FOR OUR GRAND PRIZE!',this.CRT.cols),'',this.ctr('SEVEN DAYS AND SIX NIGHTS AT THE'),this.ctr('NORTHSTAR GRAND HOTEL'),this.ctr('ALL EXPENSES PAID!'),'',...this.wrapT('PLEASE REFER TO YOUR ENCLOSED INVITATION FOR TRAVEL ARRANGEMENTS.',this.CRT.cols),'','MERRY CHRISTMAS!','NORTHSTAR HOSPITALITY']);
+    const k=await NS.ask([['again','Read again'],['go','Continue']],'','');if(k!=='again')break}
+   const was=!f.tx;if(was){NS.flag('tx');NS.sfx('knock');await NS.wait(1100)}await NS.fade(1,260);this.apartment(false,was?300:1400);await NS.fade(0,320);if(was)await NS.note('Three ordinary knocks at the door.');return}
+  // the line to Q
+  const say=async(who,t)=>{await this.crtType([...this.wrapT(t,this.CRT.cols-5,'').map((l,i)=>(i?'     ':(who+'>').padEnd(5))+l),'']);await NS.tapAny()};
+  await this.crtType(['C-075  ·  LINE OPEN','']);
+  if(!f.q0){for(const[w,t]of[['YOU','Ever heard of the Northstar Grand Hotel?'],['Q','No. Why?'],['YOU','Apparently I’ve won a vacation.'],['Q','Congratulations. How much do they want?'],['YOU','Nothing.'],['Q','How much did you enter for?'],['YOU','I don’t remember.'],['Q','Well, if they feed you, I’d go. Bring me something.']]){await say(w,t);if(!NS.el)return}
+   const k=await NS.ask([['a','What do you want?'],['b','You’re welcome to come along.']],'','');
+   for(const[w,t]of k==='a'?[['YOU','What do you want?'],['Q','Something expensive. Failing that, a postcard.'],['YOU','I’ll send you a postcard.'],['Q','Make sure it’s a nice one. I’m going to put it on the refrigerator.']]:[['YOU','You’re welcome to come along.'],['Q','And leave you alone with my equipment? Absolutely not. Enjoy yourself.']]){await say(w,t);if(!NS.el)return}
+   await say('Q','Take the terminal with you. I’m not having you out of reach for a week.');NS.flag('q0')}
+  else{await say('YOU','Leaving shortly.');await say('Q','Postcard. A nice one. Go.')}
+  if(!NS.el)return;await this.crtType(['LINE CLOSED']);await NS.wait(500);await NS.fade(1,240);this.apartment(false,1400);await NS.fade(0,300)},
+ // ---------- packing: drag each piece of clothing from the closet rail down into the suitcase ----------
+ GARMS:[['Sweater','sweater'],['Shirt','shirt'],['Coat','coat'],['Slacks','slacks']],
+ packScene(){const s=NS.st();s.pk=s.pk||{};NS.back('STEP BACK',()=>{NS.back('',null);this.apartment(false,1700)});NS.obj('Drag your clothes into the suitcase.');
+  NS.hands({focus:[400,30,600,940],body:()=>{const p=s.pk;return NS.img('pack',0,0,1400,1000)+[0,1,2,3].filter(i=>p[i]).map((i,n)=>NS.img('fold_'+this.GARMS[i][1],532+((n%2)*166),734+Math.floor(n/2)*64,170,70)).join('')
+     +[0,1,2,3].filter(i=>!p[i]).map(i=>`<g class="ns-grab" data-g="${i}" data-x="${530+i*114}" transform="translate(${530+i*114} 150)" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}. Drag it into the suitcase.">${NS.img('garm_'+this.GARMS[i][1],-75,-26,150,350)}<rect x="-66" y="-20" width="132" height="330" fill="#000" opacity="0"/></g>`).join('')+NS.DARK},
+   bind:sv=>sv.querySelectorAll('.ns-grab').forEach(g=>{const i=+g.dataset.g,bx=+g.dataset.x;let st=null,mv=false;
+    g.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false;g.style.cursor='grabbing'};
+    g.onpointermove=e=>{if(!st)return;const p=NS.pt(e),dx=p.x-st.x,dy=p.y-st.y;if(Math.abs(dx)+Math.abs(dy)>8)mv=true;g.setAttribute('transform',`translate(${bx+dx} ${150+dy})`)};
+    const up=e=>{if(!st)return;const p=NS.pt(e);st=null;g.style.cursor='';if(mv&&p.y>640&&p.x>470&&p.x<930)return this.packOne(i);g.setAttribute('transform',`translate(${bx} 150)`);if(!mv)NS.toast('Drag it down into the suitcase.')};
+    g.onpointerup=up;g.onpointercancel=up;g.onclick=e=>{e.stopPropagation();if(e.detail===0)this.packOne(i)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.packOne(i)}}})})},
+ packOne(i){const s=NS.st();if(s.pk[i])return;s.pk[i]=1;NS.save();NS.sfx('paper');NS.redraw();
+  if([0,1,2,3].every(n=>s.pk[n])){const g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;await NS.note('That’ll do for a week. The lid takes a little sitting on.');NS.flag('packed');await NS.fade(1,260);this.apartment(false,1700);await NS.fade(0,300)})()}},
+ // ---------- the computer by hand. Setting it up in 207, or (rev) boxing it at home: the same desk, the same three leads ----------
+ CAB:{pow:{ui:['Plug in the power.','Unplug the power.'],anchor:[800,570],rest:[892,612],tgt:[850,250],seat:[850,262],name:'Power plug',sock:'wall outlet',im:'plug_pow'},
+  kbd:{ui:['Plug in the keyboard.','Unplug the keyboard.'],anchor:[520,652],rest:[600,744],tgt:[571,597],seat:[571,613],name:'Keyboard connector',sock:'keyboard socket',im:'plug_din'},
+  line:{ui:['Plug in the phone line.','Unplug the phone line.'],anchor:[600,570],rest:[508,612],tgt:[550,250],seat:[550,252],name:'Telephone line connector',sock:'telephone line socket',im:'plug_tel'}},
+ cabD(C,x,y){const[ax,ay]=C.anchor;return`M${ax} ${ay} Q${(ax+x)/2} ${Math.max(ay,y)+70} ${x} ${y+30}`},
+ plugScene(bg,rev){const u=this.su={bg,rev:!!rev,done:{},carton:0,pc:0,order:rev?['pow','line','kbd']:['pow','kbd','line']};
+  NS.back('STEP BACK',()=>{NS.back('',null);this.su=null;rev?this.apartment(false,1400):this.room()});NS.hands({focus:[400,170,600,830],body:()=>this.plugBody(),bind:sv=>this.plugBind(sv)})},
+ plugNow(){const u=this.su;return u.order.find(k=>!u.done[k])},
+ plugBody(){const u=this.su,I=NS.img,now=this.plugNow(),desk=u.rev?!u.pc:u.pc,cabs=u.rev?u.order.filter(k=>!u.done[k]):(u.pc?u.order.filter(k=>u.done[k]||k===now):[]),
+   pos=k=>u.rev||u.done[k]?this.CAB[k].seat:this.CAB[k].rest,P=k=>`<path id="nsCp_${k}" d="${this.cabD(this.CAB[k],...pos(k))}" stroke="#1c1a1c" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+   lift=(y,lbl)=>`<clipPath id="nsRim"><rect width="1400" height="781"/></clipPath><g clip-path="url(#nsRim)"><g id="nsLift" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="${lbl}">${I('plug_pc',510,y,380,300)}<rect x="520" y="${y}" width="360" height="${y>600?100:290}" fill="#000" opacity="0"/></g></g>`;
+  let o=I(u.bg,0,0,1400,1000)+cabs.filter(k=>k!=='kbd').map(P).join('');
+  const live=u.rev?u.carton&&!u.pc:u.carton&&!u.pc;
+  if(desk&&!(u.rev&&live))o+=I('plug_pc',510,342,380,300);if(desk)o+=I('plug_kb',490,628,420,50);
+  if(u.rev){o+=I(u.carton&&!u.pc?'plug_carton_open':'plug_carton_closed',500,690,400,300,u.carton?'':'id="nsCarton" class="ns-grab'+(now?'':' ns-pulse')+'" tabindex="0" role="button" aria-label="Carton"');if(live)o+=lift(342,'Computer. Lower it into the carton.')}
+  else if(!u.pc){o+=u.carton?I('plug_carton_open',500,690,400,300)+lift(694,'Computer. Lift it onto the desk.'):I('plug_carton_closed',500,690,400,300,'id="nsCarton" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="Carton"')}
+  o+=cabs.filter(k=>k==='kbd').map(P).join('')+cabs.map(k=>{const C=this.CAB[k],[x,y]=pos(k),on=k===now&&(u.rev||u.pc);return`<g id="nsPl_${k}" ${on?`class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="${C.name}"`:''} transform="translate(${x} ${y})">${I(C.im,-45,-65,90,110)}<circle r="62" fill="#000" opacity="0"/></g>`}).join('');
+  if(!u.rev&&u.pc&&now){const C=this.CAB[now];o+=`<g id="nsTgt" tabindex="0" role="button" aria-label="${C.sock}" transform="translate(${C.tgt[0]} ${C.tgt[1]})" style="cursor:pointer"><circle r="46" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8" opacity=".9"><animate attributeName="r" values="42;50;42" dur="1.4s" repeatCount="indefinite"/></circle><circle r="60" fill="#000" opacity="0"/></g>`}
+  return o+NS.DARK},
+ plugBind(sv){const u=this.su;if(!u)return;const now=this.plugNow(),key=(el,f)=>{el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};el.onclick=e=>{e.stopPropagation();if(e.detail===0||el.id==='nsCarton'||el.id==='nsTgt')f()}},again=()=>{NS.redraw()};
+  const cablesDone=!now,C=now&&this.CAB[now];
+  // 1. the carton
+  const ct=sv.querySelector('#nsCarton');if(ct&&((u.rev&&cablesDone)||(!u.rev&&!u.carton))){NS.obj('Open the carton.');key(ct,()=>{if(NS.talking)return;NS.awake();NS.sfx('paper');u.carton=1;again()})}
+  else if(ct&&u.rev){ct.onclick=e=>{e.stopPropagation();NS.toast('Unplug everything first.')}}
+  // 2. the computer, in or out of the carton
+  const lf=sv.querySelector('#nsLift');if(lf){NS.obj(u.rev?'Lower the computer into the carton.':'Lift the computer out onto the desk.');let st=null,dy=0;
+   const done=()=>{if(u.pc)return;u.pc=1;NS.sfx('door');NS.obj('');again();if(u.rev)this.plugEnd()};
+   lf.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{lf.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);dy=0};
+   lf.onpointermove=e=>{if(!st)return;const p=NS.pt(e);dy=u.rev?Math.max(-40,p.y-st.y):Math.min(40,p.y-st.y);lf.setAttribute('transform',`translate(${Math.max(-60,Math.min(60,p.x-st.x))} ${dy})`)};
+   const up=()=>{if(!st)return;st=null;if(u.rev?dy>150:dy<-150)return done();lf.setAttribute('transform','translate(0 0)');NS.toast(u.rev?(dy>8?'Lower. Down into the carton.':'Drag it down into the carton.'):(dy<-8?'Higher. Up onto the desk.':'Drag it up out of the carton.'))};
+   lf.onpointerup=up;lf.onpointercancel=up;key(lf,done);return}
+  // 3. the leads
+  if(!C||(!u.rev&&!u.pc))return;NS.obj(C.ui[u.rev?1:0]);const plug=sv.querySelector('#nsPl_'+now),path=sv.querySelector('#nsCp_'+now),tgt=sv.querySelector('#nsTgt');if(!plug)return;
+  let pos=[...(u.rev?C.seat:C.rest)],sel=false,st=null,mv=false,won=false;const home=[...pos];
+  const place=(x,y)=>{pos=[x,y];plug.setAttribute('transform',`translate(${x} ${y})`);path&&path.setAttribute('d',this.cabD(C,x,y))};
+  const win=()=>{if(won)return;won=true;NS.sfx('key');u.done[now]=1;const g=NS.gen;if(!u.rev)place(...C.seat);setTimeout(()=>{if(g!==NS.gen||this.su!==u)return;again();if(!u.rev&&!this.plugNow())this.plugEnd()},NS.k(340))};
+  const back=()=>{const from=[...pos],t0=performance.now();const f=n=>{if(won)return;const t=Math.min(1,(n-t0)/180);place(from[0]+(home[0]-from[0])*t,from[1]+(home[1]-from[1])*t);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const pick=on=>{sel=on;plug.style.filter=on?'drop-shadow(0 0 10px #ffd58a)':''};
+  plug.onpointerdown=e=>{if(NS.talking||won)return;e.preventDefault();e.stopPropagation();NS.awake();try{plug.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false};
+  plug.onpointermove=e=>{if(!st)return;const p=NS.pt(e);if(!mv&&Math.hypot(p.x-st.x,p.y-st.y)<10)return;mv=true;place(p.x,p.y)};
+  plug.onpointerup=()=>{if(!st)return;st=null;const d=Math.hypot(pos[0]-C.tgt[0],pos[1]-C.tgt[1]);
+   if(u.rev){if(!mv||d>70)return win();back();return}
+   if(mv){if(d<=64)return win();back();NS.toast('That goes in the '+C.sock+'.')}else{pick(!sel);NS.sfx('click')}};
+  plug.onpointercancel=()=>{st=null;back()};plug.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();u.rev?win():pick(!sel)}};plug.onclick=e=>{e.stopPropagation();if(e.detail===0)u.rev?win():pick(!sel)};
+  if(tgt){const f=()=>{if(sel){pick(false);win()}else NS.toast('Pick up the connector first.')};tgt.onclick=e=>{e.stopPropagation();f()};tgt.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}},
+ plugEnd(){const u=this.su,g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(450);if(g!==NS.gen)return;
+   if(u.rev){await NS.note('Back in its carton. It can ride on the back seat.');NS.flag('boxed');this.su=null;await NS.fade(1,260);this.apartment(false,1400);await NS.fade(0,300)}
+   else{await NS.note('Power, keyboard, phone line. That’s everything.');const s=NS.st();s.room.pcset=1;NS.save();this.su=null;await NS.fade(1,260);this.room();NS.lookAt(700);await NS.fade(0,300)}})()},
+ // ---------- 207: the key, the lock, the door ----------
+ d7Body(){const d=this._d7;return NS.img('d207',0,0,1400,1000)+(d.open?NS.img('d207_in',540,190,320,680)+`<g id="d7Leaf" transform="translate(540 190) scale(${d.k} 1)">${NS.img('d207_leaf',0,0,320,680)}<rect width="320" height="680" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')
+   +`<rect id="d7Door" x="540" y="190" width="320" height="680" fill="#000" opacity="0" tabindex="0" role="button" aria-label="The door to 207" style="cursor:pointer"/>`
+   +(d.unl?'':`<g id="d7Tgt" transform="translate(834 572)" tabindex="0" role="button" aria-label="Lock" style="cursor:pointer"><circle r="40" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8"><animate attributeName="r" values="36;44;36" dur="1.4s" repeatCount="indefinite"/></circle><circle r="56" fill="#000" opacity="0"/></g>
+     <g id="d7Key" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="Room key. Drag it to the lock." transform="translate(700 850)">${NS.img("key207",-112,-52,225,105)}<circle r="84" fill="#000" opacity="0"/></g>`)+NS.DARK},
+ async door207(){const s=NS.st(),f=s.f;if(!s.inv.key){await NS.note('207. You’ll need to check in at the front desk first.');return}
+  this._d7={open:0,k:1,unl:!!f.d207,busy:0};NS.back('STEP BACK',()=>{NS.back('',null);NS.cut(async()=>NSW.go('hall',16,6,3),120)});$('nsCam').hidden=true;
+  await NS.fade(1,200);NS.hands({focus:[430,130,540,820],body:()=>this.d7Body(),bind:sv=>this.d7Bind(sv)});NS.obj(f.d207?'Open the door.':'Drag your key to the lock.');await NS.fade(0,260)},
+ d7Bind(sv){const d=this._d7,door=sv.querySelector('#d7Door'),key=sv.querySelector('#d7Key'),tgt=sv.querySelector('#d7Tgt');
+  const open=async()=>{if(d.busy||NS.talking)return;if(!d.unl){NS.sfx('click');return NS.toast('Locked. Use your key.')}d.busy=1;NS.back('',null);NS.obj('');d.open=1;NS.redraw();await this.swing('d7Leaf',540,190,1,.14,800);d.k=.14;await NS.wait(380);if(!NS.el)return;await NS.cut(async()=>this.room(1),160)};
+  door.onclick=e=>{e.stopPropagation();open()};door.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};if(!key)return;
+  const rest=[700,850],T=[834,572];let pos=[...rest],st=null,mv=false,sel=false;const place=(x,y)=>{pos=[x,y];key.setAttribute('transform',`translate(${x} ${y})`)};
+  const win=()=>{d.unl=1;NS.flag('d207');NS.sfx('key');NS.redraw();NS.obj('Open the door.');NS.toast('The lock turns.')};
+  key.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{key.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false};
+  key.onpointermove=e=>{if(!st)return;const p=NS.pt(e);if(!mv&&Math.hypot(p.x-st.x,p.y-st.y)<10)return;mv=true;place(p.x-60,p.y)};
+  key.onpointerup=()=>{if(!st)return;st=null;if(mv){if(Math.hypot(pos[0]+60-T[0],pos[1]-T[1])<=80)return win();place(...rest);NS.toast('The lock is under the knob.')}else{sel=!sel;key.style.filter=sel?'drop-shadow(0 0 10px #ffd58a)':'';NS.sfx('click')}};
+  key.onpointercancel=()=>{st=null;place(...rest)};key.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();win()}};key.onclick=e=>{e.stopPropagation();if(e.detail===0)win()};
+  if(tgt){const f=()=>{if(sel)win();else NS.toast('Pick up the key first.')};tgt.onclick=e=>{e.stopPropagation();f()};tgt.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}},
+ // ---------- the tree in 207: every decoration is a painted layer ----------
+ treeSvg(T){if(!T)return'';const L=(n)=>NS.img('tree_'+n,940,300,252,430,'pointer-events="none"');return(T.base?L('base_'+T.base):'')+(T.garland?L('garland_'+T.garland):'')+(T.orn?L('orn_'+T.orn):'')+(T.lights?L(`lights_${T.lights}_${T.on?'on':'off'}`):'')+(T.top?L('top_'+T.top):'')}});
+Object.assign(NSD.R,{
+ async carton(){const a=await NS.ask([['y','Set up the computer'],['n','Later']],'','The C-075, still in its carton. There’s room on the writing desk.');if(a==='y')NSD.plugScene('setup',false)},
+ async pc(){const a=await NS.ask([['use','Use the computer'],['x','Step back']],'','The C-075, plugged in under the window. Compleat is where you left it.');if(a==='use'){await NS.note('The screen warms up.');NS.exit()}}});
+// the controller ring never starts on EXIT inside Northstar: it starts on the choice, the thing to drag, or the first thing to touch
+if(typeof PAD!=='undefined'&&!PAD._nsDef){PAD._nsDef=1;const d0=PAD.def;PAD.def=function(C,R){try{if(R&&R.id==='ns'&&C.length){for(const s of['#nsModal .ns-btns button','#nsModal .ok','#nsOpts button','.ns-pulse','.ns-grab','#d7Door','.ns-hit','#nsEx']){const c=C.find(c=>c.vis&&c.el.matches(s));if(c)return c.el}return(C.find(c=>c.el.id!=='nsExit')||C[0]).el}}catch(e){}return d0.call(this,C,R)}}
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
