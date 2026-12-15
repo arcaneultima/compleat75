@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1015">
+<meta name="c75-build" content="1016">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13895,7 +13895,7 @@ Object.assign(NSD,{
    await NS.note('Hot water, and nobody waiting on it. You feel like a person again.')})()}});
 // things that only ever said one line and did nothing else are no longer things you can examine
 for(const k of['bank','wreath','auto','clock','piano','trolley','cigs','souv','globes','wtable','lbooks','urn','bench','kitchen','wagon','snowman','hsign','sleeper'])delete NSD.ex[k];
-{const th=NSW.thing;NSW.thing=function(x,y){const t=th.call(this,x,y);if(t&&!t.npc&&t.k&&this.m&&!((this.m.ex||{})[t.k]||NSD.ex[t.k]))return null;return t}}
+{const th=NSW.thing;NSW.thing=function(x,y){const t=th.call(this,x,y);if(t&&!t.npc&&t.k&&this.m){const f=(this.m.ex||{})[t.k]||NSD.ex[t.k],st=NS.st();if(!f||(f._day&&!f._o&&!(st.step==='hotel'&&(NSD.DX[st.day]||{})[t.k])))return null}return t}}
 
 // ===== NORTHSTAR · the picture tube. The walking world is drawn at 256x224, pushed into a flat twenty-colour palette
 // (the sixteen EGA colours plus two flesh tones, a dark brown and a dark green, the way the early Ultimas looked on a PC),
@@ -14152,7 +14152,7 @@ Object.assign(NSD,{DX:{},DR:{},DM:{},GOAL:{},MORN:{},BUILT:1,
    NS._hold={down(){if(!t0){t0=performance.now()}},up(){if(t0){const el=(performance.now()-t0)/1000;t0=0;const r=tick(el,fin,true);if(!done&&r!==false)fin(el)}}};raf=requestAnimationFrame(step)})}});
 // --- dispatch: people and things (walking world) ---
 NSD.dayWire=function(){const E=this.ex,keys=new Set(Object.keys(E));for(const n in this.DX)for(const k in this.DX[n])keys.add(k);
- for(const k of keys){const o=E[k];if(o&&o._day)continue;const f=function(){const s=NS.st(),h=s.step==='hotel'&&(NSD.DX[s.day]||{})[k];if(h)return h.call(NSD,o);return o?o.apply(this,arguments):undefined};f._day=1;E[k]=f}
+ for(const k of keys){const o=E[k];if(o&&o._day)continue;const f=function(){const s=NS.st(),h=s.step==='hotel'&&(NSD.DX[s.day]||{})[k];if(h)return h.call(NSD,o);return o?o.apply(this,arguments):undefined};f._day=1;f._o=!!o;f._k=k;E[k]=f}
  const R=this.R,rk=new Set(Object.keys(R));for(const n in this.DR)for(const k in this.DR[n])rk.add(k);
  for(const k of rk){const o=R[k];if(o&&o._day)continue;const f=function(){const s=NS.st(),h=s.step==='hotel'&&(NSD.DR[s.day]||{})[k];if(h)return h.call(NSD,o?o.bind(NSD):null);return o?o.apply(this,arguments):undefined};f._day=1;R[k]=f}
  // --- who is where: a day may replace a map's people, things, exits or arrival ---
@@ -14272,7 +14272,82 @@ NSD.POST[2]=NSD.POST[2];
 // what a day adds to the look of 207
 NSD.ROOMX={body(s){const r=s.room;let o='';if(r.donut)o+='<path d="M756 618l40-4 6 30-48 2z" fill="#d9c9a3" stroke="#8a7a5a" stroke-width="2"/><ellipse cx="778" cy="636" rx="9" ry="5" fill="#b89a6a" opacity=".7"/>';
   if(s.f.bird==='tree')o+='<path d="M1104 470l16-6 6 8-10 8-12-2z" fill="#c0302a" stroke="#7c1c18" stroke-width="1.5"/>';if(s.f.bird==='curtain')o+='<path d="M880 330l16-6 6 8-10 8-12-2z" fill="#c0302a" stroke="#7c1c18" stroke-width="1.5"/>';return o},
- hots(s){return s.day>=2&&s.room.tray?[['tray',724,590,124,52,'Room service tray']]:[]}};
+ hots(s){return(s.day>=2&&s.room.tray?[['tray',724,590,124,52,'Room service tray']]:[]).concat(s.step==='hotel'&&NSD.RH&&NSD.RH[s.day]?NSD.RH[s.day](s):[])}};
+
+// ===== NORTHSTAR · Day 3 · The Observation Deck (Sunday, December 21). Three tokens, three viewers, Carcosa in daylight,
+// an ordinary Sunday, and the film on Channel 12 that puts a name to it. =====
+NSW.add('deck',['MMMMMMMMMMMMMMMM','MMMMMMMMMMMMMMMM','MMMMMMMMMMMMMMMM','bbFFFFFFFFFFFFbb','SSKKKKKKKKKKKKSS','SSKKKKKKKKKKKKSS','SSKKKKKKKKKKKKSS','SSKKKKKKKKKKKKSS','SSSSSSS==SSSSSSS','SSSSSSSPPSSSSSSS','SSSSSSSPPSSSSSSS','SSSSSSSPPSSSSSSS','SSSSSSSPPSSSSSSS','TSSTSSSPPSSTSSST'],{out:1,
+ objs:[['viewer',4,4,{k:'v1',name:'First viewer'}],['viewer',8,4,{k:'v2',name:'Second viewer'}],['viewer',11,4,{k:'v3',name:'Third viewer'}],['pine',0,6],['pine',14,6],['pine',2,10],['pine',12,11]],
+ npcs:()=>[Object.assign({k:'dworker',name:'Maintenance man',x:6,y:9,dir:2,app:NSD.CAST.work})],zones:[[2,3,12,1,'rail','Railing']],
+ paint(g,f,now){const p=NSW.maps.over.paint;if(p)p.call(this,g,f,now)},exits:[[7,13,'over',14,7,1],[8,13,'over',14,7,1]],onEnter(){NSD.goal()}});
+{const fm=NSM.forMap;NSM.forMap=function(id){return id==='deck'?'silent':fm.call(this,id)};NSCRT.ROOM.deck='Observation deck';
+ const css=document.createElement('style');css.textContent='#nsStill.bino::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle closest-side at 50% 50%,#0000 86%,#000 88%)}';document.head.appendChild(css)}
+Object.assign(NSD,{
+ // the camera box on any later morning: whatever you photographed since the last envelope
+ async boxPrints(){const s=NS.st(),d=this.d();if(d.env)return NS.note('The little wooden box beside your door. Empty until tonight.');const have=new Set(this.album().map(a=>a[0])),nw=Object.keys(s.shots).filter(k=>!have.has(k));
+  if(!s.f.camdep||!nw.length){d.env=1;if(s.f.camdep){s.f.camdep=0;NS.save();return NS.note('Your camera is back in the box, with a slip: NO NEW EXPOSURES.')}NS.save();return NS.note('The little wooden box beside your door. Nothing in it this morning.')}
+  d.env=1;s.f.camdep=0;const L=nw.map(k=>[k,s.shots[k],{}]);s.album=this.album().concat(L);NS.save();NS.sfx('item');await NS.say([['*','Your camera is back. There’s another green envelope beneath it.']]);await this.prints(L,s.room);this.goal()},
+ LM:{suns:'You put a hand over the left eyepiece. Both suns stay where they are.',bridges:'Two people could walk abreast along the top of that arch. Then you notice the row of houses built along it.',avenue:'The trees are in blossom down there. Something yellow is blowing along the gutters.',
+  water:'A narrow wake runs the length of the lake. At the very front of it, just visible, a white sail.',palace:'On the far shore, broad steps go down into the water. The water makes a second staircase going down.'},
+ carcosaView(){const s=NS.st(),d=this.d();d.lm=d.lm||{};try{NSM.stop()}catch(e){}const shut=async()=>{NS.back('',null);NS.sfx('shutter');await NS.fade(1,160);$('nsStill').classList.remove('bino');d.seen=1;NS.save();NSW.go('deck',8,5,3);await NS.fade(0,400);await NS.note('A mechanical click. For a few seconds you can still see the two bright spots when you blink.');this.goal()};
+  NS.still({W:2400,at:560,zoom:.4,band:['#000','#000'],body:()=>NS.img('carcosa',0,0,2400,1000),hots:[['suns',300,90,360,260,'The suns'],['bridges',880,220,470,150,'The upper bridges'],['avenue',680,570,860,80,'The avenue'],['water',1300,700,560,160,'The water'],['palace',1840,380,460,330,'The palace']],
+   on:async k=>{if(this.cb)return;this.cb=true;try{await NS.note(this.LM[k]);d.lm[k]=1;NS.save();
+     if(!d.pic){d.pic=1;const a=await NS.ask([['p','Take a picture'],['n','Keep looking']],'','');if(a==='p'){await NS.say([['*','The camera lens doesn’t fit the eyepiece. The maintenance man hands you a cardboard tube.'],['WORKER','Here. Hold the two ends together. That’s how my daughter gets her birds.']]);NS.sfx('shutter');
+       if(this.hasCam()&&s.film>0){s.film--;s.shots.carcosa='Through the third viewer';NS.save();await NS.note(`Photograph taken. ${s.film} exposures remaining.`)}else{s.shots.carcosa='Through the third viewer';s.f.camdep=1;NS.save();await NS.say([['WORKER','Out of film? Use mine. I’ll see you get the print.']])}}}
+     if(this._last){this._last=0;this.cb=false;return shut()}
+     if(Object.keys(d.lm).length>=2&&!d.lastq){d.lastq=1;const a=await NS.ask([['y','Use up the last minute'],['n','Step away']],'','The timer in the coin box is running down.');if(a==='y')this._last=1;else{this.cb=false;return shut()}}}catch(e){console.warn('NS carcosa',e)}this.cb=false}});
+  $('nsStill').classList.add('bino');NS.obj('Look across. Touch what you see.');NS.back('STEP AWAY',()=>shut());if(!d.first){d.first=1;NS.say([['*','The metal turns. The view opens on pale blue sky.']])}},
+ async viewer(i){const s=NS.st(),d=this.d();d.v=d.v||{};
+  if(d.seen){if(!d.onhouse||d.cloud)return NS.note(d.cloud?'Cloud. The lens cap is back on.':'The shutter is down. It wants another token.');s.tok=Math.max(0,(s.tok||0)-1);d.cloud=1;NS.save();NS.sfx('coin');return NS.say([['*','Cloud has filled the gap.'],['*','In one corner a little white sail turns out to be a scrap of paper caught in a spruce.']])}
+  if(!d.v[i]){if(!(s.tok>0))return NS.note('It wants a token, and you haven’t one.');s.tok--;const n=Object.keys(d.v).length;d.v[i]=n<2?['hawk','hotel'][n]:'city';NS.save();NS.sfx('coin');await NS.note('The token drops. The shutter lifts.')}
+  const v=d.v[i];if(v==='hawk')return NS.note('A broad-winged bird hangs nearly motionless. Below, its shadow runs up the hillside.');if(v==='hotel')return NS.note('You can follow the path you took this morning by your own footprints. The maintenance man looks up and waves his cloth.');
+  await NS.fade(1,220);this.carcosaView();await NS.fade(0,300)}});
+NSD.BUILT=Math.max(NSD.BUILT,3);
+NSD.POST[3]=s=>{s.tok=0;s.souv=(s.souv||[]).concat('token');s.shots.carcosa=s.shots.carcosa||'Through the third viewer';s.album=(s.album||[]).concat([['carcosa','Through the third viewer',{}]]);s.f.carcosa=1};
+{const pp=NSD.printPic;NSD.printPic=function(k,room,o){if(k==='carcosa')return`<svg viewBox="700 60 900 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#000"><defs><clipPath id="nsPc"><circle cx="1150" cy="510" r="430"/></clipPath></defs><rect x="700" y="60" width="900" height="900" fill="#000"/><g clip-path="url(#nsPc)">${NS.img('carcosa',0,0,2400,1000)}</g></svg>`;return pp.call(this,k,room,o)}}
+NSD.MORN[3]=async function(){const s=NS.st(),d=this.d(),r=s.room;d.up=1;s.f.eve=0;NS.save();this.room();
+ await NS.say([['*','Sunday. Bright sun.'],['*','The metal tokens have left three cold circles on your palm.'],['*','A Sunday paper lies against the door.']]);
+ await NS.card('<h3>THE NORTHSTAR COURIER</h3><p><b>LOCAL BOY, 9, WINS SECOND ANNUAL NORTHSTAR PIE EATING CONTEST.</b></p><p>The photograph shows the little conductor, cap and all.</p>',[['ok','Back page']]);
+ await NS.card('<p>For best results at the observation deck, stand with the sun behind you.</p><p>Kindly replace the lens caps in wet weather.</p>',[['ok','Put it down']]);
+ if(r.donut){await NS.note(`The ${r.donut} doughnut has gone a little stiff. Ten seconds over the coffee steam does wonders.`);r.donut='';NS.save();NS.redraw()}else await NS.note('Somebody has left a breakfast bag on the door handle. A complimentary orange.');this.goal()};
+NSD.GOAL[3]=(s,d)=>!d.seen?'Take your tokens to the observation deck, up past the overlook.':!d.film?(s.f.eve?'Watch the Sunday film on Channel 12.':'Head back to the hotel. The Sunday film is on Channel 12 this evening.'):'Turn in when you’re ready.';
+NSD.DX[3]={cambox(){return this.boxPrints()},v1(){return this.viewer(1)},v2(){return this.viewer(2)},v3(){return this.viewer(3)},
+ dsign(){return NS.note('OBSERVATION DECK. Up the steps. Tokens at the front desk.')},
+ async dworker(){const s=NS.st(),d=this.d(),W='WORKER';
+  if(d.seen){if(!d.onhouse){d.onhouse=1;s.tok=(s.tok||0)+1;NS.save();await NS.say([['*','The worker opens the coin box and hands one token back.'],[W,'On the house.']]);return}
+   if(!d.told){await NS.ask([['t','Tell him about the view.']],'','');d.told=1;NS.save();return NS.say([['YOU','There’s a whole lake down there.'],[W,'Get a good look?'],['YOU','I think so.'],[W,'That’s what I like about this job. Nobody ever comes down those steps in a hurry.']])}return NS.say([[W,'Mind the third step. It’s the one I haven’t salted.']])}
+  if(!d.wk){d.wk=1;NS.save();await NS.say([['*','He is cleaning his spectacles with the same cloth he used on the lenses.'],[W,'Got your change?'],['YOU','Got three of these.'],[W,'Good. Don’t feed it a dime. It’ll keep it and you’ll learn quite a bit about yourself.']])}
+  return this.menu(W,'',[['Which one’s best?',['Depends what you’re after. First one’s good for birds. Second one’s good for looking down at your automobile and remembering you left the lights on.']],['And the third?',['That’s the one I just cleaned.']]],'Thanks.')},
+ async haw(){const d=this.d(),H='MRS. HAWBERK';if(!d.seen)return NS.say([[H,'Up early, are you? Go on, before the sun gets on the lenses.']]);if(d.hawt)return NS.say([[H,'Two suns. I shall be thinking about that all evening.']]);d.hawt=1;NS.save();return NS.say([[H,'Did you see it?'],['YOU','There were two suns.'],[H,'Oh, I’d have liked to have seen that.']])},
+ async shopk(o){const d=this.d();if(!d.globe){d.globe=1;NS.save();await NS.say([['SHOPKEEPER','Had a little girl ask me how we put the water in the snow globes. I said we build the whole thing underwater.'],['SHOPKEEPER','Her father’s been in twice to ask.']])}return o&&o()},
+ async piano(){const d=this.d();const K=[['c','Play the low key'],['e','Play the middle key'],['g','Play the high key']];const k=await NS.ask([...K,['x','Leave it']],'','The lobby piano. A book of carols is propped against the stand.');if(k==='x')return;NS.tune({c:'C2',e:'E2',g:'G2'}[k],{beat:.3,g:.04});await NS.wait(500);
+  await NS.say([['*','The woman knitting supplies the next three notes by humming.']]);const k2=await NS.ask([...K,['x','Leave it']],'','');if(k2==='x')return;NS.tune({c:'C2',e:'E2',g:'G2'}[k2],{beat:.3,g:.04});await NS.wait(500);d.piano=1;NS.save();return NS.say([['*','She sings the end of it, rather badly.'],['WOMAN','There. That’s got it out of my system.']])},
+ child(){return NS.note('The little conductor is signing a newspaper for somebody’s grandmother.')}};
+NSD.DX[3].desk=NSD.DX[3].haw;
+NSD.DM[3]={drive:NSD.DM[2].drive,lobby:{onEnter(){const s=NS.st(),d=this.d();if(d.seen&&!s.f.eve){NS.flag('eve')}this.goal()}},
+ over:{exits:b=>b.concat([[15,7,'deck',7,12,3]]),objs:b=>b.concat([['sign',14,6,{k:'dsign',name:'Signpost'}]])}};
+NSD.RH={3:s=>[['mirror',2338,250,112,600,'Mirror']]};
+NSD.DR[3]={desk:async function(o){const s=NS.st(),d=this.d();const k=await NS.ask([['p','Look at your photographs'],...(d.film&&!d.wrote?[['w','Write on the back of the print']]:[]),['x','Step back']],'','The writing desk. Your prints are in their green envelope.');if(k==='p')return this.albumView();
+   if(k==='w'){d.wrote=1;NS.save();return NS.note(s.room.pen?'The hotel pen skips on its first stroke. You trace the C twice. CARCOSA.':'You write CARCOSA on the back of your photograph with the desk pencil.')}},
+ mirror(){return NS.note('The skin above your eyebrows is sunburned. You hadn’t realized that was possible.')},
+ async phone(){for(;;){const k=await NS.ask([['9','9 · Outside line'],['0','0 · Front desk'],['x','Hang up']],'','A rotary telephone.');if(k==='x')return;NS.sfx('dial');await NS.wait(500);
+   if(k==='0'){await NS.say([['MRS. HAWBERK','Front desk. The film’s on after the weather, if that’s what you’re ringing about.']]);continue}
+   if(!this.d().seen){await NS.say([['OPERATOR','Number, please.'],['Q','You’re up early for a man on holiday. Call me when something’s happened.']]);continue}
+   await NS.say([['OPERATOR','Number, please.'],['YOU','There were two suns.'],['Q','Two of them?'],['YOU','One’s a little smaller.'],['Q','Hold two fingers up to the window. Shut one eye. Now shut the other.'],['YOU','I tried that.'],['Q','Well, that exhausts my considerable knowledge of optics.']]);this.dset('q3')}},
+ async tv(){const s=NS.st(),r=s.room,d=this.d();for(;;){const k=await NS.ask(r.tv?[['12','Channel 12'],['off','Turn off'],['x','Step back']]:[['on','Turn on'],['x','Step back']],'','A box television with rabbit ears.');if(k==='x')return;
+   if(k==='on'){r.tv=1;r.ch=12;NS.save();NS.sfx('tv');NS.redraw()}if(k==='off'){r.tv=0;NS.save();NS.redraw()}
+   if(k==='12'){if(!s.f.eve||!d.seen){await NS.note('Channel 12. The schedule card: SUNDAY SCENIC REEL, THIS EVENING.');continue}
+    if(d.film){await NS.note('The schedule is back. “Sunday Scenic Reel • Courtesy of Northstar Photography.”');continue}
+    await NS.say([['*','A travelogue in faded color. A chairlift. Blue smoke from a chimney.'],['*','Children sliding down a hill on a cafeteria tray.'],['*','A clean cut to the same lake. The white boat has reached a jetty.'],['*','Someone on the boat tosses a rope out of frame. Eleven seconds, then a title.']]);
+    await NS.card('<div style="text-align:center;padding:26px 0"><div style="font:700 34px/1.2 Georgia,serif;letter-spacing:.18em;color:#2a1c14">CARCOSA</div><p style="font-style:italic">A sight you’ll remember forever.</p></div>',[['ok','Keep watching']]);
+    await NS.say([['*','Immediately, a ham rotating on a spit.'],['ANNOUNCER','And remember, at tomorrow’s Christmas luncheon, children under six eat free when accompanied by a paying adult.']]);d.film=1;s.f.carcosa=1;NS.save();this.goal()}}},
+ async bed(){const s=NS.st(),r=s.room,d=this.d();for(;;){const o=[];if(r.choc)o.push(['choc','Take the chocolate']);o.push(['sleep','Go to sleep'],['x','Step back']);const k=await NS.ask(o,'','The bed.');if(k==='x')return;
+   if(k==='choc'){r.choc=0;s.inv.choc=1;NS.save();NS.redraw();await NS.note('Received Foil-Wrapped Chocolate.');continue}
+   if(!d.seen){await NS.note('The sun is barely over the ridge. The tokens are still in your pocket.');continue}if(!d.film){await NS.note('Mrs. Hawberk said there was a film. Usually just after the weather.');continue}
+   const have=new Set(this.album().map(a=>a[0]));if(s.inv.cam&&!s.f.camdep&&Object.keys(s.shots).some(x=>!have.has(x))){const a=await NS.ask([['y','Leave camera out and turn in'],['n','Just turn in']],'','');if(a==='y')s.f.camdep=1}
+   await NS.say([['*','You try to picture where you’d put the second sun if you were drawing it.'],['*','A little lower, you decide. Much closer to the water.']]);
+   return this.endDay('<div style="text-align:center"><h3>Sunday souvenir</h3><p>A brass observation token</p><p><b>Tomorrow · Within Walking Distance</b></p></div>').then(()=>{})}}};
+NSD.DR[3].win=function(o){return o()};
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
