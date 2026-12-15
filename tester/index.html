@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1012">
+<meta name="c75-build" content="1013">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13364,7 +13364,7 @@ const NSD={ex:{},
   NS.sfx('shutter');const f=$('nsFade');if(f){f.style.transitionDuration='60ms';f.style.background='#fff';f.style.opacity=.8;await NS.wait(90);f.style.opacity=0;await NS.wait(120);f.style.background='#000'}
   s.film--;s.shots[key]=title;NS.flag('shot');NS.save();await NS.say([['*',title],['*',`Photograph taken. ${s.film} exposures remaining.`]]);this.goal();return true},
  camBtn(){const b=$('nsCam');if(!b)return;b.hidden=!this.hasCam();b.onclick=async()=>{if(NS.talking||NSW.busy)return;const m=NSW.m,p=NSW.p,z=(m.photo||[]).find(z=>p.x>=z[0]&&p.y>=z[1]&&p.x<z[0]+z[2]&&p.y<z[1]+z[3]);NSW.busy=true;if(z)await this.shoot(z[4],z[5]);else await NS.note('Nothing here is asking to be photographed. Try the marked spots: the tree, the train, the front of the hotel.');NSW.busy=false}},
- goal(){const s=NS.st(),f=s.f;let t='';if(s.step!=='hotel')t='';else if(!f.key)t='Check in at the front desk.';else if(!s.room.unpacked)t=s.inRoom?'Put your clothes in the wardrobe.':'Find Room 207 and unpack.';else if(!s.room.pcset)t='Set up the computer.';else if(!s.inv.cam)t='Open the package on the desk.';else if(!f.shot)t='Take a photograph.';
+ goal(){const s=NS.st(),f=s.f;let t='';if(s.step==='day2')t=`Day ${s.day} isn’t in this test build yet.`;else if(s.step!=='hotel')t='';else if(!f.key)t='Check in at the front desk.';else if(!s.room.unpacked)t=s.inRoom?'Put your clothes in the wardrobe.':'Find Room 207 and unpack.';else if(!s.room.pcset)t='Set up the computer.';else if(!s.inv.cam)t='Open the package on the desk.';else if(!f.shot)t='Take a photograph.';
   else if(!f.mailed)t=s.pc?'Mail Q’s postcard in the lobby.':'Send Q a postcard from the gift shop.';else if(!f.camdep)t='Leave your camera in the box by your door.';else if(!s.room.shower)t='Have a shower before bed.';else t='Turn in when you’re ready.';NS.obj(t);this.camBtn()}};
 // ---------- maps ----------
 {const E=NSD.ex,C=NSD.CAST,npc=(k,name,x,y,dir,o)=>Object.assign({k,name,x,y,dir,app:C[o&&o.app||k]},o||{});
@@ -13640,13 +13640,14 @@ Object.assign(NSD,{
   $('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';NS.S=null;NS.back('');await NS.fade(0,500);
   await NS.card('<div style="text-align:center"><div style="font:italic 700 26px/1.2 Georgia,serif;color:#245648">Merry Christmas from Northstar!</div><p>December 19th · A Room of My Own</p><p style="font-size:13px">Saturday souvenir album started. Your photographs will be ready in the morning!</p><p><b>Tomorrow · Excellent Visibility</b></p></div>',[['ok','Return to Compleat']]);
   NS.exit();return true},
- async tomorrow(){NS.el.classList.add('still');NS.mode='still';$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#17272d"/></svg>';
-  const k=await NS.card('<div style="text-align:center"><h3>Tomorrow · Excellent Visibility</h3><p>Your photographs will be ready in the morning!</p><p style="font-size:13px">Day 2 isn’t in this test build yet.</p></div>',[['room','Revisit Room 207',1],['ok','Return to Compleat']]);if(k==='room'){NS.flag('eve');return this.room()}NS.exit()}});
+ // the days after the last one that is built: you are in your room, and the room says so
+ async tomorrow(){const s=NS.st();s.inRoom=1;NS.save();this.room();if(!s.f.d2card){NS.flag('d2card');await NS.card('<div style="text-align:center"><h3>Tomorrow · Excellent Visibility</h3><p>Your photographs will be ready in the morning!</p><p style="font-size:13px">Day '+s.day+' isn’t in this test build yet.</p></div>',[['ok','Close']])}}});
 // ---------- ordinary Compleat: the event tile on Home, and the first transmission ----------
 {const h0=SCR.home;SCR.home=m=>{h0(m);try{if(!NS.live())return;NS.css();const s=NS.st(),R=m.querySelector('.h2-right');
    if(R&&!R.querySelector('.ns-fab')){const b=document.createElement('button');b.className='fab hol-fab ns-fab'+(s.step==='tx'?' ns-new':'');b.innerHTML=`<i>❄</i><b>NORTHSTAR</b><small>${s.step==='tx'?'1 NEW MESSAGE':'DAY '+(s.done[1]?2:1)}</small>`;b.onclick=()=>{try{AU.ui()}catch(e){}NSD.enter()};R.prepend(b)}
 }catch(e){console.warn('northstar home',e)}}}
 
+if(!Q.has('nons')){let n=0;const iv=setInterval(()=>{try{if(++n>400||NS.el||NS._booted){clearInterval(iv);return}const h=$('hub');if(!h||!h.classList.contains('on')||$('splash')||!NS.live())return;NS._booted=1;clearInterval(iv);NSD.enter(true)}catch(e){clearInterval(iv)}},250)}
 // ---------- controller and keyboard: walk with the d-pad, A examines or advances, X takes a photo ----------
 if(typeof PAD!=='undefined'&&!PAD._ns){PAD._ns=1;const pi=PAD.input;PAD.input=function(n,down){try{
   if(NS.el){const modal=$('nsModal')&&$('nsModal').classList.contains('on'),opts=$('nsOpts')&&$('nsOpts').children.length,KD={down:0,left:1,right:2,up:3};
@@ -13683,7 +13684,7 @@ Object.assign(NS,{
 {const st=NS.still,rd=NS.redraw,bind=()=>{try{const sv=$('nsSvg');if(NS.S&&NS.S.bind&&sv){sv.style.touchAction='none';NS.S.bind(sv)}}catch(e){console.warn('northstar bind',e)}};
  NS.still=function(o){st.call(this,o);bind()};NS.redraw=function(){rd.call(this);bind()}}
 Object.assign(NSD,{
- async enter(){NS.open();const s=NS.st();NS.guest();NS.obj('');
+ async enter(boot){NS.open();const s=NS.st();NS.guest();NS.obj('');if(boot&&s.step==='hotel'&&s.f.key)s.inRoom=1;
   if(s.step==='tx'||s.step==='apt')return this.apartment(s.step==='tx');if(s.step==='day2')return this.tomorrow();
   if(s.inRoom)return this.room();
   // the maps were redrawn to scale: a save from an older build wakes up somewhere it can stand
@@ -13853,12 +13854,20 @@ Object.assign(NSD,{
  unpackOne(i){const s=NS.st();if(s.up[i])return;s.up[i]=1;NS.save();NS.sfx('drop');NS.redraw();
   if([0,1,2,3].every(n=>s.up[n])){const g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;s.room.unpacked=1;NS.save();NS.sfx('item');await NS.note('Everything on a hanger. The wardrobe smells of cedar.');await NS.fade(1,260);this.room();NS.lookAt(2100);await NS.fade(0,300)})()}},
  // the shower: hot tap, cold tap, curtain. u = {h,c: 0 or 1, k: how far the curtain is drawn (.2 open, 1 closed)}
- shGoal(){const u=this.sh;return!u.h?'Turn the hot tap.':!u.c?'Far too hot. Turn the cold tap.':'Pull the curtain across.'},
+ shGoal(){const u=this.sh;return!u.h?'Turn the hot tap.':!u.c?'Far too hot. Turn the cold tap.':u.inn?'Pull the curtain across.':'Step into the tub.'},
  shBody(){const u=this.sh,on=u.h||u.c,R={h:u.ra||0,c:u.rb||0};let o=NS.img('bath',0,0,1400,1000)+'<defs><filter id="nsStm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter></defs>';
   if(on){o+='<g pointer-events="none" stroke="#f4fbff" stroke-linecap="round" fill="none">';for(let i=-5;i<=5;i++)o+=`<path d="M${700+i*12} 204 Q${700+i*19} 440 ${700+i*27} 700" stroke-width="3" opacity=".5" stroke-dasharray="26 18"><animate attributeName="stroke-dashoffset" from="44" to="0" dur="${(.24+((i+5)%3)*.05).toFixed(2)}s" repeatCount="indefinite"/></path>`;o+='</g>'}
   if(u.h)o+=`<g pointer-events="none" filter="url(#nsStm)" opacity="${u.c?.5:.75}"><ellipse cx="640" cy="560" rx="150" ry="110" fill="#fff"><animate attributeName="cy" values="600;470;600" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="790" cy="420" rx="130" ry="100" fill="#fff"><animate attributeName="cy" values="430;330;430" dur="6.5s" repeatCount="indefinite"/></ellipse></g>`;
   for(const[k,x,n]of[['h',610,'Hot tap'],['c',790,'Cold tap']])o+=`<g id="nsTap_${k}" class="ns-grab${!u[k]&&(k==='h'||u.h)?' ns-pulse':''}" data-t="${k}" transform="translate(${x} 550) rotate(${R[k]})" tabindex="0" role="button" aria-label="${n}. Turn it.">${NS.img('bath_tap_'+k,-65,-65,130,130)}<circle r="74" fill="#000" opacity="0"/></g>`;
-  o+=`<g id="nsCurt" transform="translate(482 46) scale(${u.k} 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g><rect id="nsCurtH" class="ns-grab${u.h&&u.c&&u.k<.92?' ns-pulse':''}" x="${482+520*u.k-90}" y="60" width="130" height="860" fill="#000" opacity="0" tabindex="0" role="button" aria-label="Shower curtain. Pull it across."/>`;return o+NS.DARK},
+  o+=`<g transform="translate(482 46) scale(.2 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g>`;
+  if(u.h&&u.c)o+=`<rect x="366" y="690" width="668" height="244" rx="10" fill="none" stroke="#ffd58a" stroke-width="6" pointer-events="none"><animate attributeName="opacity" values=".1;.75;.1" dur="1.5s" repeatCount="indefinite"/></rect>`;
+  o+=`<rect id="nsTubH" x="366" y="670" width="668" height="270" fill="#000" opacity="0" tabindex="0" role="button" aria-label="The tub. Step in." style="cursor:pointer"/>`;return o+NS.DARK},
+ // inside, facing the taps: water coming down at you, the curtain on your left to pull across
+ shInBody(){const u=this.sh,k=u.k,e=640-300*k;let o=NS.img('bath_in',0,0,1400,1000)+'<defs><filter id="nsStm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter><clipPath id="nsCc"><rect id="nsCcR" x="'+e+'" y="0" width="'+(300*k)+'" height="1000"/></clipPath></defs>';
+  o+='<g pointer-events="none" stroke="#f4fbff" stroke-linecap="round" fill="none">';for(let i=-7;i<=7;i++)o+=`<path d="M${770+i*10} 226 Q${770+i*30} 620 ${770+i*60} 1010" stroke-width="${3+Math.abs(i)*.2}" opacity=".5" stroke-dasharray="34 22"><animate attributeName="stroke-dashoffset" from="56" to="0" dur="${(.2+((i+7)%3)*.045).toFixed(2)}s" repeatCount="indefinite"/></path>`;o+='</g>';
+  o+=`<g pointer-events="none" filter="url(#nsStm)" opacity=".6"><ellipse cx="700" cy="760" rx="190" ry="130" fill="#fff"><animate attributeName="cy" values="800;640;800" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="860" cy="520" rx="150" ry="120" fill="#fff"><animate attributeName="cy" values="540;420;540" dur="6.5s" repeatCount="indefinite"/></ellipse></g>`;
+  o+=`<g clip-path="url(#nsCc)" pointer-events="none">${NS.img('bath_in_curtain',340,0,300,1000)}</g>`+(k<.99?`<rect id="nsCcE" x="${e-5}" y="150" width="10" height="700" rx="5" fill="#ffd58a" pointer-events="none"><animate attributeName="opacity" values=".15;.8;.15" dur="1.5s" repeatCount="indefinite"/></rect>`:'')
+   +`<rect id="nsCurtH" class="ns-grab" x="${e-80}" y="100" width="150" height="800" fill="#000" opacity="0" tabindex="0" role="button" aria-label="Shower curtain. Pull it across."/>`+(k>=.99?'<rect width="1400" height="1000" fill="#1a1420" opacity=".14" pointer-events="none"/>':'');return o+NS.DARK},
  showerScene(){this.sh={h:0,c:0,k:.2};NS.back('STEP BACK',()=>{NS.back('',null);this.water(0);this.room()});NS.obj(this.shGoal());
   NS.hands({focus:[380,0,700,1000],body:()=>this.shBody(),bind:sv=>this.shBind(sv)})},
  water(on){try{if(typeof NSM!=='undefined')NSM.water(on)}catch(e){}},
@@ -13869,10 +13878,14 @@ Object.assign(NSD,{
    g.onpointermove=e=>{if(!st)return;const p=NS.pt(e);if(Math.hypot(p.x-cx,p.y-cy)<14)return;const a=Math.atan2(p.y-cy,p.x-cx);let d=a-la;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;la=a;rot+=d*180/Math.PI;if(Math.abs(rot)>6)mv=true;g.setAttribute('transform',`translate(${cx} ${cy}) rotate(${rot.toFixed(1)})`);if(Math.abs(rot)>=110){st=null;this.shTurn(k)}};
    const up=()=>{if(!st)return;st=null;g.setAttribute('transform',`translate(${cx} ${cy}) rotate(0)`);if(!mv)NS.toast('Turn it: drag in a circle round the tap.')};g.onpointerup=up;g.onpointercancel=up;
    g.onclick=e=>{e.stopPropagation();if(e.detail===0)this.shTurn(k)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.shTurn(k)}}});
-  const h=sv.querySelector('#nsCurtH'),c=sv.querySelector('#nsCurt');if(!h||!c)return;let st=null;const set=k=>{u.k=Math.max(.2,Math.min(1,k));c.setAttribute('transform',`translate(482 46) scale(${u.k.toFixed(3)} 1)`);h.setAttribute('x',482+520*u.k-90)},ready=()=>{if(u.h&&u.c)return true;NS.toast('Water first.');return false};
-  h.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();if(!ready())return;try{h.setPointerCapture(e.pointerId)}catch(x){}st={x:NS.pt(e).x,k:u.k};NS.sfx('grab')};
-  h.onpointermove=e=>{if(!st)return;set(st.k+(NS.pt(e).x-st.x)/520)};const up=()=>{if(!st)return;st=null;if(u.k>.92){set(1);this.shDone()}else NS.redraw()};h.onpointerup=up;h.onpointercancel=up;
-  h.onclick=e=>{e.stopPropagation();if(e.detail===0&&ready()){set(1);this.shDone()}};h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&ready()){e.preventDefault();set(1);this.shDone()}}},
+  const tub=sv.querySelector('#nsTubH');if(tub){const go=e=>{e.stopPropagation();if(NS.talking)return;if(!(u.h&&u.c)){NS.toast('Water first.');return}this.shIn()};tub.onclick=go;tub.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}}},
+ async shIn(){const u=this.sh;if(u.inn)return;u.inn=1;u.k=.14;NS.sfx('step');await NS.fade(1,260);NS.back('STEP OUT',()=>{NS.back('',null);this.water(0);this.room()});NS.obj(this.shGoal());
+  NS.hands({focus:[430,0,720,1000],body:()=>this.shInBody(),bind:sv=>this.shInBind(sv)});await NS.fade(0,300)},
+ shInBind(sv){const u=this.sh,h=sv.querySelector('#nsCurtH'),r=sv.querySelector('#nsCcR'),ed=sv.querySelector('#nsCcE');if(!h||!r)return;let st=null;
+  const set=k=>{u.k=Math.max(.14,Math.min(1,k));const e=640-300*u.k;r.setAttribute('x',e);r.setAttribute('width',300*u.k);h.setAttribute('x',e-80);ed&&ed.setAttribute('x',e-5)},shut=()=>{set(1);NS.redraw();this.shDone()};
+  h.onpointerdown=e=>{if(NS.talking||u.done)return;e.preventDefault();e.stopPropagation();NS.awake();try{h.setPointerCapture(e.pointerId)}catch(x){}st={x:NS.pt(e).x,k:u.k};NS.sfx('grab')};
+  h.onpointermove=e=>{if(!st)return;set(st.k+(st.x-NS.pt(e).x)/300)};const up=()=>{if(!st)return;st=null;if(u.k>=.5)shut()};h.onpointerup=up;h.onpointercancel=up;
+  h.onclick=e=>{e.stopPropagation();if(e.detail===0&&!u.done)shut()};h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!u.done){e.preventDefault();shut()}}},
  shDone(){if(this.sh.done)return;this.sh.done=1;const g=NS.gen;NS.sfx('curtain');(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;await NS.fade(1,700);await NS.wait(1500);if(g!==NS.gen)return;this.water(0);const r=NS.st().room;r.shower=1;r.bath=1;NS.save();this.room();NS.lookAt(300);await NS.fade(0,500);NS.sfx('item');
    await NS.note('Hot water, and nobody waiting on it. You feel like a person again.')})()}});
 // things that only ever said one line and did nothing else are no longer things you can examine
@@ -13916,48 +13929,47 @@ void main(){vec2 uv=curve(v);if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor
  VS:'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}',
  css(){if(this._css)return;this._css=1;const s=document.createElement('style');s.textContent=`
 #nsCv{display:none!important}
-/* the set: a walnut cabinet, the tube, and a control deck under it. Nothing on it leaves the hotel. */
-#ns:not(.still){background:#2a160c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .11' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .40 0 0 0 0 .23 0 0 0 0 .12 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='420' height='260' fill='%232a160c'/%3E%3Crect width='420' height='260' filter='url(%23w)'/%3E%3C/svg%3E");background-size:420px 260px}
+/* the set: nothing but the tube and the controls, in the dark */
+#ns:not(.still){background:#000}
 #ns:not(.still) #nsView{flex:none;background:none;padding:calc(6px + env(safe-area-inset-top)) 0 0}
 /* in the hotel every word is drawn on the screen. The page copies stay for screen readers, out of sight. */
 #ns:not(.still) #nsTop{display:none}
 #ns:not(.still) #nsDlg,#ns:not(.still) #nsToast,#nsTgt{display:block!important;position:absolute!important;left:0;top:auto;bottom:0;width:1px!important;height:1px!important;min-height:0;max-height:none;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
-#nsTube{position:relative;flex:none;padding:8px 8px 10px;border-radius:20px;background:linear-gradient(160deg,#34373b,#17191c 55%,#0c0d0f);box-shadow:inset 0 1px 0 #5a5e63,inset 0 0 0 2px #0a0b0c,0 6px 14px #000b}
-#nsTube::before{content:'';position:absolute;inset:4px 4px 6px;border-radius:17px;background:#050606;box-shadow:inset 0 0 10px #000}
+#nsTube{position:relative;flex:none;padding:8px 8px 10px;border-radius:20px;background:#000}
 #nsCrt{position:relative;display:block;border-radius:7.5%/8.5%;background:#000;touch-action:manipulation}
-#nsTube::after{content:'';position:absolute;left:8px;right:8px;top:8px;bottom:10px;border-radius:7.5%/8.5%;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 30% 12%,#ffffff24,#fff0 70%),radial-gradient(ellipse at 50% 50%,#0000 62%,#0007 100%);box-shadow:inset 0 0 22px #000c,inset 0 0 3px #fff3}
+#nsTube::after{content:'';position:absolute;left:8px;right:8px;top:8px;bottom:10px;border-radius:7.5%/8.5%;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 30% 12%,#ffffff12,#fff0 70%),radial-gradient(ellipse at 50% 50%,#0000 62%,#0009 100%);box-shadow:inset 0 0 26px #000}
 #nsTube.flat #nsCrt{image-rendering:pixelated}#nsTube.flat::after{background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px),radial-gradient(ellipse at 50% 50%,#0000 60%,#0008 100%)}
 #ns.still #nsTube{display:none}
 /* the deck */
-#nsPad,.ns-l,.ns-r{--pl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),linear-gradient(#1d1e21,#111214)}
-#nsPad{flex:1;min-height:0;margin:8px 8px calc(8px + env(safe-area-inset-bottom));padding:10px 10px 12px;border-radius:16px;background:var(--pl);box-shadow:inset 0 1px 0 #45484d,inset 0 0 0 1px #000,inset 0 -2px 0 #000,0 3px 8px #000a;display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto;justify-content:space-evenly;align-items:center;justify-items:center;gap:8px 0}
+#nsPad,.ns-l,.ns-r{--pl:none}
+#nsPad{flex:1;min-height:0;margin:8px 8px calc(8px + env(safe-area-inset-bottom));padding:10px 10px 12px;display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto;justify-content:space-evenly;align-items:center;justify-items:center;gap:8px 0}
 .ns-l,.ns-r{display:contents}
-.ns-dp{--u:clamp(44px,14vw,62px);grid-column:1;grid-row:1;position:relative;width:calc(var(--u)*3 + 20px);height:calc(var(--u)*3 + 20px);border-radius:50%;background:radial-gradient(circle at 50% 46%,#060607 0 60%,#131416 68%,#1d1e21 71%);box-shadow:inset 0 4px 9px #000,inset 0 -1px 0 #3a3c40;touch-action:none}
-.ns-dp button,.ns-dp .hub{position:absolute;width:var(--u);height:var(--u);padding:0;border:0;background:linear-gradient(#383b40,#26282c);display:flex;align-items:center;justify-content:center}
-.ns-dp .hub{left:calc(var(--u) + 10px);top:calc(var(--u) + 10px);background:radial-gradient(circle,#1b1c1f 0 24%,#2c2e33 27%,#2f3136 100%)}
-.ns-dp .u{left:calc(var(--u) + 10px);top:10px;border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #5a5e64,inset 2px 0 0 #43464b,inset -2px 0 0 #1a1b1e}
-.ns-dp .d{left:calc(var(--u) + 10px);top:calc(var(--u)*2 + 10px);border-radius:0 0 10px 10px;box-shadow:inset 0 -3px 0 #141517,inset 2px 0 0 #43464b,inset -2px 0 0 #1a1b1e}
-.ns-dp .l{left:10px;top:calc(var(--u) + 10px);border-radius:10px 0 0 10px;box-shadow:inset 0 2px 0 #5a5e64,inset 2px 0 0 #43464b,inset 0 -3px 0 #141517}
-.ns-dp .r{left:calc(var(--u)*2 + 10px);top:calc(var(--u) + 10px);border-radius:0 10px 10px 0;box-shadow:inset 0 2px 0 #5a5e64,inset -2px 0 0 #1a1b1e,inset 0 -3px 0 #141517}
+.ns-dp{--u:clamp(44px,14vw,62px);grid-column:1;grid-row:1;position:relative;width:calc(var(--u)*3 + 20px);height:calc(var(--u)*3 + 20px);border-radius:50%;background:radial-gradient(circle at 50% 46%,#030303 0 62%,#0b0b0c 70%,#000 73%);touch-action:none}
+.ns-dp button,.ns-dp .hub{position:absolute;width:var(--u);height:var(--u);padding:0;border:0;background:linear-gradient(#1d1e20,#131415);display:flex;align-items:center;justify-content:center}
+.ns-dp .hub{left:calc(var(--u) + 10px);top:calc(var(--u) + 10px);background:radial-gradient(circle,#0c0c0d 0 24%,#161718 27%,#18191a 100%)}
+.ns-dp .u{left:calc(var(--u) + 10px);top:10px;border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #2c2e31,inset 2px 0 0 #232527,inset -2px 0 0 #0a0a0b}
+.ns-dp .d{left:calc(var(--u) + 10px);top:calc(var(--u)*2 + 10px);border-radius:0 0 10px 10px;box-shadow:inset 0 -3px 0 #060607,inset 2px 0 0 #232527,inset -2px 0 0 #0a0a0b}
+.ns-dp .l{left:10px;top:calc(var(--u) + 10px);border-radius:10px 0 0 10px;box-shadow:inset 0 2px 0 #2c2e31,inset 2px 0 0 #232527,inset 0 -3px 0 #060607}
+.ns-dp .r{left:calc(var(--u)*2 + 10px);top:calc(var(--u) + 10px);border-radius:0 10px 10px 0;box-shadow:inset 0 2px 0 #2c2e31,inset -2px 0 0 #0a0a0b,inset 0 -3px 0 #060607}
 .ns-dp button i{width:0;height:0;border:8px solid transparent}
-.ns-dp .u i{border-top:0;border-bottom:11px solid #8f949b}.ns-dp .d i{border-bottom:0;border-top:11px solid #8f949b}.ns-dp .l i{border-left:0;border-right:11px solid #8f949b}.ns-dp .r i{border-right:0;border-left:11px solid #8f949b}
-.ns-dp button.on{background:linear-gradient(#26282c,#1c1d20)}.ns-dp .u.on i{border-bottom-color:#ffb347}.ns-dp .d.on i{border-top-color:#ffb347}.ns-dp .l.on i{border-right-color:#ffb347}.ns-dp .r.on i{border-left-color:#ffb347}
+.ns-dp .u i{border-top:0;border-bottom:11px solid #5a5d62}.ns-dp .d i{border-bottom:0;border-top:11px solid #5a5d62}.ns-dp .l i{border-left:0;border-right:11px solid #5a5d62}.ns-dp .r i{border-right:0;border-left:11px solid #5a5d62}
+.ns-dp button.on{background:linear-gradient(#141516,#0d0d0e)}.ns-dp .u.on i{border-bottom-color:#ffb347}.ns-dp .d.on i{border-top-color:#ffb347}.ns-dp .l.on i{border-right-color:#ffb347}.ns-dp .r.on i{border-left-color:#ffb347}
 .ns-act{grid-column:2;grid-row:1;display:flex;align-items:flex-end;gap:clamp(8px,3.4vw,16px)}
 .ns-act button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent}
-.ns-act button i{display:flex;align-items:center;justify-content:center;border-radius:50%;width:clamp(64px,19.5vw,80px);height:clamp(64px,19.5vw,80px);background:radial-gradient(circle at 36% 28%,#ff8a7a,#d02a30 42%,#8a1418 78%,#5e0c10);box-shadow:0 0 0 5px #08090a,0 0 0 6px #44474c,0 6px 7px #000d,inset 0 -6px 9px #0007,inset 0 2px 2px #ffffff55;transition:transform .05s}
-.ns-act button:active i{transform:translateY(2px) scale(.97);box-shadow:0 0 0 5px #08090a,0 0 0 6px #44474c,0 2px 3px #000d,inset 0 -3px 6px #0009}
-.ns-act button span{font-size:10px;letter-spacing:.2em;color:#c9c3b2;text-shadow:0 1px 0 #000}
+.ns-act button i{display:flex;align-items:center;justify-content:center;border-radius:50%;width:clamp(64px,19.5vw,80px);height:clamp(64px,19.5vw,80px);background:radial-gradient(circle at 36% 28%,#c9584e,#8f1c22 42%,#560c10 78%,#360608);box-shadow:0 0 0 5px #000,0 0 0 6px #1c1d1f,inset 0 -6px 9px #0008,inset 0 2px 2px #ffffff22;transition:transform .05s}
+.ns-act button:active i{transform:translateY(2px) scale(.97);box-shadow:0 0 0 5px #000,0 0 0 6px #1c1d1f,inset 0 -3px 6px #000a}
+.ns-act button span{font-size:10px;letter-spacing:.2em;color:#6f6c64}
 #nsCam{margin-bottom:clamp(14px,5vw,26px)}
-#nsCam i{width:clamp(50px,14.6vw,60px);height:clamp(50px,14.6vw,60px);color:#3a2c1c;background:radial-gradient(circle at 36% 28%,#fffef6,#ece2c6 45%,#b3a680 82%,#8a7d5a)}#nsCam svg{width:54%;height:54%}
+#nsCam i{width:clamp(50px,14.6vw,60px);height:clamp(50px,14.6vw,60px);color:#b9b4a6;background:radial-gradient(circle at 36% 28%,#3a3c40,#232427 45%,#141516 82%,#0c0c0d)}#nsCam svg{width:54%;height:54%}
 #nsCam[hidden]{display:flex;opacity:.26;pointer-events:none}
 .ns-act button:focus-visible i,.ns-dp button:focus-visible{outline:2px solid #ffb347;outline-offset:3px}
 .ns-grille{grid-column:1/3;grid-row:2;display:none;width:78%;height:30px;border-radius:5px;background:repeating-linear-gradient(#040405 0 4px,#2c2e32 4px 5px,#0000 5px 9px)}
-@media (orientation:portrait) and (min-height:780px){.ns-grille{display:block}}
+
 @media (orientation:landscape){
  #ns:not(.still){flex-direction:row;align-items:center}
  #ns:not(.still) #nsView{order:1;padding:0}
  #ns:not(.still) #nsPad{display:contents}
- .ns-l,.ns-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;flex:1 1 0;align-self:stretch;margin:8px;padding:10px 8px;border-radius:16px;background:var(--pl);box-shadow:inset 0 1px 0 #45484d,inset 0 0 0 1px #000,inset 0 -2px 0 #000,0 3px 8px #000a}
+ .ns-l,.ns-r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;flex:1 1 0;align-self:stretch;margin:8px;padding:10px 8px;}
  .ns-l{order:0;margin-left:calc(8px + env(safe-area-inset-left))}.ns-r{order:2;margin-right:calc(8px + env(safe-area-inset-right))}
  .ns-dp{--u:max(34px,min(13.2vh,56px,(var(--side,200px) - 52px)/3))}.ns-act button i{width:clamp(56px,18.5vh,76px);height:clamp(56px,18.5vh,76px)}#nsCam i{width:clamp(44px,14vh,58px);height:clamp(44px,14vh,58px)}#nsCam{margin-bottom:clamp(10px,5vh,24px)}
 }`;document.head.appendChild(s)},
@@ -14074,7 +14086,7 @@ const NSM={cur:null,want:null,node:null,timer:0,i:0,t0:0,wat:null,lastBlip:0,sn:
     const ev=E[this.i],st=this.t0+ev[0]*t.u;if(st>hor)break;if(st>=c.currentTime-.02)this.one(c,this.node,ev,t,this.t0);this.i++}}catch(e){}},
  stop(){clearInterval(this.timer);this.timer=0;const g=this.node,f=this.filt;this.node=null;this.filt=null;this.cur=null;if(g){try{const c=AU.ctx,n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.3);setTimeout(()=>{try{g.disconnect();f&&f.disconnect()}catch(e){}},900)}catch(e){}}},
  // the sound comes on with the first touch if it was not ready when the tune was asked for
- kick(){if(this.want&&!this.node)this.play(this.want)},
+ kick(){if(this.want&&!this.node){try{if(!AU.ctx)AU.init()}catch(e){}this.play(this.want)}},
  // running water
  water(on){try{if(!on){const w=this.wat;this.wat=null;if(w){const n=AU.ctx.currentTime;w.g.gain.setTargetAtTime(0,n,.15);setTimeout(()=>{try{w.s.stop()}catch(e){}},700)}return}
    if(this.wat||!AU.ok())return;const c=AU.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.nb;s.loop=true;f.type='bandpass';f.frequency.value=3000;f.Q.value=.4;g.gain.value=0;g.gain.setTargetAtTime(.07,c.currentTime,.3);s.connect(f);f.connect(g);g.connect(AU.sfx);s.start();this.wat={s,g}}catch(e){}},
@@ -14098,13 +14110,35 @@ NSM.T.radio=Object.assign({},NSM.T.silent,{radio:1,vol:.7});
  const rm=NSD.room;NSD.room=function(){try{NSM.play('noel')}catch(e){}return rm.apply(this,arguments)};
  const ap=NSD.apartment;NSD.apartment=function(){try{NSM.play('home')}catch(e){}return ap.apply(this,arguments)};
  const jn=NSD.journey;NSD.journey=function(){try{NSM.play('jingle')}catch(e){}return jn.apply(this,arguments)};
- const tm=NSD.tomorrow;NSD.tomorrow=function(){try{NSM.stop();NSM.want=null}catch(e){}return tm.apply(this,arguments)};
  const ex=NS.exit;NS.exit=function(){try{NSM.stop();NSM.want=null;NSM.water(0)}catch(e){}return ex.apply(this,arguments)};
  const op=NS.open;NS.open=function(){const had=!!this.el;op.apply(this,arguments);if(!had&&this.el)this.el.addEventListener('pointerdown',()=>NSM.kick(),true)};
  const ob=NS.obj;NS.obj=function(t){const was=NSCRT.objT;ob.apply(this,arguments);if(t&&was&&t!==was&&this.el)NS.sfx('quest')};
  const ln=NS.line;NS.line=function(who,text){if(/^Received /.test(text||''))NS.sfx('item');return ln.apply(this,arguments)};
  const st=NSW.stepTo;let lb=0;NSW.stepTo=function(d,now){const r=st.apply(this,arguments);if(r)NS.sfx('step');else if(this.held>=0){const n=performance.now();if(n-lb>380){lb=n;NS.sfx('bump')}}return r};
  const pc=NSD.pc;NSD.pc=function(mode){try{if(mode==='tx'||mode==='q'){NSM.stop();NSM.want=null}}catch(e){}return pc.apply(this,arguments)}}
+
+// ===== NORTHSTAR · test panel (tester builds). A small tab in the corner: DAY n puts the save at the start of that day with every earlier day
+// finished, then restarts the app so it comes up exactly as a player would find it. Not shown under ?nons (the test harness). =====
+if(!Q.has('nons')){const DONE={"f":{"apt0":1,"tx":1,"env":1,"inv":1,"packed":1,"q0":1,"boxed":1,"walt":1,"bell":"y","lobbyIn":1,"key":1,"hawq":1,"d207":1,"r207":1,"shot":1,"tree":1,"rs":1,"q1":1,"mailed":1,"eve":1,"george":1,"couple":1,"worker":1,"worker2":1,"overlook":1,"dined":1,"camdep":1},"inv":{"key":1,"mint":1,"cam":1,"button":0},"film":19,"shots":{"room":"A Room of My Own","rtree":"A Little Christmas","mtn_win":"The Mountains","hotel":"The Northstar Grand","mtn_over":"A Beautiful View"},"vouch":2,"wake":"8","pc":{"front":"pc_collage","msg":"teasing","stamp":"bell","name":""},"fri":{"room":{"unpacked":1,"camera":0,"choc":1,"blanket":0,"curtains":"open","tv":0,"ch":12,"tree":{"lights":"multi","garland":"gold","orn":"mix","top":"star","base":"red","on":1},"lamp":1,"socks":0,"bath":1,"tray":"Hot chocolate","pillow":0,"pen":0,"match":0,"pcset":1,"marsh":11,"shower":1},"shots":{"room":"A Room of My Own","rtree":"A Little Christmas","mtn_win":"The Mountains","hotel":"The Northstar Grand","mtn_over":"A Beautiful View"},"dined":true,"clock":"11:46","at":0},"room":{"unpacked":1,"camera":0,"choc":1,"blanket":0,"curtains":"open","tv":0,"ch":12,"tree":{"lights":"multi","garland":"gold","orn":"mix","top":"star","base":"red","on":1},"lamp":0,"socks":0,"bath":1,"tray":"Hot chocolate","pillow":0,"pen":0,"match":0,"pcset":1,"marsh":11,"shower":1},"done":{"1":1},"pk":{"0":1,"1":1,"2":1,"3":1},"mapv":2,"up":{"0":1,"1":1,"2":1,"3":1},"dinner":{"drink":"Hot cider","food":"ham","dessert":"pie"}};
+ const p=document.createElement('div');p.className='ns-dev';let open=false;const css=document.createElement('style');css.textContent=`.ns-dev{position:fixed;right:4px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:99999;font:11px monospace;color:#fff}
+.ns-dev .tab{background:rgba(0,0,0,.6);border:1px solid #6b5a2c;color:#a8904a;border-radius:5px;padding:3px 6px;font:700 10px monospace;opacity:.75}
+.ns-dev .pn{background:rgba(0,0,0,.94);border:1px solid #ffd36a;border-radius:8px;padding:8px;margin-bottom:6px;width:240px}.ns-dev .pn b{color:#ffd36a}
+.ns-dev .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.ns-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:7px 0;font:700 11px monospace}
+.ns-dev .pn button.on{background:#ffd36a;color:#000;border-color:#ffd36a}.ns-dev .pn button.w{grid-column:span 2}`;document.head.appendChild(css);
+ const base=()=>{const cur=NS.st(),n=NS.def();n.guest=cur.guest;return n},room=()=>JSON.parse(JSON.stringify(NS.def().room||{})),
+  put=s=>{PROF.d.ns=s;PROF.save();location.reload()},
+  done=()=>{const s=Object.assign(base(),JSON.parse(JSON.stringify(DONE)));if(s.pc&&s.guest)s.pc.name=s.guest.name||'';return s},
+  jump=n=>{if(n<=1)return put(base());const s=done();s.day=n;s.step='day2';s.done={};for(let i=1;i<n;i++)s.done[i]=1;s.inRoom=1;s.pos={map:'hall',x:16,y:6,dir:0};delete s.f.d2card;put(s)},
+  act=a=>{if(a==='reset'){delete PROF.d.ns;PROF.save();location.reload();return}
+   if(a==='hotel'){const s=base();Object.assign(s.f,{apt0:1,tx:1,env:1,inv:1,packed:1,q0:1,boxed:1});s.step='hotel';s.pk={0:1,1:1,2:1,3:1};s.mapv=2;s.inRoom=0;s.pos={map:'drive',x:5,y:9,dir:0};return put(s)}
+   if(a==='bed'){const s=done();s.day=1;s.step='hotel';s.done={};s.fri=null;s.room.shower=0;s.room.bath=0;s.room.lamp=1;s.inRoom=1;s.pos={map:'hall',x:16,y:6,dir:0};return put(s)}},
+  draw=()=>{let s;try{s=NS.st()}catch(e){return}p.innerHTML=(open?`<div class="pn"><b>NORTHSTAR TEST</b><br>day ${s.day} · ${s.step}${s.done&&s.done[1]?' · day 1 done':''}
+  <div class="g">${[1,2,3,4,5,6,7].map(n=>`<button data-j="${n}" class="${s.day===n?'on':''}">DAY ${n}</button>`).join('')}<button data-j="8" class="${s.day===8?'on':''}">OUT</button></div>
+  <div class="g"><button class="w" data-a="hotel">D1 ARRIVE</button><button class="w" data-a="bed">D1 BEDTIME</button><button class="w" data-a="reset">RESET EVENT</button></div>
+  <small style="opacity:.7">Each button restarts the app there, with every earlier day finished. Only Day 1 is built so far.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
+   p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)})};
+ for(const ev of['pointerdown','pointerup','click'])p.addEventListener(ev,e=>e.stopPropagation());
+ let tries=0;const iv=setInterval(()=>{try{if(++tries>240){clearInterval(iv);return}if(!NS.live()||$('splash'))return;clearInterval(iv);document.body.appendChild(p);draw();setInterval(()=>{if(!open)draw()},5000)}catch(e){}},500)}
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
