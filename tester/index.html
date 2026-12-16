@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1028">
+<meta name="c75-build" content="1029">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15773,6 +15773,90 @@ NSL.defs.F=function(){const R=[[2,3,13,10],[16,3,15,10],[32,3,14,10],[4,17,11,9]
  const b0=NSCRT.box;NSCRT.box=function(g,y,h){if(!(NSL.on()&&NSL.D.fine))return b0.call(this,g,y,h);g.fillStyle='#000';g.fillRect(0,y,256,h);g.fillStyle='#E8E8D8';g.fillRect(2,y+2,252,1);g.fillRect(2,y+h-3,252,1);g.fillRect(2,y+2,1,h-4);g.fillRect(253,y+2,1,h-4)}}
 NSL.load();
 
+// ===== NORTHSTAR · one art system for the whole overworld. Every map that is walked through is drawn the way the approved
+// lobby is: black floor, thin lines where a wall meets it, furniture as a few recognisable strokes, people ten pixels wide
+// and twenty tall with no faces. Nothing about where things are, what blocks you or what answers you is changed here: the
+// same maps, the same collision, the same scripts, redrawn. The view moves a whole screen at a time. Carcosa keeps its
+// paintings and only the people in it change. =====
+const NSG={KEY:'c75_nsart',off:false,
+ load(){try{this.off=localStorage.getItem(this.KEY)==='0'}catch(e){}return this},
+ set(on){this.off=!on;try{localStorage.setItem(this.KEY,on?'1':'0')}catch(e){}try{NSW.STEP=on?this.step1:this.step0;if(NS.el&&NSW.m){NSW.build(NSW.m)}}catch(e){}},
+ on(){return!this.off&&!!NS.el&&!!NSW.m},use(m){return!this.off&&!!m&&!m.alien},
+ back(m){const c=document.createElement('canvas');c.width=m.W*16;c.height=m.H*16;const g=c.getContext('2d'),F=NSF,r=(x,y,w,h,col)=>F.r(g,x,y,w,h,col),at=(x,y)=>NSW.at(m,x,y),fl=ch=>!NSW.SOLID[ch],rug=ch=>ch==='C';r(0,0,c.width,c.height,'K');
+  for(let ty=0;ty<m.H;ty++)for(let tx=0;tx<m.W;tx++){const ch=m.rows[ty][tx],x=tx*16,y=ty*16,h=(tx*7+ty*13)%11;
+   if(NSW.SOLID[ch]){const n=fl(at(tx,ty-1)),s=fl(at(tx,ty+1)),w=fl(at(tx-1,ty)),e=fl(at(tx+1,ty));
+    if(ch==='T'){r(7,0,0,0,'K');F.tri(g,x+8,y-12,9,1,5);F.tri(g,x+8,y-4,10,2,7);r(x+7,y+6,2,8,'O2');r(x+5,y-6,3,1,'W');r(x+9,y+1,3,1,'W');continue}
+    if(ch==='~'){r(x+2,y+4+(h%3)*3,6,1,'BL');r(x+9,y+9-(h%2)*4,5,1,'BL');continue}
+    if(ch==='M'){r(x,y+12,5,1,'W');r(x+5,y+8,4,1,'W');r(x+9,y+11,4,1,'W');r(x+13,y+6,3,1,'W');continue}
+    if(ch==='b'){r(x+3,y+10,10,1,'W');r(x+5,y+8,6,1,'W');continue}
+    if(ch==='F'||ch==='r'||ch==='H'){if(n||s||(!w&&!e)){r(x,y+7,16,1,'OL');r(x+3,y+4,1,8,'OL');r(x+11,y+4,1,8,'OL')}else r(x+7,y,1,16,'OL');continue}
+    if(s){r(x,y+15,16,1,'OL');if(ch==='#'||ch==='o'||ch==='B')r(x,y+4,16,1,'O2');if(ch==='B'&&h%3===0){F.b(g,x+5,y+6,6,7,'BL');r(x+7,y+8,2,3,'GO')}}if(n)r(x,y,16,1,'OL');if(w)r(x,y,1,16,'OL');if(e)r(x+15,y,1,16,'OL');
+    if(!s&&!e&&fl(at(tx+1,ty+1)))r(x+15,y+15,1,1,'OL');if(!s&&!w&&fl(at(tx-1,ty+1)))r(x,y+15,1,1,'OL');if(!n&&!e&&fl(at(tx+1,ty-1)))r(x+15,y,1,1,'OL');if(!n&&!w&&fl(at(tx-1,ty-1)))r(x,y,1,1,'OL');continue}
+   if(ch==='d'){F.b(g,x+1,y,14,16,'OL');F.b(g,x+3,y+2,10,14,'O2');r(x+10,y+9,2,1,'GO')}
+   else if(ch==='='){r(x,y,16,1,'OL');r(x,y+4,16,1,'O2');r(x,y+8,16,1,'OL');r(x,y+12,16,1,'O2')}
+   else if(rug(ch)){for(const[dx,dy,a,b,w2,h2]of[[0,-1,0,0,16,1],[0,1,0,15,16,1],[-1,0,0,0,1,16],[1,0,15,0,1,16]]){const o=at(tx+dx,ty+dy);if(!rug(o)&&o!=='c'&&fl(o))for(let i=0;i<16;i+=4)r(x+a+(w2>1?i:0),y+b+(h2>1?i:0),w2>1?2:1,h2>1?2:1,'DR')}}
+   else if(m.out&&h<3)r(x+3+h*4,y+5+h*3,h===1?2:1,1,h===2?'#8fa8d8':'W')}
+  return c},
+ A:{desk:['fcounter',{w:48}],ctable:['fctable'],lamp:['flamp'],hstand:['fcoatrack'],scam:['ftripod'],pchair:['chair',{c:'OL'}],dchair:['chair',{c:'OL'}],pwin:['win'],nboard:['board'],fountdry:['fountain',{dry:1}]},
+ thing(g,k,x,y,o,now,d){const F=NSF,al=this.A[k];if(al)return this.thing(g,al[0],x,y,Object.assign({},al[1]||{},o),now,d);
+  const r=(a,b,c,e,col)=>F.r(g,x+a,y+b,c,e,col),bx=(a,b,c,e,col)=>F.b(g,x+a,y+b,c,e,col),t2=Math.floor(now/700)%2;
+  switch(k){
+   case'car':bx(2,8,92,20,'OL');bx(22,0,48,10,'OL');r(26,2,18,6,'BL');r(48,2,18,6,'BL');bx(12,24,12,8,'W');bx(70,24,12,8,'W');r(4,18,88,1,'O2');r(92,14,2,4,'GO');return;
+   case'pine':r(15,8,2,8,'O2');F.tri(g,x+16,y-26,10,1,6);F.tri(g,x+16,y-16,10,2,9);F.tri(g,x+16,y-6,12,3,13);r(10,-8,3,1,'W');r(18,2,4,1,'W');r(14,-20,3,1,'W');return;
+   case'snowman':bx(4,4,9,10,'W');bx(5,-3,7,8,'W');r(6,-5,5,2,'OL');r(7,-8,3,3,'OL');return;
+   case'sign':bx(2,-6,28,12,'OL');r(6,6,1,10,'OL');r(25,6,1,10,'OL');r(6,-2,20,1,'W');r(8,1,14,1,'W');return;
+   case'hsign':bx(2,0,124,14,'OL');r(10,5,108,1,'GO');r(20,9,88,1,'W');return;
+   case'win':bx(3,1,10,13,'BL');r(8,1,1,13,'BL');r(3,7,10,1,'BL');r(5,3,2,2,'GO');return;
+   case'winin':bx(2,1,44,13,'BL');r(16,1,1,13,'BL');r(31,1,1,13,'BL');r(8,5,1,1,'W');r(24,9,1,1,'W');r(38,4,1,1,'W');return;
+   case'lights':for(let i=0;i<10;i++)if((i+t2)%2===0)r(3+i*6,6+(i%2),1,1,['R','GO','G','BL','W'][i%5]);return;
+   case'gate':bx(0,-8,32,24,'OL');r(16,-8,1,24,'OL');for(let i=4;i<32;i+=6)r(i,-4,1,18,'O2');return;
+   case'bench':bx(2,6,28,5,'OL');r(2,2,28,1,'OL');r(4,11,1,4,'OL');r(27,11,1,4,'OL');return;
+   case'viewer':r(7,2,2,13,'OL');bx(3,-6,10,8,'GO');r(13,-3,2,2,'GO');r(4,14,8,1,'OL');return;
+   case'board':bx(1,-8,(d?d[0]:1)*16-2,18,'OL');r(4,-4,(d?d[0]:1)*16-8,1,'W');r(4,0,8,1,'W');r(4,4,(d?d[0]:1)*16-10,1,'O2');return;
+   case'button':bx(4,4,8,8,'OL');r(6,6,4,4,'R');return;
+   case'dish':bx(5,8,6,4,'W');r(7,7,2,1,'R');return;
+   case'book':bx(3,7,10,5,'W');r(8,7,1,5,'O2');return;
+   case'shelf':bx(1,-10,30,25,'OL');r(1,-2,30,1,'OL');r(1,6,30,1,'OL');r(4,-6,3,4,'R');r(10,-7,4,5,'BL');r(18,-5,3,3,'GO');r(6,2,5,4,'W');r(20,1,4,5,'G');r(5,9,4,5,'GO');r(16,9,6,5,'R');return;
+   case'counter':bx(0,0,48,7,'BL');r(1,1,46,1,'W');bx(0,6,48,10,'BL');r(16,7,1,8,'BL');r(32,7,1,8,'BL');r(5,10,3,3,'GO');r(22,10,4,3,'R');r(38,10,3,3,'W');bx(36,-6,9,6,'OL');r(38,-4,5,1,'GO');return;
+   case'table':bx(2,4,12,7,'OL');r(3,11,1,4,'OL');r(12,11,1,4,'OL');return;
+   case'dtable':bx(1,3,30,9,'W');r(3,12,1,3,'OL');r(28,12,1,3,'OL');r(15,0,2,3,'G');r(15,-1,2,1,'R');r(6,6,3,1,'W');r(22,6,3,1,'W');return;
+   case'sofa':bx(1,0,46,6,'G');bx(0,5,48,8,'G');r(16,5,1,8,'G');r(32,5,1,8,'G');r(1,13,1,2,'G');r(46,13,1,2,'G');return;
+   case'radio':bx(2,4,12,9,'OL');r(4,6,5,5,'O2');r(11,6,1,1,'GO');return;
+   case'phone':bx(3,7,10,6,'OL');r(4,5,8,2,'W');return;
+   case'sconce':r(7,2,2,5,'GO');r(6,7,4,1,'OL');return;
+   case'urn':bx(8,-4,16,18,'OL');r(6,-4,20,1,'OL');r(14,14,4,2,'OL');return;
+   case'box207':bx(3,4,10,9,'OL');r(5,6,6,1,'W');return;
+   case'plant':r(6,8,4,6,'O2');bx(4,0,8,8,'G');r(7,-3,2,4,'G');return;
+   case'ladder':r(4,-10,1,26,'OL');r(11,-10,1,26,'OL');for(let j=-7;j<16;j+=5)r(4,j,8,1,'OL');return;
+   case'booth':for(let i=0;i<6;i++)r(i*8,-10,8,8,i%2?'W':'R');r(0,-2,1,30,'OL');r(47,-2,1,30,'OL');bx(0,14,48,10,'OL');r(8,4,4,5,'GO');r(20,3,5,6,'BL');r(34,4,4,5,'G');return;
+   case'pbooth':bx(1,-12,30,44,'OL');r(4,-4,12,30,'DR');r(4,-10,24,3,'GO');r(22,8,5,2,'W');return;
+   case'village':for(let i=0;i<4;i++){bx(2+i*16,14,11,10,'W');r(1+i*16,12,13,2,'R');r(5+i*16,17,2,3,'GO')}return;
+   case'banner':r(0,2,96,1,'OL');for(let i=0;i<8;i++){const c=['R','GO','G','BL'][i%4];r(4+i*12,3,6,2,c);r(5+i*12,5,4,2,c);r(6+i*12,7,2,2,c)}return;
+   case'lsnow':r(3,10,10,1,'W');r(5,8,6,1,'W');return;
+   case'fountain':bx(2,6,28,22,'OL');bx(10,12,12,10,o.dry?'O2':'BL');r(15,2,2,10,o.dry?'O2':'BL');return;
+   case'stand':bx(2,2,12,12,'OL');r(2,2,12,2,'R');return;
+   case'sheets':bx(2,4,12,3,'W');bx(2,8,12,3,'W');bx(2,12,12,3,'W');return;
+   case'shoes':r(4,11,3,2,'O2');r(9,11,3,2,'O2');return;
+   case'pbed':bx(0,0,48,32,'OL');bx(4,3,14,6,'W');bx(28,3,14,6,'W');bx(2,12,44,18,'G');return;
+   case'pdesk':bx(0,2,32,8,'OL');r(2,10,1,5,'OL');r(29,10,1,5,'OL');bx(10,-8,12,9,'OL');r(12,-6,8,5,'G');return;
+   case'snap':bx(4,4,8,9,'W');r(6,6,4,4,'O2');return;
+   case'hearth':bx(1,10,30,38,'OL');r(0,8,32,2,'W');r(8,25,16,23,'K');bx(7,24,18,24,'OL');r(t2?13:12,t2?38:40,6,t2?9:7,'OR');r(15,t2?42:43,2,3,'GO');for(const[a,c]of[[3,'R'],[26,'G']]){r(a,10,3,5,c);r(a,10,3,1,'W')}r(4,16,6,1,'O2');r(22,19,6,1,'O2');return;
+   case'piano':bx(0,-8,32,22,'OL');r(2,6,28,3,'W');for(let i=4;i<30;i+=3)r(i,6,1,2,'K');r(4,-4,24,1,'O2');return;
+   case'tree':case'gift':case'chair':case'clock':case'mailbox':case'trolley':case'cigs':case'rack':case'tray':case'wreath':case'fcounter':case'fctable':case'flamp':case'fcoatrack':case'ftripod':case'fplace':case'gpiano':case'fkeywall':case'fmailslots':case'fsdoor':case'fpodium':return F.thing(g,k,x,y,o,now)}
+  bx(1,1,(d?d[0]:1)*16-2,(d?d[1]:1)*16-2,'OL')}};
+NSG.load();NSG.step0=NSW.STEP;NSG.step1=Math.round(NSW.STEP*1.15);if(!NSG.off)NSW.STEP=NSG.step1;
+NSF.P.OL='#CFA468';NSF.P.O2='#8A5A38';
+{ // the tree stands on its trunk
+ const t0=NSF.thing;NSF.thing=function(g,k,x,y,o,now){if(k==='tree')this.r(g,x+14,y+10,4,16,'O2');return t0.call(this,g,k,x,y,o,now)};
+ for(const k in NSW.O){const d=NSW.O[k],f=d[3];if(typeof f!=='function'||f._art)continue;const w=function(g,x,y,fr,o){if(!NSG.use(NSW.m))return f.apply(this,arguments);try{NSG.thing(g,k,x,y,o||{},performance.now(),d)}catch(e){NSF.b(g,x+1,y+1,d[0]*16-2,d[1]*16-2,'OL')}};w._art=1;d[3]=w}
+ const b0=NSW.build;NSW.build=function(m){const r=b0.call(this,m);try{if(NSG.use(m)&&!(NSL.d&&NSL.D&&m.id==='lobby')){m.bg=NSG.back(m);if(m.paint&&!m.paint._art){const p0=m.paint,p=function(){if(NSG.use(m))return;return p0.apply(this,arguments)};p._art=1;m.paint=p}}}catch(e){console.warn('northstar art',e)}return r};
+ const a0=NSW.actor;NSW.actor=function(g,app,fx,fy,dir,fr,o){if(NSG.off)return a0.apply(this,arguments);try{NSF.who(g,o&&o.k!==undefined?o:(o&&o.small?{small:1}:null),app,Math.round(fx*16),Math.round(fy*16),dir||0,fr?fr+1:0)}catch(e){return a0.apply(this,arguments)}};
+ const c0=NSW.cam;NSW.cam=function(){if(NSG.on()&&!NSL.on()){const m=this.m,p=this.p,W=m.W*16,H=m.H*16;return{x:W<=256?(W-256)/2:Math.min(Math.floor(p.x/16)*256,W-256),y:H<=224?(H-224)/2:Math.min(Math.floor(p.y/14)*224,H-224)}}return c0.call(this)};
+ const q0=NSCRT.quant;NSCRT.quant=function(src){if(NSG.on()&&NSG.use(NSW.m)&&!NSL.on()){const im=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224),d=new Uint32Array(im.data.buffer);for(let i=0;i<d.length;i++)if((d[i]&0xffffff)===0x2d2717)d[i]=0xff000000;return im}return q0.call(this,src)};
+ const f0=NSL.flat;NSL.flat=function(){const o=this.on;if(NSG.on())this.on=()=>true;try{return f0.call(this)}finally{this.on=o}};
+ const d0=NSW.draw;NSW.draw=function(now){const r=d0.call(this,now);try{if(NSG.on()&&!NSL.on())NSL.flat()}catch(e){}return r};
+ const x0=NSCRT.box;NSCRT.box=function(g,y,h){if(!(NSG.on()&&NSG.use(NSW.m)&&!NSL.on()))return x0.call(this,g,y,h);g.fillStyle='#000';g.fillRect(0,y,256,h);g.fillStyle='#E8E8D8';g.fillRect(2,y+2,252,1);g.fillRect(2,y+h-3,252,1);g.fillRect(2,y+2,1,h-4);g.fillRect(253,y+2,1,h-4)}}
+
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
 
@@ -15794,9 +15878,10 @@ if(!Q.has('nons')){const DONE={"f":{"apt0":1,"tx":1,"env":1,"inv":1,"packed":1,"
   draw=()=>{let s;try{s=NS.st()}catch(e){return}p.innerHTML=(open?`<div class="pn"><b>NORTHSTAR TEST</b><br>day ${s.day} · ${s.step}${s.done&&s.done[1]?' · day 1 done':''}
   <div class="g">${[1,2,3,4,5,6,7].map(n=>`<button data-j="${n}" class="${s.day===n?'on':''}">DAY ${n}</button>`).join('')}<button data-j="8" class="${s.day===8?'on':''}">OUT</button></div>
   <div class="g">${[['','NOW'],['F','NEW'],['A','HALL'],['B','ISLES']].map(([k,t])=>`<button data-p="${k}" class="${(typeof NSL!=='undefined'&&NSL.d===k)?'on':''}">${t}</button>`).join('')}</div>
+  <div class="g"><button class="w ${(typeof NSG!=='undefined'&&!NSG.off)?'on':''}" data-g="1">NEW ART</button><button class="w ${(typeof NSG!=='undefined'&&NSG.off)?'on':''}" data-g="0">OLD ART</button></div>
   <div class="g"><button class="w" data-a="hotel">D1 ARRIVE</button><button class="w" data-a="bed">D1 BEDTIME</button><button class="w" data-a="reset">RESET EVENT</button></div>
   <small style="opacity:.7">Each button restarts the app there, with every earlier day finished. Built so far: days 1 to ${NSD.BUILT||1}. NEW is the redesigned lobby and puts you at its front door. HALL and ISLES are the earlier trial designs. NOW puts the old lobby back.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
-   p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});p.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSL.set(b.dataset.p)}catch(x){}draw()})};
+   p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});p.querySelectorAll('[data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSG.set(b.dataset.g==='1')}catch(x){}draw()});p.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSL.set(b.dataset.p)}catch(x){}draw()})};
  for(const ev of['pointerdown','pointerup','click'])p.addEventListener(ev,e=>e.stopPropagation());
  let tries=0;const iv=setInterval(()=>{try{if(++tries>240){clearInterval(iv);return}if(!NS.live()||$('splash'))return;clearInterval(iv);document.body.appendChild(p);draw();setInterval(()=>{if(!open)draw()},5000)}catch(e){}},500)}
 
