@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1019">
+<meta name="c75-build" content="1020">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -14978,14 +14978,83 @@ NSD.defeat=async function(){const x=this.x7();x.res='';try{PROF.save()}catch(e){
  const cl=compileLine;compileLine=async function(w,li){if(!k7())return cl(w,li);S._cw=w;try{await cl(w,li)}finally{S._cw=null}
   if(w==='ai'&&!(S.dead&&S.dead[li])){S.dead=S.dead||[false,false,false];S.dead[li]=true;purge();if(!S.sim){try{K7.gone(li)}catch(e){}try{await V.render()}catch(e){}}}}}
 Object.assign(K7,{SIGN:`<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><g fill="#d7c034" stroke="#d7c034" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30L36 18L43 24L50 14L57 24L64 18L62 30Z" stroke="none"/><rect x="37" y="30" width="26" height="4" stroke="none"/><path d="M50 38V118" stroke="#6e1a14" stroke-width="3.2" fill="none"/><path d="M50 40C64 42 66 52 50 56C34 60 32 70 50 74C68 78 70 90 50 94C30 98 28 110 48 114" stroke-width="5.5" fill="none"/><path d="M48 114C40 118 36 124 30 126M48 114C46 121 44 127 40 133M48 114C52 120 54 126 58 130M48 114C56 117 62 121 68 120" stroke-width="3" fill="none"/></g></svg>`,
- gone(li){if(!this.on)return;const ln=V.lane(li);if(!ln||ln.classList.contains('k7dead'))return;ln.classList.add('k7dead');const g=document.createElement('div');g.className='k7gone';g.innerHTML=this.SIGN;ln.appendChild(g);this.eyes(4000);try{V.toast('The row is gone.')}catch(e){}},
- sync(){try{if(!this.on||typeof S==='undefined'||!S)return;for(let li=0;li<3;li++){const ln=V.lane(li);if(!ln)continue;const d=!!(S.dead&&S.dead[li]);if(d&&!ln.classList.contains('k7dead')){ln.classList.add('k7dead');const g=document.createElement('div');g.className='k7gone';g.innerHTML=this.SIGN;ln.appendChild(g)}if(!d&&ln.classList.contains('k7dead')){ln.classList.remove('k7dead');const g=ln.querySelector('.k7gone');g&&g.remove()}}}catch(e){}}});
-{const st=document.createElement('style');st.textContent=`#app.k7m .lane.k7dead{background:#02030a!important;box-shadow:inset 0 0 26px 10px #000,0 0 0 2px #02030a!important;pointer-events:none}
+ RUNE:'ᚠᚱᛟᛉᚹᛞᛗᚦᛇᛃ',st:0,
+ // a row he has taken is a hole in the table: the cut edge of the boards on the far side, then nothing, and a long way
+ // down in the nothing the same paint that is on his wall, turning
+ hole(ln,flash){if(ln.querySelector('.k7gone'))return;ln.classList.add('k7dead');const g=document.createElement('div');g.className='k7gone'+(flash?' new':'');let r='';for(let i=0;i<5;i++)r+=`<b style="left:${12+i*17}%;animation-delay:${-i*2.3}s;animation-duration:${9+i*1.7}s">${this.RUNE[(i*3+ln.dataset.li*2)%10]}</b>`;
+  g.innerHTML=`<i class="deep"></i><i class="dark"></i><i class="lip"></i><span class="sg">${this.SIGN}</span>${r}`;ln.appendChild(g)},
+ gone(li){if(!this.on)return;const ln=V.lane(li);if(!ln||ln.classList.contains('k7dead'))return;this.hole(ln,1);this.eyes(4000);try{V.toast('The row is gone.')}catch(e){}this.sync()},
+ sync(){try{if(!this.on||typeof S==='undefined'||!S)return;let n=0;for(let li=0;li<3;li++){const ln=V.lane(li);if(!ln)continue;const d=!!(S.dead&&S.dead[li]);if(d){n++;this.hole(ln,0)}else if(ln.classList.contains('k7dead')){ln.classList.remove('k7dead');const g=ln.querySelector('.k7gone');g&&g.remove()}}if(n!==this.st)this.stage(n)}catch(e){}},
+ // every row he takes, the room gets worse: more eyes open in the wall, the wall turns, he is not one mask any more,
+ // the tatters come down over the table, the table will not hold still, the words on the buttons stop being words
+ stage(n){this.st=n;const a=$('app');for(const e of[this.el,this.veil,a])if(e){e.classList.toggle('k7s1',n>=1);e.classList.toggle('k7s2',n>=2)}clearInterval(this._wb);this._wa=0;
+  if(n>=2&&!(this.el&&this.el.classList.contains('rm')))this._wb=setInterval(()=>this.wob(),110);else if(this._g){this._g.tf=`perspective(${this.P}px) rotateX(${this.A}deg)`;this.tilt();const t=this.el&&this.el.querySelector('.tbl');if(t)t.style.transform=this._g.tf}
+  try{this.dis(n)}catch(e){}try{if(typeof WARP!=='undefined')WARP.worse(n)}catch(e){}},
+ wob(){if(!this.on||!this._g)return;this._wa+=.11;const A=this.A+Math.sin(this._wa*.62)*1.5,z=Math.sin(this._wa*.41)*.55;this._g.tf=`perspective(${this.P}px) rotateX(${A.toFixed(3)}deg) rotateZ(${z.toFixed(3)}deg)`;this.tilt();const t=this.el.querySelector('.tbl');if(t)t.style.transform=this._g.tf},
+ // the room tone goes sour with him
+ dis(n){if(this._ds){for(const o of this._ds.o)try{o.stop(AU.ctx.currentTime+1)}catch(e){}this._ds.g.gain.linearRampToValueAtTime(0,AU.ctx.currentTime+.9);this._ds=null}if(!n||!AU.ctx||!this._dr)return;const c=AU.ctx,g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(n>=2?.06:.035,c.currentTime+4);g.connect(AU.mus||c.destination);
+  const o=(n>=2?[77.8,82.9,116.9,233.9]:[77.8,116.9]).map((f,i)=>{const x=c.createOscillator();x.type=i>2?'sawtooth':'sine';x.frequency.value=f;const gg=c.createGain();gg.gain.value=i>2?.04:.5;x.connect(gg);gg.connect(g);x.start();return x});this._ds={g,o}}});
+{const E=[[118,150,6,9,.2,'a'],[706,172,80,5,.17,'a'],[118,150,30,58,.12,'b'],[706,172,62,50,.15,'b'],[118,150,-3,40,.24,'b'],[706,172,86,34,.2,'b'],[118,150,45,-4,.13,'b'],[706,172,17,74,.1,'b'],[118,150,72,72,.11,'b']];
+ const h0=K7.html;K7.html=function(){return h0.call(this)+'<div class="eyes">'+E.map(([cx,cy,x,y,sz,c],i)=>`<i class="ey ${c}" style="left:${x}%;top:calc(var(--edge)*${(y/100).toFixed(2)});width:calc(var(--W)*${sz});background-size:${(824/190*100).toFixed(1)}% ${(560/190*100).toFixed(1)}%;background-position:${((cx-95)/(824-190)*100).toFixed(1)}% ${((cy-95)/(560-190)*100).toFixed(1)}%;animation-delay:${-(i*1.7)}s;transition-delay:${(i*.35).toFixed(2)}s"></i>`).join('')+'</div>'};
+ const k0=K7.html;K7.html=function(){return k0.call(this).replace('<div class="mask">','<div class="mask g1"><img src="art/northstar/k7_mask_o.webp" alt=""></div><div class="mask g2"><img src="art/northstar/k7_mask_o.webp" alt=""></div><div class="mask">')}}
+{const st=document.createElement('style');st.textContent=`#app.k7m .lane.k7dead{background:#000!important;box-shadow:none!important;pointer-events:none;overflow:hidden}
 #app.k7m .lane.k7dead>*:not(.k7gone){visibility:hidden!important}
-#app.k7m .lane .k7gone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:k7burn 2.6s ease-out both;background:radial-gradient(ellipse at 50% 50%,#1a1608 0,#02030a 70%)}
-#app.k7m .lane .k7gone svg{width:46%;opacity:.5;filter:drop-shadow(0 0 10px #d7c03466)}
-@keyframes k7burn{0%{opacity:0;filter:brightness(4) saturate(2)}25%{opacity:1;filter:brightness(2.4)}100%{opacity:1;filter:none}}`;document.head.appendChild(st);
- const f0=K7.fit;K7.fit=function(){f0.call(this);this.sync()}}
+#app.k7m .lane .k7gone{position:absolute;inset:0;overflow:hidden;background:#000}
+#app.k7m .k7gone .deep{position:absolute;left:50%;top:50%;width:320%;aspect-ratio:1;translate:-50% -50%;background:url(art/northstar/k7_room_1.webp) 50% 44%/190% auto;filter:brightness(.95) saturate(1.6) blur(1px);animation:k7deep 55s linear infinite;opacity:.9}
+@keyframes k7deep{to{rotate:360deg}}
+#app.k7m .k7gone .dark{position:absolute;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 56%,#000 30%,#000e 52%,#0009 74%,#0005 100%);animation:k7pit 9s ease-in-out infinite}
+@keyframes k7pit{50%{transform:scale(1.14)}}
+#app.k7m .k7gone .lip{position:absolute;inset:0;background:linear-gradient(#6a3c16 0,#3a2009 7px,#120a04 12px,#0000 26px),linear-gradient(90deg,#000 0,#0000 9px),linear-gradient(270deg,#000 0,#0000 9px),linear-gradient(0deg,#000c 0,#0000 10px)}
+#app.k7m .k7gone .sg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}#app.k7m .k7gone .sg svg{width:46%;filter:drop-shadow(0 0 10px #d7c034)}
+#app.k7m .k7gone.new{animation:k7burn 2.2s ease-out both}#app.k7m .k7gone.new .sg{animation:k7sg 3.4s ease-out both}
+@keyframes k7burn{0%{filter:brightness(6) saturate(2)}30%{filter:brightness(2.2)}100%{filter:none}}@keyframes k7sg{0%,45%{opacity:.9}100%{opacity:0;scale:.4}}
+#app.k7m .k7gone b{position:absolute;bottom:-12%;font:400 20px serif;color:#d7c034;opacity:0;text-shadow:0 0 8px #d7c034;animation:k7ru 10s linear infinite;display:none}
+#app.k7m.k7s2 .k7gone b{display:block}@keyframes k7ru{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:.7}100%{transform:translateY(-640%) scale(1.5) rotate(40deg);opacity:0}}
+#k7 .eyes{position:absolute;left:0;right:0;top:0;height:var(--edge);pointer-events:none}
+#k7 .ey{position:absolute;aspect-ratio:1;border-radius:50%;background-image:url(art/northstar/k7_room_2.webp);-webkit-mask-image:radial-gradient(circle,#000 46%,transparent 70%);mask-image:radial-gradient(circle,#000 46%,transparent 70%);opacity:0;scale:.3;transition:opacity 3s,scale 3s;animation:k7blink 7.3s infinite}
+@keyframes k7blink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.06)}}
+#k7.k7s1 .ey.a,#k7.k7s2 .ey{opacity:.92;scale:1}
+#k7 .mask.g1,#k7 .mask.g2{opacity:0;transition:opacity 4s,translate 5s,rotate 5s;filter:brightness(.72)}
+#k7.k7s1 .mask.g1{opacity:.3;translate:-80% 3%;rotate:-7deg}#k7.k7s2 .mask.g1{opacity:.78;translate:-118% 7%;rotate:-14deg}#k7.k7s2 .mask.g2{opacity:.78;translate:18% 5%;rotate:13deg}
+#k7 .mask{transition:scale 4s,filter 3s}#k7.k7s2 .mask:not(.g1):not(.g2){scale:1.14}
+#k7 .wall{transition:filter 3s,scale 6s}#k7.k7s1 .wall{filter:brightness(.95) saturate(1.25) hue-rotate(-14deg)}#k7.k7s1 .wall i{animation-duration:.66s}
+#k7.k7s2 .wall{filter:brightness(1.05) saturate(1.6) hue-rotate(-38deg) contrast(1.12);scale:1.5;animation:k7turn 46s linear infinite}#k7.k7s2 .wall i{animation-duration:.42s}
+@keyframes k7turn{to{rotate:360deg}}
+#k7 .tat{transition:scale 5s}#k7.k7s1 .tat{scale:1 1.14;animation-duration:3.8s!important}#k7.k7s2 .tat{scale:1 1.5;animation-duration:2.4s!important}
+#k7.k7s1 .tbl{filter:brightness(.78) hue-rotate(-10deg)}#k7.k7s2 .tbl{filter:brightness(.66) hue-rotate(-32deg) saturate(1.3);animation:k7flow 16s linear infinite}
+@keyframes k7flow{to{background-position:50% 0,50% 1024px}}
+#k7.k7s1 .cdl{filter:hue-rotate(60deg) drop-shadow(0 8px 10px #000)}#k7.k7s2 .cdl{filter:hue-rotate(150deg) saturate(1.6) drop-shadow(0 8px 10px #000);scale:1 1.25;transform-origin:50% 100%}
+#k7.k7s2 .fan{animation:k7jit 2.6s steps(2) infinite}@keyframes k7jit{50%{translate:-50% 2px;rotate:1.5deg}}
+#k7v{transition:background 4s}#k7v.k7s1{background:radial-gradient(ellipse 72% 58% at 50% 56%,#0000 42%,#000d 100%)}#k7v.k7s2{background:radial-gradient(ellipse 64% 52% at 50% 57%,#0000 34%,#02040fee 100%)}
+#k7v.k7s2 img.arm[src*=arm_me]{filter:brightness(.9) sepia(1) saturate(3) hue-rotate(8deg) drop-shadow(0 18px 14px #000d)}
+#app.k7m #mybar button.act{position:relative!important}
+@keyframes k7word{0%,90%{opacity:0}91%,96%{opacity:1}97%,100%{opacity:0}}
+#app.k7m.k7s2 .plaque{animation:k7pl 5.5s steps(1) infinite}@keyframes k7pl{0%,88%{filter:sepia(.45) saturate(.7) brightness(.82)}89%,93%{filter:invert(1) hue-rotate(160deg) blur(1px)}94%,100%{filter:sepia(.45) saturate(.7) brightness(.82)}}
+#app.k7m.k7s2 #cards .cd.ownai{animation:k7cdw 6s ease-in-out infinite}@keyframes k7cdw{50%{filter:saturate(1.4) brightness(.8) hue-rotate(-30deg)}}
+#k7.rm *,#app.k7m .k7gone .deep{animation-play-state:running}#k7.rm .ey,#k7.rm .wall,#k7.rm .tbl,#k7.rm .fan{animation:none!important}`;document.head.appendChild(st);
+ const f0=K7.fit;K7.fit=function(){f0.call(this);this.sync()};const s0=K7.stop;K7.stop=function(){clearInterval(this._wb);try{this.dis(0)}catch(e){}this.st=0;return s0.call(this)}}
+// ---------- the words. Nothing at this table should be able to write, and after his first row something does:
+// scraps of paper in blue ballpoint, in the hand that wrote the postcard, stuck over the buttons and beside them.
+// The real labels and the real prompt are always still underneath and come back; nothing the game needs is taken away
+// for more than a moment. ----------
+Object.assign(K7,{W:{r:[[],['take more'],['more','keep them','count your fingers']],e:[[],['let him'],['let him','it was never your turn','don’t look up']],
+  n:[[],['he is counting too','you got 38','look at the cards','that row was yours','don’t answer the telephone'],['this is your handwriting','wish you were here','there was never a third row','you are still in the bed','he has your arm','the photographs really don’t do it justice','38']],
+  p:[[],['he would like that'],['do it the way you did on friday','he already knows which one','38']]},wt:0,
+ scrap(host,cls){let e=host.querySelector(':scope>.k7w');if(!e){e=document.createElement('span');e.className='k7w '+cls;e.setAttribute('aria-hidden','true');host.appendChild(e)}return e},
+ words(){try{if(!this.on)return;const n=Math.min(2,this.st),t=++this.wt,pick=(L,o=0)=>L[(Math.floor(t/5)+o)%L.length];
+   for(const[id,k,ph]of[['refill','r',0],['utEnd','e',4]]){const b=$(id);if(!b)continue;const e=this.scrap(b,'btn'),L=this.W[k][n],show=n===1?(t+ph)%13===0:n===2?((t+ph)%9)<4:false;if(L.length&&show){e.textContent=pick(L,ph);e.classList.add('on')}else e.classList.remove('on')}
+   const bar=$('mybar');if(bar){const e=this.scrap(bar,'note'),L=this.W.n[n];if(L.length){e.textContent=pick(L);e.classList.add('on');e.style.rotate=((Math.floor(t/5)*37)%9-4)+'deg'}else e.classList.remove('on')}
+   const pr=$('prompt');if(pr){const L=this.W.p[n];if(L.length&&pr.classList.contains('on'))pr.dataset.k7w=pick(L,2);else delete pr.dataset.k7w}}catch(e){}}});
+{const st=document.createElement('style');st.textContent=`#app.k7m .k7w{position:absolute;display:none;align-items:center;justify-content:center;text-align:center;font:400 15px/1.05 Hand,'Segoe Script','Bradley Hand',cursive;color:#1f3a8a;background:#e9dfc4;box-shadow:0 2px 5px #000a;pointer-events:none;text-transform:none;letter-spacing:0;text-shadow:none;z-index:3}
+#app.k7m .k7w.on{display:flex}#app.k7m .k7w.btn{inset:-2px -3px;rotate:-3deg;padding:0 3px}#app.k7m #utEnd .k7w.btn{rotate:2.5deg}
+#app.k7m .k7w.note{left:8px;top:6px;width:150px;min-height:34px;padding:3px 6px;font-size:16px;clip-path:polygon(0 6%,97% 0,100% 92%,4% 100%)}
+#app.k7m #mybar{position:relative}
+#app.k7m #prompt[data-k7w]::after{content:attr(data-k7w);position:absolute;right:6px;bottom:calc(100% - 4px);padding:2px 8px;font:400 15px/1.1 Hand,'Segoe Script',cursive;color:#1f3a8a;background:#e9dfc4;rotate:-2deg;box-shadow:0 2px 5px #000a;font-style:normal}
+#app.k7m.k7s2 .tot{position:relative}#app.k7m.k7s2 .tot::before{content:'ᛉ';position:absolute;inset:0;display:grid;place-items:center;background:#120b06;color:#d7c034;opacity:0;animation:k7word 7.3s steps(1) infinite}#app.k7m.k7s2 .tot.me::before{content:'ᚦ';animation-delay:-3.1s}`;document.head.appendChild(st);
+ const s1=K7.start;K7.start=function(){const r=s1.call(this);clearInterval(this._wd);this.wt=0;this._wd=setInterval(()=>this.words(),800);return r};
+ const s2=K7.stop;K7.stop=function(){clearInterval(this._wd);for(const e of document.querySelectorAll('.k7w'))e.remove();const p=$('prompt');if(p)delete p.dataset.k7w;return s2.call(this)};
+ // what the game tells you starts to come through wrong as well. What Q types into the margin is left alone.
+ if(typeof V!=='undefined'&&V.toast){const t0=V.toast;V.toast=function(t){try{if(K7.on&&K7.st>0&&typeof t==='string'&&!/^Q:|KING IN YELLOW|row is gone/i.test(t)){const p=K7.st>=2?.42:.14,R=K7.RUNE;let k=0;t=t.replace(/[A-Za-z]/g,c=>((++k*7919+t.length*31)%100)/100<p?R[(k+t.length)%10]:c)}}catch(e){}return t0.call(this,t)}}}
 
 // ===== NORTHSTAR · Carcosa does not belong to this game, and it is drawn that way. In the walking world everything from the
 // hotel is tiles in twenty colours. Anything that is Carcosa (and the King's) is a smooth, lit, full-colour picture that the
@@ -15006,6 +15075,16 @@ for(const n of['k7_carpet','k7_terrace','k7_arcade','k7_square','k7_jetty','k7_s
   let cx=0,cy=0;try{const c=NSW.cam();cx=Math.round(c.x);cy=Math.round(c.y)}catch(e){}const K=NSA.K32;
   for(let y=0;y<224;y++){const by=y+cy;for(let x=0;x<256;x++){const i=y*256+x,v=s[i]&0xffffff;if(v===K||(((v&255)>150)&&((v>>>16&255)>150)&&((v>>>8&255)<40)&&v!==0xaa00aa)){let p=0xff000000;if(B&&by>=0&&by<B.h&&x+cx>=0&&x+cx<B.w)p=B.d[by*B.w+x+cx];
      if(v!==K){const r=(p&255)*.68,g=(p>>>8&255)*.68,b=(p>>>16&255)*.68;p=(255<<24|b<<16|g<<8|r)>>>0}d[i]=p}}}return im}}
+// The words go wrong with the pictures. In Carcosa the game's own block letters are gone: the window is a strip of dark paint
+// with a loaded yellow line along it, and the text is set in a soft serif that no machine of 1975 could draw, each letter
+// sitting a little off its line and never quite still. Now and then one of them is not a letter.
+{const t0=NSCRT.text,b0=NSCRT.box,al=()=>{try{return NS.mode==='world'&&NSW.m&&NSW.m.alien&&NSW.m.id!=='carpet'}catch(e){return false}},RU='ᚠᚱᛟᛉᚹᛞᛗᚦᛇᛃ',SP={'\x7f':'▸','\x80':'▾','\x81':'·','\x82':'✓'},
+  COL={'#FFFFFF':'#efe6c8','#55FFFF':'#e2cf4a','#FFFF55':'#ffd640','#AAAAAA':'#a99f7c','#5555FF':'#8fa6e8','#FF5555':'#e0563c','#55FF55':'#b9d46a'};
+ NSCRT.text=function(g,s,x,y,col){if(!al())return t0.call(this,g,s,x,y,col);const now=performance.now(),still=NSA.still();g.save();g.font='11px Georgia,"Times New Roman",serif';g.textBaseline='top';g.fillStyle=COL[String(col).toUpperCase()]||col||'#efe6c8';g.shadowColor='#000';g.shadowBlur=2;
+  let cx=x;const slot=Math.floor(now/2600);for(let i=0;i<s.length;i++){let ch=SP[s[i]]||s[i];if(!still&&ch!==' '&&((i*7+y*3+slot*13)%61)===0&&(now%2600)<420)ch=RU[(i+slot)%10];const dy=still?0:Math.sin(now/900+i*1.37+y*.21)*.9,w=g.measureText(ch).width;g.fillText(ch,cx,y-2+dy);cx+=Math.max(3,w*.98)}g.restore()};
+ NSCRT.box=function(g,y,h){if(!al())return b0.call(this,g,y,h);const now=performance.now(),k=NSA.still()?0:Math.floor(now/340)%3;g.fillStyle='#04061a';g.fillRect(0,y,256,h);const C=['#d7c034','#e8912a','#3f8f6e','#f3e48a','#2a3f9e'];
+  for(const yy of[y+2,y+h-4])for(let x=2;x<254;x+=7){const j=(x*13+yy*7+k*5)%5;g.fillStyle=C[j];g.fillRect(x,yy+((x+k)%3)-1,6+(j%2),2)}
+  for(let x=6;x<250;x+=23){const j=(x*7+k*3)%5;g.globalAlpha=.16;g.fillStyle=C[(j+2)%5];g.fillRect(x+(k*3)%7,y+7+((x*5)%Math.max(1,h-16)),9,2);g.globalAlpha=1}}}
 
 // ===== NORTHSTAR · what Carcosa sounds like. The hotel's lobby tune, the one the pianist plays all week, played back
 // wrong: far too slow, pitched down, every note swelling in from nothing as if the tape were running backwards,
@@ -15017,13 +15096,15 @@ const WARP={on:false,mode:'',i:0,t0:0,timer:0,g:null,U:.56,TR:-9,
    pre.connect(lp);lp.connect(g);lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(g);g.connect(AU.mus);
    // the tape itself: a slow uneven sag in the delay line
    const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.13;lg.gain.value=.006;lf.connect(lg);lg.connect(dl.delayTime);lf.start();
-   this.pre=pre;this.g=g;this.lf=lf;this.on=true;this.mode=mode||'ns';this.E=NSM.events('deck').filter(e=>e[3]<2);this.len=NSM.T.deck.len;this.i=0;this.t0=c.currentTime+.3;this.tick();this.timer=setInterval(()=>this.tick(),160)}catch(e){console.warn('northstar warp',e)}},
+   this.pre=pre;this.g=g;this.lf=lf;this.fb=fb;this.lg=lg;this.bad=0;this.on=true;this.mode=mode||'ns';this.E=NSM.events('deck').filter(e=>e[3]<2);this.len=NSM.T.deck.len;this.i=0;this.t0=c.currentTime+.3;this.tick();this.timer=setInterval(()=>this.tick(),160)}catch(e){console.warn('northstar warp',e)}},
+ // each row the King takes pulls the song further down and further apart
+ worse(n){this.bad=n||0;try{if(this.fb)this.fb.gain.setTargetAtTime([.56,.66,.76][Math.min(2,this.bad)],AU.ctx.currentTime,2);if(this.lg)this.lg.gain.setTargetAtTime([.006,.012,.022][Math.min(2,this.bad)],AU.ctx.currentTime,2)}catch(e){}},
  stop(){if(!this.on)return;this.on=false;clearInterval(this.timer);const g=this.g,lf=this.lf;this.g=this.pre=this.lf=null;try{const n=AU.ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.35);setTimeout(()=>{try{lf.stop();g.disconnect()}catch(e){}},2500)}catch(e){}},
- note(c,ev,k,T0){const[p,n,m0,v]=ev,u=this.U,at=T0+p*u,d=Math.max(.3,n*u*1.08);if(k%13===9)return;let m=m0+this.TR-(v?12:0);if(k%7===3)m-=1;else if(k%11===6)m+=6;else if(v&&k%8===5)m+=6;
+ note(c,ev,k,T0){const[p,n,m0,v]=ev,u=this.U,at=T0+p*u,d=Math.max(.3,n*u*1.08);if(k%13===9)return;const bad=this.bad||0;let m=m0+this.TR-(v?12:0)-bad*2;if(bad>=2&&k%3===1)m+=k%2?1:-1;if(k%7===3)m-=1;else if(k%11===6)m+=6;else if(v&&k%8===5)m+=6;
   const f=NSM.hz(m),mk=(type,det,gain,when)=>{const o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f*Math.pow(2,-.7/12),when);o.frequency.exponentialRampToValueAtTime(f,when+d*.35);
     o.detune.setValueAtTime(det-18,when);o.detune.linearRampToValueAtTime(det+26,when+d*.55);o.detune.linearRampToValueAtTime(det-34,when+d);
     e.gain.setValueAtTime(0,when);e.gain.linearRampToValueAtTime(gain*.35,when+d*.4);e.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),when+d*.8);e.gain.linearRampToValueAtTime(0,when+d*.86);o.connect(e);e.connect(this.pre);o.start(when);o.stop(when+d+.05)};
-  if(v){mk('sine',0,.2,at)}else{mk('triangle',0,.11,at);mk('sine',31,.08,at);if(k%9===4)mk('sine',1200,.018,at+d*.6)}},
+  if(v){mk('sine',0,.2,at)}else{mk('triangle',0,.11,at);mk('sine',31+bad*22,.08,at);if(k%9===4)mk('sine',1200,.018,at+d*.6);if(bad)mk('sine',600,.03*bad,at+d*.15)}},
  tick(){try{if(!this.on)return;if(!AU.ok()||(this.mode==='ns'&&!NS.el)||(this.mode==='k7'&&!document.getElementById('k7'))){this.stop();return}const c=AU.ctx,E=this.E,hor=c.currentTime+.8;let guard=0;
    while(guard++<200){if(this.i>=E.length){this.i=0;this.t0+=this.len*this.U;if(this.t0<c.currentTime)this.t0=c.currentTime+.05}const ev=E[this.i],st=this.t0+ev[0]*this.U;if(st>hor)break;if(st>=c.currentTime-.02)this.note(c,ev,this.i,this.t0);this.i++}}catch(e){}}};
 {const fm=NSM.forMap;NSM.forMap=function(id){const m=NSW.maps[id];if(m&&m.alien)return'carcosa';return fm.call(this,id)};
