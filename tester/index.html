@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1022">
+<meta name="c75-build" content="1023">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15170,32 +15170,250 @@ for(const n of['k7_carpet','k7_terrace','k7_arcade','k7_square','k7_jetty','k7_s
   for(const yy of[y+2,y+h-4])for(let x=2;x<254;x+=7){const j=(x*13+yy*7+k*5)%5;g.fillStyle=C[j];g.fillRect(x,yy+((x+k)%3)-1,6+(j%2),2)}
   for(let x=6;x<250;x+=23){const j=(x*7+k*3)%5;g.globalAlpha=.16;g.fillStyle=C[(j+2)%5];g.fillRect(x+(k*3)%7,y+7+((x*5)%Math.max(1,h-16)),9,2);g.globalAlpha=1}}}
 
-// ===== NORTHSTAR · what Carcosa sounds like. The hotel's lobby tune, the one the pianist plays all week, played back
-// wrong: far too slow, pitched down, every note swelling in from nothing as if the tape were running backwards,
-// two voices that never quite agree, the pitch sagging and recovering, some notes flat, some a tritone out, some missing,
-// and all of it smeared through a long dark echo. It plays wherever Carcosa is on screen, and at the King's table. =====
-const WARP={on:false,mode:'',i:0,t0:0,timer:0,g:null,U:.56,TR:-9,
- start(vol,mode){try{if(this.on){this.mode=mode||'ns';if(this.g)this.g.gain.setTargetAtTime((vol||1)*.5,AU.ctx.currentTime,.6);return}if(!AU.ok())return;const c=AU.ctx,g=c.createGain(),lp=c.createBiquadFilter(),dl=c.createDelay(1.5),fb=c.createGain(),dlp=c.createBiquadFilter(),pre=c.createGain();
-   lp.type='lowpass';lp.frequency.value=1250;lp.Q.value=1.6;dl.delayTime.value=.47;fb.gain.value=.56;dlp.type='lowpass';dlp.frequency.value=900;g.gain.value=0;g.gain.setTargetAtTime((vol||1)*.5,c.currentTime,1.2);
-   pre.connect(lp);lp.connect(g);lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(g);g.connect(AU.mus);
-   // the tape itself: a slow uneven sag in the delay line
-   const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.13;lg.gain.value=.006;lf.connect(lg);lg.connect(dl.delayTime);lf.start();
-   this.pre=pre;this.g=g;this.lf=lf;this.fb=fb;this.lg=lg;this.bad=0;this.on=true;this.mode=mode||'ns';this.E=NSM.events('deck').filter(e=>e[3]<2);this.len=NSM.T.deck.len;this.i=0;this.t0=c.currentTime+.3;this.tick();this.timer=setInterval(()=>this.tick(),160)}catch(e){console.warn('northstar warp',e)}},
- // each row the King takes pulls the song further down and further apart
- worse(n){this.bad=n||0;try{if(this.fb)this.fb.gain.setTargetAtTime([.56,.66,.76][Math.min(2,this.bad)],AU.ctx.currentTime,2);if(this.lg)this.lg.gain.setTargetAtTime([.006,.012,.022][Math.min(2,this.bad)],AU.ctx.currentTime,2)}catch(e){}},
- stop(){if(!this.on)return;this.on=false;clearInterval(this.timer);const g=this.g,lf=this.lf;this.g=this.pre=this.lf=null;try{const n=AU.ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.35);setTimeout(()=>{try{lf.stop();g.disconnect()}catch(e){}},2500)}catch(e){}},
- note(c,ev,k,T0){const[p,n,m0,v]=ev,u=this.U,at=T0+p*u,d=Math.max(.3,n*u*1.08);if(k%13===9)return;const bad=this.bad||0;let m=m0+this.TR-(v?12:0)-bad*2;if(bad>=2&&k%3===1)m+=k%2?1:-1;if(k%7===3)m-=1;else if(k%11===6)m+=6;else if(v&&k%8===5)m+=6;
-  const f=NSM.hz(m),mk=(type,det,gain,when)=>{const o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f*Math.pow(2,-.7/12),when);o.frequency.exponentialRampToValueAtTime(f,when+d*.35);
-    o.detune.setValueAtTime(det-18,when);o.detune.linearRampToValueAtTime(det+26,when+d*.55);o.detune.linearRampToValueAtTime(det-34,when+d);
-    e.gain.setValueAtTime(0,when);e.gain.linearRampToValueAtTime(gain*.35,when+d*.4);e.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),when+d*.8);e.gain.linearRampToValueAtTime(0,when+d*.86);o.connect(e);e.connect(this.pre);o.start(when);o.stop(when+d+.05)};
-  if(v){mk('sine',0,.2,at)}else{mk('triangle',0,.11,at);mk('sine',31+bad*22,.08,at);if(k%9===4)mk('sine',1200,.018,at+d*.6);if(bad)mk('sine',600,.03*bad,at+d*.15)}},
- tick(){try{if(!this.on)return;if(!AU.ok()||(this.mode==='ns'&&!NS.el)||(this.mode==='k7'&&!document.getElementById('k7'))){this.stop();return}const c=AU.ctx,E=this.E,hor=c.currentTime+.8;let guard=0;
-   while(guard++<200){if(this.i>=E.length){this.i=0;this.t0+=this.len*this.U;if(this.t0<c.currentTime)this.t0=c.currentTime+.05}const ev=E[this.i],st=this.t0+ev[0]*this.U;if(st>hor)break;if(st>=c.currentTime-.02)this.note(c,ev,this.i,this.t0);this.i++}}catch(e){}}};
+// ===== NORTHSTAR · his writing. The King's directives are not labelled in anything a player can read: every plaque on
+// his side is written in a script of stems, hooks and rings, with marks stacked above and below the line that climb
+// out of the plaque as he takes the table. It is drawn, not typed, so it looks the same on every phone. =====
+const GLY={
+ rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},
+ h(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0},
+ glyph(seed,x,zal){const R=this.rng(seed),P=[],M=[],pk=a=>a[Math.floor(R()*a.length)];
+  const stem=pk(['M9 2V24','M9 2V24','M9 2V15','M5 24L13 2','M13 24L5 2','M9 9V24']);P.push(stem);
+  const parts=['M3 8Q9 -3 15 8','M9 10Q19 14 9 20','M9 10Q-1 14 9 20','M3 7H15','M3 13H15','M4 19H14','M9 12L15 5','M9 12L3 5','M9 14L15 22','M9 14L3 22','M9 24Q4 28 2 22','M9 2Q15 0 16 6','M2 3L6 8','M12 16h5'];
+  const n=1+Math.floor(R()*3);for(let i=0;i<n;i++)P.push(pk(parts));
+  if(R()<.4){const cy=pk([5,13,21]),cx=pk([4,14,9]);P.push(`M${cx+2.6} ${cy}a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0`)}
+  if(R()<.35)M.push(`M${pk([3,15])} ${pk([4,22])}h.01`);
+  const mark=(y)=>{const mx=5+R()*8,k=Math.floor(R()*6);return k===0?`M${mx-3} ${y+2}l6 -4`:k===1?`M${mx-3} ${y-2}l6 4`:k===2?`M${mx-3} ${y}q3 4 6 0`:k===3?`M${mx} ${y}h.01`:k===4?`M${mx-3} ${y+2}l3 -4l3 4`:`M${mx-2} ${y-2}l4 4m0 -4l-4 4`};
+  const na=1+Math.floor(R()*(1.5+zal*1.6)),nb=Math.floor(R()*(1+zal*1.4));for(let j=0;j<na;j++)M.push(mark(-4-j*5.2));for(let j=0;j<nb;j++)M.push(mark(30+j*5.2));
+  return`<g transform="translate(${x} 0) rotate(${((R()-.5)*7).toFixed(1)} 9 13)"><path d="${P.join('')}" fill="none" stroke-width="2.3"/><path d="${M.join('')}" fill="none" stroke-width="1.5" opacity=".8"/></g>`},
+ svg(text,o){o=o||{};const zal=o.zal==null?1:o.zal,n=Math.max(3,Math.min(8,(text||'').replace(/\s/g,'').length||5)),seed=this.h((text||'')+'|'+(o.k||0));let g='';for(let i=0;i<n;i++)g+=this.glyph(seed+i*7919,i*21+2,zal);
+  const pad=6+zal*11;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-pad} ${n*21+2} ${26+pad*2}" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:${o.h||'100%'};overflow:visible" stroke="${o.color||'#d7c034'}" stroke-linecap="round" stroke-linejoin="round" aria-label="unreadable writing">${g}</svg>`},
+ uri(text,o){return`url("data:image/svg+xml,${encodeURIComponent(this.svg(text,o))}")`}};
+// ---------- his plaques ----------
+{const st=document.createElement('style');st.textContent=`#app.k7m .plaque.ai{position:relative;overflow:visible!important}#app.k7m .plaque.ai>.k7gl{position:absolute;inset:0;z-index:4;display:block;background:linear-gradient(#1a1208,#0a0703);box-shadow:inset 0 0 0 1px #6b5a2a66;border-radius:2px;padding:0 6%;overflow:visible;pointer-events:none}
+#app.k7m .plaque.ai>.k7gl svg{position:absolute;left:6%;right:6%;top:50%;width:88%!important;height:230%!important;translate:0 -50%;filter:drop-shadow(0 0 3px #d7c03455)}
+#app.k7m .plaque.ai.done::after{display:none!important}
+#k7 .ui small.gl{height:34px;margin:6px auto 0;width:min(78%,300px)}
+/* ---------- the calm pass: nothing at his table blinks, jerks or inverts any more. It moves slowly or not at all. ---------- */
+#app.k7m #cards{transform-style:flat!important}#app.k7m #cards .cd.inhand{transform:none}
+#app.k7m #cards .cd{filter:none!important}#app.k7m #cards .cd.ownai{animation:none!important}
+#app.k7m #cards .cd>.k7pt{mix-blend-mode:normal!important;opacity:.14!important}
+#app.k7m .pile{filter:none!important;opacity:.82}
+#app.k7m .plaque{filter:none!important;animation:none!important}#app.k7m .plaque.me{opacity:.86}
+#k7 .glow{mix-blend-mode:normal!important;animation:k7gl2 5.5s ease-in-out infinite!important}@keyframes k7gl2{50%{opacity:.62}}
+#k7 .wall i{animation-duration:1.15s!important}#k7.k7s2 .wall{animation-duration:95s!important}
+#k7 .tbl{animation:none!important}#k7.k7s2 .fan,#k7 .fan{animation:none!important}
+#app.k7m.k7s2 .tot::before{content:''!important;background:#120b06 var(--k7g1) center/74% no-repeat!important}#app.k7m.k7s2 .tot.me::before{background-image:var(--k7g2)!important}`;document.head.appendChild(st);
+ K7.glyphs=function(){try{if(!this.on||typeof S==='undefined'||!S)return;const z=[1,2,3.4][this.st||0];document.querySelectorAll('#app.k7m .plaque.ai').forEach((p,i)=>{const li=+(p.parentNode.dataset.li||i);let g=p.querySelector(':scope>.k7gl');if(g&&g.dataset.z===String(z))return;if(!g){g=document.createElement('div');g.className='k7gl';p.appendChild(g)}g.dataset.z=String(z);
+    const nm=((S.p&&S.p.ai&&S.p.ai.protos&&S.p.ai.protos[li])||'MADNESS')+'';g.innerHTML=GLY.svg(nm,{k:li+1,zal:z})});
+   const a=document.getElementById('app');if(a&&!a.style.getPropertyValue('--k7g1')){a.style.setProperty('--k7g1',GLY.uri('a',{k:41,zal:0}));a.style.setProperty('--k7g2',GLY.uri('b',{k:57,zal:0}))}}catch(e){}};
+ const sy=K7.sync;K7.sync=function(){const r=sy.apply(this,arguments);this.glyphs();return r};
+ // no more shaking the whole table nine times a second
+ const sg=K7.stage;K7.stage=function(n){const r=sg.apply(this,arguments);clearInterval(this._wb);this._wb=0;try{if(this._g){this._g.tf=`perspective(${this.P}px) rotateX(${this.A}deg)`;this.tilt();const t=this.el&&this.el.querySelector('.tbl');if(t)t.style.transform=this._g.tf}}catch(e){}this.glyphs();return r};K7.wob=function(){};
+ // the names under his title on the way in are his too
+ const so=K7.solo;K7.solo=function(o){const p=so.call(this,o);try{const e=document.querySelector('#k7 .ui small');if(e&&o&&o.sub){e.classList.add('gl');e.style.display='block';e.innerHTML=GLY.svg('MADNESS',{k:9,zal:1.4,h:'34px'})}}catch(e){}return p}}
+
+// ===== NORTHSTAR · what Carcosa sounds like, second version. Nothing here is played live any more: each piece is
+// rendered once, off the main thread, into a loop, and the game only has to play that loop back. That is what stops
+// the stutter. Carcosa: a chord that never stops sinking, a choir that can't agree on a note, the lobby tune on a
+// dying music box, somebody breathing, somebody knocking. The King: the same chord rising without ever arriving,
+// a heartbeat, and two more layers that come in as he takes the rows. =====
+const WARP={on:false,mode:'',SR:22050,D:{},P:{},bad:0,MIX:{drone:2.2,choir:1.3,breath:.11,ring:.035,box:.55,whisper:1.4,knock:.5,heart:.3,strings:.3,scrape:.6,flutter:.25},solo:null,
+ VOW:{ah:[730,1090,2440],oo:[300,870,2240],oh:[570,840,2410],ee:[270,2290,3010],eh:[530,1840,2480]},
+ rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},
+ kit(T,seed){const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,sr=this.SR,c=new C(1,Math.ceil(T*sr),sr),R=this.rng(seed),W=this,VOW=this.VOW;
+  const out=c.createGain();out.connect(c.destination);
+  const rv=c.createConvolver(),ib=c.createBuffer(1,Math.floor(sr*3),sr),id=ib.getChannelData(0);let lp=0;for(let i=0;i<id.length;i++){const x=(R()*2-1)*Math.pow(1-i/id.length,2.6);lp+=(x-lp)*.4;id[i]=lp}rv.buffer=ib;const rg=c.createGain();rg.gain.value=.55;rv.connect(rg);rg.connect(out);
+  const nb=c.createBuffer(1,sr*2,sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=R()*2-1;
+  const cl=t=>Math.max(0,Math.min(T-.005,t));
+  const K={c,R,T,
+   bus(name,dry,wet){const g=c.createGain();g.gain.value=(W.solo&&W.solo!==name)?0:(W.MIX[name]==null?1:W.MIX[name]);const d=c.createGain();d.gain.value=dry;g.connect(d);d.connect(out);const w=c.createGain();w.gain.value=wet;g.connect(w);w.connect(rv);return g},
+   noise(){const s=c.createBufferSource();s.buffer=nb;s.loop=true;s.start(0);return s},
+   env(p,pts){p.setValueAtTime(pts[0][1],cl(pts[0][0]));for(let i=1;i<pts.length;i++)p.linearRampToValueAtTime(pts[i][1],cl(pts[i][0]))},
+   osc(type,f,t0,t1){const o=c.createOscillator();o.type=type;o.frequency.value=f;o.start(cl(t0||0));if(t1)o.stop(cl(t1));return o},
+   // a chord that slides for ever: every voice moves one octave per loop and fades at the edges, so the end is the start
+   shep(dest,o){for(let k=-1;k<=o.n;k++){const os=K.osc(o.type||'sawtooth',o.F0*2**k,0),g=c.createGain();os.detune.value=o.cents||0;os.frequency.setValueAtTime(o.F0*2**k,0);os.frequency.exponentialRampToValueAtTime(o.F0*2**(k+o.dir*T/o.L),T-.005);
+     const N=96,cv=new Float32Array(N);for(let i=0;i<N;i++){const p=k+o.dir*(i/(N-1))*T/o.L;cv[i]=o.gain*Math.exp(-((p-o.ctr)**2)/(2*o.wid*o.wid))}g.gain.setValueCurveAtTime(cv,0,T-.01);os.connect(g);g.connect(dest)}},
+   // one singer: a buzz through three mouth-shaped filters, with a nervous vibrato
+   voice(dest,o){const t0=o.t0,t1=cl(t0+o.dur);if(t0>=T-.2)return;const os=K.osc('sawtooth',o.f,t0,t1+.004);os.frequency.setValueAtTime(o.f,cl(t0));if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t1);
+     const l=K.osc('sine',4.3+R()*1.7,t0,t1+.004),lg=c.createGain();lg.gain.value=o.vib||(8+R()*10);l.connect(lg);lg.connect(os.detune);os.detune.value=(R()-.5)*36;
+     const e=c.createGain();K.env(e.gain,[[t0,0],[t0+o.dur*.35,o.gain],[t0+o.dur*.7,o.gain*.8],[t1,0]]);
+     VOW[o.vow||'ah'].forEach((ff,i)=>{const b=c.createBiquadFilter();b.type='bandpass';b.frequency.value=ff*(.96+R()*.08);b.Q.value=9;const g=c.createGain();g.gain.value=[1,.55,.22][i];os.connect(b);b.connect(g);g.connect(e)});e.connect(dest)},
+   whisper(dest,t0,dur,gain){const n=K.noise(),b1=c.createBiquadFilter(),b2=c.createBiquadFilter(),e=c.createGain();b1.type='bandpass';b1.Q.value=5;b2.type='bandpass';b2.Q.value=7;e.gain.value=0;b1.frequency.value=1500;b2.frequency.value=2600;
+     let t=Math.max(.01,t0);const end=Math.min(T-.3,t0+dur);while(t<end){const d=.05+R()*.13,pk=gain*(.4+R()*.6);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(pk,t+d*.3);e.gain.linearRampToValueAtTime(0,t+d);b1.frequency.setValueAtTime(900+R()*1500,t);b2.frequency.setValueAtTime(2200+R()*1600,t);t+=d+(R()<.2?.18+R()*.3:.02+R()*.06)}
+     n.connect(b1);n.connect(b2);b1.connect(e);b2.connect(e);e.connect(dest)},
+   breath(dest,t,gain,slow){if(t<0||t>T-5)return;const s=slow||1,n=K.noise(),b=c.createBiquadFilter(),e=c.createGain();b.type='bandpass';b.Q.value=.9;K.env(b.frequency,[[t,480],[t+1.5*s,1150],[t+1.9*s,760],[t+4.2*s,380]]);K.env(e.gain,[[t,0],[t+1.4*s,gain],[t+1.75*s,gain*.12],[t+2.2*s,gain*.8],[t+4.2*s,0]]);n.connect(b);b.connect(e);e.connect(dest)},
+   thump(dest,t,g,f){if(t<0||t>T-.45)return;const o=K.osc('sine',f,t,t+.42),o2=K.osc('triangle',f*2,t,t+.3),e=c.createGain(),e2=c.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+.16);o2.frequency.setValueAtTime(f*2,t);o2.frequency.exponentialRampToValueAtTime(f*1.1,t+.12);
+     K.env(e.gain,[[t,0],[t+.008,g],[t+.32,0]]);K.env(e2.gain,[[t,0],[t+.006,g*.6],[t+.15,0]]);o.connect(e);o2.connect(e2);e.connect(dest);e2.connect(dest)},
+   // a music-box tooth: struck, slightly sour, and sagging as it dies
+   bell(dest,t,m,dur,g,bend){if(t<0||t>T-.4)return;const f=NSM.hz(m),t1=cl(t+dur);[[1,1],[2.76,.32],[5.4,.1]].forEach(([r,a],i)=>{const o=K.osc('sine',f*r,t,t1+.004),e=c.createGain();o.detune.setValueAtTime(-14,t);o.detune.linearRampToValueAtTime(10,cl(t+dur*.5));o.detune.linearRampToValueAtTime(bend?-100*bend:-24,t1);
+     e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g*a,t+.006);e.gain.exponentialRampToValueAtTime(g*a*.002+1e-5,cl(t+dur/(1+i*.7)));e.gain.linearRampToValueAtTime(0,t1);o.connect(e);e.connect(dest)})},
+   // a block of strings that won't hold still
+   cluster(dest,o){const e=c.createGain(),bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=o.f*1.5;bp.Q.value=.6;const t0=o.t0,t1=cl(t0+o.dur);if(t0>=T-.3)return;K.env(e.gain,o.hit?[[t0,0],[t0+.03,o.gain],[t0+o.dur*.5,o.gain*.5],[t1,0]]:[[t0,0],[t0+o.dur*.6,o.gain],[t0+o.dur*.92,o.gain*1.2],[t1,0]]);
+     for(let i=0;i<o.n;i++){const fi=o.f*2**((i/(o.n-1)-.5)*o.spread/12),os=K.osc('sawtooth',fi,t0,t1+.004);let t=t0;os.frequency.setValueAtTime(fi,cl(t0));while(t<t1){t+=1.5+R()*3;os.frequency.linearRampToValueAtTime(fi*2**(((R()-.5)*1.6+(o.rise||0)*Math.min(1,(t-t0)/o.dur))/12),cl(Math.min(t,t1)))}os.connect(bp)}bp.connect(e);e.connect(dest)},
+   scrape(dest,t0,dur,gain){if(t0>=T-.5)return;const n=K.noise(),e=c.createGain(),t1=cl(t0+dur);K.env(e.gain,[[t0,0],[t0+dur*.5,gain],[t0+dur*.8,gain*.6],[t1,0]]);for(const f of[1730,2410,3350]){const b=c.createBiquadFilter();b.type='bandpass';b.Q.value=26;K.env(b.frequency,[[t0,f],[t0+dur*.5,f*(1.1+R()*.25)],[t1,f*.8]]);n.connect(b);b.connect(e)}e.connect(dest)},
+   ring(dest,t0,dur,gain,fs){for(const f of fs){const o=K.osc('sine',f,t0,cl(t0+dur)+.004),e=c.createGain();K.env(e.gain,[[t0,0],[t0+dur*.5,gain],[t0+dur,0]]);o.connect(e);e.connect(dest)}},
+   done(){return new Promise((res,rej)=>{try{const p=c.startRendering();if(p&&p.then)p.then(res,rej);else c.oncomplete=e=>res(e.renderedBuffer)}catch(e){rej(e)}})}};
+  return K},
+ // fold the tail back over the head so the loop has no seam, and bring every piece to the same loudness
+ loop(buf,L,X,rms){const r=buf.getChannelData(0),sr=this.SR,n=Math.floor(L*sr),x=Math.floor(X*sr),o=new Float32Array(n);for(let i=0;i<n;i++){if(i<x&&n+i<r.length){const a=i/x;o[i]=r[i]*Math.sin(a*Math.PI/2)+r[n+i]*Math.cos(a*Math.PI/2)}else o[i]=r[i]}return this.level(o,rms)},
+ level(o,rms){let s=0,pk=0;for(let i=0;i<o.length;i++){s+=o[i]*o[i];const a=Math.abs(o[i]);if(a>pk)pk=a}const cur=Math.sqrt(s/o.length)||1e-9;let k=(rms||.09)/cur;if(pk*k>.85)k=.85/pk;for(let i=0;i<o.length;i++)o[i]*=k;return o},
+ tune(){const E=NSM.events('deck').filter(e=>!e[3]).sort((a,b)=>a[0]-b[0]);return E.map(e=>e[2])},
+ // ---------- Carcosa ----------
+ async carcosa(){const L=40,X=4,K=this.kit(L+X,207),{c,R}=K,M=this.tune();
+  const dr=K.bus('drone',.8,.5),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;lp.connect(dr);
+  K.shep(lp,{F0:110,n:5,dir:-1,L,ctr:2.1,wid:.95,gain:.05});K.shep(lp,{F0:110,n:5,dir:-1,L,ctr:2.1,wid:.95,gain:.04,cents:11});K.shep(lp,{F0:110*2**(6.5/12),n:5,dir:-1,L,ctr:2.5,wid:.8,gain:.03,type:'triangle'});
+  const ch=K.bus('choir',.45,1.1);
+  for(const[t0,f,vow,dur,f2]of[[2,293.7,'oo',11,285],[5,311.1,'ah',10],[14,220,'oh',12,207.6],[17,233.1,'oo',10],[26,415.3,'ah',9,392],[28,277.2,'oo',11],[35,196,'oh',9,190]])K.voice(ch,{t0,f,vow,dur,f2,gain:.5});
+  const bx=K.bus('box',.6,.9);let t=8,u=.6;for(let i=0;i<9;i++){K.bell(bx,t,M[i%M.length]+11+(i===4?-1:0)+(i===7?6:0),i===8?5:2.6,.5,i===8?1.7:0);u*=1.13;t+=u}
+  t=29.5;u=.8;for(let i=0;i<6;i++){K.bell(bx,t,M[(14-i)%M.length]+5+(i===3?1:0),i===5?4.5:2.4,.4,i===5?2.4:0);u*=1.18;t+=u}
+  const br=K.bus('breath',.9,.35);for(const[bt,g]of[[.5,.5],[6.6,.4],[13,.55],[21,.45],[32.5,.8],[36.2,1]])K.breath(br,bt,g);
+  const wh=K.bus('whisper',.7,.6);K.whisper(wh,19,4.5,.8);K.whisper(wh,37,2.4,.5);
+  const kn=K.bus('knock',.8,.7);K.thump(kn,11.2,.7,118);for(const kt of[24,24.46,24.9])K.thump(kn,kt,1,126);
+  const rn=K.bus('ring',1,.2);K.ring(rn,14,10,.5,[2960,3003]);
+  return{L:[this.loop(await K.done(),L,X,.085)],len:L}},
+ // ---------- the King ----------
+ async king(){const L=32,X=3,T=L+X,P=L/30,M=this.tune(),out={L:[],len:L};
+  { // what is always there: the climb, his heart, two low voices
+   const K=this.kit(T,1895),{c}=K,dr=K.bus('drone',.85,.45),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.connect(dr);
+   K.shep(lp,{F0:98,n:5,dir:1,L,ctr:2.0,wid:.9,gain:.05});K.shep(lp,{F0:98*2**(1/12),n:5,dir:1,L,ctr:2.0,wid:.9,gain:.04});K.shep(lp,{F0:98*2**(6/12),n:5,dir:1,L,ctr:2.6,wid:.7,gain:.022,type:'triangle'});
+   const hb=K.bus('heart',1,.12);for(let i=-1;i<34;i++){K.thump(hb,i*P,1,92);K.thump(hb,i*P+.27,.62,104)}
+   const ch=K.bus('choir',.5,1);for(const[t0,f,vow,dur,f2]of[[0,110,'oh',14],[3,155.6,'oo',12,150],[13,116.5,'oh',13],[18,164.8,'oo',11,174.6],[26,110,'oh',9],[28,155.6,'ah',7]])K.voice(ch,{t0,f,vow,dur,f2,gain:.5,vib:14});
+   const br=K.bus('breath',.9,.3);for(const[bt,g]of[[2,.6],[9.5,.5],[17,.8],[25,.6]])K.breath(br,bt,g,1.25);
+   const rn=K.bus('ring',1,.2);K.ring(rn,6,9,.4,[3105,3140]);K.ring(rn,21,9,.4,[2870,2912]);
+   out.L.push(this.loop(await K.done(),L,X,.09))}
+  { // after the first row: strings that slide, a heart that skips, the lobby tune remembered wrong, people talking low
+   const K=this.kit(T,1896),cg=K.bus('strings',.7,.8);K.cluster(cg,{t0:1,dur:13,f:520,n:9,spread:5,rise:3,gain:.3});K.cluster(cg,{t0:17,dur:13,f:700,n:9,spread:6,rise:-4,gain:.3});
+   const hb=K.bus('heart',1,.12);for(const k of[3,4,9,10,11,17,18,19,20,25,26,27,28,29])K.thump(hb,k*P+P*.56,.8,98);
+   const wh=K.bus('whisper',.75,.6);K.whisper(wh,6,5.5,.9);K.whisper(wh,20,7,1);
+   const bx=K.bus('box',.6,.9);let t=4,u=1.25;for(let i=0;i<8;i++){K.bell(bx,t,M[i%M.length]-1+(i%3===1?-1:0)+(i===5?6:0),3.4,.5,i%2?.6:1.3);t+=u;u*=1.07}
+   out.L.push(this.loop(await K.done(),L,X,.085))}
+  { // after the second: women's voices climbing, metal, a second heart on top of the first
+   const K=this.kit(T,1897),{R}=K,ch=K.bus('choir',.55,1);
+   for(const t0 of[0,16])for(let i=0;i<6;i++){const f=440*2**(i*.55/12);K.voice(ch,{t0:t0+i*.35,f,f2:f*2**((5+i*.4)/12),dur:14.5-i*.35,vow:i%2?'ee':'ah',gain:.5,vib:26+R()*16})}
+   const sc=K.bus('scrape',.8,.6);K.scrape(sc,6,6.5,.9);K.scrape(sc,22,7,1);
+   const hb=K.bus('heart',1,.12);for(let i=-1;i<34;i++)K.thump(hb,i*P+P*.5,.85,112);
+   const fl=K.bus('flutter',.9,.3),{c}=K,lp=c.createBiquadFilter(),am=c.createGain(),lf=K.osc('sine',6.3,0),lg=c.createGain();lp.type='lowpass';lp.frequency.value=520;am.gain.value=.5;lg.gain.value=.5;lf.connect(lg);lg.connect(am.gain);
+   for(const f of[82,87.3,123])K.osc('sawtooth',f,0).connect(lp);lp.connect(am);const fe=c.createGain();K.env(fe.gain,[[0,.2],[8,.6],[15,.25],[24,.7],[T-.1,.2]]);am.connect(fe);fe.connect(fl);
+   out.L.push(this.loop(await K.done(),L,X,.085))}
+  { // the moment a row goes
+   const K=this.kit(4.5,1898),cg=K.bus('strings',.8,.9);K.cluster(cg,{t0:.02,dur:3.6,f:640,n:12,spread:14,rise:-7,gain:.5,hit:1});const hb=K.bus('heart',1,.3);K.thump(hb,.02,1.4,74);K.thump(hb,.3,.8,60);const sc=K.bus('scrape',.8,.6);K.scrape(sc,.02,2.6,.8);
+   out.sting=this.level((await K.done()).getChannelData(0).slice(),.16)}
+  return out},
+ get(name){if(this.D[name])return Promise.resolve(this.D[name]);if(!this.P[name])this.P[name]=this[name]().then(d=>{this.D[name]=d;return d}).catch(e=>{console.warn('northstar music',name,e);this.P[name]=null;return null});return this.P[name]},
+ // render ahead of time so there is no wait at the door
+ warm(){try{if(typeof PROF==='undefined'||!PROF.d||!PROF.d.ns)return;const d=PROF.d.ns.day||1;if(d>=3&&d<=7)this.get('carcosa').then(()=>{if(d>=6)this.get('king')})}catch(e){}},
+ ab(arr){const b=AU.ctx.createBuffer(1,arr.length,this.SR);b.getChannelData(0).set(arr);return b},
+ start(vol,mode){mode=mode||'ns';const name=mode==='k7'?'king':'carcosa';try{if(!AU.ok())return;const c=AU.ctx;if(this.on&&this.name===name){this.mode=mode;this.vol=vol||1;if(this.g)this.g.gain.setTargetAtTime(this.vol*.9,c.currentTime,.6);return}this.stop();this.on=true;this.mode=mode;this.name=name;this.vol=vol||1;const tok=this.tok=(this.tok||0)+1;
+   this.get(name).then(d=>{try{if(!d||!this.on||this.tok!==tok||!AU.ctx)return;const g=c.createGain();g.gain.value=0;g.gain.setTargetAtTime(this.vol*.9,c.currentTime,1.4);g.connect(AU.mus);const t0=c.currentTime+.08;
+     this.S=d.L.map((arr,i)=>{const s=c.createBufferSource(),lg=c.createGain();s.buffer=this.ab(arr);s.loop=true;lg.gain.value=i===0||this.bad>=i?1:0;s.connect(lg);lg.connect(g);s.start(t0);return{s,lg}});this.g=g;if(d.sting)this.stingBuf=this.ab(d.sting)}catch(e){console.warn('northstar music',e)}});
+   clearInterval(this.timer);this.timer=setInterval(()=>{if(!this.on)return;if(!AU.ok()||(this.mode==='ns'&&!NS.el)||(this.mode==='k7'&&!document.getElementById('k7'))||(this.mode==='hub'&&!(typeof NSX!=='undefined'&&NSX.hubLive())))this.stop()},900)}catch(e){console.warn('northstar music',e)}},
+ worse(n){const up=(n||0)>this.bad;this.bad=n||0;try{if(this.S&&AU.ctx)this.S.forEach((x,i)=>{if(i)x.lg.gain.setTargetAtTime(this.bad>=i?1:0,AU.ctx.currentTime,1.6)});if(up&&this.on&&this.mode==='k7')this.sting()}catch(e){}},
+ sting(){try{if(!this.stingBuf||!AU.ok())return;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=this.stingBuf;g.gain.value=1;s.connect(g);g.connect(AU.mus);s.start()}catch(e){}},
+ stop(){if(!this.on)return;this.on=false;this.tok=(this.tok||0)+1;clearInterval(this.timer);const g=this.g,S=this.S;this.g=this.S=null;this.name='';try{if(g){const n=AU.ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.4);setTimeout(()=>{try{S.forEach(x=>x.s.stop());g.disconnect()}catch(e){}},2600)}}catch(e){}}};
 {const fm=NSM.forMap;NSM.forMap=function(id){const m=NSW.maps[id];if(m&&m.alien)return'carcosa';return fm.call(this,id)};
  const s0=NSM.stop;NSM.stop=function(){WARP.stop();return s0.call(this)};
- const p0=NSM.play;NSM.play=function(id){if(id==='carcosa'){s0.call(this);this.want='carcosa';this.cur=null;WARP.start(NSW.m&&NSW.m.id==='carpet'?.55:1,'ns');return}WARP.stop();return p0.call(this,id)};
- const k0=NSM.kick;NSM.kick=function(){if(this.want==='carcosa'){try{if(!AU.ctx)AU.init()}catch(e){}if(!WARP.on)WARP.start(NSW.m&&NSW.m.id==='carpet'?.55:1,'ns');return}return k0.call(this)};
- const d0=K7.drone;K7.drone=function(on){d0.call(this,on);if(on)setTimeout(()=>{if(document.getElementById('k7'))WARP.start(.5,'k7')},300);else if(WARP.mode==='k7')WARP.stop()}}
+ const vol=()=>NSW.m&&NSW.m.id==='carpet'?.55:1;
+ const p0=NSM.play;NSM.play=function(id){if(id==='carcosa'){s0.call(this);this.want='carcosa';this.cur=null;WARP.start(vol(),'ns');return}WARP.stop();return p0.call(this,id)};
+ const k0=NSM.kick;NSM.kick=function(){if(this.want==='carcosa'){try{if(!AU.ctx)AU.init()}catch(e){}if(!WARP.on)WARP.start(vol(),'ns');return}return k0.call(this)};
+ // his table: the old live drone is gone, the rendered theme takes its place and grows with each row he takes
+ K7.drone=function(on){if(on){WARP.bad=this.st||0;setTimeout(()=>{if(document.getElementById('k7'))WARP.start(1,'k7')},200)}else if(WARP.mode==='k7')WARP.stop()};K7.dis=function(){};
+ const o0=NS.open;NS.open=function(){const r=o0.apply(this,arguments);setTimeout(()=>WARP.warm(),2500);return r}}
+
+// ===== NORTHSTAR · the rot. Whatever is wrong with the hotel is wrong with Compleat too, and it gets worse on the same
+// days. Day 1 the game is clean. Day 2 a letter slips. By Day 5 the menus lean, lie and sometimes don't answer.
+// On Day 7 there is no game left to play: everything is yellow, nothing on the screen can be read, nothing does
+// anything, and the only way out of it is back through the door you came in by. Nothing earned is touched: this only
+// changes what the screens look like and whether they answer. Checkout day and after, it is clean again. =====
+const NSX={lv:0,orig:new WeakMap(),taps:0,t:0,n:0,
+ W:['ROOM 207','HE IS SEATED','WISH YOU WERE HERE','37 STANDING','ONE IN BED','STILL HERE','CARCOSA','SIT DOWN','TURN IT OVER','TWO SUNS','HAVE YOU SEEN IT','NOT HERE','HE IS WAITING','THE KING IN YELLOW','AN OPPONENT HAS BEEN FOUND'],
+ H:['look at the cards','this is your handwriting','keep them','he is still seated','wish you were here','it fits the rectangle exactly','thirty-seven standing','you left the lamp on','don’t turn it over'],
+ NO:['no','not that','sit down','he is waiting','later','207','not here','come back'],
+ LK:{A:'Λ',E:'Ξ',O:'Θ',S:'§',N:'И',R:'Я',T:'†',M:'Ш',U:'Ц',Y:'Ψ',H:'Н',P:'Þ',D:'Ð',B:'ß',I:'|',L:'Γ',C:'('},
+ level(){try{const s=PROF.d.ns;if(!s||!NS.live()||s.step==='done')return 0;const d=s.day||1;return d>7?0:Math.max(0,Math.min(6,d-1))}catch(e){return 0}},
+ rm(){try{return!!CFX.opt().rm}catch(e){return false}},
+ zal(n){let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(0x300+Math.floor(Math.random()*0x6f));return s},
+ rotStr(src,lv){const p=[0,.012,.04,.09,.18,.34,.85][lv],z=[0,0,0,.03,.1,.22,.75][lv],sw=[0,0,0,0,.05,.14,.3][lv];let s=src;const t=src.trim();
+  if(sw&&t.length>=4&&t.length<=26&&Math.random()<sw){const w=this.W[Math.floor(Math.random()*this.W.length)];s=src.replace(t,t===t.toUpperCase()?w:w.charAt(0)+w.slice(1).toLowerCase())}
+  let o='';for(const ch of s){if(/\s/.test(ch)){o+=ch;continue}let c=ch;if(Math.random()<p){if(/\d/.test(ch))c=String(Math.floor(Math.random()*10));else{const k=this.LK[ch.toUpperCase()];if(k)c=k;else if(lv>=5&&Math.random()<.3)c=''}}o+=c;if(c&&/[A-Za-z0-9]/.test(ch)&&Math.random()<z)o+=this.zal(lv>=6?2+Math.floor(Math.random()*5):1+Math.floor(Math.random()*(lv-2)))}return o},
+ nodes(root){const L=[];if(!root)return L;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!/[A-Za-z0-9]/.test(n.nodeValue))continue;const p=n.parentNode;if(!p||!p.closest||p.closest('.nsxv,.ns-fab b,script,style,svg,input,textarea,select'))continue;L.push(n)}return L},
+ rot(root,frac,lv){lv=lv||this.lv;if(!lv)return;for(const n of this.nodes(root)){if(frac<1&&Math.random()>frac)continue;let o=this.orig.get(n);if(!o||o.out!==n.nodeValue){o={src:n.nodeValue,out:''};this.orig.set(n,o)}o.out=this.rotStr(o.src,lv);n.nodeValue=o.out}},
+ heal(root){for(const n of this.nodes(root)){const o=this.orig.get(n);if(o&&o.out===n.nodeValue)n.nodeValue=o.src;this.orig.delete(n)}},
+ css(){if(this._css)return;this._css=1;const st=document.createElement('style');st.textContent=`
+.nsxv{position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.nsxv .pt{position:absolute;inset:-22%;background:#070503 url(art/northstar/k7_room_1.webp) center/cover;opacity:var(--nsxp,0)}
+.nsxv .tn{position:absolute;inset:0;background:#d7c034;opacity:var(--nsxt,0)}
+.nsxv .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#0000 36%,#000 112%);opacity:var(--nsxg,0)}
+.nsxv .mk{position:absolute;left:50%;top:40%;width:64%;translate:-50% -50%;opacity:var(--nsxm,0);transition:opacity 1.6s}
+.nsxv .bk{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.3s}.nsxv.pull .bk{opacity:1}.nsxv.pull .mk{opacity:1!important;width:120%;transition:opacity .5s,width 1.3s ease-in}
+.nsxv.a6 .pt{animation:nsxturn 140s linear infinite}@keyframes nsxturn{to{transform:rotate(360deg)}}
+.nsx-scrap{position:absolute;z-index:60;font:400 16px/1.05 Hand,'Segoe Script','Bradley Hand',cursive;color:#1f3a8a;background:#e9dfc4;padding:3px 9px;box-shadow:0 2px 5px #000a;pointer-events:none;rotate:-3deg;white-space:nowrap;clip-path:polygon(0 8%,98% 0,100% 90%,3% 100%)}
+.nsx-hit{animation:nsxhit .36s}@keyframes nsxhit{25%{translate:-5px 0}75%{translate:5px 0}}
+.nsx-void{background:#000!important;box-shadow:inset 0 0 26px 10px #000,0 0 22px #d7c03422!important;border-color:#000!important}.nsx-void>*{opacity:0!important}
+#hub.nsx-3 .card2:nth-child(odd),#hub.nsx-3 .h2-left{transform:rotate(-.6deg)}#hub.nsx-3 .card2:nth-child(even),#hub.nsx-3 .h2-right{transform:rotate(.5deg) translateY(2px)}#hub.nsx-3 #hDeck{transform:rotate(.5deg)}
+#hub.nsx-4 .card2:nth-child(odd),#hub.nsx-4 .h2-left{transform:rotate(-1.6deg) translateX(-2px)}#hub.nsx-4 .card2:nth-child(even),#hub.nsx-4 .h2-right{transform:rotate(1.4deg) translateY(5px)}#hub.nsx-4 #hDeck{transform:rotate(-1.3deg)}#hub.nsx-4 .h2-play{transform:rotate(.8deg)}
+#hub.nsx-4 .hb-nav{transform:rotate(.6deg)}#hub.nsx-4 .row2{transform:rotate(-.8deg)}#hub.nsx-4 .hb-main .fab:nth-child(2){transform:rotate(4deg)}#hub.nsx-4 .hb-main .fab:nth-child(4){transform:rotate(-3deg) translateX(3px)}
+#hub.nsx-5 .card2:nth-child(odd),#hub.nsx-5 .h2-left{transform:rotate(-4deg) translate(-4px,10px)}#hub.nsx-5 .card2:nth-child(even),#hub.nsx-5 .h2-right{transform:rotate(3.4deg) translateY(14px)}#hub.nsx-5 #hDeck{transform:rotate(3deg) scale(.94)}#hub.nsx-5 .h2-play{transform:rotate(-2.2deg) translateY(4px)}
+#hub.nsx-5 .hb-nav{transform:rotate(-1.6deg) translateY(4px)}#hub.nsx-5 .hb-top{transform:skewX(-3deg)}#hub.nsx-5 .row2{transform:rotate(2deg) translateX(-6px)}#hub.nsx-5 .hb-main .fab:nth-child(odd){transform:rotate(6deg) translateX(-3px)}#hub.nsx-5 .hb-main .fab:nth-child(even){transform:rotate(-5deg) scale(.94)}
+#hub.nsx-5 .h2-bg img{opacity:.55}#hub.nsx-6 .h2-bg img,#hub.nsx-6 .h2-radar{opacity:.12}
+#hub.nsx-4 #hbav,#hub.nsx-5 #hbav,#hub.nsx-6 #hbav{background:#0a0703 url(art/northstar/k7_mask_c.webp) center/72% no-repeat;border-radius:50%}#hub.nsx-4 #hbav>*,#hub.nsx-5 #hbav>*,#hub.nsx-6 #hbav>*{opacity:0}
+#hub.nsx-5 .logo,#hub.nsx-6 .logo,#splash.nsx-5 .logo,#splash.nsx-4 .logo{color:#d7c034!important;text-shadow:0 0 12px #d7c03466!important}
+#hub.nsx-6{background:#050403!important}#hub.nsx-6 .hb-main{overflow:hidden!important}
+#hub.nsx-6 .card2,#hub.nsx-6 .tile2,#hub.nsx-6 .hb-top,#hub.nsx-6 .hb-nav,#hub.nsx-6 .stats,#hub.nsx-6 .hb-main .fab,#hub.nsx-6 .mode,#hub.nsx-6 .playbtn,#hub.nsx-6 .diffs button{background:#0a0703d9!important;border-color:#6b5a2a!important;color:#d7c034!important;box-shadow:none!important;text-shadow:none!important}
+#hub.nsx-6 .hb-main *,#hub.nsx-6 .hb-nav *,#hub.nsx-6 .hb-top *{color:#d7c034!important;border-color:#6b5a2a!important;text-shadow:none!important}#hub.nsx-6 .hb-main img,#hub.nsx-6 .hb-main .fan3{opacity:.22}#hub.nsx-6 xm-i,#hub.nsx-6 .xm-lt{display:none!important}
+#hub.nsx-6 .big-btn,#hub.nsx-6 .seg button{background:#120b06!important;box-shadow:none!important;text-shadow:none!important}
+#hub.nsx-6 .card2,#hub.nsx-6 .row2,#hub.nsx-6 .h2-left,#hub.nsx-6 #hDeck{animation:nsxfl 11s ease-in-out infinite}#hub.nsx-6 .card2:nth-child(even),#hub.nsx-6 .h2-right{animation:nsxfl 15s ease-in-out infinite reverse}#hub.nsx-6 .row2,#hub.nsx-6 .h2-play{animation:nsxfl 19s ease-in-out infinite}
+@keyframes nsxfl{0%,100%{transform:rotate(-5deg) translate(-10px,0) scale(.96)}50%{transform:rotate(6deg) translate(10px,10px) scale(1.03)}}
+#hub.nsx-6.nsxrm .card2,#hub.nsx-6.nsxrm .row2,#hub.nsx-6.nsxrm .h2-left,#hub.nsx-6.nsxrm .h2-right,#hub.nsx-6.nsxrm #hDeck,#hub.nsx-6.nsxrm .h2-play{animation:none;transform:rotate(-4deg) translateX(-6px)}
+#hub.nsx-6 .hb-nav{transform:rotate(180deg)}#hub.nsx-6 .hb-top{transform:skewX(-6deg) translateX(-5px)}
+#hub.nsx-6 .ns-fab{position:relative;z-index:55}
+#splash.nsx-2{filter:sepia(.12)}#splash.nsx-3{transform:rotate(.8deg) scale(1.04);filter:sepia(.25) hue-rotate(-10deg)}#splash.nsx-4{transform:rotate(-2.2deg) scale(1.09);filter:sepia(.5) hue-rotate(18deg) saturate(1.3) contrast(1.1)}#splash.nsx-5{transform:scaleX(-1) rotate(1.5deg) scale(1.07);filter:sepia(.8) hue-rotate(25deg) saturate(1.6) brightness(.75)}#splash.nsx-5 .nsxv{transform:scaleX(-1)}
+#splash.nsx-6>*:not(.nsxv){visibility:hidden}#splash.nsx-6 button{visibility:visible;background:#120b06!important;color:#d7c034!important;border:1px solid #6b5a2a!important;box-shadow:none!important;text-shadow:none!important;min-width:150px;min-height:46px}
+.nsxv .lg{position:absolute;left:8%;right:8%;top:9%;height:90px;opacity:0}#splash.nsx-6 .nsxv .lg{opacity:1}
+#splash.nsx-6 button svg,#hub.nsx-6 .hb-nav button svg{width:100%!important;height:30px!important;pointer-events:none}
+#top.nsx,#ticker.nsx{letter-spacing:.02em}`;document.head.appendChild(st)},
+ veil(host,B){let v=host.querySelector(':scope>.nsxv');if(!v){v=document.createElement('div');v.className='nsxv';v.innerHTML='<div class="pt"></div><div class="tn"></div><div class="vg"></div><img class="mk" alt="" src="art/northstar/k7_mask_c.webp"><div class="lg"></div><div class="bk"></div>';host.appendChild(v)}
+  const L=B||this.lv,s=v.style;s.setProperty('--nsxp',[0,0,.03,.08,.17,.38,.6][L]);s.setProperty('--nsxt',[0,0,.02,.04,.06,.08,0][L]);s.setProperty('--nsxg',[0,0,.15,.3,.5,.75,1][L]);s.setProperty('--nsxm',[0,0,0,0,.05,.12,.3][L]);v.classList.toggle('a6',L>=6&&!this.rm());return v},
+ scrap(host,text,x,y,ms){const e=document.createElement('div');e.className='nsx-scrap';e.textContent=text;e.style.left=Math.max(6,Math.min((host.clientWidth||360)-170,x))+'px';e.style.top=y+'px';e.style.rotate=(Math.random()*8-4).toFixed(1)+'deg';host.appendChild(e);if(ms)setTimeout(()=>e.remove(),ms);return e},
+ hubLive(){const h=document.getElementById('hub');return!!(h&&h.classList.contains('on')&&this.lv>=6&&!NS.el&&!document.getElementById('k7'))},
+ // ---------- the hub ----------
+ apply(){this.css();const h=document.getElementById('hub');if(!h)return;const L=this.lv=this.level();for(let i=1;i<=6;i++)h.classList.toggle('nsx-'+i,L===i);h.classList.toggle('nsx',L>0);h.classList.toggle('nsxrm',this.rm());
+  h.querySelectorAll('.nsx-scrap').forEach(e=>e.remove());h.querySelectorAll('.nsx-void').forEach(e=>e.classList.remove('nsx-void'));
+  if(!L){const v=h.querySelector(':scope>.nsxv');v&&v.remove();this.heal(h);this.music();return}
+  const v=this.veil(h);v.classList.remove('pull');this.taps=0;
+  if(L>=2)this.rot(h,1);
+  const C=[...h.querySelectorAll('.hb-main .fab:not(.ns-fab),.hb-main .card2,.hb-main .tile2,.h2-play .mode')].filter(c=>!c.querySelector('.ns-fab'));if(L===5)[1,6].forEach(i=>C[i]&&C[i].classList.add('nsx-void'));if(L>=6){C.forEach((c,i)=>{if(i%2===0)c.classList.add('nsx-void')});const dk=h.querySelector('#hDeck');dk&&dk.classList.add('nsx-void')}
+  if(L>=4){const n=L-3,W=h.clientWidth||360,Ht=h.clientHeight||700;for(let i=0;i<n;i++)this.scrap(v,this.H[Math.floor(Math.random()*this.H.length)],20+Math.random()*(W-200),110+Math.random()*(Ht-260))}
+  if(L>=6&&typeof GLY!=='undefined'){h.querySelectorAll('.hb-nav button').forEach((b,i)=>{b.innerHTML=GLY.svg('nav'+i,{k:i+3,zal:1.6})});h.querySelectorAll('.hb-main .logo').forEach(e=>{e.innerHTML=GLY.svg('COMPLEAT',{k:1,zal:2.4,h:'54px'})})}
+  this.music()},
+ music(){const L=this.lv,r=[1,.985,.95,.9,.82,.7,.55][L];try{for(const k in MUS.els){const a=MUS.els[k].a;a.preservesPitch=a.mozPreservesPitch=a.webkitPreservesPitch=false;if(Math.abs(a.playbackRate-r)>.001)a.playbackRate=r}}catch(e){}
+  try{if(this.hubLive()){if(MUS.cur)MUS.play('none');if(typeof WARP!=='undefined'&&AU.ctx&&!(WARP.on&&WARP.mode==='hub'))WARP.start(.85,'hub')}}catch(e){}},
+ // a tap that goes nowhere
+ dead(b,x,y){try{b&&b.classList.remove('nsx-hit');void(b&&b.offsetWidth);b&&b.classList.add('nsx-hit')}catch(e){}try{if(typeof K7!=='undefined'&&K7.snd)K7.snd('card')}catch(e){}
+  const h=document.getElementById('hub'),v=h&&h.querySelector(':scope>.nsxv');if(!v)return;const r=h.getBoundingClientRect();this.scrap(v,this.NO[Math.floor(Math.random()*this.NO.length)],x-r.left-30,y-r.top-34,1500);
+  if(this.lv>=5){const m=v.querySelector('.mk');if(m){m.src='art/northstar/k7_mask_o.webp';m.style.opacity=this.lv>=6?'.85':'.4';clearTimeout(this._mk);this._mk=setTimeout(()=>{m.src='art/northstar/k7_mask_c.webp';m.style.opacity=''},1100)}}
+  if(this.lv>=6&&++this.taps>=5&&!this._pull){this._pull=1;v.classList.add('pull');setTimeout(()=>{this._pull=0;this.taps=0;try{NSD.enter()}catch(e){}setTimeout(()=>v.classList.remove('pull'),600)},1500)}},
+ guard(h){if(h._nsx)return;h._nsx=1;let blk=false;const free=t=>!!(t&&t.closest&&t.closest('.ns-fab,#hbsnd'));
+  const dn=e=>{const L=this.lv;blk=false;if(L<3||free(e.target))return;const b=e.target.closest&&e.target.closest('button,.tile2,[data-s],.fab,a,.lnk,[role=button]');if(L<6&&!b)return;if(Math.random()>=[0,0,0,.1,.28,.6,1][L])return;blk=true;e.stopPropagation();
+    if(L<6&&L>=4&&Math.random()<.3){const S=['home','story','puzzles','shop','coll'];try{HUB.show(S[Math.floor(Math.random()*S.length)])}catch(x){}return}this.dead(b||e.target,e.clientX,e.clientY)};
+  const st=e=>{if(this.lv>=6&&!free(e.target)){e.stopPropagation();if(e.type==='click'||e.type==='touchmove'||e.type==='wheel')e.preventDefault();return}if(blk){e.stopPropagation();if(e.type==='click')e.preventDefault()}};
+  h.addEventListener('pointerdown',dn,true);for(const t of['pointerup','click','touchstart','touchend','touchmove','wheel','mousedown','mouseup'])h.addEventListener(t,st,{capture:true,passive:false})},
+ // ---------- the start screen ----------
+ splash(el){this.css();const L=this.lv=this.level();if(!L||el._nsx)return;el._nsx=1;el.classList.add('nsx','nsx-'+L);const v=this.veil(el,Math.min(6,L+1));if(L>=2)this.rot(el,1,Math.min(6,L+2));
+  if(L>=4)this.scrap(v,this.H[Math.floor(Math.random()*this.H.length)],30+Math.random()*120,(el.clientHeight||700)*.62);
+  if(L>=6&&typeof GLY!=='undefined'){v.querySelector('.lg').innerHTML=GLY.svg('COMPLEAT',{k:1,zal:2.6,h:'90px'});el.querySelectorAll('button').forEach((b,i)=>{b.innerHTML=GLY.svg('go'+i,{k:i+11,zal:.6})});const m=v.querySelector('.mk');if(m)m.src='art/northstar/k7_mask_o.webp';el.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))return;const b=el.querySelector('button');b&&b.click()})}},
+ tick(){this.n++;const L=this.lv=this.level(),h=document.getElementById('hub'),sp=document.getElementById('splash');
+  if(sp&&!sp._nsx)this.splash(sp);
+  if(h){this.guard(h);const on=h.classList.contains('on');if(on&&!NS.el&&(h.classList.contains('nsx-'+L)!==(L>0)||(!L&&h.classList.contains('nsx'))))this.apply();
+   if(on&&L&&!NS.el){if(L===1){if(this.n%9===4){const N=this.nodes(h),n=N[Math.floor(Math.random()*N.length)];if(n){const src=n.nodeValue;n.nodeValue=this.rotStr(src,4);setTimeout(()=>{if(n.nodeValue!==src)n.nodeValue=src},520)}}}else this.rot(h,[0,0,.04,.07,.11,.16,.22][L])}}
+  if(sp&&L>=2)this.rot(sp,[0,0,.08,.12,.18,.22,.25][L],Math.min(6,L+2));
+  // a match started from the menu rots a little too: the names along the top
+  if(L>=2&&(!h||!h.classList.contains('on'))&&!NS.el&&!document.getElementById('k7')){for(const id of['top','ticker']){const e=document.getElementById(id);if(e)this.rot(e,[0,0,.03,.06,.1,.14,.2][L])}}
+  if(this.n%3===0)this.music()}};
+{const hs=HUB.show;HUB.show=function(){const r=hs.apply(this,arguments);try{NSX.apply()}catch(e){console.warn('northstar rot',e)}return r};
+ const me=MUS.el;MUS.el=function(n){const had=!!this.els[n],r=me.call(this,n);if(!had&&r)try{NSX.music()}catch(e){}return r};
+ const vt=V.toast;if(typeof vt==='function')V.toast=function(t){try{const L=NSX.level();if(L>=3&&typeof t==='string'&&!document.getElementById('k7')&&!NS.el)t=NSX.rotStr(t,L-1)}catch(e){}return vt.apply(this,[t].concat([].slice.call(arguments,1)))};
+ const start=()=>{try{NSX.css();NSX.tick()}catch(e){}setInterval(()=>{try{NSX.tick()}catch(e){}},1100)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
+ try{new MutationObserver(()=>{const sp=document.getElementById('splash');if(sp&&!sp._nsx)try{NSX.splash(sp)}catch(e){}}).observe(document.getElementById('app')||document.body,{childList:true})}catch(e){}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
