@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1017">
+<meta name="c75-build" content="1018">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -14767,19 +14767,19 @@ NSD.xmasTx=async function(){const s=NS.st(),x=this.x7(),p=this.pc7();try{NSM.sto
 NSD.kingScreen=async function(){const x=this.x7();if(NS.mode!=='still'||NS.S)await this.blank('#07110b');NS.obj('');await NS.card('<p>The computer is waiting on an incoming connection.</p>',[['ok','CONTINUE']],'term');
  const k=await NS.card('<h3>AN OPPONENT HAS BEEN FOUND</h3><p style="text-align:center;font-size:18px">THE KING IN YELLOW</p><p style="text-align:center">Madness / Madness / Madness</p>',[['go','BEGIN'],['x','LEAVE EVENT',1]],'term');if(k!=='go')return NS.exit();return this.kingMatch()};
 NSD.kingMatch=function(){const x=this.x7(),me=[...PROF.d.pick];let ai=['MADNESS','SPIRIT','DARKNESS'].filter(p=>!me.includes(p)||p==='MADNESS');for(const p of['LIGHT','WATER','GRAVITY','SPEED','PSYCHIC','DEATH','FIRE'])if(ai.length<3&&!me.includes(p)&&!ai.includes(p))ai.push(p);
- x.st='king';x.res='';NS.save();NSD._k={n:0,me:0,ai:0,q:0};NS.exit();
- try{EV.match({e:{k:'ns7',key:'ns:king'},me,ai,opp:{name:'THE KING IN YELLOW',port:'kiy',pal:['#0b0906','#e2bd2c'],bord:'laurel'},mods:{},tag:{ns7:1},ret:{key:'ns:king'},intro:'THE KING IN YELLOW · Madness / Madness / Madness'})}catch(e){console.warn('northstar king',e);return}
- try{const f=document.createElement('div');f.id='ns7fx';f.innerHTML='<img src="art/kiy_face.jpg" alt="">';document.body.appendChild(f);if(x.line)f.classList.add('king')}catch(e){}
- setTimeout(()=>{try{if(typeof S!=='undefined'&&S&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7'){MUS.play('none');NSM.play('deck')}}catch(e){}},900)};
+ x.st='king';x.res='';try{PROF.save()}catch(e){}NSD._k={n:0,me:0,ai:0,q:0};if(NS.el)NS.exit();
+ try{EV.match({e:{k:'ns7',key:'ns:king'},me,ai,opp:{name:'THE KING IN YELLOW',port:'kiy',pal:['#0b0906','#e2bd2c'],bord:'laurel'},mods:{},tag:{ns7:1},ret:{key:'ns:king'},})}catch(e){console.warn('northstar king',e);return}
+ try{K7.start()}catch(e){console.warn('northstar table',e)}
+ setTimeout(()=>{try{if(typeof S!=='undefined'&&S&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7')MUS.play('none')}catch(e){}},900)};
 // the match itself belongs to the game: these only add the margin notes and bring the player back afterwards
 if(typeof EV!=='undefined'&&typeof V!=='undefined'&&typeof HUB!=='undefined'){
  const QL=['Q: I FOUND YOUR END OF THE CORD.','Q: WHEN YOU’RE FINISHED, LEAVE THE PICTURE ON THE TABLE. I’LL TAKE CARE OF THIS SIDE.'],say=t=>{try{(V.toast||toast2).call(V,t)}catch(e){try{toast2(t)}catch(_){}}},on7=()=>typeof S!=='undefined'&&S&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7';
- const king=()=>{const x=NSD.x7();if(x.line)return false;x.line=1;try{PROF.save()}catch(e){}try{$('ns7fx').classList.add('king')}catch(e){}say('THE KING IN YELLOW: “You have been very difficult to photograph.”');return true};
+ const king=()=>{const x=NSD.x7();if(x.line)return false;x.line=1;try{PROF.save()}catch(e){}try{K7.cue()}catch(e){}say('THE KING IN YELLOW: “You have been very difficult to photograph.”');return true};
  const cl=V.compileLine;V.compileLine=async function(w,li){await cl.call(this,w,li);try{if(!on7())return;const K=NSD._k||(NSD._k={n:0,me:0,ai:0,q:0});K.n++;K[w]=(K[w]||0)+1;if(K.q<2&&K.q<K.n){say(QL[K.q++]);await sleep(1600)}if(K[w]>=2&&!S.winner&&king())await sleep(1800)}catch(e){}};
  const go=V.gameOver;V.gameOver=async function(){try{if(on7()){const K=NSD._k||{q:2};while(K.q<2){say(QL[K.q++]);await sleep(1700)}if(king())await sleep(2200);try{NSM.stop()}catch(e){}}}catch(e){}return go.apply(this,arguments)};
  const r0=EV.result.bind(EV);EV.result=function(cfg,win,R){if(!(cfg&&cfg.ev&&cfg.ev.k==='ns7'))return r0(cfg,win,R);const s=PROF.d.ns;if(!s)return;const x=s.x7||(s.x7={});x.res=win?'w':'l';NSD._ret=1;
   if(win&&!x.won){x.won=1;for(const[id,n]of[['dir:MADNESS','Directive MADNESS'],['title:Mad Wizard of Absurdity','Title “Mad Wizard of Absurdity”'],['back:mad','Card back “The Yellow Sign”'],['board:carcosa','Carcosa theme']])try{if(PROF.grant(id))R.lines.push(['Unlocked: '+n,0])}catch(e){}}PROF.save()};
- const h0=HUB.show;HUB.show=function(n,a){if(NSD._ret){NSD._ret=0;try{const f=$('ns7fx');f&&f.remove()}catch(e){}try{NSM.stop()}catch(e){}const r=h0.call(this,'home');setTimeout(()=>{try{NSD.enter()}catch(e){console.warn(e)}},60);return r}return h0.apply(this,arguments)}}
+ const h0=HUB.show;HUB.show=function(n,a){if(NSD._ret){NSD._ret=0;try{K7.stop()}catch(e){}const r=h0.call(this,'home'),x=(PROF.d.ns||{}).x7||{};setTimeout(()=>{try{if(x.won)NSD.enter();else NSD.defeat()}catch(e){console.warn(e)}},60);return r}return h0.apply(this,arguments)}}
 NSD.defeat=async function(){const x=this.x7();await this.blank('#07110b');x.res='';NS.save();await NS.card('<p>A print slides out halfway. The image hasn’t fixed. Inside it, Q is still holding the corner down.</p>',[['ok','Read the screen']],'photo');await NS.say([['Q','I’M STILL HERE.'],['Q','TAKE YOUR TIME.']]);
  const k=await NS.card('<h3>THE KING IN YELLOW</h3><p style="text-align:center">Madness / Madness / Madness</p>',[['t','TRY AGAIN'],['d','CHANGE DECK'],['x','LEAVE EVENT',1]],'term');if(k==='t')return this.kingMatch();NS.exit();if(k==='d')try{HUB.show('deck')}catch(e){}};
 NSD.tableSvg=function(p){return`<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block"><rect width="400" height="280" fill="#8a5a36"/><path d="M0 60h400M0 150h400M0 230h400" stroke="#7a4c2c" stroke-width="2"/><ellipse cx="300" cy="70" rx="58" ry="40" fill="#f1ead6" stroke="#cfc6ae" stroke-width="3"/><ellipse cx="300" cy="70" rx="40" ry="26" fill="none" stroke="#dcd3bc" stroke-width="2"/><path d="M372 40v60M366 40v18M378 40v18" stroke="#c8c8c8" stroke-width="4" stroke-linecap="round"/>
@@ -14848,6 +14848,137 @@ NSD.home7On=async function(k){const s=NS.st(),x=this.x7();
   await NS.say([['*','For the first time since the call started you hear Q laugh.'],['Q','Merry Christmas, [CODENAME].']]);await NS.wait(600);await this.blank('#0b1114');return this.souvenir()}};
 NSD.souvenir=async function(){const s=NS.st();await NS.card(`<img src="${NS.src('j6')}" alt="The hotel between tall pines"><p style="text-align:center;margin:8px 0 0;font-size:13px">The last page of the album. The photograph that came with the invitation.</p>`,[['ok','Turn it over']],'photo');
  await NS.card('<p style="min-height:120px;padding-top:26px" class="hand">The photographs really don’t do it justice.<br><br>Wish you were here.</p>',[['ok','Close album']]);s.step='done';NS.save();NS.exit()};
+
+// ===== NORTHSTAR · the King's table. The one match of the event is staged as a different game altogether: first person,
+// a wooden table in a dark room, the King across it. He is built from the Madness compleat effect (Tatters of the King):
+// the porcelain mask, the tatters hanging from above the frame, the two black suns. No bars, no portraits, no lists.
+// The game underneath is untouched: the real board and cards are tilted onto the table, and an arm lays each card. =====
+const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
+ css(){if(this._css)return;this._css=1;const st=document.createElement('style');st.textContent=`
+#k7b{position:fixed;inset:0;z-index:8990;background:#000}
+#k7{position:absolute;inset:0;z-index:0;overflow:hidden;background:#040302;pointer-events:none;font-family:Georgia,'Times New Roman',serif}
+#k7.solo{position:fixed;z-index:9000;pointer-events:auto;animation:k7in 2.4s ease-out both}
+@keyframes k7in{from{opacity:0}to{opacity:1}}
+#k7 .car{position:absolute;left:-10%;right:-10%;top:0;height:calc(var(--edge)*1.05);background:url(art/kiy_carcosa.jpg) 50% 34%/cover;opacity:.2;filter:blur(1.5px) saturate(.6);-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 46%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 62% 78% at 50% 46%,#000 25%,transparent 78%)}
+#k7 .sun{position:absolute;width:calc(var(--W)*.3);aspect-ratio:1;background:url(art/kiy_corona.webp) 0 0/300% 100%;opacity:.42;animation:k7sun 11s ease-in-out infinite;transition:opacity 3s,transform 3s}
+#k7 .sun.a{left:3%;top:calc(var(--edge)*.06)}#k7 .sun.b{right:3%;top:calc(var(--edge)*.13);background-position:50% 0;animation-duration:14s;animation-delay:-5s}
+@keyframes k7sun{0%,100%{translate:0 0;scale:1}50%{translate:0 6px;scale:1.05}}
+#k7 .king{position:absolute;left:50%;top:0;width:calc(var(--W)*.62);height:var(--edge);translate:-50% 0;animation:k7bob 7s ease-in-out infinite}
+@keyframes k7bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+#k7 .tat{position:absolute;top:-6%;width:19%;background:url(art/kiy_cloth.webp) 0 0/600% 100% no-repeat;transform-origin:50% 0;animation:k7sway 6s ease-in-out infinite;filter:brightness(.62) saturate(.8)}
+@keyframes k7sway{0%,100%{transform:rotate(-1.2deg) skewX(.8deg)}50%{transform:rotate(1.3deg) skewX(-1deg)}}
+#k7 .robe{position:absolute;left:14%;right:14%;top:30%;bottom:-4%;background:radial-gradient(ellipse 60% 100% at 50% 100%,#0a0705 55%,#0a070500 100%)}
+#k7 .mask{position:absolute;left:50%;top:22%;width:38%;translate:-50% 0;filter:brightness(.74) sepia(.25) drop-shadow(0 12px 18px #000)}
+#k7 .mask img{display:block;width:100%}#k7 .mask img.o{position:absolute;left:0;top:0;opacity:0;transition:opacity .9s}
+#k7.eyes .mask img.o{opacity:1}
+#k7.cue .sun{opacity:.85;transform:scale(1.18)}#k7.cue .mask{filter:brightness(.95) sepia(.2) drop-shadow(0 12px 18px #000)}
+#k7 .fan{position:absolute;left:50%;top:calc(var(--edge) - var(--W)*.12);height:calc(var(--W)*.13);translate:-50% 0;display:flex;filter:brightness(.7)}
+#k7 .fan i{display:block;width:calc(var(--W)*.075);height:100%;margin:0 calc(var(--W)*-.012);border-radius:3px;background:#17110a;border:1px solid #6b5a2a;box-shadow:inset 0 0 0 3px #17110a,inset 0 0 0 4px #d7c03455;transform-origin:50% 140%}
+#k7 .tbl{position:absolute;background:url(art/northstar/k7_wood.webp) 50% 0/60% auto;box-shadow:inset 0 0 0 6px #120b06,inset 0 30px 60px #0009}
+#k7 .glow{position:absolute;left:0;right:0;top:calc(var(--edge) - 30px);bottom:0;background:radial-gradient(ellipse 70% 55% at 30% 34%,#ffb45a3a,#ffb45a12 45%,#0000 75%);mix-blend-mode:screen;animation:k7fl 3.1s steps(9) infinite}
+@keyframes k7fl{0%{opacity:.86}15%{opacity:1}31%{opacity:.8}48%{opacity:.95}62%{opacity:.84}80%{opacity:1}100%{opacity:.86}}
+#k7 .cdl{position:absolute;left:7%;top:calc(var(--edge) - var(--W)*.16);width:calc(var(--W)*.045);height:calc(var(--W)*.17);background:linear-gradient(90deg,#8a7a5a,#e9dfc4 45%,#6a5c40);border-radius:3px 3px 1px 1px;box-shadow:0 10px 14px #000}
+#k7 .cdl::before{content:'';position:absolute;left:50%;top:-58%;width:70%;height:60%;translate:-50% 0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 72%,#fff6c8 0 22%,#ffb347 48%,#ff6a1a00 74%);animation:k7fl 1.3s steps(7) infinite;filter:blur(.4px)}
+#k7 .cdl::after{content:'';position:absolute;left:50%;top:-110%;width:900%;aspect-ratio:1;translate:-50% 0;background:radial-gradient(circle,#ffb45a2e,#0000 62%);pointer-events:none}
+#k7 .ui{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;color:#d8cdb0;text-shadow:0 2px 6px #000,0 0 18px #000}
+#k7 .ui h2{margin:0 0 4px;font:400 26px 'Cinzel Decorative',Georgia,serif;letter-spacing:.08em;color:#d7c034}
+#k7 .ui small{display:block;margin-bottom:14px;font-size:12px;letter-spacing:.32em;color:#9a8a5a;text-transform:uppercase}
+#k7 .ui p{margin:0 0 10px;font-size:15px;line-height:1.5;font-style:italic}
+#k7 .ui button{display:block;margin:10px auto 0;padding:9px 18px;min-width:190px;background:none;border:0;border-top:1px solid #6b5a2a66;color:#e9dfc4;font:400 16px Georgia,serif;letter-spacing:.14em}
+#k7 .ui button::before{content:'◆ ';color:#d7c034;font-size:10px;vertical-align:2px}#k7 .ui button:active{color:#d7c034}
+#k7v{position:absolute;inset:0;z-index:45;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 78% 62% at 50% 56%,#0000 48%,#000c 100%)}
+#k7v::after{content:'';position:absolute;inset:-64px;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");animation:k7gr .5s steps(4) infinite}
+@keyframes k7gr{0%{translate:0 0}25%{translate:-23px 17px}50%{translate:19px -31px}75%{translate:-11px -9px}100%{translate:0 0}}
+#k7v img.arm{position:absolute;filter:brightness(.6) contrast(1.15) sepia(.3) drop-shadow(0 18px 14px #000d);will-change:transform}
+#app.k7m{background:#040302!important;--disp:'Cinzel Decorative',Georgia,serif;--type:Georgia,'Times New Roman',serif;--mono:Georgia,'Times New Roman',serif;--amber:#d7c034;--red:#a8402e}
+#app.k7m #top{visibility:hidden!important}
+#app.k7m #ticker{background:none!important;border:0!important;box-shadow:none!important}#app.k7m #ticker>*{visibility:hidden}
+#app.k7m #ticker>.mbtn:first-child{visibility:visible;opacity:.5;background:none!important;border:1px solid #6b5a2a!important;color:#cbb98a!important}
+#app.k7m .xm-lt,#app.k7m .xm-hat,#app.k7m xm-i,#app.k7m>.scan{display:none!important}
+#app.k7m #board{background:none!important;overflow:visible!important}
+#app.k7m #table{background:none!important;border:0!important;box-shadow:none!important;outline:0!important}#app.k7m #table::before,#app.k7m #table::after{display:none!important}
+#app.k7m #table>.radar,#app.k7m #table>.lamp,#app.k7m #table>.mote,#app.k7m #table>.corner{display:none!important}
+#app.k7m .lane{background:linear-gradient(#0000,#0002)!important;border:0!important;box-shadow:inset 1px 0 0 #00000055,inset -1px 0 0 #00000055!important}
+#app.k7m .lane::before,#app.k7m .lane::after{display:none!important}
+#app.k7m .lane .ctr{font-family:Georgia,serif!important;color:#e9dfc4!important;background:none!important;border:0!important;text-shadow:0 1px 3px #000}
+#app.k7m #mine,#app.k7m #hand,#app.k7m #mybar{background:none!important;border:0!important;box-shadow:none!important}#app.k7m #mine::before,#app.k7m #mybar::before,#app.k7m #mybar::after{display:none!important}
+#app.k7m #mybar .badge,#app.k7m #mybar .who{visibility:hidden}
+#app.k7m #mybar button.act{font:400 13px Georgia,serif!important;letter-spacing:.12em!important;background:linear-gradient(#3a2a18,#1c120a)!important;color:#e0cf9c!important;border:1px solid #6b5a2a!important;border-radius:2px!important;box-shadow:0 3px 8px #000!important;text-shadow:none!important}
+#app.k7m #mybar button.act:disabled{opacity:.6}
+#app.k7m .pile{filter:sepia(.5) brightness(.8)}
+#app.k7m #cards .cd{filter:sepia(.3) saturate(.72) brightness(.88)}
+#app.k7m .tot{background:#120b06!important;border:1px solid #6b5a2a88!important;border-radius:2px!important;font:400 17px Georgia,serif!important;text-shadow:none!important;box-shadow:0 2px 4px #000}
+#app.k7m .tot.ai{color:#d9b8a0!important}#app.k7m .tot.me{color:#e9dfc4!important}
+#app.k7m .plaque{filter:sepia(.45) saturate(.7) brightness(.82)}
+#app.k7m .tb-band,#app.k7m .lb{display:none!important}
+#app.k7m #prompt,#app.k7m #undoBar{background:rgba(14,10,6,.95)!important;border:1px solid #6b5a2a!important;border-radius:2px!important;box-shadow:0 6px 18px #000!important;color:#e9dfc4!important;font:italic 14px/1.3 Georgia,serif!important}
+#app.k7m #prompt button,#app.k7m #undoBar button,#app.k7m .undo-btn,#app.k7m #undoBtn{font:400 12px Georgia,serif!important;letter-spacing:.12em!important;background:linear-gradient(#3a2a18,#1c120a)!important;color:#e0cf9c!important;border:1px solid #6b5a2a!important;border-radius:2px!important;box-shadow:none!important;text-shadow:none!important}
+#app.k7m .banner{font-family:'Cinzel Decorative',Georgia,serif!important;letter-spacing:.1em!important;color:#d7c034!important;background:linear-gradient(90deg,transparent,#000c,transparent)!important;text-shadow:0 2px 8px #000!important}
+#app.k7m .callout{background:rgba(14,10,6,.95)!important;border:1px solid #6b5a2a!important;border-radius:2px!important;box-shadow:0 6px 18px #000!important;font-style:italic}
+#app.k7flat #board,#app.k7flat #cards,#app.k7flat #fx,#app.k7flat>canvas.fxc{transform:none!important}`;document.head.appendChild(st)},
+ html(){const H=[.9,.68,.84,.6,.94,.74],T=[[0,-2,.96],[3,14,.7],[1,30,.88],[4,54,.82],[2,68,.74],[5,83,1]];
+  return`<div class="car"></div><div class="sun a"></div><div class="sun b"></div><div class="king">${T.map(([k,x,h],i)=>`<div class="tat" style="left:${x}%;height:${Math.round(h*112)}%;background-position:${k*20}% 0;animation-duration:${5+i*1.3}s;animation-delay:${-i*.9}s"></div>`).join('')}<div class="robe"></div><div class="mask"><img src="art/kiy_mask_c.webp" alt=""><img class="o" src="art/kiy_mask.webp" alt=""></div></div><div class="tbl"></div><div class="glow"></div><div class="cdl"></div><div class="fan"></div>`},
+ // where the far edge of the table lands on screen, and the one tilt every layer shares
+ // the tilt turns about the near edge of the board, so the bar with the buttons sits on the table's lip and hides nothing
+ piv(H){const b=this.on&&$('board');return b&&b.offsetHeight?b.offsetTop+b.offsetHeight:Math.round(H*.762)},
+ geo(W,H){const a=this.A*Math.PI/180,py=this.piv(H),D=py-this.top(H);return{py,edge:py-D*Math.cos(a)*this.P/(this.P+D*Math.sin(a)),tf:`perspective(${this.P}px) rotateX(${this.A}deg)`}},
+ top(H){return Math.round(H*.05)},
+ lay(root,W,H){const g=this.geo(W,H);root.style.setProperty('--W',W+'px');root.style.setProperty('--H',H+'px');root.style.setProperty('--edge',g.edge+'px');
+  const t=root.querySelector('.tbl');if(t){const x=-W*.2,y=this.top(H),w=W*1.4,h=H-y+H*.1;Object.assign(t.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',transformOrigin:`${W/2-x}px ${g.py-y}px`,transform:g.tf})}return g},
+ make(){this.css();const e=document.createElement('div');e.id='k7';e.innerHTML=this.html();return e},
+ tilt(){if(!this.on||!this._g)return;for(const x of this._t||[]){if(x.style.transform!==this._g.tf){x.style.transformOrigin=x._k7o;x.style.transform=this._g.tf}}},
+ fit(){if(!this.on)return;const a=$('app');if(!a)return;const W=a.clientWidth,H=a.clientHeight,g=this.lay(this.el,W,H);if(this.veil){this.veil.style.setProperty('--W',W+'px')}
+  this._g=g;this._t=[$('board'),$('cards'),$('fx'),...a.querySelectorAll(':scope>canvas.fxc')].filter(Boolean);for(const x of this._t){x._k7o=`${W/2-x.offsetLeft}px ${g.py-x.offsetTop}px`;x.style.transformOrigin=x._k7o;x.style.transform=g.tf}
+  try{const n=(typeof S!=='undefined'&&S&&S.p&&S.p.ai.hand.length)||0,f=this.el.querySelector('.fan');if(f&&f.childElementCount!==n){f.innerHTML='';for(let i=0;i<n;i++){const c=document.createElement('i');c.style.transform=`rotate(${(i-(n-1)/2)*7}deg)`;f.appendChild(c)}}}catch(e){}},
+ start(){const a=$('app');if(!a)return;this.css();this.close();this.el=this.make();a.insertBefore(this.el,a.firstChild);this.veil=document.createElement('div');this.veil.id='k7v';a.appendChild(this.veil);a.classList.add('k7m');this.on=true;this.prev=null;
+  if(NSD.x7().line)this.el.classList.add('cue','eyes');this.fit();this._rz=()=>this.fit();addEventListener('resize',this._rz);this._iv=setInterval(()=>this.fit(),700);this.drone(1);try{V.render()}catch(e){}},
+ stop(){const a=$('app');this.on=false;clearInterval(this._iv);removeEventListener('resize',this._rz);this.drone(0);if(a){a.classList.remove('k7m','k7flat');for(const x of[$('board'),$('cards'),$('fx'),...a.querySelectorAll(':scope>canvas.fxc')])if(x){x.style.transform='';x.style.transformOrigin=''}}
+  for(const id of['k7','k7v','k7b'])for(const e of document.querySelectorAll('#'+id))e.remove();this.el=this.veil=null},
+ close(){for(const id of['k7','k7v','k7b'])for(const e of document.querySelectorAll('#'+id))e.remove();this.drone(0)},
+ // a low room tone: two slow sines and a little air
+ drone(on){try{if(this._dr){const d=this._dr;this._dr=null;d.g.gain.linearRampToValueAtTime(0,AU.ctx.currentTime+.8);setTimeout(()=>{try{d.o.forEach(o=>o.stop())}catch(e){}},1000)}if(!on||!AU.ctx)return;const c=AU.ctx,g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+3);g.connect(AU.mus||c.destination);
+   const o=[55,58.3,110.4].map((f,i)=>{const x=c.createOscillator();x.type=i<2?'sine':'triangle';x.frequency.value=f;const gg=c.createGain();gg.gain.value=i<2?1:.12;x.connect(gg);gg.connect(g);x.start();return x});this._dr={g,o}}catch(e){}},
+ eyes(ms){if(!this.el)return;this.el.classList.add('eyes');clearTimeout(this._ey);if(ms&&!this.el.classList.contains('cue'))this._ey=setTimeout(()=>{this.el&&this.el.classList.remove('eyes')},ms)},
+ cue(){if(this.el)this.el.classList.add('cue','eyes')},
+ // an arm comes in and sets the card down: yours from below, his from under the mask
+ drop(w,li){if(!this.on||!this.veil)return;setTimeout(()=>{try{const z=V.zone(li,w).getBoundingClientRect(),a=$('app').getBoundingClientRect(),W=a.width,cx=z.left-a.left+z.width/2,cy=z.top-a.top+z.height*(w==='me'?.35:.6),me=w==='me';
+   const im=document.createElement('img');im.className='arm';im.src='art/northstar/k7_arm_'+(me?'me':'king')+'.webp';const aw=W*(me?.36:.24),ah=aw*(me?506/190:563/200);
+   const lean=(cx-W/2)/W*(me?34:-26);Object.assign(im.style,{width:aw+'px',left:cx-aw/2+'px',top:(me?cy-ah*.06:cy-ah*.97)+'px',transformOrigin:me?'50% 100%':'50% 0%'});this.veil.appendChild(im);
+   const off=me?`translateY(${ah*.9}px)`:`translateY(${-ah*.8}px)`,at=`rotate(${lean}deg)`;im.animate([{transform:`${at} ${off}`},{transform:at,offset:.3},{transform:at,offset:.48},{transform:`${at} ${off}`}],{duration:me?900:1150,easing:'ease-in-out'}).onfinish=()=>im.remove();if(!me)this.eyes(1600)}catch(e){}},0)},
+ watch(){try{if(typeof S==='undefined'||!S||!S.lines)return;const now={};for(let li=0;li<3;li++)for(const w of['ai','me'])for(const c of S.lines[li][w])now[c.id]=[w,li];if(this.prev){const seen={};for(const id in now)if(!this.prev[id]){const k=now[id].join();if(!seen[k]){seen[k]=1;this.drop(now[id][0],now[id][1])}}}this.prev=now}catch(e){}},
+ // the same room without the game on the table: before the first hand, and after a loss
+ solo(o){return new Promise(res=>{this.css();this.close();const a=$('app'),r=a?a.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};const bk=document.createElement('div');bk.id='k7b';document.body.appendChild(bk);
+   const e=this.make();e.classList.add('solo');if(o.eyes)e.classList.add('eyes');Object.assign(e.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',right:'auto',bottom:'auto'});
+   const v=document.createElement('div');v.id='k7v';e.appendChild(v);const ui=document.createElement('div');ui.className='ui';ui.innerHTML=(o.title?`<h2>${o.title}</h2>`:'')+(o.sub?`<small>${o.sub}</small>`:'')+(o.lines||[]).map(t=>`<p>${t}</p>`).join('')+o.btns.map(b=>`<button data-k="${b[0]}">${b[1]}</button>`).join('');e.appendChild(ui);
+   document.body.appendChild(e);this.lay(e,r.width,r.height);this.drone(1);ui.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();try{AU.ui()}catch(_){}res(b.dataset.k)})})}};
+// the game shakes the board when a card lands. This table doesn't move: put the tilt straight back
+if(typeof CAM!=='undefined'){const cs=CAM.step;CAM.step=function(dt){const r=cs.call(this,dt);if(K7.on)K7.tilt();return r}}
+if(typeof V!=='undefined'){const re=V.relEl;V.relEl=function(e){if(K7.on){const a=$('app');if(a&&!a.classList.contains('k7flat')){a.classList.add('k7flat');queueMicrotask(()=>a.classList.remove('k7flat'))}}return re.call(this,e)};
+ const rr=V.render;V.render=function(){if(K7.on)K7.watch();return rr.apply(this,arguments)}}
+// ---------- the King's part of Day 7, restaged ----------
+NSD.kingScreen=async function(){const x=this.x7();if(NS.el){if(NS.mode!=='still'||NS.S)await this.blank('#07110b');NS.obj('');await NS.card('<p>The computer is waiting on an incoming connection.</p>',[['ok','CONTINUE']],'term');await NS.fade(1,900);NS.exit()}
+ const k=await K7.solo({title:'The King in Yellow',sub:'Madness · Madness · Madness',lines:['An opponent has been found.'],btns:[['go','Sit down'],['x','Leave']]});if(k!=='go'){K7.close();return}return this.kingMatch()};
+NSD.defeat=async function(){const x=this.x7();x.res='';try{PROF.save()}catch(e){}if(NS.el)NS.exit();
+ const k=await K7.solo({eyes:1,lines:['A print slides out halfway. The image hasn’t fixed. Inside it, Q is still holding the corner down.','“I’M STILL HERE. TAKE YOUR TIME.”'],btns:[['t','Try again'],['d','Change deck'],['x','Leave event']]});
+ if(k==='t')return this.kingMatch();K7.close();if(k==='d')try{HUB.show('deck')}catch(e){}};
+
+// ===== NORTHSTAR · Carcosa does not belong to this game, and it is drawn that way. In the walking world everything from the
+// hotel is tiles in twenty colours. Anything that is Carcosa (and the King's) is a smooth, lit, full-colour picture that the
+// palette never touches. The map paints a key colour where Carcosa shows; after the frame is put into palette, those
+// pixels are swapped for the picture underneath. The player's sprite stays exactly as it is and walks across it. =====
+const NSA={KEY:'#ff00fe',K32:0xfe00ff,SH32:0xca0ac5,bd:{},
+ load(n){if(this.bd[n]!==undefined)return;this.bd[n]=null;const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);this.bd[n]={w:c.width,h:c.height,d:new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer)}}catch(e){console.warn('northstar carcosa',n,e)}};im.src='art/northstar/'+n+'.png'},
+ of(m){const n=typeof m.alien==='function'?m.alien():m.alien;if(!n)return null;if(this.bd[n]===undefined)this.load(n);return this.bd[n]},
+ all:{terrace:'k7_terrace',arcade:'k7_arcade',square:'k7_square',jetty:'k7_jetty',sq5:'k7_sq5',studio:'k7_studio',c4:()=>NSD.d().hide?'k7_c4b':'k7_c4a'}};
+for(const id in NSA.all){const m=NSW.maps[id];if(!m)continue;m.alien=NSA.all[id];m.alienAll=1;delete m.tint;m.paint=function(g){g.fillStyle=NSA.KEY;g.fillRect(0,0,this.rows[0].length*16,this.rows.length*16)}}
+{const m=NSW.maps.carpet;if(m){m.alien='k7_carpet';m.paint=function(g){g.fillStyle=NSA.KEY;g.fillRect(224,160,192,64);g.fillRect(544,176,96,48);g.fillRect(544,0,96,80)}}}
+for(const n of['k7_terrace','k7_arcade','k7_square','k7_jetty','k7_carpet'])setTimeout(()=>NSA.load(n),4000);
+{const d0=NSW.draw;NSW.draw=function(now){this._ad=!!(this.m&&this.m.alienAll);try{return d0.call(this,now)}finally{this._ad=false}};
+ const o0=NSW.objs;NSW.objs=function(m){return this._ad?[]:o0.call(this,m)};
+ const q0=NSCRT.quant;NSCRT.quant=function(src){const im=q0.call(this,src),m=NSW.m;if(!m||!m.alien)return im;const B=NSA.of(m),s=new Uint32Array(src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224).data.buffer),d=new Uint32Array(im.data.buffer);
+  let cx=0,cy=0;try{const c=NSW.cam();cx=Math.round(c.x);cy=Math.round(c.y)}catch(e){}const K=NSA.K32;
+  for(let y=0;y<224;y++){const by=y+cy;for(let x=0;x<256;x++){const i=y*256+x,v=s[i]&0xffffff;if(v===K||(((v&255)>150)&&((v>>>16&255)>150)&&((v>>>8&255)<40)&&v!==0xaa00aa)){let p=0xff000000;if(B&&by>=0&&by<B.h&&x+cx>=0&&x+cx<B.w)p=B.d[by*B.w+x+cx];
+     if(v!==K){const r=(p&255)*.68,g=(p>>>8&255)*.68,b=(p>>>16&255)*.68;p=(255<<24|b<<16|g<<8|r)>>>0}d[i]=p}}}return im}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
