@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1027">
+<meta name="c75-build" content="1028">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15662,6 +15662,117 @@ for(const k of['gift','wreath'])if(!NSW.O[k])NSW.O[k]=[1,1,k==='gift'?1:0,()=>{}
 {const m=NSW.maps.lobby;NSL.arr={exits:m.exits,zones:m.zones||(m.zones=[]),photo:m.photo||(m.photo=[])}}
 try{NSP.set('')}catch(e){}NSL.load();
 
+// ===== NORTHSTAR · the lobby in the FAITH manner. One design, not three. Black is the floor and the walls are thin lines.
+// Solid colour is kept for the few things that matter: the tree, the fire, the people. Six fixed screens, each a room of a
+// 1970s mountain hotel: a vestibule, a fireside lounge, a hall with the tree, the front desk, the stairs, the piano.
+// Drawn one to one on the game's own 256 by 224 screen, people ten pixels wide and twenty tall. =====
+const NSF={cv:null,bg:null,
+ P:{K:'#000000',OL:'#B58B54',O2:'#70462B',W:'#E8E8D8',R:'#BB2528',DR:'#701818',G:'#208838',DG:'#105020',GO:'#E8B838',OR:'#E87020',BL:'#4058B8'},
+ r(g,x,y,w,h,c){g.fillStyle=this.P[c]||c;g.fillRect(x,y,w,h)},
+ b(g,x,y,w,h,c){this.r(g,x,y,w,1,c);this.r(g,x,y+h-1,w,1,c);this.r(g,x,y,1,h,c);this.r(g,x+w-1,y,1,h,c)},
+ // ---------- the building: lines where a wall meets floor, nothing else ----------
+ back(m){if(this.bg)return this.bg;const c=document.createElement('canvas');c.width=m.W*16;c.height=m.H*16;const g=c.getContext('2d'),D=NSL.D,r=(x,y,w,h,col)=>this.r(g,x,y,w,h,col),at=(x,y)=>NSW.at(m,x,y),fl=ch=>ch==='L'||ch==='C'||ch==='d'||ch==='=';r(0,0,c.width,c.height,'K');
+  for(let ty=0;ty<m.H;ty++)for(let tx=0;tx<m.W;tx++){const ch=m.rows[ty][tx],x=tx*16,y=ty*16;
+   if(ch==='#'){const n=fl(at(tx,ty-1)),s=fl(at(tx,ty+1)),w=fl(at(tx-1,ty)),e=fl(at(tx+1,ty));if(s){r(x,y+15,16,1,'OL');r(x,y+4,16,1,'O2')}if(n)r(x,y,16,1,'OL');if(w)r(x,y,1,16,'OL');if(e)r(x+15,y,1,16,'OL');
+    if(!s&&!e&&fl(at(tx+1,ty+1)))r(x+15,y+15,1,1,'OL');if(!s&&!w&&fl(at(tx-1,ty+1)))r(x,y+15,1,1,'OL');if(!n&&!e&&fl(at(tx+1,ty-1)))r(x+15,y,1,1,'OL');if(!n&&!w&&fl(at(tx-1,ty-1)))r(x,y,1,1,'OL');
+    if(s&&!fl(at(tx-1,ty+1))&&at(tx-1,ty)==='#'&&!fl(at(tx-1,ty+1)))r(x,y+4,1,11,'O2');}
+   else if(ch==='d'){this.b(g,x+1,y,14,16,'OL');this.b(g,x+3,y+2,10,14,'O2');r(x+10,y+9,2,1,'GO')}
+   else if(ch==='='){r(x,y,16,1,'OL');r(x,y+4,16,1,'O2');r(x,y+8,16,1,'OL');r(x,y+12,16,1,'O2');if(at(tx+1,ty)!=='=')r(x+15,y,1,16,'OL')}
+   else if(ch==='H'){r(x+7,y,2,16,'OL');r(x+6,y+2,4,2,'GO');for(let i=0;i<4;i++)r(x+5+(i%2)*4,y+5+i*3,2,2,'G');r(x+7,y+10,2,2,'R')}
+   else if(ch==='C'){r(x,y+5,16,10,'DR');this.b(g,x,y+5,16,10,'R')}}
+  for(const[wx,wy]of D.win||[]){const x=wx*16,y=wy*16;this.b(g,x+4,y+2,9,12,'BL');r(x+8,y+2,1,12,'BL');r(x+4,y+7,9,1,'BL');r(x+6,y+4,1,1,'W');r(x+10,y+10,1,1,'W');r(x+10,y+5,1,1,'W')}
+  if(D.rug){const[a,b,w,h]=D.rug;this.b(g,a*16+3,b*16+3,w*16-6,h*16-6,'DR')}
+  this.bg=c;return c},
+ tri(g,cx,y,rows,w0,w1){for(let i=0;i<rows;i++){const w=Math.round(w0+(w1-w0)*i/(rows-1));this.r(g,cx-w,y+i,w*2,1,'G')}},
+ // ---------- furniture: a back, a seat and legs, not a square ----------
+ thing(g,k,x,y,o,now){const r=(a,b,c,d,col)=>this.r(g,x+a,y+b,c,d,col),bx=(a,b,c,d,col)=>this.b(g,x+a,y+b,c,d,col),t2=Math.floor(now/700)%2,t3=Math.floor(now/260)%3;
+  if(k==='tree'){const cx=x+16;r(14,25,4,6,'O2');this.tri(g,cx,y-28,12,1,7);this.tri(g,cx,y-18,14,3,11);this.tri(g,cx,y-6,18,4,15);r(15,-33,2,6,'GO');r(13,-31,6,2,'GO');
+   [[16,-22],[12,-17],[19,-13],[9,-9],[16,-7],[22,-6],[6,-1],[13,1],[20,2],[26,3],[4,7],[10,8],[17,9],[23,9],[28,10]].forEach(([a,b],i)=>{if((i+t2)%2)r(a,b,1,1,['W','R','GO','BL'][i%4])});return}
+  if(k==='gift'){const s=o.s||0,w=[7,10,13][s],h=[5,7,10][s],c=o.c||'R';r(8-(w>>1),15-h,w,h,c);r(8,15-h,1,h,o.c?'R':'GO');r(8-(w>>1),15-h+(h>>1),w,1,o.c?'R':'GO');return}
+  if(k==='fplace'){bx(1,6,46,26,'OL');r(0,4,48,2,'W');for(const[a,b,w]of[[5,11,7],[30,10,9],[4,20,6],[36,19,7],[8,27,5],[34,27,6],[18,9,10]])r(a,b,w,1,'O2');r(14,14,20,18,'K');bx(13,13,22,19,'OL');
+   const F=[[[20,26,8,5],[22,22,4,4],[23,19,2,3]],[[19,27,10,4],[21,23,5,4],[24,20,2,3]],[[20,27,8,4],[22,24,5,3],[21,21,2,3]]][t3];r(F[0][0],F[0][1],F[0][2],F[0][3],'OR');r(F[1][0],F[1][1],F[1][2],F[1][3],'OR');r(F[2][0],F[2][1],F[2][2],F[2][3],'GO');r(17,30,14,1,'O2');
+   for(const[a,c]of[[4,'R'],[9,'G'],[38,'R'],[43,'G']]){r(a,6,3,5,c);r(a,6,3,1,'W');r(a+1,11,3,2,c)}return}
+  if(k==='chair'||k==='dchair'){const c=o.c||'G';bx(2,0,12,6,c);bx(1,5,14,7,c);r(2,12,1,3,c);r(13,12,1,3,c);if(o.k==='sleeper'){r(6,-4,4,2,'W');r(6,-2,4,3,'#c99876');r(5,1,6,7,'W');r(5,8,2,6,'BL');r(9,8,2,6,'BL')}return}
+  if(k==='fctable'){bx(2,5,12,6,'OL');r(3,11,1,4,'OL');r(12,11,1,4,'OL');r(6,7,3,1,'W');return}
+  if(k==='flamp'){r(5,-12,6,1,'GO');r(4,-11,8,1,'GO');r(3,-10,10,5,'GO');r(7,-5,1,17,'OL');r(5,12,5,2,'OL');return}
+  if(k==='fcounter'){const W=o.w||112;bx(0,0,W,7,'OL');r(1,1,W-2,1,'OL');bx(0,6,W,10,'O2');for(let i=16;i<W;i+=16)r(i,7,1,8,'O2');r(8,-3,9,3,'W');r(12,-3,1,3,'O2');r(W-24,-2,4,2,'GO');r(W-23,-3,2,1,'GO');return}
+  if(k==='fkeywall'){bx(1,1,46,12,'OL');for(let j=0;j<3;j++)for(let i=0;i<10;i++)r(4+i*4,3+j*3,1,2,(i*3+j*5)%7===0?'O2':'GO');return}
+  if(k==='fmailslots'){bx(1,1,30,12,'OL');for(let i=1;i<5;i++)r(1+i*6,1,1,12,'O2');r(1,7,30,1,'O2');r(4,4,3,1,'W');r(16,10,3,1,'W');r(22,4,3,1,'W');return}
+  if(k==='fsdoor'){bx(2,-2,12,17,'O2');r(11,7,1,2,'OL');r(5,1,6,1,'O2');return}
+  if(k==='clock'){bx(4,1,9,9,'OL');r(8,3,1,3,'W');r(8,5,3,1,'W');r(8,10,1,3,'O2');r(7,13,3,1,'GO');return}
+  if(k==='mailbox'){r(4,-4,9,10,'R');r(6,-1,5,1,'W');r(8,6,1,9,'OL');return}
+  if(k==='fcoatrack'){r(8,-10,1,24,'OL');r(5,-10,7,1,'OL');r(5,14,7,1,'OL');r(3,-8,4,9,'DR');r(10,-8,4,7,'BL');return}
+  if(k==='trolley'){bx(1,-12,14,24,'GO');r(1,9,14,1,'GO');r(3,2,7,7,'O2');r(9,4,5,5,'R');r(3,-4,6,6,'OL');r(2,12,2,2,'OL');r(12,12,2,2,'OL');return}
+  if(k==='fpodium'){bx(3,2,10,12,'OL');r(3,2,10,2,'OL');r(7,-1,3,2,'GO');return}
+  if(k==='gpiano'){r(4,20,40,8,'O2');r(5,24,38,3,'W');for(let i=7;i<42;i+=3)r(i,24,1,2,'K');const E=[40,40,39,38,36,33,30,27,25,24,23,22,22,22,22,22,23,24];for(let j=0;j<18;j++)r(4,2+j,E[17-j]>40?40:E[17-j],1,'O2');r(4,2,22,1,'OL');r(4,2,1,18,'OL');r(8,6,1,10,'OL');bx(17,40,14,5,'OL');r(18,45,1,3,'OL');r(29,45,1,3,'OL');return}
+  if(k==='fbench'){bx(1,7,14,5,'OL');r(2,12,1,3,'OL');r(13,12,1,3,'OL');return}
+  if(k==='rack'){r(8,-8,1,22,'OL');r(5,14,7,1,'OL');bx(3,-7,4,5,'W');bx(10,-5,4,5,'BL');bx(3,1,4,5,'R');bx(10,3,4,5,'W');return}
+  if(k==='tray'){bx(3,6,10,4,'W');r(8,10,1,5,'OL');r(5,7,2,1,'R');r(9,7,2,1,'G');return}
+  if(k==='cigs'){bx(2,-8,12,23,'OL');r(4,-6,8,5,'R');for(let i=0;i<4;i++)r(4+i*2,2,1,2,'GO');r(4,9,8,2,'O2');return}
+  if(k==='wreath'){bx(3,2,10,10,'G');bx(4,3,8,8,'G');r(7,11,3,2,'R');return}
+  if(k==='ftripod'){r(5,-6,6,5,'OL');r(7,-5,2,2,'W');r(8,-1,1,6,'OL');r(5,5,1,9,'OL');r(11,5,1,9,'OL');r(8,5,1,9,'OL');return}
+  bx(2,2,12,12,'OL')},
+ dark(c,alt){const v=parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.6+parseInt(c.slice(5,7),16)*.1;return v<52?alt:c},
+ // ---------- people: ten wide, twenty tall, a small head, a neck, shoulders, arms clear of the body, two legs, no face ----------
+ kind(n,a){const k=n&&n.k;if(n&&n.small)return'child';if(k==='haw')return'haw';if(k==='bell')return'bell';if(k==='pianist'||k==='pianist0')return'pianist';if(k==='knit'||k==='wife'||(n&&n.dress))return'dress';if(a&&(a.hairc==='h8'||a.hairc==='h9'))return'old';return'adult'},
+ who(g,n,app,x,y,dir,fr,T){const a=app||{},t=T||this.kind(n,a),k=n&&n.k,HX={h1:'#E8B838',h2:'#E8B838',h3:'#E87020',h10:'#E87020',h4:'#B58B54',h5:'#B58B54',h6:'#70462B',h7:'#70462B',h8:'#a8a8a0',h9:'#E8E8D8'},
+   sk=NSC.col('skin',a.skin),hr=HX[a.hairc]||'#B58B54',ct=t==='bell'?'#BB2528':t==='pianist'?'#E8E8D8':this.dark(NSC.col('coatc',a.coatc),'#70462B'),tr=t==='bell'?'#4058B8':this.dark(NSC.col('trou',a.trou),'#4058B8'),hs=NSP.HC[a.hair]??0,back=dir===3,side=dir===1||dir===2,ph=fr?[1,0,2,0][(fr-1)%4]:0;
+  let ox=x+3,oy=y-6;if(t==='old')oy+=2;const P=(i,j,w,h,c)=>this.r(g,ox+i,oy+j,w,h,c);
+  if(t==='child'){oy+=8;P(3,0,4,1,hr);P(3,1,4,3,back?hr:sk);P(3,4,4,4,ct);P(2,4,1,3,ct);P(7,4,1,3,ct);P(3,8,1,ph===1?3:4,tr);P(6,8,1,ph===2?3:4,tr);return}
+  const hx=t==='old'&&!back?(dir===1?-1:dir===2?1:0):0;
+  // head and hair
+  P(3+hx,0,4,4,back&&hs!==5?hr:sk);if(t==='bell'){P(3,-1,4,1,'R');P(3,0,4,1,'GO')}else if(hs!==5){P(3+hx,0,4,2,hr);if(hs===3)P(2+hx,-1,6,3,hr);if(hs===1||hs===2||t==='dress'){P(2+hx,1,1,hs===2?6:4,hr);P(7+hx,1,1,hs===2?6:4,hr)}if(side)P((dir===1?6:3)+hx,2,1,2,hr)}
+  if(t==='haw'||hs===4)P(4,-2,2,2,hr);P(4+hx,4,2,1,sk);
+  if(side){P(4,5,3,7,ct);const hxd=ph===1?-1:ph===2?1:0;P(5+hxd,6,1,6,ct);P(5+hxd,12,1,1,sk);
+   if(t==='haw'||t==='dress'){P(3,12,5,2,ct);P(2,14,7,4,ct);P(4,18,1,2,sk);P(6,18,1,2,sk)}else if(ph===1){P(4,12,3,2,tr);P(3,14,1,5,tr);P(7,14,1,5,tr);P(dir===1?2:3,19,2,1,tr);P(dir===1?6:7,19,2,1,tr)}else if(ph===2){P(4,12,3,1,tr);P(5,13,1,6,tr);P(dir===1?4:5,19,2,1,tr)}else{P(4,12,3,1,tr);P(4,13,1,6,tr);P(6,13,1,6,tr);P(dir===1?3:4,19,2,1,tr);P(dir===1?5:6,19,2,1,tr)}
+   if(t==='old')P(dir===1?1:8,8,1,12,'W');if(t==='pianist')P(dir===1?7:3,12,1,4,ct);return}
+  // front or back
+  P(2,5,6,1,ct);P(3,6,4,6,ct);P(1,6,1,6,ct);P(8,6,1,6,ct);P(1,12,1,1,sk);P(8,12,1,1,sk);
+  if(t==='bell'&&!back){P(4,6,1,1,'GO');P(4,8,1,1,'GO');P(4,10,1,1,'GO')}if(t==='pianist'){P(4,6,2,1,back?ct:'K');P(3,12,1,4,ct);P(6,12,1,4,ct)}if(k==='news'&&!back){P(2,7,6,5,'W');P(5,7,1,5,'O2')}
+  if(t==='haw'||t==='dress'){P(3,12,4,1,ct);P(2,13,6,2,ct);P(1,15,8,3,ct);P(3,18,1,2,sk);P(6,18,1,2,sk);return}
+  P(3,12,4,1,tr);P(3,13,1,ph===2?5:7,tr);P(6,13,1,ph===1?5:7,tr);P(2,ph===2?17:19,2,1,tr);P(6,ph===1?17:19,2,1,tr);if(t==='old')P(9,8,1,12,'W')},
+ scene(g,m,cx,cy,now,live){const D=NSL.D,t2=Math.floor(now/700)%2;g.drawImage(this.back(m),-cx,-cy);
+  for(const[x0,x1,ty,c0]of D.lights||[])for(let x=x0*16+4,i=0;x<x1*16;x+=7,i++)if((i+t2)%2===0)this.r(g,x-cx,ty*16+9+(i%2)-cy,1,1,['R','GO','G','BL','W'][(i+(c0||0))%5]);
+  if(D.train){const[x0,y0,w,h]=D.train,W8=w*16-12,H8=h*16-12,per=2*(W8+H8),q=live?(Math.floor(now/70))%per:20;let px,py;if(q<W8){px=q;py=0}else if(q<W8+H8){px=W8;py=q-W8}else if(q<2*W8+H8){px=W8-(q-W8-H8);py=H8}else{px=0;py=H8-(q-2*W8-H8)}
+   for(let i=0;i<w*16-8;i+=4)for(const yy of[y0*16+6,(y0+h)*16-8])this.r(g,x0*16+4+i-cx,yy-cy,2,1,'O2');for(let i=0;i<h*16-12;i+=4)for(const xx of[x0*16+4,(x0+w)*16-6])this.r(g,xx-cx,y0*16+6+i-cy,1,2,'O2');
+   this.r(g,x0*16+3+px-cx,y0*16+3+py-cy,6,5,'R');this.r(g,x0*16+4+px-cx,y0*16+2+py-cy,2,1,'GO')}
+  const L=[];for(const o of NSW.objs(m)){const d=NSW.O[o[0]];if(!d)continue;const sx=o[1]*16-cx,sy=o[2]*16-cy;if(live&&(sx<-80||sx>300||sy<-60||sy>270))continue;L.push([o[2]+d[1]-1+(d[2]?0:-50)+(o[3]&&o[3].z||0),()=>this.thing(g,o[0],sx,sy,o[3]||{},now)])}
+  for(const n of NSW.npcs){if(n.hide)continue;const fx=live?(n.fx??n.x):n.x,fy=live?(n.fy??n.y):n.y;L.push([fy,()=>{this.who(g,n,n.app,Math.round(fx*16-cx),Math.round(fy*16-cy),n.dir||0,live&&n.mv?(n.fr||0)+1:0);if(n.k==='photog')this.thing(g,'ftripod',Math.round(fx*16-cx),Math.round(fy*16-cy)-18,{},now)}])}
+  if(live){const p=NSW.p;L.push([p.fy+.01,()=>this.who(g,null,NS.guest().app,Math.round(p.fx*16-cx),Math.round(p.fy*16-cy),p.dir,p.mv?(p.fr||0)+1:0)])}
+  L.sort((a,b)=>a[0]-b[0]);for(const l of L)l[1]()},
+ draw(now){const src=$('nsCv');if(!src)return;const m=NSW.m,cam=NSW.cam();if(!this.cv){this.cv=document.createElement('canvas');this.cv.width=256;this.cv.height=224}NSL.cv=this.cv;const g=this.cv.getContext('2d');g.imageSmoothingEnabled=false;this.r(g,0,0,256,224,'K');this.scene(g,m,cam.x,cam.y,now,true);
+  if(NSL.rec&&(NSL._f=(NSL._f||0)+1)%3===0&&NSL.rec.length<900)NSL.rec.push(this.cv.toDataURL('image/png'));const sg=src.getContext('2d');sg.imageSmoothingEnabled=false;sg.drawImage(this.cv,0,0)},
+ plan(){const m=NSW.m,c=document.createElement('canvas');c.width=m.W*16;c.height=m.H*16;const g=c.getContext('2d');this.scene(g,m,0,0,0,false);return c},
+ // thirty-seven in three rows, all facing the camera, one place left open; the photographer and Mrs. Hawberk stand apart
+ fill(){const D=NSL.D,C=Object.values(NSD.CAST||{});NSW.npcs=NSW.npcs.filter(n=>n.k!=='x37'&&n.k!=='photog'&&n.k!=='child'&&n.k!=='news'&&n.k!=='knit'&&n.k!=='bell'&&n.k!=='pianist'&&n.k!=='pianist0');let k=0;for(const[y,x0,x1]of D.rows37)for(let x=x0;x<=x1;x++){if(x===D.me[0]&&y===D.me[1])continue;const a=C[(k*5+y)%C.length];NSW.npcs.push({k:'x37',name:'',x,y,dir:0,app:a,fr:0,small:k%11===6,dress:k%4===1});k++}
+  NSW.npcs.push({k:'photog',name:'',x:D.photog[0],y:D.photog[1],dir:3,app:C[3%C.length],fr:0});const h=NSW.npcs.find(n=>n.k==='haw');if(h){h.x=D.haw37[0];h.y=D.haw37[1];h.dir=3}return k},
+ sheet(){const c=document.createElement('canvas'),C=NSD.CAST||{},any=Object.values(C)[0],rows=[['Player',null,NS.guest().app,null],['Mrs. Hawberk',{k:'haw'},C.haw||any],['Bellhop',{k:'bell'},C.bell||any],['Pianist',{k:'pianist'},C.wait||any],['Elderly guest',{},Object.assign({},C.harold||any,{hairc:'h9'})],['Woman',{k:'knit'},C.knit||any],['Man with paper',{k:'news'},C.news||any],['Child',{small:1},C.child||any]];
+  c.width=6*18+4;c.height=rows.length*28+2;const g=c.getContext('2d');this.r(g,0,0,c.width,c.height,'K');rows.forEach((r,j)=>{[[0,0],[3,0],[1,0],[2,0],[0,1],[0,3]].forEach(([d,f],i)=>this.who(g,r[1],r[2],4+i*18-3,j*28+8,d,f))});return{c,names:rows.map(r=>r[0])}},
+ objs(){const L=[['tree',2,2,'Christmas tree'],['fplace',3,2,'Fireplace'],['fcounter',7,1,'Front desk'],['gpiano',3,2,'Grand piano'],['fkeywall',3,1,'Key wall'],['fmailslots',2,1,'Mail slots'],['chair',1,1,'Armchair'],['fctable',1,1,'Table'],['flamp',1,1,'Lamp'],['fbench',1,1,'Bench'],['fcoatrack',1,1,'Coat rack'],['trolley',1,1,'Luggage cart'],['fpodium',1,1,'Bell stand'],['clock',1,1,'Clock'],['mailbox',1,1,'Mailbox'],['rack',1,1,'Postcards'],['tray',1,1,'Tray'],['cigs',1,1,'Cigarettes'],['wreath',1,1,'Wreath'],['gift',1,1,'Present'],['fsdoor',1,1,'Staff door'],['ftripod',1,1,'Camera']],c=document.createElement('canvas');c.width=6*72;c.height=Math.ceil(L.length/6)*76+60;const g=c.getContext('2d');this.r(g,0,0,c.width,c.height,'K');const pos=[];let cx=4,cy=40,rowh=0;
+  for(const[k,w,h,nm]of L){if(cx+w*16+8>c.width){cx=4;cy+=rowh+44;rowh=0}this.thing(g,k,cx,cy,k==='gift'?{s:2}:{},0);pos.push([nm,cx,cy+h*16+2]);cx+=w*16+14;rowh=Math.max(rowh,h*16)}return{c,pos}}};
+for(const[k,w,h,s]of[['fplace',3,2,1],['fcounter',7,1,1],['gpiano',3,2,1],['fkeywall',3,1,0],['fmailslots',2,1,0],['fsdoor',1,1,0],['fctable',1,1,1],['flamp',1,1,1],['fbench',1,1,0],['fcoatrack',1,1,1],['fpodium',1,1,1],['ftripod',1,1,0]])NSW.O[k]=[w,h,s,()=>{}];
+NSL.defs.F=function(){const R=[[2,3,13,10],[16,3,15,10],[32,3,14,10],[4,17,11,9],[16,15,15,11],[32,15,14,11]],ops=[];for(const[x,y,w,h]of R)ops.push(['#',x-1,y-1,w+2,h+2]);for(const[x,y,w,h]of R)ops.push(['L',x,y,w,h]);
+ ops.push(['L',15,6,1,3],['L',31,8,1,3],['#',4,14,5,2],['L',5,13,3,4],['L',26,13,3,2],['L',34,13,3,2],['L',15,19,1,3],['L',31,19,1,3],['d',19,2,1,1],['d',26,2,2,1],['d',1,8,1,1],['d',46,20,1,1],['d',8,26,2,1],['=',42,0,4,9],['#',41,0,1,3],['#',46,0,1,3],['H',41,3,1,6],['#',35,5,1,1],['#',38,9,1,1],['C',8,25,2,1]);
+ return{fine:1,W:48,H:28,ops,objs:[['fplace',6,1,{k:'hearth',name:'Fireplace'}],['chair',4,5],['chair',10,5],['chair',5,8,{k:'sleeper',name:'Man in the armchair'}],['fctable',7,6],['flamp',12,4],['wreath',11,2],
+   ['tree',22,5],['gift',21,7,{s:2}],['gift',24,7,{s:1,c:'G'}],['gift',24,6,{s:0}],['rack',17,4,{k:'rack',name:'Postcard rack'}],['tray',29,11],['wreath',23,2],
+   ['fcounter',18,17,{k:'desk',name:'Front desk'}],['fkeywall',19,14],['fmailslots',23,14],['fsdoor',17,14],['clock',29,14,{k:'clock',name:'Lobby clock'}],['mailbox',30,24,{k:'mailbox',name:'Red mailbox'}],
+   ['fcoatrack',5,17],['trolley',12,23,{k:'trolley',name:'Luggage trolley'}],['fpodium',13,18],['gpiano',36,18,{k:'piano',name:'Piano'}],['fctable',43,23],['chair',42,23,{c:'OL'}],['chair',44,23,{c:'OL'}],['flamp',33,16],['cigs',45,17,{k:'cigs',name:'Cigarette machine'}],['chair',33,4,{c:'OL'}],['wreath',38,2]],
+  zones:[[18,17,1,1,'register','Guest register'],[24,17,1,1,'dish','Candy dish'],[21,4,4,5,'xtree','Christmas tree'],[18,2,1,1,'dshop','Gift shop'],[28,2,1,1,'ddine','Dining room'],[1,7,1,1,'dlounge','Recreation lounge']],
+  exits:[['hall',42,0],['hall',43,0],['hall',44,0],['hall',45,0],['drive',8,26],['drive',9,26],['shop',19,2],['dining',26,2],['dining',27,2],['lounge',1,8],['east',46,20]],
+  photo:[[19,9,8,2,'xtree','Christmas at Northstar'],[18,4,2,4,'train','The Northstar Express'],[26,5,2,4,'train','The Northstar Express']],
+  port:{drive:[8,24,3],hall:[43,4,0],shop:[19,4,0],dining:[26,4,0],lounge:[3,8,2],east:[44,20,1]},
+  who:{haw:[21,16,0],news:[5,5,2],knit:[11,5,1],child:[25,11,1,[[25,11],[19,11]]],bell:[13,19,1],pianist:[37,20,3]},
+  anchor:[[12,6,21,19],[2,6,7,5],[7.5,7,23,10],[8,3,37,22],[7.5,12,8,22]],train:[20,4,6,5],rug:[20,4,6,5],win:[[3,19],[3,20],[3,23]],lights:[[16,31,2,0],[2,15,2,2],[32,41,2,1]],
+  gather:[17,8,13,3],me:[23,10],rows37:[[8,18,29],[9,17,29],[10,17,29]],photog:[23,12],haw37:[25,12],
+  shots:{start:[8,23],desk:[21,19],tree:[22,8],fire:[9,3],stairs:[43,10],crowd:[28,12]},screens:[[8,8],[23,10],[38,8],[8,22],[23,22],[38,22]],tour:[[8,23],[6,15],[8,6],[14,7],[23,9],[27,12],[27,16],[21,19],[30,20],[38,22],[35,15],[35,11],[43,10],[43,5]]}};
+// a pianist is at the piano from the first day in this design. He says nothing unless the story has put its own pianist there.
+{const p0=NSL.place;NSL.place=function(){const add=this.D&&this.D.fine&&!this.crowd&&!NSW.npcs.some(n=>n.k==='pianist'),r=p0.call(this);if(add){const w=this.D.who.pianist;NSW.npcs.push({k:'pianist0',name:'Pianist',x:w[0],y:w[1],dir:w[2],app:(NSD.CAST||{}).wait,fr:0})}return r}}
+{const d0=NSL.draw;NSL.draw=function(now){return this.D&&this.D.fine?NSF.draw(now):d0.call(this,now)};const p0=NSL.plan;NSL.plan=function(){return this.D&&this.D.fine?NSF.plan():p0.call(this)};const f0=NSL.fill;NSL.fill=function(){return this.D&&this.D.fine?NSF.fill():f0.call(this)};
+ const a0=NSL.apply;NSL.apply=function(v){NSF.bg=null;return a0.call(this,v)};
+ // talk in white on black with a thin white line round it
+ const b0=NSCRT.box;NSCRT.box=function(g,y,h){if(!(NSL.on()&&NSL.D.fine))return b0.call(this,g,y,h);g.fillStyle='#000';g.fillRect(0,y,256,h);g.fillStyle='#E8E8D8';g.fillRect(2,y+2,252,1);g.fillRect(2,y+h-3,252,1);g.fillRect(2,y+2,1,h-4);g.fillRect(253,y+2,1,h-4)}}
+NSL.load();
+
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
 
@@ -15682,9 +15793,9 @@ if(!Q.has('nons')){const DONE={"f":{"apt0":1,"tx":1,"env":1,"inv":1,"packed":1,"
    if(a==='bed'){const s=done();s.day=1;s.step='hotel';s.done={};s.fri=null;s.room.shower=0;s.room.bath=0;s.room.lamp=1;s.inRoom=1;s.pos={map:'hall',x:16,y:6,dir:0};return put(s)}},
   draw=()=>{let s;try{s=NS.st()}catch(e){return}p.innerHTML=(open?`<div class="pn"><b>NORTHSTAR TEST</b><br>day ${s.day} · ${s.step}${s.done&&s.done[1]?' · day 1 done':''}
   <div class="g">${[1,2,3,4,5,6,7].map(n=>`<button data-j="${n}" class="${s.day===n?'on':''}">DAY ${n}</button>`).join('')}<button data-j="8" class="${s.day===8?'on':''}">OUT</button></div>
-  <div class="g">${[['','NOW'],['A','HALL'],['B','ISLES'],['C','CLIMB']].map(([k,t])=>`<button data-p="${k}" class="${(typeof NSL!=='undefined'&&NSL.d===k)?'on':''}">${t}</button>`).join('')}</div>
+  <div class="g">${[['','NOW'],['F','NEW'],['A','HALL'],['B','ISLES']].map(([k,t])=>`<button data-p="${k}" class="${(typeof NSL!=='undefined'&&NSL.d===k)?'on':''}">${t}</button>`).join('')}</div>
   <div class="g"><button class="w" data-a="hotel">D1 ARRIVE</button><button class="w" data-a="bed">D1 BEDTIME</button><button class="w" data-a="reset">RESET EVENT</button></div>
-  <small style="opacity:.7">Each button restarts the app there, with every earlier day finished. Built so far: days 1 to ${NSD.BUILT||1}. HALL, ISLES and CLIMB swap the lobby for one of three new designs and put you at its front door. NOW puts the old lobby back.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
+  <small style="opacity:.7">Each button restarts the app there, with every earlier day finished. Built so far: days 1 to ${NSD.BUILT||1}. NEW is the redesigned lobby and puts you at its front door. HALL and ISLES are the earlier trial designs. NOW puts the old lobby back.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
    p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});p.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSL.set(b.dataset.p)}catch(x){}draw()})};
  for(const ev of['pointerdown','pointerup','click'])p.addEventListener(ev,e=>e.stopPropagation());
  let tries=0;const iv=setInterval(()=>{try{if(++tries>240){clearInterval(iv);return}if(!NS.live()||$('splash'))return;clearInterval(iv);document.body.appendChild(p);draw();setInterval(()=>{if(!open)draw()},5000)}catch(e){}},500)}
