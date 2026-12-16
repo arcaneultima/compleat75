@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1018">
+<meta name="c75-build" content="1019">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -14859,27 +14859,31 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
 #k7{position:absolute;inset:0;z-index:0;overflow:hidden;background:#040302;pointer-events:none;font-family:Georgia,'Times New Roman',serif}
 #k7.solo{position:fixed;z-index:9000;pointer-events:auto;animation:k7in 2.4s ease-out both}
 @keyframes k7in{from{opacity:0}to{opacity:1}}
-#k7 .car{position:absolute;left:-10%;right:-10%;top:0;height:calc(var(--edge)*1.05);background:url(art/kiy_carcosa.jpg) 50% 34%/cover;opacity:.2;filter:blur(1.5px) saturate(.6);-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 46%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 62% 78% at 50% 46%,#000 25%,transparent 78%)}
-#k7 .sun{position:absolute;width:calc(var(--W)*.3);aspect-ratio:1;background:url(art/kiy_corona.webp) 0 0/300% 100%;opacity:.42;animation:k7sun 11s ease-in-out infinite;transition:opacity 3s,transform 3s}
-#k7 .sun.a{left:3%;top:calc(var(--edge)*.06)}#k7 .sun.b{right:3%;top:calc(var(--edge)*.13);background-position:50% 0;animation-duration:14s;animation-delay:-5s}
-@keyframes k7sun{0%,100%{translate:0 0;scale:1}50%{translate:0 6px;scale:1.05}}
+#k7 .wall{position:absolute;left:0;right:0;top:0;height:calc(var(--edge) + 14px);transition:filter 3s;filter:brightness(.82)}
+#k7 .wall i{position:absolute;inset:0;background-size:100% 100%;opacity:0;animation:k7boil 1.05s steps(1) infinite}
+#k7 .wall i:nth-child(1){background-image:url(art/northstar/k7_room_0.webp)}#k7 .wall i:nth-child(2){background-image:url(art/northstar/k7_room_1.webp);animation-delay:-.7s}#k7 .wall i:nth-child(3){background-image:url(art/northstar/k7_room_2.webp);animation-delay:-.35s}
+@keyframes k7boil{0%{opacity:1}33.4%,100%{opacity:0}}
+#k7.rm .wall i{animation:none}#k7.rm .wall i:nth-child(1){opacity:1}
+#k7.cue .wall{filter:brightness(1.18) saturate(1.3)}
 #k7 .king{position:absolute;left:50%;top:0;width:calc(var(--W)*.62);height:var(--edge);translate:-50% 0;animation:k7bob 7s ease-in-out infinite}
 @keyframes k7bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-#k7 .tat{position:absolute;top:-6%;width:19%;background:url(art/kiy_cloth.webp) 0 0/600% 100% no-repeat;transform-origin:50% 0;animation:k7sway 6s ease-in-out infinite;filter:brightness(.62) saturate(.8)}
+#k7 .tat{position:absolute;top:-6%;width:19%;background:url(art/northstar/k7_cloth.webp) 0 0/600% 100% no-repeat;transform-origin:50% 0;animation:k7sway 6s ease-in-out infinite;filter:brightness(.8)}
 @keyframes k7sway{0%,100%{transform:rotate(-1.2deg) skewX(.8deg)}50%{transform:rotate(1.3deg) skewX(-1deg)}}
-#k7 .robe{position:absolute;left:14%;right:14%;top:30%;bottom:-4%;background:radial-gradient(ellipse 60% 100% at 50% 100%,#0a0705 55%,#0a070500 100%)}
-#k7 .mask{position:absolute;left:50%;top:22%;width:38%;translate:-50% 0;filter:brightness(.74) sepia(.25) drop-shadow(0 12px 18px #000)}
+#k7 .robe{position:absolute;left:24%;right:24%;top:46%;bottom:-4%;background:radial-gradient(ellipse 60% 100% at 50% 100%,#05060f 55%,#05060f00 100%)}
+#k7 .mask{position:absolute;left:50%;top:22%;width:38%;translate:-50% 0;filter:brightness(.9) drop-shadow(0 12px 18px #000)}
 #k7 .mask img{display:block;width:100%}#k7 .mask img.o{position:absolute;left:0;top:0;opacity:0;transition:opacity .9s}
 #k7.eyes .mask img.o{opacity:1}
-#k7.cue .sun{opacity:.85;transform:scale(1.18)}#k7.cue .mask{filter:brightness(.95) sepia(.2) drop-shadow(0 12px 18px #000)}
+#k7.cue .mask{filter:brightness(1.08) drop-shadow(0 12px 18px #000)}
 #k7 .fan{position:absolute;left:50%;top:calc(var(--edge) - var(--W)*.12);height:calc(var(--W)*.13);translate:-50% 0;display:flex;filter:brightness(.7)}
-#k7 .fan i{display:block;width:calc(var(--W)*.075);height:100%;margin:0 calc(var(--W)*-.012);border-radius:3px;background:#17110a;border:1px solid #6b5a2a;box-shadow:inset 0 0 0 3px #17110a,inset 0 0 0 4px #d7c03455;transform-origin:50% 140%}
-#k7 .tbl{position:absolute;background:url(art/northstar/k7_wood.webp) 50% 0/60% auto;box-shadow:inset 0 0 0 6px #120b06,inset 0 30px 60px #0009}
+#k7 .fan i{display:block;width:calc(var(--W)*.075);height:100%;margin:0 calc(var(--W)*-.012);border-radius:3px;background:#0b1030;border:1px solid #c9a52a;box-shadow:inset 0 0 0 3px #0b1030,inset 0 0 0 4px #d7c03477;transform-origin:50% 140%}
+#k7 .tbl{position:absolute;background:linear-gradient(#060a2099,#0000 22%),url(art/northstar/k7_wood.webp) 50% 0/62% auto;box-shadow:inset 0 0 0 6px #070a1c;filter:brightness(.84)}
 #k7 .glow{position:absolute;left:0;right:0;top:calc(var(--edge) - 30px);bottom:0;background:radial-gradient(ellipse 70% 55% at 30% 34%,#ffb45a3a,#ffb45a12 45%,#0000 75%);mix-blend-mode:screen;animation:k7fl 3.1s steps(9) infinite}
 @keyframes k7fl{0%{opacity:.86}15%{opacity:1}31%{opacity:.8}48%{opacity:.95}62%{opacity:.84}80%{opacity:1}100%{opacity:.86}}
-#k7 .cdl{position:absolute;left:7%;top:calc(var(--edge) - var(--W)*.16);width:calc(var(--W)*.045);height:calc(var(--W)*.17);background:linear-gradient(90deg,#8a7a5a,#e9dfc4 45%,#6a5c40);border-radius:3px 3px 1px 1px;box-shadow:0 10px 14px #000}
-#k7 .cdl::before{content:'';position:absolute;left:50%;top:-58%;width:70%;height:60%;translate:-50% 0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse at 50% 72%,#fff6c8 0 22%,#ffb347 48%,#ff6a1a00 74%);animation:k7fl 1.3s steps(7) infinite;filter:blur(.4px)}
-#k7 .cdl::after{content:'';position:absolute;left:50%;top:-110%;width:900%;aspect-ratio:1;translate:-50% 0;background:radial-gradient(circle,#ffb45a2e,#0000 62%);pointer-events:none}
+#k7 .cdl{position:absolute;left:4%;top:calc(var(--edge) - var(--W)*.27);width:calc(var(--W)*.115);aspect-ratio:80/210;background:url(art/northstar/k7_candle_0.webp) 0 0/100% 100%;animation:k7cd .46s steps(1) infinite;filter:drop-shadow(0 8px 10px #000)}
+@keyframes k7cd{0%{background-image:url(art/northstar/k7_candle_0.webp)}50%{background-image:url(art/northstar/k7_candle_1.webp)}}
+#k7 .cdl::after{content:'';position:absolute;left:50%;top:-30%;width:520%;aspect-ratio:1;translate:-50% 0;background:radial-gradient(circle,#ffb45a30,#0000 62%);pointer-events:none}
+#k7.rm .cdl{animation:none}
+body.k7on #xmsnow{display:none!important}
 #k7 .ui{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;color:#d8cdb0;text-shadow:0 2px 6px #000,0 0 18px #000}
 #k7 .ui h2{margin:0 0 4px;font:400 26px 'Cinzel Decorative',Georgia,serif;letter-spacing:.08em;color:#d7c034}
 #k7 .ui small{display:block;margin-bottom:14px;font-size:12px;letter-spacing:.32em;color:#9a8a5a;text-transform:uppercase}
@@ -14889,7 +14893,7 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
 #k7v{position:absolute;inset:0;z-index:45;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 78% 62% at 50% 56%,#0000 48%,#000c 100%)}
 #k7v::after{content:'';position:absolute;inset:-64px;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");animation:k7gr .5s steps(4) infinite}
 @keyframes k7gr{0%{translate:0 0}25%{translate:-23px 17px}50%{translate:19px -31px}75%{translate:-11px -9px}100%{translate:0 0}}
-#k7v img.arm{position:absolute;filter:brightness(.6) contrast(1.15) sepia(.3) drop-shadow(0 18px 14px #000d);will-change:transform}
+#k7v img.arm{position:absolute;filter:brightness(.86) drop-shadow(0 18px 14px #000d);will-change:transform}
 #app.k7m{background:#040302!important;--disp:'Cinzel Decorative',Georgia,serif;--type:Georgia,'Times New Roman',serif;--mono:Georgia,'Times New Roman',serif;--amber:#d7c034;--red:#a8402e}
 #app.k7m #top{visibility:hidden!important}
 #app.k7m #ticker{background:none!important;border:0!important;box-shadow:none!important}#app.k7m #ticker>*{visibility:hidden}
@@ -14906,7 +14910,7 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
 #app.k7m #mybar button.act{font:400 13px Georgia,serif!important;letter-spacing:.12em!important;background:linear-gradient(#3a2a18,#1c120a)!important;color:#e0cf9c!important;border:1px solid #6b5a2a!important;border-radius:2px!important;box-shadow:0 3px 8px #000!important;text-shadow:none!important}
 #app.k7m #mybar button.act:disabled{opacity:.6}
 #app.k7m .pile{filter:sepia(.5) brightness(.8)}
-#app.k7m #cards .cd{filter:sepia(.3) saturate(.72) brightness(.88)}
+#app.k7m #cards .cd{filter:saturate(.9) brightness(.92);box-shadow:0 5px 9px #000a}
 #app.k7m .tot{background:#120b06!important;border:1px solid #6b5a2a88!important;border-radius:2px!important;font:400 17px Georgia,serif!important;text-shadow:none!important;box-shadow:0 2px 4px #000}
 #app.k7m .tot.ai{color:#d9b8a0!important}#app.k7m .tot.me{color:#e9dfc4!important}
 #app.k7m .plaque{filter:sepia(.45) saturate(.7) brightness(.82)}
@@ -14916,8 +14920,8 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
 #app.k7m .banner{font-family:'Cinzel Decorative',Georgia,serif!important;letter-spacing:.1em!important;color:#d7c034!important;background:linear-gradient(90deg,transparent,#000c,transparent)!important;text-shadow:0 2px 8px #000!important}
 #app.k7m .callout{background:rgba(14,10,6,.95)!important;border:1px solid #6b5a2a!important;border-radius:2px!important;box-shadow:0 6px 18px #000!important;font-style:italic}
 #app.k7flat #board,#app.k7flat #cards,#app.k7flat #fx,#app.k7flat>canvas.fxc{transform:none!important}`;document.head.appendChild(st)},
- html(){const H=[.9,.68,.84,.6,.94,.74],T=[[0,-2,.96],[3,14,.7],[1,30,.88],[4,54,.82],[2,68,.74],[5,83,1]];
-  return`<div class="car"></div><div class="sun a"></div><div class="sun b"></div><div class="king">${T.map(([k,x,h],i)=>`<div class="tat" style="left:${x}%;height:${Math.round(h*112)}%;background-position:${k*20}% 0;animation-duration:${5+i*1.3}s;animation-delay:${-i*.9}s"></div>`).join('')}<div class="robe"></div><div class="mask"><img src="art/kiy_mask_c.webp" alt=""><img class="o" src="art/kiy_mask.webp" alt=""></div></div><div class="tbl"></div><div class="glow"></div><div class="cdl"></div><div class="fan"></div>`},
+ html(){const H=[.9,.68,.84,.6,.94,.74],T=[[0,-7,.98],[3,9,.78],[1,25,.36],[4,57,.34],[2,73,.84],[5,88,1]];
+  return`<div class="wall"><i></i><i></i><i></i></div><div class="king">${T.map(([k,x,h],i)=>`<div class="tat" style="left:${x}%;height:${Math.round(h*112)}%;background-position:${k*20}% 0;animation-duration:${5+i*1.3}s;animation-delay:${-i*.9}s"></div>`).join('')}<div class="robe"></div><div class="mask"><img src="art/northstar/k7_mask_c.webp" alt=""><img class="o" src="art/northstar/k7_mask_o.webp" alt=""></div></div><div class="tbl"></div><div class="glow"></div><div class="cdl"></div><div class="fan"></div>`},
  // where the far edge of the table lands on screen, and the one tilt every layer shares
  // the tilt turns about the near edge of the board, so the bar with the buttons sits on the table's lip and hides nothing
  piv(H){const b=this.on&&$('board');return b&&b.offsetHeight?b.offsetTop+b.offsetHeight:Math.round(H*.762)},
@@ -14925,7 +14929,7 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
  top(H){return Math.round(H*.05)},
  lay(root,W,H){const g=this.geo(W,H);root.style.setProperty('--W',W+'px');root.style.setProperty('--H',H+'px');root.style.setProperty('--edge',g.edge+'px');
   const t=root.querySelector('.tbl');if(t){const x=-W*.2,y=this.top(H),w=W*1.4,h=H-y+H*.1;Object.assign(t.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',transformOrigin:`${W/2-x}px ${g.py-y}px`,transform:g.tf})}return g},
- make(){this.css();const e=document.createElement('div');e.id='k7';e.innerHTML=this.html();return e},
+ make(){this.css();const e=document.createElement('div');e.id='k7';e.innerHTML=this.html();try{if(CFX.opt().rm)e.classList.add('rm')}catch(_){}document.body.classList.add('k7on');return e},
  tilt(){if(!this.on||!this._g)return;for(const x of this._t||[]){if(x.style.transform!==this._g.tf){x.style.transformOrigin=x._k7o;x.style.transform=this._g.tf}}},
  fit(){if(!this.on)return;const a=$('app');if(!a)return;const W=a.clientWidth,H=a.clientHeight,g=this.lay(this.el,W,H);if(this.veil){this.veil.style.setProperty('--W',W+'px')}
   this._g=g;this._t=[$('board'),$('cards'),$('fx'),...a.querySelectorAll(':scope>canvas.fxc')].filter(Boolean);for(const x of this._t){x._k7o=`${W/2-x.offsetLeft}px ${g.py-x.offsetTop}px`;x.style.transformOrigin=x._k7o;x.style.transform=g.tf}
@@ -14933,8 +14937,8 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
  start(){const a=$('app');if(!a)return;this.css();this.close();this.el=this.make();a.insertBefore(this.el,a.firstChild);this.veil=document.createElement('div');this.veil.id='k7v';a.appendChild(this.veil);a.classList.add('k7m');this.on=true;this.prev=null;
   if(NSD.x7().line)this.el.classList.add('cue','eyes');this.fit();this._rz=()=>this.fit();addEventListener('resize',this._rz);this._iv=setInterval(()=>this.fit(),700);this.drone(1);try{V.render()}catch(e){}},
  stop(){const a=$('app');this.on=false;clearInterval(this._iv);removeEventListener('resize',this._rz);this.drone(0);if(a){a.classList.remove('k7m','k7flat');for(const x of[$('board'),$('cards'),$('fx'),...a.querySelectorAll(':scope>canvas.fxc')])if(x){x.style.transform='';x.style.transformOrigin=''}}
-  for(const id of['k7','k7v','k7b'])for(const e of document.querySelectorAll('#'+id))e.remove();this.el=this.veil=null},
- close(){for(const id of['k7','k7v','k7b'])for(const e of document.querySelectorAll('#'+id))e.remove();this.drone(0)},
+  for(const id of['k7','k7v','k7b'])for(const e of document.querySelectorAll('#'+id))e.remove();this.el=this.veil=null;document.body.classList.remove('k7on')},
+ close(){for(const id of['k7','k7v','k7b'])for(const e of document.querySelectorAll('#'+id))e.remove();document.body.classList.remove('k7on');this.drone(0)},
  // a low room tone: two slow sines and a little air
  drone(on){try{if(this._dr){const d=this._dr;this._dr=null;d.g.gain.linearRampToValueAtTime(0,AU.ctx.currentTime+.8);setTimeout(()=>{try{d.o.forEach(o=>o.stop())}catch(e){}},1000)}if(!on||!AU.ctx)return;const c=AU.ctx,g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+3);g.connect(AU.mus||c.destination);
    const o=[55,58.3,110.4].map((f,i)=>{const x=c.createOscillator();x.type=i<2?'sine':'triangle';x.frequency.value=f;const gg=c.createGain();gg.gain.value=i<2?1:.12;x.connect(gg);gg.connect(g);x.start();return x});this._dr={g,o}}catch(e){}},
@@ -14942,7 +14946,7 @@ const K7={on:false,P:1050,A:30,el:null,veil:null,prev:null,
  cue(){if(this.el)this.el.classList.add('cue','eyes')},
  // an arm comes in and sets the card down: yours from below, his from under the mask
  drop(w,li){if(!this.on||!this.veil)return;setTimeout(()=>{try{const z=V.zone(li,w).getBoundingClientRect(),a=$('app').getBoundingClientRect(),W=a.width,cx=z.left-a.left+z.width/2,cy=z.top-a.top+z.height*(w==='me'?.35:.6),me=w==='me';
-   const im=document.createElement('img');im.className='arm';im.src='art/northstar/k7_arm_'+(me?'me':'king')+'.webp';const aw=W*(me?.36:.24),ah=aw*(me?506/190:563/200);
+   const im=document.createElement('img');im.className='arm';im.src='art/northstar/k7_arm_'+(me?'me':'king')+'.webp';const aw=W*(me?.38:.25),ah=aw*(me?759/285:845/300);
    const lean=(cx-W/2)/W*(me?34:-26);Object.assign(im.style,{width:aw+'px',left:cx-aw/2+'px',top:(me?cy-ah*.06:cy-ah*.97)+'px',transformOrigin:me?'50% 100%':'50% 0%'});this.veil.appendChild(im);
    const off=me?`translateY(${ah*.9}px)`:`translateY(${-ah*.8}px)`,at=`rotate(${lean}deg)`;im.animate([{transform:`${at} ${off}`},{transform:at,offset:.3},{transform:at,offset:.48},{transform:`${at} ${off}`}],{duration:me?900:1150,easing:'ease-in-out'}).onfinish=()=>im.remove();if(!me)this.eyes(1600)}catch(e){}},0)},
  watch(){try{if(typeof S==='undefined'||!S||!S.lines)return;const now={};for(let li=0;li<3;li++)for(const w of['ai','me'])for(const c of S.lines[li][w])now[c.id]=[w,li];if(this.prev){const seen={};for(const id in now)if(!this.prev[id]){const k=now[id].join();if(!seen[k]){seen[k]=1;this.drop(now[id][0],now[id][1])}}}this.prev=now}catch(e){}},
@@ -14961,24 +14965,72 @@ NSD.kingScreen=async function(){const x=this.x7();if(NS.el){if(NS.mode!=='still'
 NSD.defeat=async function(){const x=this.x7();x.res='';try{PROF.save()}catch(e){}if(NS.el)NS.exit();
  const k=await K7.solo({eyes:1,lines:['A print slides out halfway. The image hasn’t fixed. Inside it, Q is still holding the corner down.','“I’M STILL HERE. TAKE YOUR TIME.”'],btns:[['t','Try again'],['d','Change deck'],['x','Leave event']]});
  if(k==='t')return this.kingMatch();K7.close();if(k==='d')try{HUB.show('deck')}catch(e){}};
+// ---------- his rule. A row the King compleats is gone: its cards go, nothing can be played or moved there again,
+// and the table is two rows wide, then one. He still needs all three. You need every row that is still standing,
+// and you win on a compleat of your own, never on one of his. Only this match; every other match is untouched. ----------
+{const k7=()=>typeof S!=='undefined'&&S&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7',dead=li=>!!(k7()&&S.dead&&S.dead[li]);
+ const purge=()=>{if(!k7()||!S.dead)return;for(let li=0;li<3;li++)if(S.dead[li])for(const w of['me','ai']){const L=S.lines[li][w];if(L.length){for(const c of L){c.up=true;S.p[c.owner].discard.push(c)}S.lines[li][w]=[]}}};
+ const pb=p0Block;p0Block=function(w,li){return dead(li)||pb(w,li)};
+ const pl=pickLine;pickLine=function(who,lines,score,prompt,opt){if(k7()&&S.dead)lines=lines.filter(li=>!S.dead[li]);return pl(who,lines,score,prompt,opt)};
+ const cb=compilable;compilable=function(w){purge();const r=cb(w);return k7()&&S.dead?r.filter(li=>!S.dead[li]):r};
+ const cw=checkWin;checkWin=function(){if(!k7())return cw();if(S.p.ai.protos.every(p=>p.compiled)){S.winner='ai';return true}
+  if(S._cw==='me'){const live=[0,1,2].filter(li=>!(S.dead&&S.dead[li]));if(live.length&&live.every(li=>S.p.me.protos[li].compiled)){S.winner='me';return true}}return false};
+ const cl=compileLine;compileLine=async function(w,li){if(!k7())return cl(w,li);S._cw=w;try{await cl(w,li)}finally{S._cw=null}
+  if(w==='ai'&&!(S.dead&&S.dead[li])){S.dead=S.dead||[false,false,false];S.dead[li]=true;purge();if(!S.sim){try{K7.gone(li)}catch(e){}try{await V.render()}catch(e){}}}}}
+Object.assign(K7,{SIGN:`<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><g fill="#d7c034" stroke="#d7c034" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30L36 18L43 24L50 14L57 24L64 18L62 30Z" stroke="none"/><rect x="37" y="30" width="26" height="4" stroke="none"/><path d="M50 38V118" stroke="#6e1a14" stroke-width="3.2" fill="none"/><path d="M50 40C64 42 66 52 50 56C34 60 32 70 50 74C68 78 70 90 50 94C30 98 28 110 48 114" stroke-width="5.5" fill="none"/><path d="M48 114C40 118 36 124 30 126M48 114C46 121 44 127 40 133M48 114C52 120 54 126 58 130M48 114C56 117 62 121 68 120" stroke-width="3" fill="none"/></g></svg>`,
+ gone(li){if(!this.on)return;const ln=V.lane(li);if(!ln||ln.classList.contains('k7dead'))return;ln.classList.add('k7dead');const g=document.createElement('div');g.className='k7gone';g.innerHTML=this.SIGN;ln.appendChild(g);this.eyes(4000);try{V.toast('The row is gone.')}catch(e){}},
+ sync(){try{if(!this.on||typeof S==='undefined'||!S)return;for(let li=0;li<3;li++){const ln=V.lane(li);if(!ln)continue;const d=!!(S.dead&&S.dead[li]);if(d&&!ln.classList.contains('k7dead')){ln.classList.add('k7dead');const g=document.createElement('div');g.className='k7gone';g.innerHTML=this.SIGN;ln.appendChild(g)}if(!d&&ln.classList.contains('k7dead')){ln.classList.remove('k7dead');const g=ln.querySelector('.k7gone');g&&g.remove()}}}catch(e){}}});
+{const st=document.createElement('style');st.textContent=`#app.k7m .lane.k7dead{background:#02030a!important;box-shadow:inset 0 0 26px 10px #000,0 0 0 2px #02030a!important;pointer-events:none}
+#app.k7m .lane.k7dead>*:not(.k7gone){visibility:hidden!important}
+#app.k7m .lane .k7gone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:k7burn 2.6s ease-out both;background:radial-gradient(ellipse at 50% 50%,#1a1608 0,#02030a 70%)}
+#app.k7m .lane .k7gone svg{width:46%;opacity:.5;filter:drop-shadow(0 0 10px #d7c03466)}
+@keyframes k7burn{0%{opacity:0;filter:brightness(4) saturate(2)}25%{opacity:1;filter:brightness(2.4)}100%{opacity:1;filter:none}}`;document.head.appendChild(st);
+ const f0=K7.fit;K7.fit=function(){f0.call(this);this.sync()}}
 
 // ===== NORTHSTAR · Carcosa does not belong to this game, and it is drawn that way. In the walking world everything from the
 // hotel is tiles in twenty colours. Anything that is Carcosa (and the King's) is a smooth, lit, full-colour picture that the
 // palette never touches. The map paints a key colour where Carcosa shows; after the frame is put into palette, those
 // pixels are swapped for the picture underneath. The player's sprite stays exactly as it is and walks across it. =====
 const NSA={KEY:'#ff00fe',K32:0xfe00ff,SH32:0xca0ac5,bd:{},
- load(n){if(this.bd[n]!==undefined)return;this.bd[n]=null;const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);this.bd[n]={w:c.width,h:c.height,d:new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer)}}catch(e){console.warn('northstar carcosa',n,e)}};im.src='art/northstar/'+n+'.png'},
- of(m){const n=typeof m.alien==='function'?m.alien():m.alien;if(!n)return null;if(this.bd[n]===undefined)this.load(n);return this.bd[n]},
+ // each picture is painted three times over with different strokes; cycling them makes the paint crawl
+ load(n){if(this.bd[n])return;const F=this.bd[n]=[null,null,null];for(let k=0;k<3;k++){const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);F[k]={w:c.width,h:c.height,d:new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer)}}catch(e){console.warn('northstar carcosa',n,e)}};im.src='art/northstar/'+n+'_'+k+'.webp'}},
+ still(){try{return!!CFX.opt().rm}catch(e){return false}},
+ of(m){const n=typeof m.alien==='function'?m.alien():m.alien;if(!n)return null;if(!this.bd[n])this.load(n);const F=this.bd[n],k=this.still()||NSCRT.still?0:Math.floor(performance.now()/340)%3;return F[k]||F[0]||F[1]||F[2]},
  all:{terrace:'k7_terrace',arcade:'k7_arcade',square:'k7_square',jetty:'k7_jetty',sq5:'k7_sq5',studio:'k7_studio',c4:()=>NSD.d().hide?'k7_c4b':'k7_c4a'}};
 for(const id in NSA.all){const m=NSW.maps[id];if(!m)continue;m.alien=NSA.all[id];m.alienAll=1;delete m.tint;m.paint=function(g){g.fillStyle=NSA.KEY;g.fillRect(0,0,this.rows[0].length*16,this.rows.length*16)}}
 {const m=NSW.maps.carpet;if(m){m.alien='k7_carpet';m.paint=function(g){g.fillStyle=NSA.KEY;g.fillRect(224,160,192,64);g.fillRect(544,176,96,48);g.fillRect(544,0,96,80)}}}
-for(const n of['k7_terrace','k7_arcade','k7_square','k7_jetty','k7_carpet'])setTimeout(()=>NSA.load(n),4000);
+for(const n of['k7_carpet','k7_terrace','k7_arcade','k7_square','k7_jetty','k7_sq5','k7_studio','k7_c4a','k7_c4b'])setTimeout(()=>NSA.load(n),4000);
 {const d0=NSW.draw;NSW.draw=function(now){this._ad=!!(this.m&&this.m.alienAll);try{return d0.call(this,now)}finally{this._ad=false}};
  const o0=NSW.objs;NSW.objs=function(m){return this._ad?[]:o0.call(this,m)};
  const q0=NSCRT.quant;NSCRT.quant=function(src){const im=q0.call(this,src),m=NSW.m;if(!m||!m.alien)return im;const B=NSA.of(m),s=new Uint32Array(src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224).data.buffer),d=new Uint32Array(im.data.buffer);
   let cx=0,cy=0;try{const c=NSW.cam();cx=Math.round(c.x);cy=Math.round(c.y)}catch(e){}const K=NSA.K32;
   for(let y=0;y<224;y++){const by=y+cy;for(let x=0;x<256;x++){const i=y*256+x,v=s[i]&0xffffff;if(v===K||(((v&255)>150)&&((v>>>16&255)>150)&&((v>>>8&255)<40)&&v!==0xaa00aa)){let p=0xff000000;if(B&&by>=0&&by<B.h&&x+cx>=0&&x+cx<B.w)p=B.d[by*B.w+x+cx];
      if(v!==K){const r=(p&255)*.68,g=(p>>>8&255)*.68,b=(p>>>16&255)*.68;p=(255<<24|b<<16|g<<8|r)>>>0}d[i]=p}}}return im}}
+
+// ===== NORTHSTAR · what Carcosa sounds like. The hotel's lobby tune, the one the pianist plays all week, played back
+// wrong: far too slow, pitched down, every note swelling in from nothing as if the tape were running backwards,
+// two voices that never quite agree, the pitch sagging and recovering, some notes flat, some a tritone out, some missing,
+// and all of it smeared through a long dark echo. It plays wherever Carcosa is on screen, and at the King's table. =====
+const WARP={on:false,mode:'',i:0,t0:0,timer:0,g:null,U:.56,TR:-9,
+ start(vol,mode){try{if(this.on){this.mode=mode||'ns';if(this.g)this.g.gain.setTargetAtTime((vol||1)*.5,AU.ctx.currentTime,.6);return}if(!AU.ok())return;const c=AU.ctx,g=c.createGain(),lp=c.createBiquadFilter(),dl=c.createDelay(1.5),fb=c.createGain(),dlp=c.createBiquadFilter(),pre=c.createGain();
+   lp.type='lowpass';lp.frequency.value=1250;lp.Q.value=1.6;dl.delayTime.value=.47;fb.gain.value=.56;dlp.type='lowpass';dlp.frequency.value=900;g.gain.value=0;g.gain.setTargetAtTime((vol||1)*.5,c.currentTime,1.2);
+   pre.connect(lp);lp.connect(g);lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(g);g.connect(AU.mus);
+   // the tape itself: a slow uneven sag in the delay line
+   const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.13;lg.gain.value=.006;lf.connect(lg);lg.connect(dl.delayTime);lf.start();
+   this.pre=pre;this.g=g;this.lf=lf;this.on=true;this.mode=mode||'ns';this.E=NSM.events('deck').filter(e=>e[3]<2);this.len=NSM.T.deck.len;this.i=0;this.t0=c.currentTime+.3;this.tick();this.timer=setInterval(()=>this.tick(),160)}catch(e){console.warn('northstar warp',e)}},
+ stop(){if(!this.on)return;this.on=false;clearInterval(this.timer);const g=this.g,lf=this.lf;this.g=this.pre=this.lf=null;try{const n=AU.ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.35);setTimeout(()=>{try{lf.stop();g.disconnect()}catch(e){}},2500)}catch(e){}},
+ note(c,ev,k,T0){const[p,n,m0,v]=ev,u=this.U,at=T0+p*u,d=Math.max(.3,n*u*1.08);if(k%13===9)return;let m=m0+this.TR-(v?12:0);if(k%7===3)m-=1;else if(k%11===6)m+=6;else if(v&&k%8===5)m+=6;
+  const f=NSM.hz(m),mk=(type,det,gain,when)=>{const o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f*Math.pow(2,-.7/12),when);o.frequency.exponentialRampToValueAtTime(f,when+d*.35);
+    o.detune.setValueAtTime(det-18,when);o.detune.linearRampToValueAtTime(det+26,when+d*.55);o.detune.linearRampToValueAtTime(det-34,when+d);
+    e.gain.setValueAtTime(0,when);e.gain.linearRampToValueAtTime(gain*.35,when+d*.4);e.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),when+d*.8);e.gain.linearRampToValueAtTime(0,when+d*.86);o.connect(e);e.connect(this.pre);o.start(when);o.stop(when+d+.05)};
+  if(v){mk('sine',0,.2,at)}else{mk('triangle',0,.11,at);mk('sine',31,.08,at);if(k%9===4)mk('sine',1200,.018,at+d*.6)}},
+ tick(){try{if(!this.on)return;if(!AU.ok()||(this.mode==='ns'&&!NS.el)||(this.mode==='k7'&&!document.getElementById('k7'))){this.stop();return}const c=AU.ctx,E=this.E,hor=c.currentTime+.8;let guard=0;
+   while(guard++<200){if(this.i>=E.length){this.i=0;this.t0+=this.len*this.U;if(this.t0<c.currentTime)this.t0=c.currentTime+.05}const ev=E[this.i],st=this.t0+ev[0]*this.U;if(st>hor)break;if(st>=c.currentTime-.02)this.note(c,ev,this.i,this.t0);this.i++}}catch(e){}}};
+{const fm=NSM.forMap;NSM.forMap=function(id){const m=NSW.maps[id];if(m&&m.alien)return'carcosa';return fm.call(this,id)};
+ const s0=NSM.stop;NSM.stop=function(){WARP.stop();return s0.call(this)};
+ const p0=NSM.play;NSM.play=function(id){if(id==='carcosa'){s0.call(this);this.want='carcosa';this.cur=null;WARP.start(NSW.m&&NSW.m.id==='carpet'?.55:1,'ns');return}WARP.stop();return p0.call(this,id)};
+ const k0=NSM.kick;NSM.kick=function(){if(this.want==='carcosa'){try{if(!AU.ctx)AU.init()}catch(e){}if(!WARP.on)WARP.start(NSW.m&&NSW.m.id==='carpet'?.55:1,'ns');return}return k0.call(this)};
+ const d0=K7.drone;K7.drone=function(on){d0.call(this,on);if(on)setTimeout(()=>{if(document.getElementById('k7'))WARP.start(.5,'k7')},300);else if(WARP.mode==='k7')WARP.stop()}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
