@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1026">
+<meta name="c75-build" content="1027">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15529,6 +15529,139 @@ NSP.load();
  // these colours are already the whole palette: they go to the tube as drawn
  const q0=NSCRT.quant;NSCRT.quant=function(src){if(NSP.on())return src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224);return q0.call(this,src)}}
 
+// ===== NORTHSTAR · the lobby, redesigned from nothing, three ways. Design A is a grand hall, B is furnished islands in the
+// dark, C is one long climb with rooms hanging off it. All three are drawn the Atari way: solid colours from a list of
+// twelve, black for everything that isn't there, and tall thin people with no faces. Each is several screens big and the
+// view jumps from one screen to the next. The story still asks for 'lobby', and still finds every person, object and door
+// it expects: they have been moved, not removed. The old lobby stays the default until one of these is picked. =====
+const NSL={KEY:'c75_nslobby',d:'',D:null,old:null,cv:null,bg:null,crowd:false,rec:null,
+ P:{K:'#000000',R:'#B82028',DR:'#681018',G:'#208838',DG:'#105020',BR:'#985028',DB:'#502810',GO:'#E8A820',CR:'#E8D8A0',W:'#F0F0E0',BL:'#3058B0',OR:'#E86820'},
+ on(){return!!this.d&&!!this.D&&!!NS.el&&!!NSW.m&&NSW.m.id==='lobby'},
+ // ---------- the three buildings ----------
+ make(W,H,ops){const g=[];for(let y=0;y<H;y++)g.push(new Array(W).fill(' '));for(const[ch,x,y,w,h]of ops)for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(j>=0&&j<H&&i>=0&&i<W)g[j][i]=ch;return g},
+ EX:{shop:[7,9,3],dining:[7,11,3],lounge:[7,10,3],hall:[1,7,3],east:[1,7,2],drive:[7,4,0]},
+ defs:{
+  A(){const ops=[['C',18,5,12,21],['C',23,26,2,2],['L',21,6,6,5],['=',21,0,6,5],['H',20,0,1,5],['H',27,0,1,5],['#',18,4,2,1],['#',28,4,2,1],['b',14,4,4,1],['b',30,4,4,1],
+     ['C',10,8,8,2],['L',2,6,9,6],['#',2,5,3,1],['#',7,5,4,1],['C',0,8,2,2],
+     ['C',30,8,6,2],['L',36,6,9,6],['L',39,3,3,2],['#',38,2,5,1],['#',38,3,1,3],['L',42,4,1,2],['#',43,3,1,2],['#',36,5,2,1],['#',43,5,2,1],['C',45,8,3,2],
+     ['C',10,19,8,2],['L',3,17,7,6],['C',5,23,2,5],['C',30,19,8,2],['L',38,17,6,6],['#',38,16,6,1],['C',40,23,2,5]];
+   return{W:48,H:28,ops,objs:[['tree',23,8],['gift',22,10,{c:'G'}],['gift',25,10],['gift',21,8,{c:'G'}],['hearth',5,3,{k:'hearth',name:'Fireplace'}],['chair',3,8],['chair',8,7],['chair',4,10],['chair',9,10,{k:'sleeper',name:'Man in the armchair'}],['wreath',9,5],
+      ['desk',39,5,{k:'desk',name:'Front desk'}],['clock',43,5,{k:'clock',name:'Lobby clock'}],['mailbox',44,11,{k:'mailbox',name:'Red mailbox'}],['wreath',36,5],
+      ['piano',5,18,{k:'piano',name:'Piano'}],['rack',4,24,{k:'rack',name:'Postcard rack'}],['tray',7,24],['cigs',42,16,{k:'cigs',name:'Cigarette machine'}],['trolley',28,24,{k:'trolley',name:'Luggage trolley'}]],
+    zones:[[39,5,1,1,'register','Guest register'],[41,5,1,1,'dish','Candy dish'],[21,6,6,5,'xtree','Christmas tree'],[4,26,1,1,'dshop','Gift shop'],[42,26,1,1,'ddine','Dining room'],[1,7,1,1,'dlounge','Recreation lounge']],
+    exits:[['hall',21,0],['hall',22,0],['hall',23,0],['hall',24,0],['hall',25,0],['hall',26,0],['drive',23,27],['drive',24,27],['shop',5,27],['shop',6,27],['dining',40,27],['dining',41,27],['lounge',0,8],['lounge',0,9],['east',47,8],['east',47,9]],
+    photo:[[19,12,10,2,'xtree','Christmas at Northstar'],[19,6,2,5,'train','The Northstar Express'],[27,6,2,5,'train','The Northstar Express']],
+    port:{drive:[23,25,3],hall:[23,3,0],shop:[5,25,3],dining:[40,25,3],lounge:[2,8,2],east:[45,8,1]},
+    who:{haw:[40,4,0],news:[4,8,2],knit:[8,8,1],child:[26,11,1,[[26,11],[19,11]]],bell:[27,23,1],pianist:[6,19,3]},
+    anchor:[[12,6,40,7],[2,6,5,8],[7.5,7,23.5,12],[8,3,6,20],[7.5,12,23.5,23]],train:[21,6,6,5],gather:[18,15,12,8],me:[24,23],
+    shots:{start:[23,24],desk:[40,6],tree:[23,13],fire:[6,9],crowd:[24,23]},tour:[[23,24],[23,13],[33,9],[40,7],[33,9],[19,9],[12,9],[6,9],[12,9],[19,20],[12,20],[6,20]]}},
+  B(){const ops=[['C',18,30,12,6],['C',22,36,4,6],['C',23,22,2,8],['L',19,15,10,7],['C',23,7,2,8],['=',22,0,4,7],
+     ['C',9,18,10,2],['L',2,16,7,6],['#',2,15,2,1],['#',6,15,3,1],['C',29,18,8,2],['L',37,16,8,6],['L',39,13,3,2],['L',42,14,1,2],['C',45,18,3,2],
+     ['C',10,9,13,2],['L',3,7,7,6],['C',0,9,3,2],['C',8,32,10,2],['L',3,30,5,6],['C',4,36,2,6],['C',30,32,8,2],['L',38,30,6,6],['#',38,29,6,1],['C',40,36,2,6]];
+   return{W:48,H:42,ops,objs:[['tree',23,17],['gift',22,19,{c:'G'}],['gift',25,19],['hearth',4,13,{k:'hearth',name:'Fireplace'}],['chair',2,18],['chair',7,17],['chair',3,21],['chair',8,21,{k:'sleeper',name:'Man in the armchair'}],
+      ['desk',39,15,{k:'desk',name:'Front desk'}],['clock',43,15,{k:'clock',name:'Lobby clock'}],['mailbox',44,21,{k:'mailbox',name:'Red mailbox'}],
+      ['piano',5,8,{k:'piano',name:'Piano'}],['rack',3,29,{k:'rack',name:'Postcard rack'}],['tray',5,29],['cigs',42,29,{k:'cigs',name:'Cigarette machine'}],['trolley',28,34,{k:'trolley',name:'Luggage trolley'}],['wreath',22,6]],
+    zones:[[39,15,1,1,'register','Guest register'],[41,15,1,1,'dish','Candy dish'],[21,16,6,5,'xtree','Christmas tree'],[3,40,1,1,'dshop','Gift shop'],[42,40,1,1,'ddine','Dining room'],[1,8,1,1,'dlounge','Recreation lounge']],
+    exits:[['hall',22,0],['hall',23,0],['hall',24,0],['hall',25,0],['drive',22,41],['drive',23,41],['drive',24,41],['drive',25,41],['shop',4,41],['shop',5,41],['dining',40,41],['dining',41,41],['lounge',0,9],['lounge',0,10],['east',47,18],['east',47,19]],
+    photo:[[20,20,8,2,'xtree','Christmas at Northstar'],[19,15,2,7,'train','The Northstar Express'],[27,15,2,7,'train','The Northstar Express']],
+    port:{drive:[23,39,3],hall:[23,5,0],shop:[4,39,3],dining:[40,39,3],lounge:[2,9,2],east:[45,18,1]},
+    who:{haw:[40,14,0],news:[3,18,2],knit:[7,20,1],child:[26,21,1,[[26,21],[20,21]]],bell:[27,33,1],pianist:[6,9,3]},
+    anchor:[[12,6,40,17],[2,6,4,18],[7.5,7,23.5,21],[8,3,6,10],[7.5,12,23.5,33]],train:[20,15,8,6],gather:[18,30,12,5],me:[24,35],
+    shots:{start:[23,37],desk:[40,16],tree:[24,21],fire:[5,18],crowd:[24,35]},tour:[[23,37],[23,31],[24,24],[24,21],[30,19],[40,17],[30,19],[20,19],[12,19],[5,18],[12,19],[21,19],[24,12],[18,10],[7,10]]}},
+  C(){const ops=[];for(let y=43;y<=55;y++){const hw=Math.min(8,1+(55-y));ops.push(['C',16-hw,y,hw*2,1])}ops.push(['C',8,31,16,12]);for(let y=24;y<=30;y++){const hw=Math.min(8,2+(y-24)*2);ops.push(['C',16-hw,y,hw*2,1])}
+   for(let y=31;y<=41;y++)for(let x=10;x<=21;x++)if(Math.abs(x-15.5)+Math.abs(y-36)<=4.6)ops.push(['L',x,y,1,1]);
+   ops.push(['=',14,2,4,22],['H',13,2,1,12],['H',18,2,1,10],['C',8,14,6,3],['C',18,14,6,3],['L',24,12,6,5],['L',25,9,3,2],['L',28,10,1,2],['C',30,14,2,2],['L',2,13,6,6],['#',2,12,2,1],['#',6,12,2,1],['C',0,15,2,2],['L',3,22,6,4],['C',5,26,1,4],['C',5,29,3,1],['C',0,39,8,2],['C',24,39,8,2]);
+   return NSL.shift({W:32,H:56,ops,objs:[['tree',15,35],['gift',14,37,{c:'G'}],['gift',17,37],['gift',15,38],['hearth',4,10,{k:'hearth',name:'Fireplace'}],['chair',2,15],['chair',7,14],['chair',3,18],['chair',7,18,{k:'sleeper',name:'Man in the armchair'}],
+      ['desk',25,11,{k:'desk',name:'Front desk'}],['clock',29,11,{k:'clock',name:'Lobby clock'}],['mailbox',29,16,{k:'mailbox',name:'Red mailbox'}],['piano',5,22,{k:'piano',name:'Piano'}],
+      ['rack',1,38,{k:'rack',name:'Postcard rack'}],['tray',2,38],['cigs',30,38,{k:'cigs',name:'Cigarette machine'}],['trolley',19,50,{k:'trolley',name:'Luggage trolley'}],['wreath',12,1],['wreath',19,1]],
+    zones:[[25,11,1,1,'register','Guest register'],[27,11,1,1,'dish','Candy dish'],[12,32,8,8,'xtree','Christmas tree'],[0,38,1,1,'dshop','Gift shop'],[31,38,1,1,'ddine','Dining room'],[0,14,1,1,'dlounge','Recreation lounge']],
+    exits:[['hall',14,2],['hall',15,2],['hall',16,2],['hall',17,2],['drive',15,55],['drive',16,55],['shop',0,39],['shop',0,40],['dining',31,39],['dining',31,40],['lounge',0,15],['lounge',0,16],['east',31,14],['east',31,15]],
+    photo:[[11,41,10,2,'xtree','Christmas at Northstar'],[9,33,2,6,'train','The Northstar Express'],[21,33,2,6,'train','The Northstar Express']],
+    port:{drive:[15,53,3],hall:[15,4,0],shop:[1,39,2],dining:[30,39,1],lounge:[1,15,2],east:[30,14,1]},
+    who:{haw:[26,10,0],news:[3,15,2],knit:[6,17,1],child:[20,40,1,[[20,40],[11,40]]],bell:[20,49,1],pianist:[6,23,3]},
+    anchor:[[12,6,26,13],[2,6,4,15],[7.5,7,15.5,41],[8,3,6,24],[7.5,12,15.5,50]],train:[10,31,12,11],gather:[8,43,16,5],me:[16,49],
+    shots:{start:[15,52],desk:[26,12],tree:[16,41],fire:[5,15],crowd:[16,49]},tour:[[15,52],[16,44],[16,41],[16,28],[16,20],[20,15],[26,13],[20,15],[10,15],[5,15],[10,15],[15,10],[15,5]]},8)}},
+ // the climb is built round x=16 and then slid over, so its spine sits in the middle of a screen and not on a seam
+ shift(D,dx){D.W+=dx*2;for(const o of D.ops)o[1]+=dx;for(const o of D.objs)o[1]+=dx;for(const z of D.zones)z[0]+=dx;for(const e of D.exits)e[1]+=dx;for(const p of D.photo)p[0]+=dx;for(const k in D.port)D.port[k][0]+=dx;
+  for(const k in D.who){D.who[k][0]+=dx;if(D.who[k][3])for(const q of D.who[k][3])q[0]+=dx}for(const a of D.anchor)a[2]+=dx;D.train[0]+=dx;D.gather[0]+=dx;D.me[0]+=dx;for(const k in D.shots)D.shots[k][0]+=dx;for(const q of D.tour)q[0]+=dx;return D},
+ // ---------- switching ----------
+ load(){try{const v=localStorage.getItem(this.KEY)||'';if(v)this.apply(v)}catch(e){}return this},
+ apply(v){const m=NSW.maps.lobby,A=this.arr;if(!m||!A)return;if(!this.old){this.old={};for(const k of['rows','W','H','objs','paint','dusk'])this.old[k]=m[k];for(const k in A)this.old['_'+k]=A[k].slice()}
+  const put=(k,L)=>{A[k].length=0;for(const e of L)A[k].push(e)};this.d=v||'';this.bg=null;
+  if(!v||!this.defs[v]){for(const k of['rows','W','H','objs','paint','dusk'])m[k]=this.old[k];for(const k in A)put(k,this.old['_'+k]);this.D=null;this.d='';return}
+  const D=this.D=this.defs[v](),g=this.make(D.W,D.H,D.ops);Object.assign(m,{rows:g.map(r=>r.join('')),W:D.W,H:D.H,objs:()=>D.objs,paint:null,dusk:0});put('zones',D.zones);put('exits',D.exits.map(([to,x,y])=>[x,y,to].concat(this.EX[to])));put('photo',D.photo)},
+ set(v){this.apply(v);try{localStorage.setItem(this.KEY,this.d)}catch(e){}this.crowd=false;try{if(NS.el&&NS.mode==='world'&&!NSW.busy){if(this.d){const p=this.D.port.drive;this._raw=1;NSW.go('lobby',p[0],p[1],p[2]);this._raw=0}else if(NSW.m&&NSW.m.id==='lobby')NSW.go('lobby',7,11,3)}}catch(e){this._raw=0}this.flat()},
+ // an old lobby position, moved to the matching place in the new building
+ T(x,y){const A=this.D.anchor;let b=A[0],bd=1e9;for(const a of A){const d=(a[0]-x)**2+(a[1]-y)**2;if(d<bd){bd=d;b=a}}return this.free(Math.round(b[2]+(x-b[0])),Math.round(b[3]+(y-b[1])))},
+ free(x,y){for(let r=0;r<7;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;if(!NSW.SOLID[NSW.at(NSW.maps.lobby,x+i,y+j)]&&!(NSW.m&&NSW.m.solid&&NSW.m.solid.has((x+i)+','+(y+j))))return[x+i,y+j]}return[x,y]},
+ place(){const D=this.D;for(const n of NSW.npcs){const w=D.who[n.k];if(w){n.x=w[0];n.y=w[1];if(n.dir==null||n.k!=='child')n.dir=w[2];if(w[3]&&n.walk)n.walk=w[3]}else{const t=this.T(n.x,n.y);n.x=t[0];n.y=t[1];if(n.walk)n.walk=n.walk.map(q=>this.T(q[0],q[1]))}delete n.fx;delete n.fy}if(this.crowd)this.fill()},
+ fill(){const D=this.D,[gx,gy,gw,gh]=D.gather,C=Object.values(NSD.CAST||{});let k=0;NSW.npcs=NSW.npcs.filter(n=>n.k!=='x37');for(let y=gy;y<gy+gh&&k<37;y++)for(let x=gx+(y%2);x<gx+gw&&k<37;x+=1+((x*7+y*3)%3?0:1)){if(NSW.SOLID[NSW.at(NSW.m,x,y)]||(x===D.me[0]&&y===D.me[1])||(Math.abs(x-D.me[0])<2&&y>=D.me[1]-1))continue;NSW.npcs.push({k:'x37',name:'',x,y,dir:0,app:C[k%C.length],fr:0,small:k%9===4});k++}},
+ // ---------- drawing ----------
+ r(g,x,y,w,h,c){g.fillStyle=this.P[c]||c;g.fillRect(x,y,w,h)},
+ back(m){if(this.bg)return this.bg;const c=document.createElement('canvas');c.width=m.W*8;c.height=m.H*8;const g=c.getContext('2d'),r=(x,y,w,h,col)=>this.r(g,x,y,w,h,col),at=(x,y)=>NSW.at(m,x,y),ln=ch=>ch==='#'||ch==='H'||ch==='b';r(0,0,c.width,c.height,'K');
+  for(let ty=0;ty<m.H;ty++)for(let tx=0;tx<m.W;tx++){const ch=m.rows[ty][tx],x=tx*8,y=ty*8;if(ch==='C'||ch==='c')r(x,y,8,8,'R');else if(ch==='L')r(x,y,8,8,'DR');else if(ch==='='){r(x,y,8,8,'DR');r(x,y+1,8,1,'GO');r(x,y+5,8,1,'GO')}
+   else if(ln(ch)){const col=ch==='#'?'BR':ch==='H'?'GO':'G',h=ln(at(tx-1,ty))||ln(at(tx+1,ty)),v=ln(at(tx,ty-1))||ln(at(tx,ty+1));if(h||!v)r(x,y+3,8,2,col);if(v)r(x+3,y,2,8,col)}}
+  this.bg=c;return c},
+ tri(g,cx,y,rows,step){for(let i=0;i<rows;i++){const w=1+Math.floor(i*step);this.r(g,cx-w,y+i,w*2,1,'G')}},
+ thing(g,k,x,y,o,t2){const r=(a,b,c,d,col)=>this.r(g,x+a,y+b,c,d,col);
+  if(k==='tree'){const cx=x+8;r(7,11,2,4,'BR');this.tri(g,cx,y-15,7,.7);this.tri(g,cx,y-9,8,.8);this.tri(g,cx,y-2,12,.7);r(7,-18,2,3,'GO');r(6,-17,4,1,'GO');
+   [[7,-11],[9,-6],[5,-4],[11,-1],[7,1],[3,4],[12,5],[8,7],[4,8],[10,9]].forEach(([a,b],i)=>{if((i+t2)%2)r(a,b,1,1,['W','R','GO'][i%3])});return}
+  if(k==='gift'){r(1,3,6,5,o.c||'R');r(3,3,2,5,o.c?'R':'GO');return}
+  if(k==='hearth'){r(-1,0,18,2,'CR');r(0,2,3,22,'BR');r(13,2,3,22,'BR');r(3,2,10,6,'BR');r(t2?6:7,t2?17:19,4,t2?7:5,'OR');r(7,t2?20:21,2,2,'GO');r(1,3,2,4,'R');r(1,3,2,1,'W');r(13,3,2,4,'G');r(13,3,2,1,'W');return}
+  if(k==='desk'){r(0,0,24,7,'BR');r(0,0,24,1,'CR');r(19,-1,2,1,'GO');return}
+  if(k==='piano'){r(0,-6,12,6,'BR');r(0,0,16,7,'BR');r(1,4,13,1,'W');return}
+  if(k==='chair'||k==='dchair'){r(1,-2,6,3,'G');r(0,1,8,5,'G');if(o.k==='sleeper'){r(3,-6,2,2,'CR');r(3,-4,2,2,'#c99876');r(2,-2,4,5,'CR');r(2,3,1,4,'BL');r(5,3,1,4,'BL')}return}
+  if(k==='clock'){r(2,-9,4,17,'BR');r(3,-7,2,2,'CR');return}
+  if(k==='cigs'){r(1,-6,6,14,'BL');r(2,-4,4,2,'CR');r(2,0,1,1,'GO');r(4,0,1,1,'GO');return}
+  if(k==='mailbox'){r(2,-3,5,6,'R');r(4,3,1,5,'BR');r(3,-1,3,1,'W');return}
+  if(k==='trolley'){r(0,-6,1,13,'GO');r(7,-6,1,13,'GO');r(0,-6,8,1,'GO');r(0,6,8,1,'GO');r(2,2,4,4,'BR');return}
+  if(k==='rack'){r(3,-6,2,14,'BR');r(1,-5,2,2,'W');r(5,-3,2,2,'BL');r(1,-1,2,2,'GO');return}
+  if(k==='tray'){r(1,3,6,2,'CR');return}
+  if(k==='wreath'){r(1,1,6,1,'G');r(1,6,6,1,'G');r(1,1,1,6,'G');r(6,1,1,6,'G');r(3,6,2,1,'R');return}
+  r(1,1,6,6,'BR')},
+ col(c,alt){const h=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)],t=h(c);for(const p of['#B82028','#681018','#000000']){const q=h(p);if((t[0]-q[0])**2+(t[1]-q[1])**2+(t[2]-q[2])**2<5200)return alt}return c},
+ // a person: small square head, a neck, shoulders, thin arms held away from the body, two separate legs. No face.
+ who(g,n,app,x,y,dir,fr){const a=app||{},P=(i,j,w,h,c)=>this.r(g,x+i,y+j,w,h,c),k=n&&n.k,HX={h1:'#E8A820',h2:'#E8A820',h3:'#E86820',h10:'#E86820',h4:'#985028',h5:'#985028',h6:'#985028',h7:'#985028',h8:'#a8a8a0',h9:'#F0F0E0'},
+   sk=NSC.col('skin',a.skin),hr=HX[a.hairc]||'#985028',ct=this.col(NSC.col('coatc',a.coatc),'#E8D8A0'),tr=this.col(NSC.col('trou',a.trou),'#3058B0'),hs=NSP.HC[a.hair]??0,old=a.hairc==='h8'||a.hairc==='h9',back=dir===3,side=dir===1||dir===2,st=fr?fr%2+1:0;
+  if(n&&n.small){x+=1;y+=6;const Q=(i,j,w,h,c)=>this.r(g,x+i,y+j,w,h,c);Q(1,0,3,1,hr);Q(1,1,3,2,back?hr:sk);Q(1,3,3,4,ct);Q(0,3,1,3,ct);Q(4,3,1,3,ct);Q(1,7,1,st===1?2:3,tr);Q(3,7,1,st===2?2:3,tr);return}
+  const bell=k==='bell',haw=k==='haw',oy=old?1:0;y+=oy;
+  // head
+  if(bell){P(2,0,3,1,'R');P(1,1,5,1,'R');P(2,1,3,1,'GO')}else if(hs===5){P(2,0,3,2,sk)}else if(hs===3){P(2,-1,3,1,hr);P(1,0,5,2,hr)}else{P(2,0,3,2,hr);if(hs===4||haw)P(3,-1,1,1,hr)}
+  P(2,2,3,2,back&&hs!==5?hr:sk);if(side&&hs!==5&&!bell)P(dir===1?4:2,2,1,2,hr);if(hs===1||hs===2){P(1,1,1,hs===2?5:3,hr);P(5,1,1,hs===2?5:3,hr)}
+  if(!old)P(3,4,1,1,sk);
+  // shoulders, body, arms
+  const C1=bell?'R':ct;if(side){P(2,5-oy,3,6,C1);P(dir===1?2:4,10-oy,1,1,sk)}else{P(0,5-oy,7,1,C1);P(2,6-oy,3,5,C1);P(0,6-oy,1,4,C1);P(6,6-oy,1,4,C1);P(0,10-oy,1,1,sk);P(6,10-oy,1,1,sk)}
+  if(bell&&!back&&!side){P(3,6,1,1,'GO');P(3,8,1,1,'GO')}if(k==='news'&&!back)P(2,7-oy,3,3,'CR');
+  // legs, or her skirt
+  const ly=11-oy,lh=5;if(haw){P(1,ly,5,lh-1,C1);P(2,ly+lh-1,1,1,sk);P(4,ly+lh-1,1,1,sk);return}
+  if(side){if(st===1){P(1,ly,2,lh-1,tr);P(4,ly,1,lh,tr)}else if(st===2){P(2,ly,1,lh,tr);P(4,ly,2,lh-1,tr)}else{P(2,ly,1,lh,tr);P(4,ly,1,lh,tr)}return}
+  P(2,ly,1,st===2?lh-2:lh,tr);P(4,ly,1,st===1?lh-2:lh,tr);if(st!==2)P(1,ly+lh-1,1,1,tr);if(st!==1)P(5,ly+lh-1,1,1,tr)},
+ draw(now){const src=$('nsCv');if(!src)return;const m=NSW.m,cam=NSW.cam(),cx=cam.x/2,cy=cam.y/2;if(!this.cv){this.cv=document.createElement('canvas');this.cv.width=128;this.cv.height=112}const g=this.cv.getContext('2d');g.imageSmoothingEnabled=false;
+  this.r(g,0,0,128,112,'K');g.drawImage(this.back(m),-cx,-cy);const t2=Math.floor(now/700)%2,D=this.D;
+  for(let ty=0;ty<m.H;ty++)for(let tx=0;tx<m.W;tx++)if(m.rows[ty][tx]==='b'&&(tx+t2)%2===0)this.r(g,tx*8+3-cx,ty*8+2-cy,1,1,'W');
+  if(D.train){const[x0,y0,w,h]=D.train,per=2*(w+h)*8-32,q=(Math.floor(now/90))%per,W8=w*8-8,H8=h*8-8;let px,py;if(q<W8){px=q;py=0}else if(q<W8+H8){px=W8;py=q-W8}else if(q<2*W8+H8){px=W8-(q-W8-H8);py=H8}else{px=0;py=H8-(q-2*W8-H8)}this.r(g,x0*8+2+px-cx,y0*8+3+py-cy,4,3,'GO')}
+  const L=[];for(const o of NSW.objs(m)){const d=NSW.O[o[0]];if(!d)continue;const sx=o[1]*8-cx,sy=o[2]*8-cy;if(sx<-40||sx>150||sy<-40||sy>150)continue;L.push([o[2]+d[1]-1+(d[2]?0:-50),()=>this.thing(g,o[0],sx,sy,o[3]||{},t2)])}
+  for(const n of NSW.npcs){if(n.hide)continue;const fx=n.fx??n.x,fy=n.fy??n.y;L.push([fy,()=>this.who(g,n,n.app,Math.round(fx*8-cx),Math.round(fy*8-cy)-8,n.dir||0,n.mv?(n.fr||0)+1:0)])}
+  const p=NSW.p;L.push([p.fy+.01,()=>this.who(g,null,NS.guest().app,Math.round(p.fx*8-cx),Math.round(p.fy*8-cy)-8,p.dir,p.mv?(p.fr||0)+1:0)]);
+  L.sort((a,b)=>a[0]-b[0]);for(const l of L)l[1]();
+  if(this.rec&&(this._f=(this._f||0)+1)%3===0&&this.rec.length<900)this.rec.push(this.cv.toDataURL('image/png'));
+  const sg=src.getContext('2d');sg.imageSmoothingEnabled=false;sg.drawImage(this.cv,0,0,256,224)},
+ // the whole building in one picture, for the overhead map
+ plan(){const m=NSW.m,c=document.createElement('canvas');c.width=m.W*8;c.height=m.H*8;const g=c.getContext('2d');g.drawImage(this.back(m),0,0);const L=[];for(const o of NSW.objs(m)){const d=NSW.O[o[0]];if(d)L.push([o[2]+d[1],()=>this.thing(g,o[0],o[1]*8,o[2]*8,o[3]||{},0)])}
+  for(const n of NSW.npcs)if(!n.hide)L.push([n.y,()=>this.who(g,n,n.app,n.x*8,n.y*8-8,n.dir||0,0)]);L.sort((a,b)=>a[0]-b[0]);for(const l of L)l[1]();return c},
+ // no tube, no scan lines: the picture is shown flat, exactly as drawn
+ flat(){const t=$('nsTube'),c=$('nsCrt');if(!t||!c)return;let f=$('nslFlat');const on=this.on();t.classList.toggle('nsl',on);if(!on){if(f)f.style.display='none';return}if(!f){f=document.createElement('canvas');f.id='nslFlat';t.appendChild(f)}
+  const sc=NSCRT.scr;if(!sc)return;if(f.width!==sc.width||f.height!==sc.height){f.width=sc.width;f.height=sc.height}f.style.cssText=`position:absolute;left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px;image-rendering:pixelated;z-index:3;display:block;background:#000`;f.getContext('2d').drawImage(sc,0,0)}};
+for(const k of['gift','wreath'])if(!NSW.O[k])NSW.O[k]=[1,1,k==='gift'?1:0,()=>{}];
+{const st=document.createElement('style');st.textContent='#nsTube.nsl::after,#nsTube.nsl::before{display:none!important}';document.head.appendChild(st);
+ const g0=NSW.go;NSW.go=function(id,x,y,dir){const on=id==='lobby'&&NSL.d&&NSL.D;if(on&&!NSL._raw){const from=this.m&&this.m.id,P=from&&from!=='lobby'&&NSL.D.port[from];if(P){x=P[0];y=P[1];dir=P[2]}else{const t=NSL.T(x,y);x=t[0];y=t[1]}}const r=g0.call(this,id,x,y,dir);if(on)try{NSL.place()}catch(e){console.warn('northstar lobby',e)}return r};
+ const c0=NSW.cam;NSW.cam=function(){if(NSL.on()){const p=this.p;return{x:Math.floor(p.x/16)*256,y:Math.floor(p.y/14)*224}}return c0.call(this)};
+ const d0=NSW.draw;NSW.draw=function(now){if(!NSL.on()){const f=$('nslFlat');if(f&&f.style.display!=='none')NSL.flat();return d0.call(this,now)}try{NSL.draw(now||performance.now())}catch(e){if(!NSL._e){NSL._e=String(e);console.warn('northstar lobby',e)}return d0.call(this,now)}NSCRT.present(now||performance.now());NSL.flat()};
+ const q0=NSCRT.quant;NSCRT.quant=function(src){if(NSL.on())return src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224);return q0.call(this,src)}}
+// the day wiring keeps hold of these three lists, so they are refilled in place rather than replaced
+{const m=NSW.maps.lobby;NSL.arr={exits:m.exits,zones:m.zones||(m.zones=[]),photo:m.photo||(m.photo=[])}}
+try{NSP.set('')}catch(e){}NSL.load();
+
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
 
@@ -15549,10 +15682,10 @@ if(!Q.has('nons')){const DONE={"f":{"apt0":1,"tx":1,"env":1,"inv":1,"packed":1,"
    if(a==='bed'){const s=done();s.day=1;s.step='hotel';s.done={};s.fri=null;s.room.shower=0;s.room.bath=0;s.room.lamp=1;s.inRoom=1;s.pos={map:'hall',x:16,y:6,dir:0};return put(s)}},
   draw=()=>{let s;try{s=NS.st()}catch(e){return}p.innerHTML=(open?`<div class="pn"><b>NORTHSTAR TEST</b><br>day ${s.day} · ${s.step}${s.done&&s.done[1]?' · day 1 done':''}
   <div class="g">${[1,2,3,4,5,6,7].map(n=>`<button data-j="${n}" class="${s.day===n?'on':''}">DAY ${n}</button>`).join('')}<button data-j="8" class="${s.day===8?'on':''}">OUT</button></div>
-  <div class="g">${['','A','B','C'].map(k=>`<button data-p="${k}" class="${(typeof NSP!=='undefined'&&NSP.style===k)?'on':''}">${k?'LOBBY '+k:'LOBBY NOW'}</button>`).join('')}</div>
+  <div class="g">${[['','NOW'],['A','HALL'],['B','ISLES'],['C','CLIMB']].map(([k,t])=>`<button data-p="${k}" class="${(typeof NSL!=='undefined'&&NSL.d===k)?'on':''}">${t}</button>`).join('')}</div>
   <div class="g"><button class="w" data-a="hotel">D1 ARRIVE</button><button class="w" data-a="bed">D1 BEDTIME</button><button class="w" data-a="reset">RESET EVENT</button></div>
-  <small style="opacity:.7">Each button restarts the app there, with every earlier day finished. Built so far: days 1 to ${NSD.BUILT||1}. LOBBY A, B and C redraw the hotel lobby in three primitive looks (NES, Atari, hybrid) and walk you there. LOBBY NOW puts it back.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
-   p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});p.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSP.set(b.dataset.p)}catch(x){}draw()})};
+  <small style="opacity:.7">Each button restarts the app there, with every earlier day finished. Built so far: days 1 to ${NSD.BUILT||1}. HALL, ISLES and CLIMB swap the lobby for one of three new designs and put you at its front door. NOW puts the old lobby back.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
+   p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});p.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSL.set(b.dataset.p)}catch(x){}draw()})};
  for(const ev of['pointerdown','pointerup','click'])p.addEventListener(ev,e=>e.stopPropagation());
  let tries=0;const iv=setInterval(()=>{try{if(++tries>240){clearInterval(iv);return}if(!NS.live()||$('splash'))return;clearInterval(iv);document.body.appendChild(p);draw();setInterval(()=>{if(!open)draw()},5000)}catch(e){}},500)}
 
