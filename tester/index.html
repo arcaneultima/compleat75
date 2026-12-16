@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1034">
+<meta name="c75-build" content="1035">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -14752,7 +14752,7 @@ if(typeof EV!=='undefined'&&typeof V!=='undefined'&&typeof HUB!=='undefined'){
  const h0=HUB.show;HUB.show=function(n,a){if(NSD._ret){NSD._ret=0;try{K7.stop()}catch(e){}const r=h0.call(this,'home'),x=(PROF.d.ns||{}).x7||{};setTimeout(()=>{try{if(x.won)NSD.victory();else NSD.defeat()}catch(e){console.warn(e)}},60);return r}return h0.apply(this,arguments)}}
 // he is beaten and he is still sitting there
 NSD.victory=async function(){const s=PROF.d.ns,x=s.x7||(s.x7={});if(NS.el)NS.exit();
- if(!x.vend){await K7.solo({eyes:1,lines:['He does not get up.',...(x.unl&&x.unl.length?['<small style="letter-spacing:.14em;font-style:normal;color:#d7c034">'+x.unl.map(esc).join('<br>')+'</small>']:[])],btns:[['up','Stand up']]});x.vend=1}
+ if(!x.vend){await K7.solo({eyes:1,lines:['He does not get up.'],btns:[['up','Stand up']]});x.vend=1}
  K7.close();s.done[7]=1;s.day=8;s.step='hotel';s.d={};s.f.eve=0;s.inRoom=1;s.room.lamp=1;s.room.pcset=1;PROF.save();try{MUS.play('menu')}catch(e){}return this.enter()};
 // ---------- Checkout · Friday, December 26 ----------
 NSD.MORN[8]=async function(){const s=NS.st(),d=this.d();d.up=1;d.env=1;s.f.eve=0;s.inRoom=1;s.room.pcset=d.packed?0:1;NS.save();if(NS.mode!=='still'||NS.S)await this.blank('#0b1114');NS.sfx('ring');await NS.wait(600);
@@ -15913,6 +15913,7 @@ const NSH={dream:0,mute:0,R:null,bumpT:0,
   fnewel(g,x,y){const F=NSF;F.r(g,x+6,y+2,4,14,'OL');F.r(g,x+5,y,6,2,'GO');F.r(g,x+7,y+4,2,10,'K')},
   fbanister(g,x,y,o){const F=NSF,h=(o.h||5)*16;for(let j=4;j<h;j+=3)F.r(g,x+6+((j>>2)%2),y+j,2,2,'G');for(let j=8;j<h;j+=24)F.r(g,x+6,y+j,3,3,'R')},
   fland(g,x,y,o){const F=NSF,w=(o.w||4)*16;F.r(g,x,y+3,w,1,'OL');F.r(g,x,y+5,w,1,'O2');F.b(g,x+w/2-7,y-12,14,15,'O2');F.r(g,x+w/2+3,y-4,2,1,'GO');for(const a of[6,w-8]){F.r(g,x+a,y-8,2,4,'GO');F.r(g,x+a-1,y-4,4,1,'OL')}},
+  hole(g,x,y){const F=NSF;F.r(g,x+4,y+3,8,1,'BL');F.r(g,x+2,y+4,2,1,'BL');F.r(g,x+12,y+4,2,1,'BL');F.r(g,x+1,y+5,1,7,'BL');F.r(g,x+14,y+5,1,7,'BL');F.r(g,x+2,y+12,2,1,'BL');F.r(g,x+12,y+12,2,1,'BL');F.r(g,x+4,y+13,8,1,'BL');F.r(g,x+4,y+5,5,1,'W');F.r(g,x+3,y+6,1,2,'W')},
   fcup(g,x,y){const F=NSF;F.r(g,x+4,y+3,3,2,'W');F.r(g,x+7,y+4,1,1,'W');F.b(g,x+9,y+2,5,3,'R')}},
  KD:{garland:[1,1,0],fnotice:[1,1,0],plate:[1,1,0],fcase:[1,1,1],fumb:[1,1,1],fhooks:[2,1,0],fwinsnow:[1,1,0],fnewel:[1,1,0],fbanister:[1,1,0],fland:[1,1,0],fcup:[1,1,0]},
  BARE:{garland:1,wreath:1,lights:1,gift:1,fbanister:1,banner:1},
@@ -15961,6 +15962,7 @@ for(const k in NSH.KD)if(!NSW.O[k]){const d=NSH.KD[k];NSW.O[k]=[d[0],d[1],d[2],f
  const t0=NSF.thing;NSF.thing=function(g,k,x,y,o,now){const md=NSH.md();if(NSH.T[k])return NSH.T[k](g,x,y,o||{},now||0);const r=t0.call(this,g,k,x,y,o,now);
    if(k==='fplace'&&md.fire<2){NSH.fill(g,x+14,y+14,20,17);if(md.fire===1){this.r(g,x+21,y+27,6,3,'OR');this.r(g,x+23,y+25,2,2,'GO')}else{this.r(g,x+19,y+29,3,1,'O2');this.r(g,x+25,y+28,4,1,'O2')}this.r(g,x+17,y+30,14,1,'O2')}
    if(k==='tree'&&!md.li)for(const[a,b]of[[16,-22],[12,-17],[19,-13],[9,-9],[16,-7],[22,-6],[6,-1],[13,1],[20,2],[26,3],[4,7],[10,8],[17,9],[23,9],[28,10]])this.r(g,x+a,y+b,1,1,'G');
+   if(k==='flamp'&&md.dark){NSH.fill(g,x+3,y-12,10,7);this.b(g,x+3,y-10,10,5,'O2')}
    if(k==='fcounter'){const W=o&&o.w||112;if(W>=100){this.b(g,x+W-44,y-6,9,6,'OL');this.r(g,x+W-42,y-4,5,1,'GO');this.r(g,x+40,y-4,7,1,'W');this.r(g,x+40,y-3,7,3,'O2');this.r(g,x+60,y-7,1,7,'OL');this.r(g,x+57,y-9,7,3,'GO')}}return r};
  const g0=NSG.thing;NSG.thing=function(g,k,x,y,o,now,d){if(NSH.T[k])return NSH.T[k](g,x,y,o||{},now||0);const md=NSH.md();if(k==='lights'&&!md.li)return;const r=g0.call(this,g,k,x,y,o,now,d);
    if(k==='hearth'&&md.fire<2){NSH.fill(g,x+8,y+25,16,22);if(md.fire===1){NSF.r(g,x+13,y+42,6,4,'OR');NSF.r(g,x+15,y+40,2,2,'GO')}}return r};
@@ -15986,6 +15988,17 @@ for(const k in NSH.KD)if(!NSW.O[k]){const d=NSH.KD[k];NSW.O[k]=[d[0],d[1],d[2],f
  const f0=NSF.fill;NSF.fill=function(){const k=f0.call(this);try{const R=NSH.roster();let i=0;for(const n of NSW.npcs)if(n.k==='x37'){const r=R[i%R.length];n.app=r.app;n.small=!!r.small;n.dress=!!r.dress;i++}}catch(e){}return k};
  const df0=NSD.defeat;NSD.defeat=async function(){try{await NSH.lost()}catch(e){console.warn('northstar defeat',e)}return df0.call(this)}}
 NSH.RE={over:g=>NSH.vista(g),deck:g=>NSH.vista(g)};
+// the east passage is still the hotel until the paint starts: it is drawn like the hotel, and the painting shows through where it always did
+{const u0=NSG.use;NSG.use=function(m){return u0.call(this,m)||!!(this.on()&&m&&m.id==='carpet')};
+ const qz=NSCRT.quant;NSCRT.quant=function(src){const m=NSW.m;if(!(m&&m.id==='carpet'&&NSG.on()))return qz.call(this,src);
+  const im=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224),d=new Uint32Array(im.data.buffer),B=NSA.of(m),K=NSA.K32;let cx=0,cy=0;try{const c=NSW.cam();cx=Math.round(c.x);cy=Math.round(c.y)}catch(e){}
+  for(let y=0;y<224;y++){const by=y+cy;for(let x=0;x<256;x++){const i=y*256+x,v=d[i]&0xffffff;if(v===K){let p=0xff000000;if(B&&by>=0&&by<B.h&&x+cx>=0&&x+cx<B.w)p=B.d[by*B.w+x+cx];d[i]=p}else if(v===0x2d2717)d[i]=0xff000000}}return im};
+ const bc=NSW.build;NSW.build=function(m){const r=bc.call(this,m);try{if(m.id==='carpet'&&NSG.on()&&m.bg){const g=m.bg.getContext('2d'),W=m.W*16;NSH.fill(g,0,112,W,32);NSF.r(g,0,113,W,1,'R');NSF.r(g,0,115,W,1,'DR');NSF.r(g,0,140,W,1,'DR');NSF.r(g,0,142,W,1,'R');
+    for(let x=8;x<W;x+=16){NSF.r(g,x,127,1,2,'GO');NSF.r(g,x-1,128,3,1,'DR')}NSH.fill(g,26*16+1,80,14,31);NSF.b(g,26*16+1,82,14,30,'OL');NSF.r(g,26*16+3,81,10,1,'OL')}}catch(e){console.warn('northstar passage',e)}return r};
+ // in Carcosa a small figure needs an edge to be seen against the paint
+ const a1=NSW.actor;NSW.actor=function(g,app,fx,fy,dir,fr,o){const m=this.m;if(!(NSG.on()&&m&&m.alien&&m.id!=='carpet'))return a1.apply(this,arguments);
+  const c=NSH._ac||(NSH._ac=document.createElement('canvas')),s=NSH._as||(NSH._as=document.createElement('canvas'));c.width=s.width=30;c.height=s.height=40;const cg=c.getContext('2d'),sg=s.getContext('2d');a1.call(this,cg,app,7/16,14/16,dir,fr,o);const px=Math.round(fx*16),py=Math.round(fy*16);
+  sg.drawImage(c,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='#0b0a16';sg.fillRect(0,0,30,40);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])g.drawImage(s,px-7+dx,py-14+dy);g.drawImage(c,px-7,py-14)}}
 // the flat picture sits over the tube: taps must go through it to the screen underneath, and must not be bent as the glass was
 {const st=document.createElement('style');st.textContent='#nslFlat,#nshVin{pointer-events:none!important}';document.head.appendChild(st);
  const cv0=NSCRT.curve;NSCRT.curve=function(u,v){const f=$('nslFlat');return f&&f.style.display!=='none'?[u,v]:cv0.call(this,u,v)}}
