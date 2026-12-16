@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1030">
+<meta name="c75-build" content="1031">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15778,7 +15778,7 @@ NSL.load();
 // and twenty tall with no faces. Nothing about where things are, what blocks you or what answers you is changed here: the
 // same maps, the same collision, the same scripts, redrawn. The view moves a whole screen at a time. Carcosa keeps its
 // paintings and only the people in it change. =====
-const NSG={KEY:'c75_nsart',off:false,
+const NSG={KEY:'c75_nsart',off:false,deco:{lobby:1,lounge:1},
  load(){try{this.off=localStorage.getItem(this.KEY)==='0'}catch(e){}return this},
  set(on){this.off=!on;try{localStorage.setItem(this.KEY,on?'1':'0')}catch(e){}try{NSW.STEP=on?this.step1:this.step0;if(NS.el&&NSW.m){NSW.build(NSW.m)}}catch(e){}},
  on(){return!this.off&&!!NS.el&&!!NSW.m},use(m){return!this.off&&!!m&&!m.alien},
@@ -15849,7 +15849,7 @@ NSF.P.OL='#CFA468';NSF.P.O2='#8A5A38';
 { // the tree stands on its trunk
  const t0=NSF.thing;NSF.thing=function(g,k,x,y,o,now){if(k==='tree')this.r(g,x+14,y+10,4,16,'O2');return t0.call(this,g,k,x,y,o,now)};
  for(const k in NSW.O){const d=NSW.O[k],f=d[3];if(typeof f!=='function'||f._art)continue;const w=function(g,x,y,fr,o){if(!NSG.use(NSW.m))return f.apply(this,arguments);try{NSG.thing(g,k,x,y,o||{},performance.now(),d)}catch(e){NSF.b(g,x+1,y+1,d[0]*16-2,d[1]*16-2,'OL')}};w._art=1;d[3]=w}
- const b0=NSW.build;NSW.build=function(m){const r=b0.call(this,m);try{if(NSG.use(m)&&!(NSL.d&&NSL.D&&m.id==='lobby')){m.bg=NSG.back(m)}}catch(e){console.warn('northstar art',e)}return r};
+ const b0=NSW.build;NSW.build=function(m){const r=b0.call(this,m);try{if(NSG.use(m)&&!(NSL.d&&NSL.D&&m.id==='lobby')){m.bg=NSG.back(m);if(NSG.deco[m.id]&&m.paint&&!m.paint._art){const p0=m.paint,p=function(){if(NSG.use(m))return;return p0.apply(this,arguments)};p._art=1;m.paint=p}}}catch(e){console.warn('northstar art',e)}return r};
  const a0=NSW.actor;NSW.actor=function(g,app,fx,fy,dir,fr,o){if(NSG.off)return a0.apply(this,arguments);try{NSF.who(g,o&&o.k!==undefined?o:(o&&o.small?{small:1}:null),app,Math.round(fx*16),Math.round(fy*16),dir||0,fr?fr+1:0)}catch(e){return a0.apply(this,arguments)}};
  const c0=NSW.cam;NSW.cam=function(){if(NSG.on()&&!NSL.on()){const m=this.m,p=this.p,W=m.W*16,H=m.H*16;return{x:W<=256?(W-256)/2:Math.min(Math.floor(p.x/16)*256,W-256),y:H<=224?(H-224)/2:Math.min(Math.floor(p.y/14)*224,H-224)}}return c0.call(this)};
  const q0=NSCRT.quant;NSCRT.quant=function(src){if(NSG.on()&&NSG.use(NSW.m)&&!NSL.on()){const im=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,256,224),d=new Uint32Array(im.data.buffer);for(let i=0;i<d.length;i++)if((d[i]&0xffffff)===0x2d2717)d[i]=0xff000000;return im}return q0.call(this,src)};
