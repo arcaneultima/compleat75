@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1037">
+<meta name="c75-build" content="1038">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -17532,6 +17532,91 @@ const NSPH={I:{},ok:false,C:{},
 // the print of the group in the lobby, on the way out of the King's room
 {if(typeof NSH!=='undefined'){const pr=NSH.print;NSH.print=function(){try{if(NSPH.ready('lobby')){const D=NSL.D||{},me=D.me||[NSW.p.x,NSW.p.y],L=(NSW.npcs||[]).filter(n=>n.app).concat([{x:me[0],y:me[1],dir:0,app:NS.guest().app}]);
    const u=NSPH.shot('lobby',L,{});if(u)return u}}catch(e){console.warn('northstar lobby print',e)}return pr.apply(this,arguments)}}}
+
+// ===== NORTHSTAR · the King's table, cleaned up (tester 1038) =====
+// 1) Compleat effects are measured on the flat board and then tilted with it, so they land on the table where the cards are.
+// 2) Smoother: the camera shake no longer rewrites the table's transform every frame, card moves are measured flat (no jumps),
+//    the room behind holds still, and the table is re-measured only when the screen changes size.
+// 3) The table pivots at the bottom of your hand, so the hand stays flat and whole on screen.
+// 4) The King has no hand: no fan of cards and no arm. His cards drift to the row on their own, with a yellow glow.
+// 5) One soundscape: the drone, and a heartbeat that comes in once he takes a row and quickens after his second.
+// 6) The King plays at level 4 (the search the Swede uses, without seeing your cards): about 8 out of 10.
+{const app=()=>$('app'),flat=fn=>{const a=app();if(!K7.on||!a)return fn();const had=a.classList.contains('k7flat');a.classList.add('k7flat');try{return fn()}finally{if(!had)a.classList.remove('k7flat')}};
+ K7.flat=flat;
+
+ // ---- 3) the hand sits low on the tilted table, where the tilt makes it bigger. Size it so all of it stays on the screen.
+ if(typeof V!=='undefined'){const ly=V.layout;V.layout=function(){const T=ly.apply(this,arguments);try{if(!K7.on||!K7._g)return T;const a=app(),W=a.clientWidth,Hs=a.clientHeight,py=K7._g.py,
+   A=(K7.A||30)*Math.PI/180,Pp=K7.P||1050,ca=Math.cos(A),sa=Math.sin(A),pr=(x,y)=>{const d=y-py,k=Pp/(Pp+d*sa*-1);return[W/2+(x-W/2)*k,py+d*ca*k]};
+   const H=S.p.me.hand.map(c=>T[c.id]).filter(Boolean);if(!H.length)return T;
+   const x0=Math.min(...H.map(t=>t.x)),x1=Math.max(...H.map(t=>t.x+t.w)),y0=Math.min(...H.map(t=>t.y)),cx=(x0+x1)/2;
+   for(let k=1;k>.5;k-=.03){let ok=true;for(const t of H){const w=t.w*k,x=cx+(t.x-cx)*k,y=y0+(t.y-y0)*k;for(const[px,pyy]of[[x,y+w*1.45],[x+w,y+w*1.45],[x,y]]){const q=pr(px,pyy);if(q[1]>Hs-4||q[0]<3||q[0]>W-3)ok=false}}
+    if(ok||k<.53){for(const t of H){t.x=cx+(t.x-cx)*k;t.y=y0+(t.y-y0)*k;t.w*=k}break}}}catch(e){}return T}}
+
+ // ---- 1) effects
+ if(typeof CFX!=='undefined'&&CFX.geoMatch){const gm=CFX.geoMatch;CFX.geoMatch=function(){const a=arguments;return flat(()=>gm.apply(this,a))}}
+ const tiltCv=cv=>{try{if(!K7.on||!K7._g)return;const a=app(),W=a.clientWidth,l=parseFloat(cv.style.left)||0,t=parseFloat(cv.style.top)||0;
+   cv.style.transformOrigin=`${W/2-l}px ${K7._g.py-t}px`;cv.style.transform=K7._g.tf}catch(e){}};
+ K7.tiltFx=function(){const a=app();if(a)for(const cv of a.querySelectorAll(':scope>canvas.cfxc'))tiltCv(cv)};
+ const mo=new MutationObserver(L=>{if(!K7.on)return;for(const m of L)for(const n of m.addedNodes)if(n.tagName==='CANVAS'&&n.classList.contains('cfxc'))tiltCv(n)});
+ const st0=K7.start;K7.start=function(){try{if(typeof XMAS!=='undefined'){XMAS.snowStop();if(XMAS._mo){XMAS._mo.disconnect();XMAS._mo=null}}}catch(e){}const r=st0.apply(this,arguments);try{mo.observe(app(),{childList:true})}catch(e){}
+   // re-measure only when the screen changes, not on a timer
+   clearInterval(this._iv);this._iv=setInterval(()=>this.fit(),2500);return r};
+ const sp0=K7.stop;K7.stop=function(){try{mo.disconnect()}catch(e){}const r=sp0.apply(this,arguments);try{if(typeof XMAS!=='undefined')XMAS.apply()}catch(e){}return r};
+ const ft0=K7.fit;K7.fit=function(){const r=ft0.apply(this,arguments);this.tiltFx();return r};
+
+ // ---- 2) the camera loop: at his table it keeps time but touches nothing (the shake fought the tilt every frame)
+ if(typeof CAM!=='undefined'){const cs=CAM.step;CAM.step=function(dt){if(!K7.on)return cs.call(this,dt);this.t+=dt;this.tr=0;this.punch=0;return false}}
+ // the battery saver never freezes his room mid-breath
+ if(typeof BAT!=='undefined'){const wt=BAT.waiting;BAT.waiting=function(){if(K7.on&&document.getElementById('k7'))return false;return wt.apply(this,arguments)}}
+ // card moves measured on the flat board so the slide ends where the card already is
+ if(typeof V!=='undefined'){const rr=V.render;V.render=function(){if(!K7.on)return rr.apply(this,arguments);const a=app(),had=a&&a.classList.contains('k7flat');if(a)a.classList.add('k7flat');
+   let p;try{p=rr.apply(this,arguments)}finally{if(a&&!had)a.classList.remove('k7flat')}
+   // his cards drift slowly to the row
+   try{for(const e of document.querySelectorAll('#cards .cd.ownai')){const an=e.getAnimations();if(an.length&&!e._k7m){e._k7m=1;e.classList.add('k7mind');for(const x of an)x.playbackRate=.42;setTimeout(()=>{e.classList.remove('k7mind');e._k7m=0},1100)}}}catch(e){}
+   return p}}
+
+ // ---- 4) no hand for the King: no fan, no arm. A ring of yellow light where his card settles.
+ const dr0=K7.drop;K7.drop=function(w,li){if(w!=='ai')return dr0.call(this,w,li);if(!this.on||!this.veil||this._fin)return;
+  setTimeout(()=>{try{const z=V.zone(li,w).getBoundingClientRect(),a=app().getBoundingClientRect(),r=document.createElement('i');r.className='k7ring';
+    Object.assign(r.style,{left:(z.left-a.left+z.width/2)+'px',top:(z.top-a.top+z.height*.5)+'px'});this.veil.appendChild(r);setTimeout(()=>r.remove(),1700);this.eyes(1400);setTimeout(()=>this.snd('card'),600)}catch(e){}},250)};
+
+ const st=document.createElement('style');st.textContent=`
+#k7 .fan,#k7v .armc,#k7v img.arm[src*=arm_king]{display:none!important}
+#app.k7m #cards .cd{will-change:transform}
+#app.k7m .cd .glare{display:none!important}
+#app.k7m #cards .cd.k7mind{box-shadow:0 0 16px 3px #d7c03499}
+#k7v .k7ring{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #d7c034;opacity:0;pointer-events:none;animation:k7ring 1.6s ease-out forwards}
+@keyframes k7ring{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(14)}}
+/* the room behind the table holds still at every stage: no turning, no growing, nothing blurred while it moves */
+#k7 .wall,#k7.k7s1 .wall,#k7.k7s2 .wall{animation:none!important;scale:1!important;rotate:none!important;transition:filter 3s!important}
+#app.k7m .k7gone .deep,#app.k7m .k7gone .dark{animation:none!important}
+#app.k7m .k7gone .deep{filter:brightness(.95) saturate(1.6)!important}
+#k7.k7s2 .tat,#k7.k7s1 .tat{transition:none!important}
+`;document.head.appendChild(st);
+
+ // ---- 5) sound: the drone and the low voices always; a heart from his first row; a faster heart from his second. Nothing else.
+ if(typeof WARP!=='undefined'){
+  WARP.king=async function(){const L=32,X=3,T=L+X,out={L:[],len:L};
+   {const K=this.kit(T,1895),{c}=K,dr=K.bus('drone',.85,.45),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;lp.connect(dr);
+    K.shep(lp,{F0:98,n:5,dir:1,L,ctr:2.0,wid:.9,gain:.05});K.shep(lp,{F0:98*2**(1/12),n:5,dir:1,L,ctr:2.0,wid:.9,gain:.04});K.shep(lp,{F0:98*2**(6/12),n:5,dir:1,L,ctr:2.6,wid:.7,gain:.022,type:'triangle'});
+    const ch=K.bus('choir',.5,1);for(const[t0,f,vow,dur,f2]of[[0,110,'oh',14],[3,155.6,'oo',12,150],[13,116.5,'oh',13],[18,164.8,'oo',11,174.6],[26,110,'oh',9],[28,155.6,'ah',7]])K.voice(ch,{t0,f,vow,dur,f2,gain:.42,vib:10});
+    out.L.push(this.loop(await K.done(),L,X,.09))}
+   for(const[n,g,seed]of[[30,.9,1896],[40,1.1,1897]]){const K=this.kit(T,seed),P=L/n,hb=K.bus('heart',1,.12);for(let i=-1;i<n+3;i++){K.thump(hb,i*P,g,92);K.thump(hb,i*P+.27,g*.62,104)}out.L.push(this.loop(await K.done(),L,X,.06))}
+   return out};
+  delete WARP.D.king;delete WARP.P.king;
+  // one heart at a time, and no sting when a row goes
+  const wo=WARP.worse;WARP.worse=function(n){if(this.mode!=='k7')return wo.call(this,n);this.bad=Math.min(2,n||0);try{if(this.S&&AU.ctx)this.S.forEach((x,i)=>{if(i)x.lg.gain.setTargetAtTime(i===this.bad?1:0,AU.ctx.currentTime,1.6)})}catch(e){}};
+  const ws=WARP.start;WARP.start=function(vol,mode){if(K7.on&&mode!=='k7')return;const r=ws.apply(this,arguments);
+   // the layers start by the old rule (every layer up to the current one); keep only the current heart
+   if(mode==='k7'){clearInterval(this._kw);let n=0;this._kw=setInterval(()=>{if(this.S||++n>60){clearInterval(this._kw);try{this.worse(this.bad)}catch(e){}}},400)}return r}}
+ // nothing else plays at his table: no battle music, no rot music
+ if(typeof MUS!=='undefined'){const mp=MUS.play;MUS.play=function(id){if(K7.on&&document.getElementById('k7')&&id!=='none')return mp.call(this,'none');return mp.apply(this,arguments)}}
+
+ // ---- 6) difficulty
+ if(typeof AIX!=='undefined'){const dc=AIX.decide;AIX.decide=async function(w){let k7=false;try{k7=w==='ai'&&S&&!S.sim&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7'}catch(e){}if(!k7)return dc.apply(this,arguments);
+  // the Swede's search, with two guesses at your hand and a shorter think, so he doesn't sit there for long on a phone
+  S.lvl.ai=4;const X=AIX.X,keep={n4:X.n4,t4:X.t4,k4:X.k4,d4:X.d4};X.n4=2;X.t4=800;X.k4=9;X.d4=3;try{return await dc.apply(this,arguments)}finally{Object.assign(X,keep)}}}
+}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
