@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1036">
+<meta name="c75-build" content="1037">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -16088,18 +16088,18 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
  NSD.cardDesk=function(){const s=NS.st(),pc=s.pc;if(!pc)return Promise.resolve();pc.tact=1;NS.save();const st=(this.STAMPS||{})[pc.stamp]||['',''],CX=300,CY=150,CW=800,CH=500;
   const T={strip:{home:[330,720],at:[CX+430,CY+250],w:300,h:96,name:'Address strip',to:'Address area'},stamp:{home:[900,716],at:[CX+CW-150,CY+34],w:108,h:124,name:'Stamp',to:'Stamp outline'}};
   return new Promise(res=>{let fin=false,sel=null;const done=()=>{if(fin)return;fin=true;NS.back('',null);res()};NS.obj('');
-   const piece=(k)=>{const t=T[k],on=k==='strip'?pc.addr:pc.stampOn,p=on?t.at:t.home;return`<g class="ns-grab" id="nsP_${k}" transform="translate(${p[0]} ${p[1]})" tabindex="0" role="button" aria-label="${t.name}${on?', on the card':''}">`+
+   const piece=(k)=>{const t=T[k],on=k==='strip'?pc.addr:pc.stampOn,p0=on?t.at:t.home,p=sel===k?[p0[0]-5,p0[1]-12]:p0;return(sel===k?`<rect x="${p0[0]+4}" y="${p0[1]+6}" width="${t.w}" height="${t.h}" fill="#000" opacity=".35"/>`:'')+`<g class="ns-grab" id="nsP_${k}" transform="translate(${p[0]} ${p[1]})" tabindex="0" role="button" aria-label="${t.name}${on?', on the card':''}">`+
      (k==='strip'?`<rect width="${t.w}" height="${t.h}" fill="#efe6cf" stroke="#a8996f" stroke-width="2"/><rect x="18" y="22" width="190" height="8" fill="#5a5148" opacity=".7"/><rect x="18" y="44" width="240" height="8" fill="#5a5148" opacity=".7"/><rect x="18" y="66" width="150" height="8" fill="#5a5148" opacity=".7"/>`
-      :`<rect width="${t.w}" height="${t.h}" fill="#f8f1dc" stroke="#7c2b33" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/><rect x="9" y="9" width="${t.w-18}" height="${t.h-18}" fill="#f1e2c0" stroke="#7c2b33" stroke-width="2"/><text x="${t.w/2}" y="78" text-anchor="middle" font-size="58">${st[1]||''}</text><text x="${t.w/2}" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#7c2b33">10¢</text>`)+
-     `${sel===k?`<rect x="-6" y="-6" width="${t.w+12}" height="${t.h+12}" fill="none" stroke="#ffb347" stroke-width="4"/>`:''}</g>`};
-   const SC=.58,TX=700-700*SC,TY=230;const body=()=>`<rect width="1400" height="1000" fill="#2c2a26"/><rect x="440" y="150" width="520" height="640" rx="8" fill="#b9c9c2" opacity=".16"/><rect x="440" y="150" width="520" height="640" rx="8" fill="none" stroke="#8a7a52" stroke-width="8"/><g transform="translate(${TX} ${TY}) scale(${SC})">
-     <g id="nsCard"><rect x="${CX}" y="${CY}" width="${CW}" height="${CH}" fill="#f4ecd8" stroke="#b9a987" stroke-width="3"/><path d="M${CX+400} ${CY+40}V${CY+CH-70}" stroke="#b9a987" stroke-width="2"/>
+      :`<image href="${NS.src('st_'+(pc.stamp||'bell'))}" width="${t.w}" height="${t.h}"/>`)+
+     `</g>`};
+   const SC=.58,TX=700-700*SC,TY=230;const body=()=>`<image href="${NS.src('pc_desk')}" width="1400" height="1000"/><g transform="translate(${TX} ${TY}) scale(${SC})">
+     <g id="nsCard"><rect x="${CX+6}" y="${CY+8}" width="${CW}" height="${CH}" fill="#000" opacity=".3"/><image href="${NS.src('pc_back')}" x="${CX}" y="${CY}" width="${CW}" height="${CH}"/>
       <foreignObject x="${CX+30}" y="${CY+34}" width="340" height="230"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 27px/1.3 Georgia,serif;color:#2c2416">${esc(pc.greet||'')}</div></foreignObject>
-      <g id="nsSig" class="ns-grab" tabindex="0" role="button" aria-label="${pc.signed?'Your signature':'Signature line'}"><rect x="${CX+30}" y="${CY+290}" width="340" height="110" fill="#000" opacity="0"/><path d="M${CX+40} ${CY+380}h320" stroke="#b9a987" stroke-width="2"/>${pc.signed?`<svg x="${CX+44}" y="${CY+306}" width="300" height="70" viewBox="0 0 220 44"><path d="${NS.markPath(pc.mark||NS.markSeed()).d}" fill="none" stroke="#22304a" stroke-width="1.8" stroke-linecap="round"/></svg>`:''}</g>
-      <g id="nsAddr" role="button" tabindex="0" aria-label="Address area">${[0,1,2,3].map(i=>`<path d="M${CX+430} ${CY+270+i*46}h330" stroke="#b9a987" stroke-width="2"/>`).join('')}<rect x="${CX+420}" y="${CY+230}" width="350" height="200" fill="#000" opacity="0"/></g>
+      <g id="nsSig" class="ns-grab" tabindex="0" role="button" aria-label="${pc.signed?'Your signature':'Signature line'}"><rect x="${CX+30}" y="${CY+290}" width="340" height="110" fill="#000" opacity="0"/>${pc.signed?`<svg x="${CX+44}" y="${CY+306}" width="300" height="70" viewBox="0 0 220 44"><path d="${NS.markPath(pc.mark||NS.markSeed()).d}" fill="none" stroke="#22304a" stroke-width="1.8" stroke-linecap="round"/></svg>`:''}</g>
+      <g id="nsAddr" role="button" tabindex="0" aria-label="Address area"><rect x="${CX+420}" y="${CY+230}" width="350" height="200" fill="#000" opacity="0"/></g>
       <g id="nsStO" role="button" tabindex="0" aria-label="Stamp outline"><rect x="${CX+CW-150}" y="${CY+34}" width="108" height="124" fill="none" stroke="#b9a476" stroke-width="2.5" stroke-dasharray="8 6"/><text x="${CX+CW-96}" y="${CY+104}" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b9a476">PLACE</text><text x="${CX+CW-96}" y="${CY+122}" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b9a476">STAMP</text><text x="${CX+CW-96}" y="${CY+140}" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b9a476">HERE</text></g>
-      <text x="${CX+30}" y="${CY+CH-22}" font-family="'Courier New',monospace" font-size="15" fill="#6a5a42" letter-spacing="1.5">NORTHSTAR GIFT SHOP • SERIES 4 • 10¢</text></g>
-     <rect x="290" y="690" width="820" height="170" rx="8" fill="#1e1c19" opacity=".5"/>${piece('strip')}${piece('stamp')}</g>`;
+      </g>
+     ${piece('strip')}${piece('stamp')}</g>`;
    const inside=(p,k)=>{const t=T[k];return p.x>t.at[0]-60&&p.x<t.at[0]+t.w+60&&p.y>t.at[1]-60&&p.y<t.at[1]+t.h+60},set=(k,v)=>{if(k==='strip')pc.addr=v?1:0;else pc.stampOn=v?1:0;NS.save();NS.sfx(v?'paper':'grab');sel=null;NS.redraw()};
    NS.hands({focus:[440,0,520,1000],think:null,body,bind:sv=>{
      const sig=sv.querySelector('#nsSig');if(sig&&!pc.signed){const go=e=>{e.stopPropagation();pc.signed=1;pc.mark=pc.mark||NS.markSeed();NS.save();NS.sfx('paper');NS.redraw()};sig.onclick=go;sig.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}}
@@ -17399,6 +17399,139 @@ Object.assign(NSK,{CW:64,COL:['#000000','#414FBB','#9DB5FF','#FFE434','#D9A21B',
    const L=this.PEOPLE6.map(f=>f(s)).filter(Boolean).concat(met);for(;;){const k=await NS.ask([...L.map((r,i)=>[String(i),r[0]]),['x','Put it down']],'','');if(k==='x')return;await NS.note(L[+k][1])}}}}
 // a few more places to stand where the draft puts several people in one room; every spot still goes through the safety check
 try{NSH.SL.shop=[[11,6,1],[4,6,2],[8,8,3],[5,8,2]];NSH.SL.lounge=[[4,6,2],[10,8,1],[11,6,1],[3,9,2],[7,5,0],[12,9,1],[6,9,3],[9,5,0]];NSH.SL.hall=[[3,6,0]];NSH.SL.dining=[[13,5,1],[4,8,2],[12,10,1],[5,5,2],[9,9,3]]}catch(e){}
+
+// ===== NORTHSTAR · Dec 17 fixes (tester 1037) =====
+// 1) Room 207 has no music. The room has its own sound: a low room tone, wind at the window, the radiator now and then.
+// 2) Object menus lose their cancel row. Tap anywhere outside the choices to step back. An object with one harmless
+//    thing to do does it straight away, with no menu.
+// 3) Flicker: the controller drops its noise filter and gets its own layer. At the King's table nothing swaps frames or
+//    flashes any more: the wall and the candle hold still, the glow breathes slowly.
+const AMB={n:null,t:0,bb:null,
+ brown(c){if(this.bb)return this.bb;const L=c.sampleRate*6,b=c.createBuffer(1,L,c.sampleRate),x=b.getChannelData(0);let v=0;for(let i=0;i<L;i++){v=(v+.02*(Math.random()*2-1))/1.02;x[i]=v*3.5}
+  // join the ends so the loop has no seam
+  const a=x[0],z=x[L-1];for(let i=0;i<L;i++)x[i]-=a+(z-a)*i/(L-1);return this.bb=b},
+ start(){try{if(this.n||!AU.ok())return;const c=AU.ctx,out=c.createGain();out.gain.value=0;out.gain.setTargetAtTime(1,c.currentTime,.8);out.connect(AU.sfx);
+   const tone=c.createBufferSource();tone.buffer=this.brown(c);tone.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=240;const tg=c.createGain();tg.gain.value=.16;tone.connect(lp);lp.connect(tg);tg.connect(out);tone.start();
+   const wind=c.createBufferSource();wind.buffer=AU.nb;wind.loop=true;wind.playbackRate.value=.5;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=460;bp.Q.value=.6;const wg=c.createGain();wg.gain.value=.010;
+   const lfo=c.createOscillator();lfo.frequency.value=.06;const lg=c.createGain();lg.gain.value=.008;lfo.connect(lg);lg.connect(wg.gain);wind.connect(bp);bp.connect(wg);wg.connect(out);wind.start();lfo.start();
+   this.n={out,src:[tone,wind,lfo]};this.sched()}catch(e){console.warn('northstar room sound',e)}},
+ sched(){clearTimeout(this.t);this.t=setTimeout(()=>{if(!this.n)return;if(!NS.el||!AU.ok()){this.stop();return}this.knock();this.sched()},7000+Math.random()*11000)},
+ // the radiator: a few soft ticks in the wall, sometimes a short hiss
+ knock(){try{const c=AU.ctx,o=this.n.out,t0=c.currentTime+.05,n=2+Math.floor(Math.random()*4);
+   for(let i=0;i<n;i++){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=t0+i*(.18+Math.random()*.35);s.buffer=AU.nb;s.playbackRate.value=.6;f.type='bandpass';f.frequency.value=900+Math.random()*700;f.Q.value=3;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+.09);s.connect(f);f.connect(g);g.connect(o);s.start(t,Math.random()*3,.12)}
+   if(Math.random()<.35){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=t0+n*.4;s.buffer=AU.nb;f.type='highpass';f.frequency.value=3200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012,t+.6);g.gain.linearRampToValueAtTime(0,t+2.2);s.connect(f);f.connect(g);g.connect(o);s.start(t,Math.random()*1.5,2.3)}}catch(e){}},
+ stop(){clearTimeout(this.t);const n=this.n;this.n=null;if(!n)return;try{const c=AU.ctx,t=c.currentTime;n.out.gain.cancelScheduledValues(t);n.out.gain.setValueAtTime(n.out.gain.value,t);n.out.gain.linearRampToValueAtTime(0,t+.5);setTimeout(()=>{for(const s of n.src)try{s.stop()}catch(e){}try{n.out.disconnect()}catch(e){}},700)}catch(e){}}};
+{const ROOM=/^(noel|sleep|room)$/,p1=NSM.play,s1=NSM.stop,k1=NSM.kick;
+ NSM.play=function(id){if(id&&ROOM.test(id)){try{if(this.node||this.cur)s1.call(this)}catch(e){}this.want='room';this.cur=null;AMB.start();return}AMB.stop();return p1.call(this,id)};
+ NSM.stop=function(){AMB.stop();return s1.apply(this,arguments)};
+ NSM.kick=function(){if(this.want==='room'){try{if(!AU.ctx)AU.init()}catch(e){}AMB.start();return}return k1.call(this)}}
+
+// ---------- 2) object menus ----------
+{const CAN=/^(Step back|Step away|Not yet|Not now|Leave it|Leave them|Later|Never mind|Put it back|Close drawer)$/,
+  // one thing to do, and nothing lost by doing it: do it
+  EASY=/^(Look|Closer|Examine|Inspect|The |Your prints|Sit|Take the seat|Wear socks|Put on wool socks|Unwrap|Pocket it|Keep it|Keep matchbook|Take it anyway|Take one|Pick up|Stay|Wait|Try the road|Run the shower|Step to the side|Step sideways)/;
+ const a0=NS.ask;NS._autoK=[];NS._cancelAsk=null;
+ NS.ask=function(opts,who,text){
+  try{if(who||!Array.isArray(opts)||opts.length<2||(typeof NSK!=='undefined'&&NSK.open))return a0.apply(this,arguments);
+   const ci=opts.findIndex(o=>CAN.test(String(o[1]).trim()));if(ci<0)return a0.apply(this,arguments);
+   const cancel=opts[ci][0],rest=opts.filter((o,i)=>i!==ci);
+   if(rest.length===1&&EASY.test(String(rest[0][1]))){const k=rest[0][0];this._autoK.push(k);if(this._autoK.length>40)this._autoK.shift();return(async()=>{if(text)await this.note(text);return k})()}
+   const g=this.gen,el=this.el;let done=false;
+   return new Promise(res=>{
+    const off=()=>{el&&el.removeEventListener('click',h,true);removeEventListener('keydown',kh,true);if(NS._cancelAsk===cx)NS._cancelAsk=null},
+     fin=k=>{if(done)return;done=true;off();res(k)},
+     cx=()=>{if(done||g!==this.gen)return;this.sfx('back');this._hide();fin(cancel)},
+     h=e=>{if(done)return;const t=e.target;if(t&&t.closest&&(t.closest('#nsOpts')||t.closest('#nsDeck')||t.closest('#nsTop')||t.closest('#nsModal')))return;setTimeout(cx,40)},
+     kh=e=>{if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();cx()}};
+    cx.key=cancel;NS._cancelAsk=cx;
+    a0.call(this,rest,who,text).then(fin);
+    setTimeout(()=>{if(!done){el&&el.addEventListener('click',h,true);addEventListener('keydown',kh,true)}},150)})}catch(e){return a0.apply(this,arguments)}};
+ NS._autoTake=k=>{const i=NS._autoK.indexOf(k);if(i<0)return false;NS._autoK.splice(i,1);return true}}
+
+// ---------- 3) flicker ----------
+{const st=document.createElement('style');st.textContent=`
+#nsDeck{transform:translateZ(0);contain:layout paint;isolation:isolate}
+#nsDeck rect[filter]{display:none}
+#nsDkL .dk-cap .top,#nsDkL #dkPad .top{transition:none!important}
+#nsCrt{transform:translateZ(0)}
+/* the King's room holds still: one wall, one candle, a slow glow. Nothing swaps frames or flashes. */
+#k7 .wall i{animation:none!important;opacity:0!important}#k7 .wall i:nth-child(1){opacity:1!important}
+#k7 .wall{will-change:transform}
+#k7 .cdl{animation:none!important;background-image:url(art/northstar/k7_candle_0.webp)!important}
+#k7 .glow{animation:k7gl3 7s ease-in-out infinite!important}@keyframes k7gl3{0%,100%{opacity:.9}50%{opacity:.68}}
+#k7v::after{animation:none!important}
+#app.k7m .k7gone.new{animation:k7burn2 2.4s ease-out both!important}@keyframes k7burn2{0%{filter:brightness(1.7)}100%{filter:none}}
+#app.k7m.k7s2 .tot::before{animation:none!important;opacity:0!important}
+#app.k7m.k7s2 .plaque,#k7.k7s2 .fan,#app.k7m .k7gone b{animation-timing-function:ease-in-out}
+#app.k7m.k7s2 .k7gone b{display:none!important}
+`;document.head.appendChild(st)}
+
+// ---------- 4) the postcard, painted ----------
+{const img=k=>`<img src="${NS.src('st_'+k)}" alt="" style="height:1.5em;vertical-align:middle;margin:0 .1em">`;
+ for(const k of Object.keys(NSD.STAMPS||{}))NSD.STAMPS[k]=[NSD.STAMPS[k][0],img(k)];
+ // the back of the card as it really is: message on the left, address lines and stamp on the right
+ NSD.cardBack=function(pc,stamped){pc=pc||{};if(pc.tact)stamped=!!pc.stampOn;const st=pc.stamp;
+  return`<div style="position:relative;width:100%;aspect-ratio:8/5;background:url(${NS.src('pc_back')}) 0 0/100% 100%;box-shadow:0 1px 5px #0006;color:#2c2416;container-type:inline-size;text-align:left">
+   <div style="position:absolute;left:4%;top:10%;width:43%;font:italic clamp(11px,4.1cqw,17px)/1.3 Georgia,serif">${esc(pc.greet||'')}</div>
+   <div style="position:absolute;left:5%;top:60%;width:40%;overflow:hidden">${!pc.tact||pc.signed?NS.markSvg(150):''}</div>
+   ${pc.addr||!pc.tact?`<div style="position:absolute;left:53.6%;top:47.5%;width:38%;height:18%;background:#efe6cf;border:1px solid #a8996f;box-shadow:1px 1px 2px #0003"><i style="position:absolute;left:6%;top:24%;width:62%;height:7%;background:#5a5148b0"></i><i style="position:absolute;left:6%;top:48%;width:80%;height:7%;background:#5a5148b0"></i><i style="position:absolute;left:6%;top:72%;width:50%;height:7%;background:#5a5148b0"></i></div>`:''}
+   <div style="position:absolute;right:5.2%;top:6.8%;width:13.5%;aspect-ratio:108/124;${stamped?'':'border:2px dashed #b9a476;box-sizing:border-box'}">${stamped&&st?`<img src="${NS.src('st_'+st)}" alt="" style="display:block;width:100%;height:100%;transform:rotate(3deg)">`:''}</div></div>`};
+ // the group on the front: the painted guests, and the operator recoloured to match the guest's coat, hair and skin
+ const load=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=NS.src(n)});
+ NSD.groupPrep=async function(){try{const a=(NS.st().guest||{}).app||{},C=k=>{try{return NSC.col(k,a[k]||NSC.def()[k])}catch(e){return null}};
+   const key=[a.coatc,a.hairc,a.skin].join();if(this._grp&&this._grpK===key)return;
+   const [cr,ob,om]=await Promise.all([load('pp_crowd'),load('op_base'),load('op_mask')]);if(!cr||!ob||!om)return;
+   const W=960,H=640,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(cr,0,0,W,H);
+   const o=document.createElement('canvas');o.width=W;o.height=H;const og=o.getContext('2d');og.drawImage(ob,0,0,W,H);const B=og.getImageData(0,0,W,H);
+   const m=document.createElement('canvas');m.width=W;m.height=H;const mg=m.getContext('2d');mg.drawImage(om,0,0,W,H);const M=mg.getImageData(0,0,W,H).data;
+   const hx=h=>h&&/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):null,T=[hx(C('coatc'))||[142,85,59],hx(C('hairc'))||[106,67,38],hx(C('skin'))||[227,172,132]],L0=[.74,.70,.81],d=B.data;
+   for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;let r=d[i],gg=d[i+1],b=d[i+2];
+    for(let k=0;k<3;k++){const w=M[i+k]/255;if(w<.02)continue;const f=l/L0[k];r=r*(1-w)+Math.min(255,T[k][0]*f)*w;gg=gg*(1-w)+Math.min(255,T[k][1]*f)*w;b=b*(1-w)+Math.min(255,T[k][2]*f)*w}
+    d[i]=r;d[i+1]=gg;d[i+2]=b}
+   og.putImageData(B,0,0);g.drawImage(o,0,0);this._grp=c.toDataURL('image/webp',.9);this._grpK=key}catch(e){console.warn('northstar postcard group',e)}};
+ NSD.cardGroup=function(){return this._grp?`<img src="${this._grp}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%">`:''};
+ const sv=NSD.souvenir;NSD.souvenir=async function(){await this.groupPrep();return sv.apply(this,arguments)};
+ // the guests in the room print, painted
+ NSD.crowdCopy=function(){return this.secondCopy().replace('</svg>',`<g opacity=".9"><image href="${NS.src('pp_crowd_room')}" x="760" y="560" width="1300" height="460"/></g><rect x="760" y="250" width="1300" height="720" fill="#070818" opacity=".28"/></svg>`)}}
+
+// ---------- 5) the photographs, painted ----------
+// Each place has a gouache backdrop. The people in the picture are painted figures, dressed in their own coat, hair and skin
+// colours and stood where they stand on the map: further back is higher up and smaller.
+const NSPH={I:{},ok:false,C:{},
+ // [backdrop, tile x from, x to, tile y from, y to, ground line far, near (fraction of height), figure height far, near]
+ P:{drive:['ph_drive',0,16,4,14,.66,.98,.13,.42],lobby:['ph_lobby',14,32,2,16,.63,.98,.3,.56],dining:['ph_dining',0,16,1,14,.6,.98,.28,.55],
+  court:['ph_court',0,16,3,14,.53,.98,.16,.44],ph12a:['ph_room',0,16,2,14,.68,.98,.32,.58],ph12b:['ph_roomb',0,16,2,14,.68,.98,.32,.58],ph16a:['ph_room',0,16,2,14,.68,.98,.32,.58],
+  studio:['ph_studio',0,16,2,14,.64,.98,.3,.56],arcade:['ph_arcade',0,16,2,14,.62,.98,.2,.5],square:['ph_square',0,16,2,14,.55,.98,.16,.46],
+  terrace:['ph_terrace',0,16,6,14,.62,.98,.22,.5],jetty:['ph_jetty',0,16,4,14,.5,.98,.12,.46]},
+ FIG:['fg_front','fg_back','fg_sit','fg_child'],
+ load(){if(this._l)return;this._l=1;const N=new Set([...Object.values(this.P).map(p=>p[0]),'ph_wagon']);for(const f of this.FIG){N.add(f);N.add(f+'_m')}
+  let left=N.size;for(const n of N){const i=new Image();i.onload=()=>{this.I[n]=i;if(--left===0)this.ok=true};i.onerror=()=>{--left};i.src=NS.src(n)}},
+ ready(id){const p=this.P[id];return p&&this.I[p[0]]&&this.FIG.every(f=>this.I[f]&&this.I[f+'_m'])},
+ // one figure in one guest's colours, cached
+ fig(kind,app){const C=k=>{try{return NSC.col(k,(app||{})[k]||NSC.def()[k])}catch(e){return null}},key=kind+'|'+[C('coatc'),C('hairc'),C('skin')].join();if(this.C[key])return this.C[key];
+  const b=this.I[kind],m=this.I[kind+'_m'],w=b.naturalWidth,h=b.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(b,0,0);const B=g.getImageData(0,0,w,h);
+  const mc=document.createElement('canvas');mc.width=w;mc.height=h;const mg=mc.getContext('2d');mg.drawImage(m,0,0);const M=mg.getImageData(0,0,w,h).data,d=B.data;
+  const hx=v=>v&&/^#[0-9a-f]{6}$/i.test(v)?[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)):null,T=[hx(C('coatc'))||[142,85,59],hx(C('hairc'))||[106,67,38],hx(C('skin'))||[227,172,132]],L0=[.74,.7,.81];
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;let r=d[i],gg=d[i+1],bb=d[i+2];
+   for(let k=0;k<3;k++){const wv=M[i+k]/255;if(wv<.02)continue;const f=l/L0[k];r=r*(1-wv)+Math.min(255,T[k][0]*f)*wv;gg=gg*(1-wv)+Math.min(255,T[k][1]*f)*wv;bb=bb*(1-wv)+Math.min(255,T[k][2]*f)*wv}
+   d[i]=r;d[i+1]=gg;d[i+2]=bb}
+  g.putImageData(B,0,0);return this.C[key]=c},
+ shot(id,npcs,o={}){const p=this.P[id];if(!this.ready(id))return null;const W=512,H=448,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.drawImage(this.I[p[0]],0,0,W,H);
+  if(id==='drive'&&o.day===1&&this.I.ph_wagon)g.drawImage(this.I.ph_wagon,70,300,280,130);
+  const L=(npcs||[]).filter(n=>n&&typeof n.x==='number'&&n.x>=p[1]-1&&n.x<=p[2]&&n.y>=p[3]-1&&n.y<=p[4]).map(n=>{const u=Math.min(1,Math.max(0,(n.x+.5-p[1])/(p[2]-p[1]))),v=Math.min(1,Math.max(0,(n.y+.5-p[3])/(p[4]-p[3])));return{n,u,v}}).sort((a,b)=>a.v-b.v);
+  for(const{n,u,v}of L){const kind=n.small?'fg_child':n.sit?'fg_sit':n.dir===3?'fg_back':'fg_front',f=this.fig(kind,n.app),fh=H*(p[7]+(p[8]-p[7])*v)*(n.small?.82:1),fw=fh*f.width/f.height,gy=H*(p[5]+(p[6]-p[5])*v),
+    gx=W*(.5+(u-.5)*(.62+.38*v));g.drawImage(f,gx-fw/2,gy-fh*(430/440),fw,fh)}
+  if(o.eve){g.fillStyle='rgba(10,18,56,.45)';g.fillRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<70;i++){const x=(i*97)%W,y=(i*61)%H,r=1+(i%3);g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+  try{return c.toDataURL('image/webp',.88)}catch(e){return c.toDataURL()}}};
+{const op=NS.open;NS.open=function(){const r=op.apply(this,arguments);try{NSPH.load()}catch(e){}return r}}
+{const ms=NSD.mapShot;NSD.mapShot=function(id,eve,o){try{const p=NSPH.P[id];if(p&&NSPH.ready(id)){const m=NSW.maps[id],s=NS.st(),d0=s.day;let u=null;if(o&&o.day)s.day=o.day;
+    try{let L=[];try{L=((typeof m.npcs==='function'?m.npcs():m.npcs)||[])}catch(e){}if(o&&o.add)L=(o.only?[]:L).concat(o.add);u=NSPH.shot(id,L,{eve:!!eve,day:s.day})}finally{s.day=d0}
+    if(u)return`<img src="${u}" alt="" style="width:100%;display:block">`}}catch(e){console.warn('northstar painted print',e)}return ms.apply(this,arguments)}}
+// the print of the group in the lobby, on the way out of the King's room
+{if(typeof NSH!=='undefined'){const pr=NSH.print;NSH.print=function(){try{if(NSPH.ready('lobby')){const D=NSL.D||{},me=D.me||[NSW.p.x,NSW.p.y],L=(NSW.npcs||[]).filter(n=>n.app).concat([{x:me[0],y:me[1],dir:0,app:NS.guest().app}]);
+   const u=NSPH.shot('lobby',L,{});if(u)return u}}catch(e){console.warn('northstar lobby print',e)}return pr.apply(this,arguments)}}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
