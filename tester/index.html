@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1041">
+<meta name="c75-build" content="1042">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18081,48 +18081,7 @@ NSD.collar=function(o){const v=o.host||$('nsView');if(!v)return null;let el=$('n
  const glassIn=(o)=>{const s=NS.st();let body='';try{body=NSD.roomBody()}catch(e){}const fig=`<g fill="#1f2430"><circle cx="612" cy="560" r="24"/><path d="M590 584q22-10 44 0l18 96h-82z" fill="#2b3140"/><path d="M640 610l58 10-4 12-56-6z"/></g>`;
   return`<svg x="430" y="250" width="540" height="380" viewBox="380 400 720 520" preserveAspectRatio="xMidYMid slice"><defs><filter id="nsGb"><feGaussianBlur id="nsGbS" stdDeviation="${o.blur}"/><feColorMatrix type="saturate" values=".45"/></filter></defs>
    <g filter="url(#nsGb)"><g>${body}${fig}${o.line?'<rect x="520" y="560" width="120" height="6" fill="#7dfca0"/>':''}</g></g><rect x="380" y="400" width="720" height="520" fill="#d9e3d0" opacity=".1"/></svg>`};
- NSD.hallCam=async function(how){const s=NS.st(),d=this.d();d.cam6=how;d.side=d.side||0;NS.save();const tom=how!=='chain';let blur=d.sharp?0:7,view=0;
-  const V=['','The camera turns on its head. Seen from under a glass counter: your palm flattening a card. A curl of ink. The address slips into place.','The hotel observation deck, across the water. At the third viewer somebody steps away to wipe the glass. They have your sleeve.','The yellow garment hangs over the back of the chair in the picture. Three dark stitches below the shoulder. When you look away from the glass, it’s gone.'];
-  const body=()=>`<rect width="1400" height="1000" fill="#1a1410"/><path d="M60 200h1280M60 460h1280M60 720h1280" stroke="#3a2c20" stroke-width="16"/><rect y="900" width="1400" height="100" fill="#5a1f26"/>
-   <rect x="380" y="170" width="640" height="520" rx="10" fill="#3a2a1c" stroke="#120c08" stroke-width="8"/><rect x="380" y="130" width="640" height="44" fill="#b8913c"/><path d="${Array.from({length:40},(_,i)=>`M${392+i*16} 134v36`).join('')}" stroke="#6e521c" stroke-width="5"/><path d="M904 134l10 18-10 18" stroke="#2a1d08" stroke-width="5" fill="none"/>
-   ${d.covered?'<rect x="430" y="250" width="540" height="380" fill="#0c0b09"/>':glassIn({blur,line:d.sharp})}
-   <rect x="1020" y="380" width="60" height="110" rx="8" fill="#2a1d12"/><circle cx="1050" cy="435" r="22" fill="#8a6a2a"/>
-   <path d="M60 560c80-30 180-10 260 40l-30 220c-90-30-170-40-240-20z" fill="#efe8da" stroke="#b9ae98" stroke-width="4"/>
-   <rect x="250" y="808" width="70" height="56" rx="8" fill="#8a7a5a"/>
-   ${tom?'<g><rect x="1150" y="360" width="120" height="540" rx="40" fill="#3a4250"/><circle cx="1210" cy="320" r="46" fill="#d6b49a"/></g>':''}
-   `;
-  const hots=()=>[['glass',430,250,540,380,d.sharp&&!d.covered?'The moving line':'Ground glass'],['ring',380,130,640,44,'Focus ring'],['sheet',60,540,260,290,'Loose sheet'],['knob',1020,380,60,110,'Side knob'],...(tom?[['tom',1150,280,120,620,'Tom']]:[['switch',0,0,90,1000,'Light switch']])];
-  let collar=null;
-  const S={W:1400,at:700,body,hots,get think(){return NSD.TH[6](s,s.f,d)},
-   on:async k=>{
-    if(k==='glass'){if(d.covered)return NS.note('Black.');if(d.sharp){collar&&collar.remove();d.route='glass';NS.save();await NS.say([['*','Through the glass the other hand is holding down a key. You touch the moving line and the typing stops under your finger.']]);return NSD.toHome()}
-     return NS.note(blur>2?'Lamplight and a dark shape. You can’t make out the edges.':'Your desk. Someone in your clothes, typing.')}
-    if(k==='ring'){if(collar)return;collar=NSD._collar=NSD.collar({p:d.r6??.1,on:p=>{const off=Math.abs(p-.58);blur=off<.08?0:Math.min(9,(off-.08)*28);d.r6=p;const g=document.getElementById('nsGbS');if(g)g.setAttribute('stdDeviation',blur.toFixed(1));
-      if(blur===0&&!d.sharp){d.sharp=1;NS.save();NS.redraw();NSD.stillSay([['YOU','That’s Friday. There’s the question about the hotel.']])}}});return}
-    if(k==='sheet'){if(d.covered)return;d.covered=1;NS.save();collar&&collar.remove();collar=null;NS.redraw();return NSD.cover6(tom)}
-    if(k==='knob'){view=view%3+1;d.side=1;NS.save();NS.sfx('click');return NS.note(V[view])}
-    if(k==='tom'||k==='switch')return NSD.light6(tom)}};
-  NS.still(S);NS.back('BACK TO 207',()=>{NS.back('',null);collar&&collar.remove();NSD.backToMachine(tom)});
-  await NS.say([['*','The cupboard door swings back. The tin of wax rolls to a stop.'],['*','On the glass, a chair at a desk slides out. Someone in your clothes sits down.']]);
-  if(how==='chain')await NS.say([[T,'Can you see your window in that little square?'],['YOU','I can see the back of my head.']]);
-  else if(how==='saw')await NS.say([['YOU','I locked that door. I’ve got the key in my hand.'],[T,'I saw you come out.'],['YOU','Well then who’s that sitting at my desk?']]);
-  else await NS.say([['YOU','I’ve been downstairs. That door’s locked.'],[T,'I’ve been up here since I left you. Nobody’s gone in.'],['YOU','Well then who’s that sitting at my desk?']]);
-  await NS.say([['*','The spring turns. Four little jerks of the rollers. A damp picture comes out of the slot: the same desk a moment earlier, the chair empty.']])};
- NSD.stillSay=function(L){if(!NS.talking)NS.say(L)};
- NSD.backToMachine=async function(tom){const s=NS.st();if(!s.inRoom){s.inRoom=1;NS.set({inRoom:1});NS.save()}await NS.cut(async()=>NSD.room(),300);return NSD.atMachine(tom)};
- // the light: Tom does it if he's there; through the chain you reach the switch yourself
- NSD.light6=async function(tom){const s=NS.st(),d=this.d(),r=s.room,on=!!r.lamp;
-  if(tom&&!d.light){await NS.say([['YOU',on?'Would you turn the little lamp by the bed off for me? Leave the other one alone.':'Would you turn the little lamp by the bed on for me? Leave the other one alone.']]);r.lamp=on?0:1;NS.save();NS.redraw();
-   await NS.say([['*','His hand comes into the picture from exactly the side of the real switch. The shadow of the shade moves with it. The figure at the computer slides a hand over the paper to keep its place.'],[T,'Now what?'],['YOU','Do it again.']]);r.lamp=on?1:0;NS.save();NS.redraw();
-   await NS.say([['*','The change repeats. He looks over his shoulder.'],[T,'I could see you out here the whole time. I left the door open.'],['YOU','Was anybody at the desk?'],[T,'That’s where I put my hand down to reach the lamp.']]);d.light=1;NS.save();return}
-  r.lamp=on?0:1;d.light=1;NS.save();NS.sfx('click');NS.redraw();return NS.note('On the glass, the shadow of the shade moves with your hand. The figure at the computer slides a hand over the paper to keep its place.')};
- // cover: the print under the door; the ink is on the hand
- NSD.cover6=async function(tom){const d=this.d();await NS.say([['*','You drape the loose sheet over the lens. The ground glass goes dark.'],['*','A half-developed print is caught under the door. You pull it free. The sentence is printed twice: once on the wet paper, once across the back of the hand holding it.'],...(tom?[['YOU','Will you hold this end a second? I want to see whether that comes off.']]:[])]);
-  await NS.card('<div style="padding:18px;background:#d9d2bf;font:15px/1.5 Georgia,serif;color:#2c2416;text-align:center;border-radius:2px" id="nsInk">I come up every year. They always give me two-oh-seven.</div>',[['ok','Put it down']],'photo');
-  await NS.note('You rub at it. The ink stays on the hand as the paper moves.');d.route='paper';NS.save();return NSD.toHome()};
- // back at the machine: the keys move; you stop them however you like, by touching the computer
- NSD.atMachine=async function(tom){const s=NS.st(),d=this.d();d.machine=1;NS.save();
-  await NS.say([['*','The chair at your desk is empty. The telephone lead lies across the keys, unplugged. The space bar rises under the lead.'],['*','On the screen a sentence is being typed into Friday’s history.'],...(tom?[['YOU','Don’t come in. I can see it moving.']]:[])])};
+ // the cupboard, the lamp and the keys: see ns_d8_12
  {const R=NSD.DR[6],pc0=R.pc;R.pc=async function(){const d=this.d();if(d.machine&&!d.cam){NS.sfx('click');d.route='desk';NS.save();await NS.wait(500);return NSD.toHome()}return pc0.apply(this,arguments)}}
 
  // ---------- small buttons that did the noticing for you ----------
@@ -18223,12 +18182,6 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
    const s=t.dataset&&t.dataset.s;if(t.id==='hbsnd')return panel(C.snd);
    if(s==='home'){try{HUB.show('home')}catch(_){}tile();return}if(s&&C[s])return panel(C[s]);if(s==='puzzles'){const m=document.getElementById('hbmain');if(m)m.animate([{opacity:1},{opacity:.4},{opacity:1}],{duration:300})}};
   H.addEventListener('click',cap,true);EV.forEach(n=>document.addEventListener(n,blk,true))})};
- NSD.fakeMenu=async function(){const d=this.d();d.hist=1;NS.save();try{MUS.play('menu')}catch(e){}
-  const r=await NSD.realHome();try{MUS.play('none')}catch(e){}
-  if(r==='fallback'){await NS.card('<p>'+WRONG+'</p>',[['ok','Open']],'fm')}
-  await NS.card(NSD.roadMap(true)+'<p style="margin:8px 0 0;font-size:13px">Below the terminal the matchbook corner sticks out of the paperback. The single printed road ends at the hotel. You hold the crease open with one finger.</p>',[['ok','Keep it open']],'photo');
-  await NS.say([['YOU','It kept folding up on me. I had to tear a piece off a book of matches to keep the road open.']]);
-  return NSD._fm0.apply(this,arguments)};
  // the camera glass shows the room the right way up
  {const g=NSD.glassSvg;if(g)NSD.glassSvg=function(o){return g.call(this,o).replace('transform:scaleX(-1);','')}}}
 // ---------- shared inspections (Draft 8 table). Day-specific handlers still take precedence. ----------
@@ -18271,7 +18224,7 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
   if(day===4){if(!d.terr)return['cigs','cedge'];if(!d.studio)return['studio'];if(!d.back)return['cedge'];if(!d.reg)return desk;return['bed']}
   if(day===5){if(!d.ed)return['ed','wtable'];if(!d.four)return['wtable'];if(!d.car)return desk;if(!d.packed)return['pc','case'];if(!d.viaCar)return['walt','wagon','car'];
    if(!d.t3)return['tab3'];if(!d.back)return d.turn?['sphone']:[];if(!d.case)return['@hall207'];if(!d.q9)return['pc'];if(!d.copy)return['bed'];return['chair','phone']}
-  if(day===6){if(d.wheelOn)return['enddoor'];if(d.cam6&&!d.cam)return['ring','glass','pc'];if(d.machine&&!d.cam)return['pc'];if(!d.alb)return['desk','haw','road'];return[]}
+  if(day===6){if(d.wheelOn)return['enddoor'];if(d.machine&&!d.cam)return['pc'];if(!d.looked)return['road','up207'];if(!d.alb)return['desk','haw'];return[]}
   if(day===8){if(!d.packed)return['pc','case'];if(!d.key)return desk;return['walt']}
   return L}catch(e){return[]}};
  // walking view: a small star floated over the green screen, above the tile (drawn as a page element so the screen's outline pass can't eat it)
@@ -18295,6 +18248,106 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
  if(!document.getElementById('nsGlintCss')){const st=document.createElement('style');st.id='nsGlintCss';st.textContent='.nsGw{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0 18%,#fff6c8aa 19% 30%,transparent 31%),linear-gradient(#fff6c8,#fff6c8) center/2px 100% no-repeat,linear-gradient(#fff6c8,#fff6c8) center/100% 2px no-repeat;animation:nsGl 2.4s ease-in-out infinite}.nsGlint{animation:nsGl 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes nsGl{0%,100%{opacity:.25}50%{opacity:.95}}';document.head.appendChild(st)}
  // a clue next to the puzzle: the jetty proof hints that it reads better turned round
  {const fv=NSD.fourViews;if(fv)NSD.fourViews=function(){const c=NS.card;NS.card=function(h){if(typeof h==='string'&&h.includes('At first you can barely make out the edge of the stone.'))h=h.replace('At first you can barely make out the edge of the stone.','At first you can barely make out the edge of the stone. It might make more sense the other way up.');return c.apply(this,arguments)};const p=fv.apply(this,arguments);Promise.resolve(p).finally(()=>{NS.card=c});return p}}}
+
+// The real photographs (Dec 17). Only these are pictures: the Saturday print and its stuck insert, the third viewer,
+// the arrival, the 1948 print, the dark room on Tuesday, and the card that comes back. Day 6's full-light print keeps
+// the drawn version until its photograph exists, so the lamp reveal still lines up.
+{const SZ={ph_print:[1100,962],ph_insert:[1100,962],ph_viewer:[1000,1000],ph_arrival:[1100,962],ph_asleep:[1100,962],ph_postcard:[1200,800]};
+ // a photograph as an svg, optionally cropped to [x,y,w,h] in its own pixels
+ NSD.ph=function(n,c){const[w,h]=SZ[n]||[1100,962],v=c||[0,0,w,h];return`<svg viewBox="${v.join(' ')}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#111"><image href="${NS.src(n)}" x="0" y="0" width="${w}" height="${h}"/></svg>`};
+ // ---------- Saturday: the print and the insert stuck to its back ----------
+ const MT=NSD.MTN;NSD.MTN=function(city,vb){if(city===1)return NSD.ph('ph_print');return MT.apply(this,arguments)};
+ const pp=NSD.printPic;NSD.printPic=function(k,room,o){o=o||{};
+  if(k==='arrival')return NSD.ph('ph_arrival');
+  if((k==='mtn_gift'||k==='mtn_win'||k==='mtn_over')&&o.city)return NSD.ph('ph_print');
+  return pp.apply(this,arguments)};
+ NSD.sheets=async function(own){const d=this.d();
+  const pic=o=>`<div style="position:relative;overflow:hidden">${NSD.ph('ph_print')}${o.thru?`<img src="${NS.src('ph_insert')}" alt="" style="position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);opacity:${o.lamp?.5:0};mix-blend-mode:multiply">`:''}${o.lamp?'<i style="position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,#fff6d855,#0000 70%)"></i>':''}</div>`;
+  let lamp=false,apart=false;
+  for(;;){const html=apart?`<div style="display:grid;gap:8px">${pic({})}<div style="background:#fbf8f0;box-shadow:0 1px 4px #0006"><img src="${NS.src('ph_insert')}" alt="A Christmas insert: little gingerbread houses with red roofs." style="width:100%;display:block"></div></div>`:pic({thru:1,lamp});
+   const b=apart?[['ok','Put them down']]:[['l',lamp?'Lower it':'Hold it up to the lamp'],['a','Pull the sheets apart']];
+   const k=await NS.card(html,b,'photo');
+   if(k==='l'){lamp=!lamp;NS.sfx('paper');if(lamp&&!d.roofs){d.roofs=1;NS.save()}continue}
+   if(k==='a'){apart=true;NS.sfx('paper');d.apart=1;NS.save();if(d.ed&&d.roofs&&!d.edroof){d.edroof=1;NS.save();await NS.say([['YOU','I was about to ask where all those houses had sprung up.'],['ED','Took us till midnight to put the last one on. The roof’s a piece of the chef’s gingerbread.']])}continue}
+   break}};
+ // the front of the Saturday print and a closer look
+ {const cb=NSD.DX[2]&&NSD.DX[2].cambox;if(cb){const c0=NS.card;
+  NSD.DX[2].cambox=async function(){const swap=(h,b,k)=>{if(typeof h==='string'&&h.includes('last of the sun is catching on windows'))h=NSD.ph('ph_print')+'<p style="margin:8px 0 0;font-size:13px">A long valley under snow. Far down on the floor of it, two old stone bridges cross the frozen river.</p>';
+     else if(typeof h==='string'&&h.includes('You can count six bridges'))h=NSD.ph('ph_print',[560,500,560,330])+'<p style="margin:8px 0 0;font-size:13px">No road runs to either bridge. The snow on both banks is smooth.</p>';return c0.call(NS,h,b,k)};
+    NS.card=swap;try{return await cb.apply(this,arguments)}finally{NS.card=c0}}}}
+ // ---------- Sunday: the third viewer ----------
+ Object.assign(NSD.LM,{suns:'Two suns, side by side, low over the hills. Each one lays its own road of light across the water.',
+  avenue:'Flowers in every window box. Something yellow is blowing along the quay.',palace:'The tallest tower has no windows on this side. A bell hangs at the top, quite still.'});
+ {const cv=NSD.carcosaView;NSD.carcosaView=function(){const st0=NS.still;NS.still=function(o){if(o&&o.W===2400&&o.hots&&String(o.body&&o.body()).includes('carcosa')){
+    o=Object.assign({},o,{W:1000,at:500,body:()=>NS.img('ph_viewer',0,0,1000,1000),hots:[['suns',500,320,340,95,'Light'],['bridges',420,505,570,115,'Upper bridge'],['avenue',16,440,400,230,'Avenue'],['water',80,705,840,235,'Lake'],['palace',100,235,350,230,'Far shore']]})}
+   return st0.call(NS,o)};try{return cv.apply(this,arguments)}finally{NS.still=st0}}}
+ // ---------- Tuesday: the second copy, in the dark ----------
+ const sc0=NSD._sc0=NSD.secondCopy;
+ NSD.secondCopy=function(){if(NS.st().day>=6)return sc0.apply(this,arguments);return NSD.ph('ph_asleep')};
+ NSD.crowdCopy=function(){return sc0.call(this).replace('</svg>',`<g opacity=".9"><image href="${NS.src('pp_crowd_room')}" x="760" y="560" width="1300" height="460"/></g><rect x="760" y="250" width="1300" height="720" fill="#070818" opacity=".28"/></svg>`)};
+ // ---------- Checkout: the card that comes back ----------
+ NSD.groupPrep=async function(){};
+ NSD.souvenir=async function(){const s=NS.st(),x=this.x7(),pc=s.pc||{},again=s.step==='done';
+  if(!again){await NS.card(`<div style="position:relative">${this.cardBack(pc,true)}<b style="position:absolute;right:38px;top:8px;width:74px;height:74px;border:2px solid #3a3a3a99;border-radius:50%;font:700 9px/1.25 Georgia,serif;color:#3a3a3acc;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg)">NORTHSTAR<br>DEC 20<br>1975</b></div>`,[['ok','Turn it over']]);x.card=1;NS.save();await NS.say([['YOU','Well, you won.']])}
+  await NS.card(`<img src="${NS.src('ph_postcard')}" alt="The guests in the lobby, smiling. In the middle someone in your coat is looking down, signing a postcard." style="width:100%;display:block"><p style="text-align:center;margin:6px 0 0;font:italic 12px Georgia,serif">Wish you were here.</p>`,[['ok','Put down the card']],'photo');
+  if(!again){this.pay();s.step='done';NS.save()}NS.exit()}}
+
+// Day 6, focused (Dec 17). The drive shows you something. Mrs. Hawberk is on the main path. The cupboard is one look.
+// Then 207: the keys are moving, your home screen holds the wrong answer, you put it back to the truth, good night.
+// Day 7: one line of why he wants your seat before you sit down.
+{const H='MRS. HAWBERK',T='TOM',fine=t=>`<p style="margin:8px 0 0;font-size:13px">${t}</p>`;
+ const WRONG='I come up every year. They always give me two-oh-seven.',TRUE='No. I had to get a map out just to see where it was.';
+ // ---------- the drive: your window has someone in it ----------
+ NSD.DX[6]=NSD.DX[6]||{};
+ NSD.DX[6].up207=async function(){const d=this.d();d.looked=1;NS.save();
+  await NS.note('The room looks smaller from here. Somebody is sitting in your armchair by the window, with their back to the glass.');
+  const k=await NS.ask([['s','Keep watching'],['x','Step back']],'','');
+  if(k==='s')await NS.note('They don’t move. A chain rattles downhill. When you look up again the curtain is closed.')};
+ // ---------- Mrs. Hawberk comes up ----------
+ NSD.hawHall=async function(where){const s=NS.st(),f=s.f,d=this.d();if(d.hawHall)return;d.hawHall=1;NS.save();
+  await NS.say([['*',where==='door'?'Heels on the stairs. Three knocks. Mrs. Hawberk, on the other side of the chain.':'Heels on the stairs. Mrs. Hawberk stops at the top with one hand on the rail.']]);
+  if(f.admit)return NS.say([[H,'I heard it from the desk.'],['YOU','You heard it from the desk last night too, didn’t you?'],['*','She doesn’t answer.']]);
+  await NS.say([[H,'I heard it from the desk. Is anybody hurt?'],['YOU','You let them in. On Friday. All of them, round my bed.'],[H,'Yes.'],['YOU','Who opened the door?'],[H,'I did.'],['YOU','How long were you in my room?'],[H,'The night man keeps the book. I’ll have it at the desk for you when you go.']]);
+  f.admit=1;f.nodear=1;f.book=1;NS.save()};
+ // ---------- the cupboard: one look ----------
+ NSD.hallCam=async function(how){const s=NS.st(),d=this.d();d.cam6=how;NS.save();try{NS.back('',null)}catch(e){}
+  if(how==='chain')await NS.say([['*','Tom brings something heavy to the gap in your door and holds it up to the chain.'],[T,'This was in the cupboard. Can you see your window in that little square?']]);
+  else await NS.say([['*','The cupboard door swings back. The tin of wax rolls to a stop. Inside, a camera on a stand faces the wall of your room.']]);
+  await NS.card(NSD.glassSvg({})+fine('On the ground glass, the chair at your desk slides out. Someone in your clothes sits down and starts to type.'),[['ok','Look away']],'photo');
+  if(how==='chain')await NS.say([['YOU','I can see the back of my own chair. I’m standing right here.']]);
+  else if(how==='saw')await NS.say([['YOU','I locked that door. I’ve got the key in my hand.'],[T,'I saw you come out.'],['YOU','Then who’s that sitting at my desk?']]);
+  else await NS.say([['YOU','I’ve been downstairs. That door’s locked.'],[T,'I’ve been up here since I left you. Nobody’s gone in.'],['YOU','Then who’s that sitting at my desk?']]);
+  await this.hawHall(how==='chain'?'door':'hall');
+  if(how!=='chain'){await NS.say([['YOU','I’m going in.']]);NS.sfx('key');s.inRoom=1;NS.set({inRoom:1});NS.save();await NS.cut(async()=>NSD.room(),300)}
+  return this.atMachine(how!=='chain')};
+ // staying in: Tom frees himself, Mrs. Hawberk comes to your door, then the keys
+ NSD.stayIn=async function(){const s=NS.st(),d=this.d();d.wheelOn=0;d.free='self';NS.save();
+  await NS.say([['*','The other end of the linen whips free. Tom has tipped the cart himself. His hand withdraws.']]);
+  if(!s.inRoom){s.inRoom=1;NS.save();this.room()}await this.hawHall('door');return this.atMachine(false)};
+ // ---------- 207: the keys move ----------
+ NSD.atMachine=async function(tom){const d=this.d();d.machine=1;NS.save();try{NS.redraw()}catch(e){}
+  await NS.say([['*','The chair at your desk is empty. The telephone lead is unplugged and lying across the keys.'],['*','The keys are moving anyway.'],...(tom?[['YOU','Stay out there, Tom. I can see it.']]:[])])};
+ // touching the computer opens your home screen; the recent session holds the wrong answer; you put it back
+ NSD.fakeMenu=async function(){const s=NS.st(),d=this.d();d.hist=1;NS.save();try{MUS.play('menu')}catch(e){}
+  const r=await NSD.realHome();try{MUS.play('none')}catch(e){}
+  const page=t=>`<h3 style="letter-spacing:.14em;font-size:13px">DEC 19 • PRIVATE / Q</h3><div style="font:13px/1.5 'Courier New',monospace;color:#9fe0b0;background:#0b130f;border:1px solid #2c4a3a;border-radius:8px;padding:10px"><p style="margin:0">Q&gt; Have you been to Northstar before?</p><p style="margin:4px 0 0">YOU&gt; ${t}</p></div>`;
+  await NS.card(page(WRONG)+fine('That isn’t what you said.'),[['c','Put it back the way it was']],'fm');
+  s.pq=s.pq||{};s.pq.staged=1;d.menu=1;NS.save();
+  const pr=NS.card(page('<span id="nsFix"></span><b id="nsCur">\u2588</b>'),[['ok','Good night']],'fm'),M=$('nsModal'),bt=M&&M.querySelector('.ns-btns'),fx=M&&M.querySelector('#nsFix');if(bt)bt.style.visibility='hidden';
+  for(let n=1;n<=TRUE.length;n++){if(fx)fx.textContent=TRUE.slice(0,n);if(TRUE[n-1]!==' ')NS.sfx('step');await NS.wait(60)}await NS.wait(800);const cu=M&&M.querySelector('#nsCur');if(cu)cu.remove();
+  if(M&&bt){const add=t=>{const q=document.createElement('p');q.style.cssText='margin:8px 0 0;font-size:13px';q.textContent=t;bt.parentNode.insertBefore(q,bt)};
+   add('A hand comes down on the other side of the glass, flat over the answer. There’s a pale circle on the third finger where a ring would fit.');await NS.wait(1800);
+   add('It stays there a long time. Then it lifts away.');await NS.wait(1200)}
+  if(bt)bt.style.visibility='';await pr;
+  return this.endDay('<div style="text-align:center"><p style="margin:0 0 8px">December 24 • Christmas Eve</p><p style="margin:0"><b>Thursday • Christmas Morning</b></p></div>',{quiet:1})};
+ NSD.toHome=async function(){const d=this.d();d.cam=1;NS.save();try{NSM.stop()}catch(e){}await this.blank('#0b0f14');return this.fakeMenu()};
+ // the help line once the keys are moving
+ {const th=NSD.TH[6];NSD.TH[6]=function(s,f,d){if(d.machine&&!d.cam)return['It’s still typing.','My computer, on the desk.','I’ll put my hand on the keys.'];return th.apply(this,arguments)}}
+}
+// ---------- Day 7: why he wants your seat ----------
+{const kg=NSD.kingDoor;NSD.kingDoor=async function(){const x=this.x7();if(!x.motive){x.motive=1;NS.save();
+   await NS.say([['*','The long table is set for two. The chair across from yours is already taken.'],['*','He’s wearing your coat.'],['*','Whoever wins keeps the seat in 207. The other one stays in the picture.']])}
+  return kg.apply(this,arguments)}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
