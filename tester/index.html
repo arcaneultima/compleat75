@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1040">
+<meta name="c75-build" content="1041">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -180,7 +180,8 @@ color:#1c1912;background:linear-gradient(#e2c37f,#a8823f);box-shadow:0 2px 0 #4e
 .shake{animation:shk .32s}
 @keyframes shk{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(1px,2px)}}
 .scan{position:absolute;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(rgba(0,0,0,.08) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-</style></head>
+</style><style id="c75pre">#app{visibility:hidden}</style>
+</head>
 <style>
 .fxc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #beams{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1122,7 +1123,7 @@ details.rules summary{font:700 12px var(--disp);letter-spacing:.2em;color:var(--
  <div class="ov" id="reveal"><div class="panel"><h3 id="rvh">HAND REVEALED</h3><div class="row" id="rvrow"></div><div class="hint" style="text-align:center;font-size:11px;color:#8d8670">tap to close</div></div></div>
  <div class="ov" id="rearr"><div class="panel"><h3 id="rah">REARRANGE</h3><p id="rap">Tap two directives to swap them.</p><div class="slots" id="raslots"></div><div style="text-align:center;display:flex;gap:8px;justify-content:center"><button class="act" id="rano">KEEP</button><button class="act" id="raok">CONFIRM</button></div></div></div>
  <div class="ov" id="logp"><div class="panel" id="logbody"></div></div>
- <div class="ov on" id="title">
+ <div class="ov" id="title">
   <div class="logo">COMPLEAT<br>'75</div>
   <div class="pickh">CHOOSE 3 DIRECTIVES <span id="pickn">0/3</span></div><div id="pick"></div><p class="pickp">The machine fields 3 of the others.</p>
   <button class="big-btn" id="deploy">TAP TO DEPLOY</button>
@@ -17271,89 +17272,12 @@ Object.assign(NSK,{CW:64,COL:['#000000','#414FBB','#9DB5FF','#FFE434','#D9A21B',
  const mem=(id,k)=>{const s=NS.st();s.gm=s.gm||{};s.gm[id]={k,t:(s.gt=(s.gt||0)+1),d:s.day};NS.save()},got=id=>((NS.st().gm||{})[id]||{}).k,ask1=(k,l)=>NS.ask([[k,l]],'','');
  // id, what you can see of them, sprite, where they are by day, what happens, what comes back on Wednesday
  const G=NSD.GUESTS=[
- {id:'g01',n:'Man in striped pajamas',w:'MAN',app:ap('sidepart','h1','c2'),at:{1:'drive',3:'drive'},
-  go:async(d)=>{if(d===1){await say([['MAN','Hey! How much room have I got back there?']]);await NS.ask([['w','Wave him back'],['x','Let him stop on his own']],'','');await say([['MAN','That’ll do me. Thanks.']]);return mem('g01','fri')}await say([['MAN','Third one in. Leave the wipers up, would you?']]);if(!got('g01'))mem('g01','sun')},
-  rec:k=>k==='fri'?'The man who wanted you to watch his bumper.':null},
- {id:'g02',n:'Woman in a purple gown',w:'WOMAN',dress:1,app:ap('bob','h1','c6'),at:{1:'lounge',3:'lounge'},
-  go:async d=>{if(d===1)await say([['WOMAN','Can you hear the score from there? I’d turn it up but that poor man’s been asleep since lunch.'],['MAN, UNDER THE PAPER','Two to one.']]);else await say([['WOMAN','I’ve got the weather on. He can come over and change it himself if he wants the hockey.']]);mem('g02','radio')},rec:()=>'The woman at the radio.'},
- {id:'g05',n:'Man with a mustache',w:'MAN',app:ap('slick','h2','c9'),at:{2:'drive',4:'dining'},
-  go:async d=>{if(d===2){await say([['MAN','You’re in the picture. Move over, please.']]);return mem('g05','pic')}return note('He and his brother are at separate tables reading the same newspaper.')},rec:k=>k==='pic'?'He wanted you out of the picture.':null},
- {id:'g06',n:'Woman in a pale gown',w:'WOMAN',dress:1,app:ap('long','h2','c11'),at:{1:'shop',4:'shop'},
-  go:async d=>{if(d===1){await say([['WOMAN','I was next.']]);return mem('g06','next')}return note('She’s at the counter again, filling in a mailing label.')},rec:k=>k?'The woman ahead of you in the shop.':null},
- {id:'g07',n:'Man in square glasses',w:'MAN',app:ap('midpart','h3','c7',{glasses:'half'}),at:{2:'lounge',3:'lounge'},
-  go:async d=>{if(d===2){await say([['MAN','I’m still reading that.']]);const k=await NS.ask([['w','Wait'],['x','Leave it']],'','');if(k==='w')await note('He folds it exactly along the crease and offers it to you without looking up.');return mem('g07','paper')}await say([['MAN','You can take it. They didn’t get the late scores in.']]);mem('g07','paper')},rec:()=>'Half a newspaper folded across his knees.'},
- {id:'g08',n:'Man in a nightcap',w:'MAN',app:ap('bald','h9','c12'),at:{1:'lounge',3:'lounge',4:'lounge'},
-  go:async d=>{const k0=got('g08');const sit=async(t,m)=>{const k=await NS.ask([['s','Sit'],['x','Walk on']],'','');if(k==='s'){await note(t);mem('g08',m)}};
-   if(d===1||(d===4&&!k0)){await note('The chair opposite is empty. He sits with his cup between both hands.');return sit('He pushes the sugar across to you. You take a lump for the saucer.','sugar')}
-   if(d===3){if(k0!=='sugar')return note('He sits with his cup between both hands.');await note('There’s a cup upside down on the saucer opposite him. He takes the pot off the warmer.');await say([['MAN','I was beginning to think you took it upstairs on Sundays.']]);return mem('g08','sunday')}
-   await note('He has two cups ready. A waiter reaches across to clear one.');await say([['MAN','That one’s spoken for.']]);mem('g08','kept')},
-  rec:k=>k==='kept'?'He kept your place.':k?'He pushed the sugar over to you.':null},
  {id:'g09',n:'Woman in pink rollers',w:'WOMAN',dress:1,app:ap('bun','h4','c5'),at:{2:'hall',5:'hall'},
   go:async d=>{const s=NS.st(),f=s.f;if(d===2){await say([['WOMAN','Go around behind me, honey. Can you see scalp anywhere?']]);await ask1('p','Point to the spot near the edge');await say([['WOMAN','Way over there? Hold on, let me get a pin.']]);f.g09hair=1;return mem('g09','hair')}
    await say([['WOMAN','Would you look at this thing? Every time I take it out I find I’ve got my hand up here again.']]);const pr=s.proofs||{},o=[];if(pr.one&&pr.two)o.push(['m','Have you ever seen that picture of you by the fountain?']);o.push(['h','Hold the pin'],['x','Walk on']);const k=await NS.ask(o,'','');
    if(k==='m'){await say([['YOU','Have you ever seen that picture of you by the fountain? There’s a man getting into his coat.'],['WOMAN','Oh, I made him go back for the one where I was laughing. He’d have had it framed crooked if I hadn’t drawn him a line.'],['YOU','Did he get it home?'],['WOMAN','I expect so. He was very careful with things.']]);return mem('g09','print')}
    if(k==='h'){f.g09pin=1;if(!got('g09'))mem('g09','pin');NS.save()}},
   rec:k=>k==='print'?'She wanted the one where she was laughing.':k==='hair'?'She asked you about the back of her hair.':null},
- {id:'g10',n:'Man in black spectacles',w:'MAN',app:ap('sidepart','h5','c10',{glasses:'half'}),at:{2:'over',4:'over'},
-  go:async d=>{if(d===2){await note('He stands in the middle of the path, looking over the rail. He steps aside without taking his eyes off the valley.');return mem('g10','path')}return note('He’s folded his newspaper into a pad to lean his elbows on.')},rec:k=>k?'You had to squeeze past him on the path.':null},
- {id:'g11',n:'Woman in pale flannel',w:'WOMAN',dress:1,app:ap('shag','h4','c11'),at:{1:'lounge',2:'lounge',3:'lounge',5:'lobby'},
-  go:async d=>{if(d===1){await say([['WOMAN','Are you waiting to use this? I can move. Just, if it rings, it’s my little boy. They promised me they’d put him through down here.']]);return mem('g11','call')}
-   if(d===2){await say([['WOMAN','I keep thinking that’s mine.']]);return mem('g11','call')}
-   if(d===3){await say([['WOMAN','I went upstairs for five minutes yesterday. When I came back the man at the cigar counter said it’d rung the whole time.']]);return mem('g11','tray')}
-   if(!NSD.d().car)return note('She has emptied her purse onto the counter.');
-   await say([['WOMAN','He was seven when we came up. I remember because we had to go back for bigger boots.'],[H,'You can leave the photograph with me if you like.'],['WOMAN','I suppose he’d have to be quite a bit older than that now.']]);mem('g11','photo');
-   const k=await NS.ask([['w','Wait with her'],['x','Go']],'','');if(k==='w'){await note('She shows you how the photographer has filled in a missing front tooth with white paint.');mem('g11','tooth')}},
-  rec:k=>({tooth:'She showed you the painted tooth.',photo:'She was looking for her boy’s photograph.',tray:'She had breakfast by the telephone.',call:'She was waiting for a call.'})[k]||null},
- {id:'g12',n:'Man in a russet coat',w:'MAN',app:ap('bald','h8','c3'),at:{1:'lobby',4:'lobby'},
-  go:async d=>{if(d===1){await say([['MAN','Go around, please.'],['MAN','I’m fine. I always stop here.']]);return mem('g12','turn')}await say([['MAN','You take your time, Jean.']]);if(!got('g12'))mem('g12','arm')},rec:k=>k==='turn'?'He stopped at the turn in the stairs.':null},
- {id:'g13',n:'Woman in a rose coat',w:'WOMAN',dress:1,app:ap('sh_curly','h9','c4'),at:{2:'lobby',4:'lobby'},
-  go:async d=>{if(d===2){await say([['WOMAN','He used to be halfway up the next flight by the time I got my foot on that first step.']]);return mem('g13','foot')}return note('She takes his arm. They start again together.')},rec:k=>k?'The woman who waited at the foot of the stairs.':null},
- {id:'g14',n:'Man with a scraper',w:'MAN',app:ap('messy','h2','c2'),at:{3:'drive',5:'drive'},
-  go:async d=>{if(d===3){await say([['MAN','Which one’s yours? I’m doing the whole row before this stuff sets up again.']]);await ask1('p','Point to the hotel wagon');await say([['MAN','He still got that crack down the middle? I’ll go easy on it.']]);return mem('g14','sun')}await note('Walt’s windshield is clear. He’s working on the side mirrors.');mem('g14','tue')},
-  rec:k=>k==='tue'?'He cleared the ice off Walt’s car.':k?'The man with the scraper.':null},
- {id:'g15',n:'Woman in a faded red gown',w:'WOMAN',dress:1,app:ap('sh_curly','h4','c1'),at:{1:'dining',3:'dining'},
-  go:async d=>{if(d===1){await say([['WOMAN','I’ve got the slip right here. We paid for the meals when we paid for the room.'],['WAITER','I’ll get the manager.'],['WOMAN','You said that when you brought the coffee. I’d like you to get him while I’m sitting here.']]);return mem('g15','slip')}return note('Her check comes folded in half. She opens it before the waiter leaves.')},
-  rec:k=>k?'She kept the waiter at her table.':null},
- {id:'g16',n:'Man with a crossword',w:'MAN',app:ap('sidepart','h3','c8',{glasses:'half'}),at:{2:'lounge',3:'lounge'},
-  go:async d=>{const k0=got('g16');if(d===2){await say([['MAN','Can you think of another word for a harbor? I’ve had harbor in there since breakfast. Trouble is, that gives me a five-letter month starting with H.']]);await ask1('l','Lean over to see the clue');
-    await say([['MAN','Here, I’ll turn it around. Mind your elbow, that coffee’s full.'],['*','Six letters. A place to tie up a boat. Only the second letter, A, is in ink.']]);const k=await NS.ask([['m','Marina'],['h','Harbor']],'','');
-    if(k==='m'){await say([['MAN','I’ve been trying to get April to work all morning.'],['MAN','You’re right. Damn it.'],['*','He rubs out the pencil marks and writes MARINA around the inked A.']]);return mem('g16','solved')}await say([['MAN','Leave it. I’ll do the bottom half and come back to it.']]);return mem('g16','met')}
-   if(k0==='solved')return say([['MAN','March. That was fourteen down. You were right about the M.']]);if(k0==='met')return say([['MAN','Marina. Woke up at four with it.']]);return note('He’s doing the crossword in pencil.')},
-  rec:k=>k?'The man who turned his crossword around for you.':null},
- {id:'g17',n:'Woman in a yellow housecoat',w:'WOMAN',dress:1,app:ap('long','h5','c7'),at:{1:'shop',2:'shop'},
-  go:async d=>{if(d===1){await note('She counts the bills in her purse twice. She puts the little bell back on the shelf.');return mem('g17','bell')}return note('She’s come back with the exact change.')},rec:k=>k?'She put the bell back.':null},
- {id:'g18',n:'Man in a blue coat',w:'MAN',app:ap('buzz','h2','c8'),at:{2:'dining',4:'dining'},
-  go:async d=>{if(d===2){await say([['MAN','My wife’s sitting here.']]);return mem('g18','seat')}return note('He moves a cup to the left of the empty plate.')},rec:k=>k?'He was saving a seat.':null},
- {id:'g19',n:'Woman in a lilac gown',w:'WOMAN',dress:1,app:ap('bob','h1','c6'),at:{3:'dining',4:'dining'},
-  go:async d=>{if(d===3){await note('She unfolds a letter. Her husband takes off his glasses and leans in to listen. She reads quietly enough that you can only catch a name here and there.');return mem('g19','letter')}return note('She picks up the cup with her left hand. Neither of them speaks.')},rec:k=>k?'She read him a letter at breakfast.':null},
- {id:'g20',n:'Man in a brown coat',w:'MAN',app:ap('bald','h3','c9'),at:{1:'lobby',4:'lobby',5:'lobby'},
-  go:async d=>{if(d===1){await say([['MAN','Where did you hang your coat?']]);await ask1('p','Point upstairs');await note('He drapes his over the banister and goes into the dining room.');return mem('g20','coat')}return note(d===4?'His coat’s over the same rail.':'A wet patch is drying on the carpet underneath.')},rec:k=>k?'He left his coat on the stairs.':null},
- {id:'g21',n:'Man with dark curls',w:'MAN',app:ap('coils','h1','c10'),at:{2:'lobby',3:'lobby'},
-  go:async d=>{if(d===2)await say([['MAN','Can you bring it down a whole step?'],['PIANIST','I’ve got people singing it in this key.'],['MAN','You’ve got one lady humming.']]);else await say([['MAN','There. Stay there.']]);mem('g21','sing')},rec:()=>'You remember his singing voice.'},
- {id:'g22',n:'Woman in a burgundy coat',w:'WOMAN',dress:1,app:ap('bun','h3','c1',{glasses:'half'}),at:{3:'shop',5:'shop'},
-  go:async d=>{if(d===3){await note('She puts on her glasses to read the prices through the glass.');return mem('g22','glass')}return note('The clerk is wrapping a spoon in tissue paper for her.')},rec:k=>k?'The woman at the glass counter.':null},
- {id:'g23',n:'Man with a gray beard',w:'MAN',app:ap('messy','h8','c12'),at:{1:'court',2:'court'},
-  go:async d=>{if(d===1){await say([['MAN','Dogs on the other side of the hedge. I’ll sit here till they go.']]);return mem('g23','rabbit')}await say([['MAN','I only saw the one. Did you see two?']]);mem('g23','rabbit')},rec:()=>'He sat out in the cold for a rabbit.'},
- {id:'g24',n:'Woman with a cream bow',w:'WOMAN',dress:1,app:ap('sh_curly','h1','c11'),at:{2:'lounge',3:'lounge'},
-  go:async d=>{if(d===2)await say([['WOMAN','And it came to pass in those days, that there went out a decree from Caesar Augustus …'],['WOMAN','I’m sorry. I need to do it out loud. Am I bothering you?']]);else await say([['WOMAN','I know I skipped a bit. Please don’t tell me how much.']]);mem('g24','read')},rec:()=>'The woman who read aloud by the fire.'},
- {id:'g25',n:'Man with white hair',w:'MAN',app:ap('sidepart','h9','c8'),at:{1:'lobby',3:'lobby'},
-  go:async d=>{if(d===1){await say([['MAN','Excuse me, I think that’s my coat you’re leaning on.'],['MAN','No chestnut. My mistake.'],['*','Three hooks down he draws out a smooth brown chestnut, nods to you and puts it back.']]);return mem('g25','nut')}return note('He’s tying a bit of white yarn round the buttonhole of his coat.')},rec:k=>k?'The man with a chestnut in his pocket.':null},
- {id:'g26',n:'Woman in an ochre housecoat',w:'WOMAN',dress:1,app:ap('bob','h1','c7'),at:{2:'fair',3:'lounge'},
-  go:async d=>{if(d===2){await say([['WOMAN','My sister’s reading tomorrow. Is there anywhere in here where we can practice without that band?']]);return mem('g26','band')}await note('She keeps one finger under the line while her sister reads.');mem('g26','line')},rec:k=>k==='line'?'She kept her sister’s place.':k?'She was trying to get away from the band.':null},
- {id:'g27',n:'Man in large black glasses',w:'MAN',app:ap('sidepart','h9','c2',{glasses:'half'}),at:{3:'lounge',4:'lounge'},
-  go:async d=>{await say([['MAN',d===3?'Leave it on the table a minute, sweetheart.':'Is it cool enough?']]);mem('g27','milk')},rec:()=>'The man cooling milk in a saucer.'},
- {id:'g28',n:'Girl with two braids',w:'GIRL',small:1,dress:1,app:ap('braids','h3','c5'),at:{3:'court'},
-  go:async()=>{await say([['GIRL',NS.st().f.george?'You can have it back when he melts. It’ll be right here.':'We got him dressed. See?']]);mem('g28','snow')},rec:()=>NS.st().f.georgeMet?'The girl who named the snowman.':null},
- {id:'g29',n:'Woman in a blue robe',w:'WOMAN',dress:1,app:ap('sh_curly','h9','c8'),at:{1:'lobby',2:'lobby'},
-  go:async d=>{await say([['WOMAN',d===1?'Your sleeve, dear.':'Turn that one inside out for me, would you?']]);mem('g29','fire')},rec:()=>'She had her hands so close to the fire.'},
- {id:'g30',n:'Man sitting for a portrait',w:'MAN',app:ap('messy','h2','c8'),at:{2:'court',4:'court'},
-  go:async d=>{if(d===2){await note('He’s having his portrait done in charcoal. He watches you pass without moving his chin.');return mem('g30','art')}return note('He eases the portrait into a cardboard tube.')},rec:k=>k?'The man who sat for the artist.':null},
- {id:'g34',n:'Woman in a violet housecoat',w:'WOMAN',dress:1,app:ap('sh_curly','h2','c6'),at:{2:'lobby',4:'lobby'},
-  go:async d=>{if(d===2){await note('She has taken her shoes off. She’s sitting on the stairs pressing a thumb into the arch of her foot.');return mem('g34','foot')}return note('She takes the stairs in her boots.')},rec:k=>k?'The woman with the sore foot.':null},
- {id:'g35',n:'Boy with a road map',w:'BOY',small:1,app:ap('messy','h4','c8'),at:{1:'lounge',3:'dining'},
-  go:async d=>{if(d===1){await say([['BOY','Hold your finger on that dot. Right there.']]);await ask1('h','Hold it');await say([['BOY','Boy, look how much road they could’ve saved.']]);return mem('g35','thread')}return note('He’s halfway through tracing the same road on the back of a paper place mat.')},rec:k=>k?'The boy who measured the road with thread.':null},
- {id:'g36',n:'Woman in a burgundy robe',w:'WOMAN',dress:1,app:ap('bun','h9','c1',{glasses:'half'}),at:{1:'shop',4:'shop'},
-  go:async d=>{if(d===1){await say([['WOMAN','Thomas.'],[T,'Yes, Miss Gale?'],['MISS GALE','You passed me twice on those stairs. I thought perhaps you’d forgotten me.'],[T,'I saw you. I was going to come over when I had my jacket on.']]);return mem('g36','tom')}await say([[got('g36')?'MISS GALE':'WOMAN','You can put that bag down. I’m trying to give you an orange.']])},rec:k=>k?'Tom stood at attention for her.':null},
  {id:'g37',n:'Man in a checked coat',w:'MAN',app:ap('slick','h9','c3'),at:{3:'lobby',4:'lobby',5:'lobby'},
   go:async d=>{if(d===3){await say([['MAN','Leave it, please.'],['MAN','Can you hear it now, love?']]);const k=await NS.ask([['l','Listen'],['x','Walk on']],'','');if(k==='l')await say([['MAN','We used to go in together. She likes it better from out here.']]);return mem('g37','door')}
    if(d===4){if(!NSD.d().back)return note('He has one hand on the door.');await note('Two taps from the hall. He catches the door with his shoe and hums the missing part of the tune.');if(!got('g37'))mem('g37','door');return}
@@ -17390,7 +17314,7 @@ Object.assign(NSK,{CW:64,COL:['#000000','#414FBB','#9DB5FF','#FFE434','#D9A21B',
    for(let y=2;y<m.H-1&&!ok;y++)for(let x=1+((y+g.i)%2);x<m.W-1&&!ok;x+=2){if(fine&&(x>m.W-2||y>m.H-2))continue;try{if(this.safe(m,L.concat(out),x,y)){put(g,x,y,(g.i+y)%4);ok=true}}catch(e){}}}return out};
  NSD.ex.g37=async function(t){const n=t&&t.npc,g=n&&G[n.gi];if(!g)return;const s=NS.st();try{return await g.go(s.day||1)}catch(e){console.warn('northstar guest',g.id,e)}};
  // the group in the two photographs wears the same people, in the same order
- try{const R0=NSH.roster();NSH.R=R0.map((r,i)=>{const g=G[i%G.length];return Object.assign({},r,r.story?{}:{app:g.app,small:!!g.small,dress:!!g.dress,name:g.n})})}catch(e){}
+ const LOOKS=[{n:'Man in striped pajamas',app:ap('sidepart','h1','c2')},{n:'Woman in a purple gown',dress:1,app:ap('bob','h1','c6')},{n:'Man with a mustache',app:ap('slick','h2','c9')},{n:'Woman in a pale gown',dress:1,app:ap('long','h2','c11')},{n:'Man in square glasses',app:ap('midpart','h3','c7',{glasses:'half'})},{n:'Man in a nightcap',app:ap('bald','h9','c12')},{n:'Woman in pink rollers',dress:1,app:ap('bun','h4','c5')},{n:'Man in black spectacles',app:ap('sidepart','h5','c10',{glasses:'half'})},{n:'Woman in pale flannel',dress:1,app:ap('shag','h4','c11')},{n:'Man in a russet coat',app:ap('bald','h8','c3')},{n:'Woman in a rose coat',dress:1,app:ap('sh_curly','h9','c4')},{n:'Man with a scraper',app:ap('messy','h2','c2')},{n:'Woman in a faded red gown',dress:1,app:ap('sh_curly','h4','c1')},{n:'Man with a crossword',app:ap('sidepart','h3','c8',{glasses:'half'})},{n:'Woman in a yellow housecoat',dress:1,app:ap('long','h5','c7')},{n:'Man in a blue coat',app:ap('buzz','h2','c8')},{n:'Woman in a lilac gown',dress:1,app:ap('bob','h1','c6')},{n:'Man in a brown coat',app:ap('bald','h3','c9')},{n:'Man with dark curls',app:ap('coils','h1','c10')},{n:'Woman in a burgundy coat',dress:1,app:ap('bun','h3','c1',{glasses:'half'})},{n:'Man with a gray beard',app:ap('messy','h8','c12')},{n:'Woman with a cream bow',dress:1,app:ap('sh_curly','h1','c11')},{n:'Man with white hair',app:ap('sidepart','h9','c8')},{n:'Woman in an ochre housecoat',dress:1,app:ap('bob','h1','c7')},{n:'Man in large black glasses',app:ap('sidepart','h9','c2',{glasses:'half'})},{n:'Girl with two braids',small:1,dress:1,app:ap('braids','h3','c5')},{n:'Woman in a blue robe',dress:1,app:ap('sh_curly','h9','c8')},{n:'Man sitting for a portrait',app:ap('messy','h2','c8')},{n:'Woman in a violet housecoat',dress:1,app:ap('sh_curly','h2','c6')},{n:'Boy with a road map',small:1,app:ap('messy','h4','c8')},{n:'Woman in a burgundy robe',dress:1,app:ap('bun','h9','c1',{glasses:'half'})},{n:'Man in a checked coat',app:ap('slick','h9','c3')}];try{const R0=NSH.roster();NSH.R=R0.map((r,i)=>{const g=LOOKS[i%LOOKS.length];return Object.assign({},r,r.story?{}:{app:g.app,small:!!g.small,dress:!!g.dress,name:g.n})})}catch(e){}
  // beside Friday's print: the last few people this guest actually dealt with
  {const base=NSD.PEOPLE6||[];NSD.PEOPLE6=[...base,...['g03','g04'].map(id=>s=>{const m=(s.gm||{})[id];return m?[id==='g03'?'The man under the newspaper':'The woman with the knitting',id==='g03'?'You’ve seen him asleep more often than awake.':'You can almost hear the click of her needles.']:null})];
   const pp=NSD.printPeople;NSD.printPeople=async function(){const s=NS.st(),gm=s.gm||{},met=G.filter(g=>gm[g.id]&&g.rec(gm[g.id].k)).sort((a,b)=>gm[b.id].t-gm[a.id].t).slice(0,5).map(g=>[g.n.replace(/^(Man|Woman|Boy|Girl)/,m=>'The '+m.toLowerCase()),g.rec(gm[g.id].k)]);
@@ -18403,6 +18327,7 @@ if(!Q.has('nons')){const DONE={"f":{"apt0":1,"tx":1,"env":1,"inv":1,"packed":1,"
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
+try{const e=document.getElementById('c75pre');e&&e.remove()}catch(e){}
 let PICK=['FIRE','WATER','LIGHT'];try{const s=JSON.parse(localStorage.getItem('c75pick')||'null');if(Array.isArray(s)&&s.length===3&&s.every(p=>PICKPOOL().includes(p)))PICK=s}catch(e){}
 const HDR={FIRE:'overload',LIGHT:'scan',DARKNESS:'blackout',METAL:'shield',DEATH:'terminate',PLAGUE:'contagion',GRAVITY:'magnetism',LIFE:'replicate',PSYCHIC:'intercept',WATER:'recirculate',SPEED:'accelerate',SPIRIT:'resonance',MADNESS:'madness'};
 function genHdr(p,on){const P=PRO[p];return `<div class="genhdr" style="--pc:${P.c}"><div class="gh-art">${artSVG(p,on?4:1)}</div><div class="gh-name">${P.nm}</div><div class="gh-bot"><small>DIRECTIVE</small><b>${on?'COMPLEAT':'PENDING'}</b><i class="gh-dot${on?' on':''}"></i></div></div>`}
