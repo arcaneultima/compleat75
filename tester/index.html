@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1039">
+<meta name="c75-build" content="1040">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -17382,7 +17382,7 @@ Object.assign(NSK,{CW:64,COL:['#000000','#414FBB','#9DB5FF','#FFE434','#D9A21B',
  G.forEach((g,i)=>{g.i=i});
  // ---------- where they stand: the finishing pass's safe spots, the draft's people ----------
  NSH.people=function(m,L){const out=[];if(!m||m.alien||this.dream)return out;let s;try{s=NS.st();if(s.step!=='hotel')return out}catch(e){return out}const day=s.day||1;if(day>5)return out;
-  const fine=m.id==='lobby'&&NSL.d&&NSL.D&&NSL.D.fine,S=this.SL[fine?'lobbyF':m.id];if(!S)return out;const here=G.filter(g=>g.at[day]===m.id);let si=day;
+  const fine=m.id==='lobby'&&NSL.d&&NSL.D&&NSL.D.fine,S=this.SL[fine?'lobbyF':m.id];if(!S)return out;const KEEP=new Set(['g09','g31','g32','g37']),here=G.filter(g=>g.at[day]===m.id&&KEEP.has(g.id));let si=day;
   const put=(g,x,y,dir)=>out.push({k:'g37',gi:g.i,name:g.n,x,y,dir,app:g.app,fr:0,small:!!g.small,dress:!!g.dress,amb:1});
   if(m.id==='shop'){const F=[[11,9,3],[4,8,2],[11,6,0]];here.slice(0,3).forEach((g,i)=>{const[x,y,dir]=F[i];if(!L.concat(out).some(n=>n.x===x&&n.y===y))put(g,x,y,dir)});return out}
   for(const g of here){let ok=false;for(let n=0;n<S.length&&!ok;n++){const[x,y,dir]=S[(si+n)%S.length];if(!this.safe(m,L.concat(out),x,y))continue;put(g,x,y,dir);si+=n+1;ok=true}
@@ -18334,6 +18334,43 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
  NSW.cam=function(){const r=c0.call(this);try{if(typeof NSL!=='undefined'&&NSL.on&&NSL.on())return r;const m=this.m,p=this.p;if(!m||!p||p.x<0)return r;const W=m.W*16,H=m.H*16;
    const tx=W<=256?(W-256)/2:Math.max(0,Math.min(W-256,(p.fx??p.x)*16+8-128)),ty=H<=224?(H-224)/2:Math.max(0,Math.min(H-224,(p.fy??p.y)*16+8-112));
    const now=performance.now();if(mid!==m.id||!cur||now-last>500){cur={x:tx,y:ty};mid=m.id}else{const k=Math.min(1,(now-last)/140);cur.x+=(tx-cur.x)*k;cur.y+=(ty-cur.y)*k}last=now;return{x:cur.x,y:cur.y}}catch(e){return r}}}
+
+// Legibility: a soft glint over whatever moves the story forward right now (walking view and still scenes).
+// Flavor objects stay plain. The glint follows the same state as the Help thoughts.
+{NSD.glintKeys=function(){try{const s=NS.st(),f=s.f||{},d=s.d||{},r=s.room||{},day=s.day||1,L=[];
+  if(s.step==='xmas'){const x=this.x7?this.x7():{};return x.bead?['kfar']:['kpc','kfar']}
+  if(s.step!=='hotel')return L;
+  const desk=['haw','desk'];
+  if(day===1){if(!f.key)return desk;if(!(r.unpacked||(s.mv&&s.mv.r&&s.mv.r.hall)))return['@hall207'];return f.eve?['bed']:[]}
+  if(day===2){if(!d.env)return['cambox'];if(!d.hawv)return desk;return['bed']}
+  if(day===3){if(!d.seen)return['v3'];if(!d.film)return['tv','ltv'];return['bed']}
+  if(day===4){if(!d.terr)return['cigs','cedge'];if(!d.studio)return['studio'];if(!d.back)return['cedge'];if(!d.reg)return desk;return['bed']}
+  if(day===5){if(!d.ed)return['ed','wtable'];if(!d.four)return['wtable'];if(!d.car)return desk;if(!d.packed)return['pc','case'];if(!d.viaCar)return['walt','wagon','car'];
+   if(!d.t3)return['tab3'];if(!d.back)return d.turn?['sphone']:[];if(!d.case)return['@hall207'];if(!d.q9)return['pc'];if(!d.copy)return['bed'];return['chair','phone']}
+  if(day===6){if(d.wheelOn)return['enddoor'];if(d.cam6&&!d.cam)return['ring','glass','pc'];if(d.machine&&!d.cam)return['pc'];if(!d.alb)return['desk','haw','road'];return[]}
+  if(day===8){if(!d.packed)return['pc','case'];if(!d.key)return desk;return['walt']}
+  return L}catch(e){return[]}};
+ // walking view: a small star floated over the green screen, above the tile (drawn as a page element so the screen's outline pass can't eat it)
+ const pr=NSCRT.present;NSCRT.present=function(now){const r=pr.apply(this,arguments);try{NSD.glintWorld(now||performance.now())}catch(e){}return r};
+ NSD.glintWorld=function(now){let L=document.getElementById('nsGlintL');const c=$('nsCrt')||$('nsCv');
+  const on=NS.el&&NS.mode==='world'&&NSW.m&&c&&!(typeof NSL!=='undefined'&&NSL.on&&NSL.on());if(!on){if(L)L.innerHTML='';return}
+  if(!L){L=document.createElement('div');L.id='nsGlintL';L.style.cssText='position:fixed;pointer-events:none;z-index:9999';document.body.appendChild(L)}
+  const R=c.getBoundingClientRect();Object.assign(L.style,{left:R.left+'px',top:R.top+'px',width:R.width+'px',height:(R.width*224/256)+'px'});
+  const K=new Set(NSD.glintKeys()),m=NSW.m,P=[];
+  if(K.size){for(const z of(m.zones||[]))if(K.has(z[4]))P.push([z[0]+(z[2]-1)/2,z[1]]);
+   for(const o of(NSW.objs(m)||[]))if(o[3]&&K.has(o[3].k))P.push([o[1],o[2]]);
+   for(const n of(NSW.npcs||[]))if(K.has(n.k)&&!n.hide)P.push([n.fx??n.x,(n.fy??n.y)-1]);
+   if(K.has('@hall207')&&m.id==='hall')P.push([16,5])}
+  const cam=NSW.cam(),key=P.map(p=>p.join()).join('|');if(L._k!==key){L._k=key;L.innerHTML=P.map(()=>'<i class="nsGw"></i>').join('')}
+  [...L.children].forEach((e,i)=>{const[x,y]=P[i];e.style.left=((x*16+8-cam.x)/256*100)+'%';e.style.top=((y*16-2-cam.y)/224*100)+'%'})};
+ // still scenes (207, the camera, the door): a slow pulse at the top of the hotspot
+ const sh=NS.stillHits;NS.stillHits=function(){const r=sh.apply(this,arguments);try{const h=$('nsHits'),o=this.S;if(!h||!o)return r;const K=new Set(NSD.glintKeys());if(!K.size)return r;
+   const L=typeof o.hots==='function'?o.hots():o.hots;const NSs='http://www.w3.org/2000/svg';
+   for(const[k,x,y,w]of L||[]){if(!K.has(k))continue;const g=document.createElementNS(NSs,'g');g.setAttribute('pointer-events','none');g.setAttribute('class','nsGlint');
+    g.innerHTML=`<path d="M${x+w/2} ${y-26}l5 17 17 5-17 5-5 17-5-17-17-5 17-5z" fill="#fff6c8"/><circle cx="${x+w/2}" cy="${y-4}" r="3" fill="#fff"/>`;h.appendChild(g)}}catch(e){}return r};
+ if(!document.getElementById('nsGlintCss')){const st=document.createElement('style');st.id='nsGlintCss';st.textContent='.nsGw{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0 18%,#fff6c8aa 19% 30%,transparent 31%),linear-gradient(#fff6c8,#fff6c8) center/2px 100% no-repeat,linear-gradient(#fff6c8,#fff6c8) center/100% 2px no-repeat;animation:nsGl 2.4s ease-in-out infinite}.nsGlint{animation:nsGl 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes nsGl{0%,100%{opacity:.25}50%{opacity:.95}}';document.head.appendChild(st)}
+ // a clue next to the puzzle: the jetty proof hints that it reads better turned round
+ {const fv=NSD.fourViews;if(fv)NSD.fourViews=function(){const c=NS.card;NS.card=function(h){if(typeof h==='string'&&h.includes('At first you can barely make out the edge of the stone.'))h=h.replace('At first you can barely make out the edge of the stone.','At first you can barely make out the edge of the stone. It might make more sense the other way up.');return c.apply(this,arguments)};const p=fv.apply(this,arguments);Promise.resolve(p).finally(()=>{NS.card=c});return p}}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
