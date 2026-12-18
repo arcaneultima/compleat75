@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1042">
+<meta name="c75-build" content="1043">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18252,7 +18252,7 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
 // The real photographs (Dec 17). Only these are pictures: the Saturday print and its stuck insert, the third viewer,
 // the arrival, the 1948 print, the dark room on Tuesday, and the card that comes back. Day 6's full-light print keeps
 // the drawn version until its photograph exists, so the lamp reveal still lines up.
-{const SZ={ph_print:[1100,962],ph_insert:[1100,962],ph_viewer:[1000,1000],ph_arrival:[1100,962],ph_asleep:[1100,962],ph_postcard:[1200,800]};
+{const fine=t=>`<p style="margin:8px 0 0;font-size:13px">${t}</p>`;const SZ={ph_print:[1100,962],ph_insert:[1100,962],ph_viewer:[1000,1000],ph_arrival:[1100,962],ph_asleep:[1100,962],ph_postcard:[1200,800],ph_crowd:[1100,962],ph_beads:[1100,962]};
  // a photograph as an svg, optionally cropped to [x,y,w,h] in its own pixels
  NSD.ph=function(n,c){const[w,h]=SZ[n]||[1100,962],v=c||[0,0,w,h];return`<svg viewBox="${v.join(' ')}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#111"><image href="${NS.src(n)}" x="0" y="0" width="${w}" height="${h}"/></svg>`};
  // ---------- Saturday: the print and the insert stuck to its back ----------
@@ -18281,10 +18281,27 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
  {const cv=NSD.carcosaView;NSD.carcosaView=function(){const st0=NS.still;NS.still=function(o){if(o&&o.W===2400&&o.hots&&String(o.body&&o.body()).includes('carcosa')){
     o=Object.assign({},o,{W:1000,at:500,body:()=>NS.img('ph_viewer',0,0,1000,1000),hots:[['suns',500,320,340,95,'Light'],['bridges',420,505,570,115,'Upper bridge'],['avenue',16,440,400,230,'Avenue'],['water',80,705,840,235,'Lake'],['palace',100,235,350,230,'Far shore']]})}
    return st0.call(NS,o)};try{return cv.apply(this,arguments)}finally{NS.still=st0}}}
- // ---------- Tuesday: the second copy, in the dark ----------
- const sc0=NSD._sc0=NSD.secondCopy;
- NSD.secondCopy=function(){if(NS.st().day>=6)return sc0.apply(this,arguments);return NSD.ph('ph_asleep')};
- NSD.crowdCopy=function(){return sc0.call(this).replace('</svg>',`<g opacity=".9"><image href="${NS.src('pp_crowd_room')}" x="760" y="560" width="1300" height="460"/></g><rect x="760" y="250" width="1300" height="720" fill="#070818" opacity=".28"/></svg>`)};
+ // ---------- Tuesday's second copy in the dark; Wednesday the same print in full light ----------
+ const raw=(n,c)=>{const[w,h]=SZ[n];return`<svg viewBox="${c.join(' ')}" xmlns="http://www.w3.org/2000/svg"><image href="${NS.src(n)}" x="0" y="0" width="${w}" height="${h}"/></svg>`},BAND=[0,90,1100,611];
+ NSD._sc0=NSD.secondCopy;
+ NSD.secondCopy=function(){return NSD.ph('ph_asleep')};
+ NSD.crowdCopy=function(){return NSD.ph('ph_crowd')};
+ {const pl=NSD.printLamp;NSD.printLamp=function(){const a=this.secondCopy,b=this.crowdCopy;this.secondCopy=()=>raw('ph_asleep',BAND);this.crowdCopy=()=>raw('ph_crowd',BAND);
+   try{return pl.apply(this,arguments)}finally{this.secondCopy=a;this.crowdCopy=b}}}
+ // ---------- Thursday: the bead photograph, with the corner of Friday's ticket under the saucer ----------
+ const beads=color=>{const tear=!!(NS.st().f||{}).tear;
+  return`<svg viewBox="0 0 1341 1173" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#111"><defs><clipPath id="nsTk"><path d="M268 1022L568 912L345 856Z"/></clipPath></defs>
+   <image href="${NS.src('ph_beads')}" x="0" y="0" width="1341" height="1173" style="${color?'filter:sepia(.5) saturate(1.6) hue-rotate(-12deg) brightness(1.05)':''}"/>
+   ${color?'<circle cx="569" cy="712" r="40" fill="#2f6fb8" opacity=".55" style="mix-blend-mode:multiply"/>':''}
+   ${tear?'<g clip-path="url(#nsTk)"><text x="372" y="1000" transform="rotate(-20 372 1000)" font-family="Georgia,serif" font-weight="700" font-size="120" fill="#3a3a3a" opacity=".75">4</text></g>':''}</svg>`};
+ NSD.nick7=async function(where){const x=this.x7();if(x.bead)return;x.bead=1;NS.save();const tear=!!(NS.st().f||{}).tear;
+  if(where==='door')await NS.note('A bit of cord has caught in the door. Your fingers go to it before you look.');
+  else await NS.note('A little square of paper slips from the back.');
+  await NS.card(beads(0)+fine('A Christmas table, a child’s chair, a bit of string running into a sleeve. One wooden bead in a saucer. Another under a folded napkin.'),[['ok','Look closer']],'photo');
+  await NS.say([['YOU','The blue one goes on first. You have to turn it round or the thread catches.']]);
+  await NS.card(beads(1)+fine('For a second it’s in colour. The bead in the saucer is blue, with a crescent chipped out of its hole. A small thumbnail turns it and the string slips through.'),[['ok','…']],'photo');
+  await NS.card(beads(0)+fine(tear?'Black and white again. Under the saucer, a torn paper corner. Half of a 4.':'Black and white again. The napkin hasn’t moved.'),[['ok','Put it down']],'photo');
+  await NS.say([['YOU',tear?'That’s my ticket. I tore that on Friday.':'Where did I get that from?']])};
  // ---------- Checkout: the card that comes back ----------
  NSD.groupPrep=async function(){};
  NSD.souvenir=async function(){const s=NS.st(),x=this.x7(),pc=s.pc||{},again=s.step==='done';
