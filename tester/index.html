@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1047">
+<meta name="c75-build" content="1048">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13735,7 +13735,7 @@ Object.assign(NSD,{
   await NS.note('A glossy photograph is tucked into the sleeve behind the voucher. The lower edge is stuck under a strip of mounting paper.');
   const k=await NS.card(`<img src="${NS.src('j6')}" alt="A glossy photograph of the hotel between tall pines">`,[['turn','Turn it over'],['ok','Leave it on the desk',1]],'photo');
   if(k==='turn')await NS.card(`<p style="min-height:120px;padding-top:26px" class="hand">The photographs really don’t do it justice.</p><div style="height:26px;background:#d8cbb0;margin:0 -18px -14px"></div>`,[['ok','Leave it on the desk']]);
-  NS.flag('inv');const a=await NS.ask([['reg','Guest registration'],['later','Later']],'','The registration form comes free.');if(a==='reg'){await NS.register();NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto){NS.flag('reg')}}catch(e){}}else await NS.note('The form goes back under the clip.')},
+  NS.flag('inv');const a=await NS.ask([['reg','Guest registration'],['later','Later']],'','The registration form comes free.');if(a==='reg'){await NS.register();NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto){NS.flag('reg')}}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']])}else await NS.note('The form goes back under the clip.')},
  // ---------- the terminal, close up. Text on the screen is the screen's own. ----------
  CRT:{x:478,y:451,w:443,h:355,cols:39,rows:15},
  wrapT(t,n,ind=''){const out=[];let l='';for(const w of String(t).split(' ')){if((l+(l?' ':'')+w).length>n-(out.length?ind.length:0)){out.push((out.length?ind:'')+l);l=w}else l+=(l?' ':'')+w}if(l)out.push((out.length?ind:'')+l);return out},
@@ -13769,7 +13769,8 @@ Object.assign(NSD,{
    const k=await NS.ask([['a','I can fit it in the case if I wear my coat.'],['b','Would a number at the hotel do?']],'','');
    if(!await run(k==='a'?[['YOU','I can fit it in the case if I wear my coat.'],['YOU','Have you any idea what this thing weighs?'],['Q','Yes.']]:[['YOU','Would a number at the hotel do?'],['Q','I’d rather we kept our conversations off the hotel switchboard. Could you manage the machine?'],['YOU','Well, if the driver can fasten the catches, I can sit on the lid.']]))return;
    if(!await run([['YOU','There’s a dining room on the front of the envelope. I keep looking at it and thinking about somebody else doing the dishes.'],['Q','I hope you get a room with a television.']]))return;
-   NS.flag('q0');try{const s2=NS.st();s2.pq=s2.pq||{};s2.pq.fri='No. I had to get a map out just to see where it was.';NS.save()}catch(e){}}
+   NS.flag('q0');try{const s2=NS.st();s2.pq=s2.pq||{};s2.pq.fri='No. I had to get a map out just to see where it was.';NS.save()}catch(e){}
+   await NS.say([['YOU',NS.st().f.packed?'Now to get this thing into the case.':'I’d better get packed before the car comes.']])}
   else{this.crtSet([]);await this.crtType(['PRIVATE / Q  ·  LOCAL COPY','',...this.wrapT('Q>   Have you been to Northstar before?',this.CRT.cols),...this.wrapT('YOU> No. I had to get a map out just to see where it was.',this.CRT.cols,'     '),'']);await NS.tapAny()}
   if(!NS.el)return;await this.crtType(['PRIVATE CONNECTION CLOSED']);await NS.wait(500);await NS.fade(1,240);this.apartment(false,1400);await NS.fade(0,300)},
  // ---------- packing: drag each piece of clothing from the closet rail down into the suitcase ----------
@@ -13783,7 +13784,7 @@ Object.assign(NSD,{
     const up=e=>{if(!st)return;const p=NS.pt(e);st=null;g.style.cursor='';if(mv&&p.y>640&&p.x>470&&p.x<930)return this.packOne(i);g.setAttribute('transform',`translate(${bx} 150)`);if(!mv)NS.toast('Drag it down into the suitcase.')};
     g.onpointerup=up;g.onpointercancel=up;g.onclick=e=>{e.stopPropagation();if(e.detail===0)this.packOne(i)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.packOne(i)}}})})},
  packOne(i){const s=NS.st();if(s.pk[i])return;s.pk[i]=1;NS.save();NS.sfx('paper');NS.redraw();
-  if([0,1,2,3].every(n=>s.pk[n])){const g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;await NS.say([['*','A week’s worth of clothes, a toothbrush and the paperback.'],['*','The keyboard fits along the bottom. The C-075 needs the space under the sweaters.'],['*','Last, the little blue bead from the dish by the door. It has a chip out of one side. You put it in your trouser pocket.'],['YOU','Can’t go anywhere without my lucky bead.']]);s.f.bead=1;NS.save();NS.flag('packed');await NS.fade(1,260);this.apartment(false,1700);await NS.fade(0,300)})()}},
+  if([0,1,2,3].every(n=>s.pk[n])){const g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;await NS.say([['*','A week’s worth of clothes, a toothbrush and the paperback.'],['*','The keyboard fits along the bottom. The C-075 needs the space under the sweaters.'],['*','Last, the little blue bead from the dish by the door. It has a chip out of one side. You put it in your trouser pocket.'],['YOU','Can’t go anywhere without my lucky bead.'],['YOU',s.f.q0?'Now the computer.':'I should tell Q before I go.']]);s.f.bead=1;NS.save();NS.flag('packed');await NS.fade(1,260);this.apartment(false,1700);await NS.fade(0,300)})()}},
  // ---------- the computer by hand. Setting it up in 207, or (rev) boxing it at home: the same desk, the same three leads ----------
  CAB:{pow:{ui:['Plug in the power.','Unplug the power.'],anchor:[800,570],rest:[892,612],tgt:[850,250],seat:[850,262],name:'Power plug',sock:'wall outlet',im:'plug_pow'},
   kbd:{ui:['Plug in the keyboard.','Unplug the keyboard.'],anchor:[520,652],rest:[600,744],tgt:[571,597],seat:[571,613],name:'Keyboard connector',sock:'keyboard socket',im:'plug_din'},
@@ -13830,7 +13831,7 @@ Object.assign(NSD,{
   plug.onpointercancel=()=>{st=null;back()};plug.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();u.rev?win():pick(!sel)}};plug.onclick=e=>{e.stopPropagation();if(e.detail===0)u.rev?win():pick(!sel)};
   if(tgt){const f=()=>{if(sel){pick(false);win()}else NS.toast('Pick up the connector first.')};tgt.onclick=e=>{e.stopPropagation();f()};tgt.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}},
  plugEnd(){const u=this.su,g=NS.gen;(async()=>{NS.obj('');NS.back('',null);await NS.wait(450);if(g!==NS.gen)return;
-   if(u.rev){await NS.say([['*','With a sweater around the screen and the keyboard down the side, the lid will shut if you sit on it.']]);NS.flag('boxed');this.su=null;await NS.fade(1,260);this.apartment(false,1400);await NS.fade(0,300)}
+   if(u.rev){await NS.say([['*','With a sweater around the screen and the keyboard down the side, the lid will shut if you sit on it.'],['*','A car horn down in the street. Two short ones.'],['YOU','That’ll be my ride.']]);NS.flag('boxed');this.su=null;await NS.fade(1,260);this.apartment(false,1400);await NS.fade(0,300)}
    else{await NS.say([['*','The keyboard lead clicks home. The telephone lead reaches if you move the telephone to the other side of the lamp.'],['*','The desk rocks under your hand. A sheet of hotel stationery, folded twice, takes care of it.']]);const s=NS.st();s.room.pcset=1;NS.save();this.su=null;await NS.fade(1,260);this.room();NS.lookAt(700);await NS.fade(0,300)}})()},
  // ---------- 207: the key, the lock, the door ----------
  d7Body(){const d=this._d7;return NS.img('d207',0,0,1400,1000)+(d.open?NS.img('d207_in',540,190,320,680)+`<g id="d7Leaf" transform="translate(540 190) scale(${d.k} 1)">${NS.img('d207_leaf',0,0,320,680)}<rect width="320" height="680" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')
