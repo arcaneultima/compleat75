@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1049">
+<meta name="c75-build" content="1050">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13710,18 +13710,18 @@ Object.assign(NSD,{
    +(d.open?NS.img('apt_hall',112,236,300,640)+(f.env?'':NS.img('apt_env',200,800,120,64))+`<g id="aptLeaf" transform="translate(112 236) scale(${d.k} 1)">${NS.img('apt_leaf',0,0,300,640)}<rect width="300" height="640" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')+NS.DARK},
  apartment(first,at){const s=NS.st(),f=s.f;if(s.step==='tx')NS.set({step:'apt'});this._dr={open:0,k:1};NS.obj(this.aptGoal());NS.back('',null);$('nsCam')&&($('nsCam').hidden=true);
   NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:at||(first||!f.tx?1400:(this._ax||1400)),body:()=>this.aptBody(),
-   hots:()=>{const d=this._dr;return[['win',490,210,360,440,'Window'],...(f.inv?[['ticket',1486,676,96,44,'Voucher']]:[]),['pc',1300,526,220,170,f.boxed?'Empty desk':'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
+   hots:()=>{const d=this._dr;return[['win',490,210,360,440,'Window'],...(f.inv?[['ticket',1486,676,96,44,'Letter']]:[]),['pc',1300,526,220,170,f.boxed?'Empty desk':'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
      ...(d.open&&!f.env?[['env',190,790,140,84,'Envelope']]:[]),['door',d.open?112:112,236,d.open?70:300,640,'Front door']]},
    on:async k=>{this._ax=NS.cx;if(this.ab)return;this.ab=true;try{await this.aptOn(k)}catch(e){console.warn('NS apartment',k,e)}this.ab=false;if(NS.el&&NS.mode==='still'&&NS.S&&NS.S.W===2000)NS.obj(this.aptGoal())}});
   if(first&&!f.tx&&!f.apt0){NS.flag('apt0');(async()=>{await NS.say([['*','Snow since breakfast. The people upstairs have taken their children away for Christmas.'],['*','For the first time in six months you can hear the man downstairs playing his records.']]);if(!NS.el)return;await NS.wait(600);for(let i=0;i<3;i++){NS.sfx('knock');await NS.wait(380)}NS.flag('tx');NS.redraw();NS.obj(this.aptGoal())})()}},
  async aptOn(k){const s=NS.st(),f=s.f,d=this._dr;
-  if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket')return NS.note('HALL’S • No. 614. Along the bottom, a stub marked PRESENT AT THE DESK.');if(k==='mug')return NS.note('Cold.');
+  if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket')return NS.note('The letter from Northstar, with Hall’s voucher folded inside. No. 614.');if(k==='mug')return NS.note('Cold.');
   if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
   if(k==='door'){if(!f.tx)return NS.note('Cold air comes in around your ankles. Nobody there.');
    if(d.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key');return}
    if(!f.env){d.open=1;d.k=1;NS.redraw();await this.swing('aptLeaf',112,236,1,.16);d.k=.16;NS.redraw();return NS.note('The hall is empty. A stiff green envelope is on the mat.')}
    if(!f.inv)return NS.note('The hall is empty.');if(!f.packed||!f.q0||!f.boxed)return NS.note('You can hear the record start over downstairs.');
-   const a=await NS.ask([['go','Leave for Northstar'],['n','Stay a minute']],'','The driver’s putting an old blanket down in the back of the wagon. He’s left a space just the size of your case.');if(a==='go'){if(!f.tear){NS.flag('tear');NS.sfx('paper');await NS.note('You pull the voucher out from under the clip on the desk. A corner of the stub tears off across the 4. The little scrap stays under the clip.')}return this.depart()}return}
+   const a=await NS.ask([['go','Leave for Northstar'],['n','Stay a minute']],'','The driver’s putting an old blanket down in the back of the wagon. He’s left a space just the size of your case.');if(a==='go'){if(!f.tear){NS.flag('tear');NS.sfx('paper');await NS.note('You pick up the letter. The voucher’s stub catches on the desk clip and a corner tears off across the 4. The little scrap stays on the desk.')}return this.depart()}return}
   if(k==='case'||k==='closet'){if(!f.inv)return NS.note(k==='case'?'You get it down by the handle. A dry-cleaning ticket falls out.':'Two good coats, the one you actually wear, and the suitcase on the top shelf.');if(f.packed)return NS.note(k==='case'?(f.boxed?'All packed.':'Everything’s in but the computer.'):'Empty hangers.');
    const a=await NS.ask([['go','Pack'],['stay','Stay home for now']],'','Two good coats, the one you actually wear, and the suitcase on the top shelf.');
    if(a==='stay'){await NS.note('You put the kettle on. The voucher stays on the desk.');return NS.exit()}return this.packScene()}
