@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1051">
+<meta name="c75-build" content="1052">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13730,8 +13730,8 @@ Object.assign(NSD,{
    const a=await NS.ask(o,'','The C-075.');
    if(a==='q')return this.pc('q');if(a==='tx')return this.pc('tx');if(a==='play')return NS.exit();if(a==='box'){if(!f.packed)return NS.note('Clothes first.');return this.plugScene('box',true)}}},
  async envelope(){const s=NS.st();
-  await NS.card(`<h3>You’re invited!</h3><p>Come spend Christmas in the mountains. Leave the beds unmade, let somebody else do the shopping and come down to supper when you hear the bell. We’ve taken care of your room, your meals and the ride both ways.</p><p>Bring something warm to wear. We’re expecting snow.</p><p>With our compliments,<br>The Management<br>Northstar Grand Hotel &amp; Winter Resort</p>`,[['ok','Next']]);
-  await NS.card(`<h3>Prepaid travel voucher</h3><p style="text-align:center">HALL’S • No. 614 • Arrive Friday, December 19</p><p style="text-align:center">Seven nights, including Christmas night at our expense</p><p style="text-align:center">Your driver will call this afternoon. Return car Friday, December 26 at ten.</p><p style="text-align:center;border-top:2px dashed #8a7d63;padding-top:8px;margin-top:10px">No. 614 • PRESENT AT THE DESK</p>`,[['ok','Next']]);
+  await NS.card(NSD.letterHTML(),[['ok','Next']],'ns-letter');
+  await NS.card(NSD.voucherHTML(),[['ok','Next']],'ns-vouch');
   await NS.note('A glossy photograph is tucked into the sleeve behind the voucher. The lower edge is stuck under a strip of mounting paper.');
   const k=await NS.card(`<img src="${NS.src('j6')}" alt="A glossy photograph of the hotel between tall pines">`,[['turn','Turn it over'],['ok','Leave it on the desk',1]],'photo');
   if(k==='turn')await NS.card(`<p style="min-height:120px;padding-top:26px" class="hand">The photographs really don’t do it justice.</p><div style="height:26px;background:#d8cbb0;margin:0 -18px -14px"></div>`,[['ok','Leave it on the desk']]);
@@ -18438,6 +18438,28 @@ const quiet=async()=>{for(let i=0;i<200&&(NS.talking||($('nsDlg')&&$('nsDlg').cl
      const fx=NSD.homeTrack()===n?FX[day()]:null;e._nsF.frequency.value=fx?fx.f:20000;
      e.a.preservesPitch=false;e.a.mozPreservesPitch=false;e.a.webkitPreservesPitch=false;e.a.playbackRate=fx?fx.r:1}}}catch(x){}
    return fd(n,v,d)}}}
+// Dec 18: the invitation reads as a real hotel letter, and the voucher as a printed ticket with a tear-off stub.
+{const css=`.ns-card.ns-letter{background:#f7f0dc;background-image:linear-gradient(180deg,transparent 33%,#0000000d 33.3%,transparent 34%,transparent 66%,#0000000d 66.3%,transparent 67%);font:15px/1.55 Georgia,'Times New Roman',serif;color:#2b2418;padding:22px 22px 14px}
+.ns-letter .lh{text-align:center;border-bottom:3px double #3f6b4a;padding-bottom:8px;margin-bottom:12px}
+.ns-letter .lh b{display:block;font:700 18px/1.1 Georgia,serif;letter-spacing:.14em;color:#3f6b4a;white-space:nowrap}
+.ns-letter .lh small{display:block;font-size:10px;letter-spacing:.2em;color:#6d5d42;margin-top:3px}
+.ns-letter .dt{text-align:right;font-size:13px;margin:0 0 10px}
+.ns-letter p{margin:0 0 10px}
+.ns-letter .sg{font:italic 22px/1.1 Georgia,serif;color:#24365c;margin:2px 0 0 8px;transform:rotate(-3deg);display:inline-block}
+.ns-letter .sm{font-size:12px;color:#6d5d42}
+.ns-card.ns-vouch{background:#efe6cf;font:14px/1.45 Georgia,serif;color:#2b2418;padding:0;overflow:hidden}
+.ns-vouch .vh{background:#3f6b4a;color:#f3ead2;padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.ns-vouch .vh b{font:700 20px Georgia,serif;letter-spacing:.12em}.ns-vouch .vh span{font-size:11px;letter-spacing:.18em}
+.ns-vouch .vb{padding:12px 16px 6px;text-align:center}.ns-vouch .vb p{margin:0 0 7px}
+.ns-vouch .no{font:700 13px 'Courier New',monospace;color:#8a2a1f;letter-spacing:.1em}
+.ns-vouch .stub{margin-top:6px;border-top:2px dashed #8a7d63;position:relative;padding:9px 16px 10px;text-align:center;font-size:11px;letter-spacing:.16em;background:#e6dcc0}
+.ns-vouch .stub:before,.ns-vouch .stub:after{content:'';position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:#0d1518}
+.ns-vouch .stub:before{left:-8px}.ns-vouch .stub:after{right:-8px}
+.ns-vouch .ns-btns{padding:0 16px 14px}`;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ const H=NSD.HANDS||(typeof NSH!=='undefined'?NSH:null);
+ NSD.letterHTML=()=>`<div class="lh"><b>✦ NORTHSTAR GRAND ✦</b><small>HOTEL &amp; WINTER RESORT • ROUTE 9 • NORTHSTAR</small></div><p class="dt">December 15, 1975</p><p>Dear Guest,</p><p>Come spend Christmas in the mountains. Leave the beds unmade, let somebody else do the shopping and come down to supper when you hear the bell. We’ve taken care of your room, your meals and the ride both ways.</p><p>Bring something warm to wear. We’re expecting snow.</p><p>With our compliments,</p><span class="sg">The Management</span><p class="sm" style="margin-top:6px">Northstar Grand Hotel &amp; Winter Resort</p>`;
+ NSD.voucherHTML=()=>`<div class="vh"><b>HALL’S</b><span>PREPAID TRAVEL VOUCHER</span></div><div class="vb"><p class="no">No. 614</p><p>Northstar Grand Hotel &amp; Winter Resort</p><p>Arrive Friday, December 19<br>Seven nights, including Christmas night</p><p style="font-size:12px">Your driver will call this afternoon.<br>Return car Friday, December 26 at ten.</p></div><div class="stub"><span class="no" style="font-size:11px">No. 614</span> &nbsp;•&nbsp; PRESENT AT THE DESK</div>`;}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
