@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1046">
+<meta name="c75-build" content="1047">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13702,10 +13702,10 @@ Object.assign(NSD,{
  swing(id,x,y,from,to,ms=700){const g=NS.gen,t0=performance.now(),D=NS.k(ms);NS.sfx('door');return new Promise(r=>{const f=n=>{if(g!==NS.gen)return r();const u=Math.min(1,(n-t0)/D),e=u<.5?2*u*u:1-2*(1-u)*(1-u),k=from+(to-from)*e,el=$(id);
     if(el){el.setAttribute('transform',`translate(${x} ${y}) scale(${k.toFixed(3)} 1)`);const sh=el.querySelector('rect');sh&&sh.setAttribute('opacity',((1-k)*.5).toFixed(2))}if(u<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)})},
  // ---------- the apartment ----------
- aptGoal(){const f=NS.st().f;return!f.tx?'Something has come in on the C-075.':!f.env?'Someone knocked.':!f.inv?'Open the envelope.':!f.q0?'Open a private line on the C-075.':!f.packed?'Pack your bags.':!f.boxed?'Pack the computer.':'Head out when you’re ready.'},
+ aptGoal(){const f=NS.st().f;return!f.tx?'':!f.env?'Someone knocked.':!f.inv?'Open the envelope.':!f.q0?'Open a private line on the C-075.':!f.packed?'Pack your bags.':!f.boxed?'Pack the computer.':'Head out when you’re ready.'},
  aptBody(){const f=NS.st().f,d=this._dr||{open:0,k:1};
   return NS.img('apt',0,0,2000,1000)+`<defs><filter id="nsBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter></defs>`
-   +(f.boxed?'':NS.img('apt_pc',1284,520,330,290)+(f.tx?'':'<ellipse cx="1388" cy="602" rx="70" ry="56" fill="#9dffc0" opacity=".42" filter="url(#nsBlur)" pointer-events="none"/><rect x="1352" y="588" width="46" height="5" fill="#9dffc0" opacity=".85"/><rect x="1352" y="600" width="28" height="5" fill="#9dffc0" opacity=".85"/>'))
+   +(f.boxed?'':NS.img('apt_pc',1284,520,330,290)+(1?'':'<ellipse cx="1388" cy="602" rx="70" ry="56" fill="#9dffc0" opacity=".42" filter="url(#nsBlur)" pointer-events="none"/><rect x="1352" y="588" width="46" height="5" fill="#9dffc0" opacity=".85"/><rect x="1352" y="600" width="28" height="5" fill="#9dffc0" opacity=".85"/>'))
    +(f.boxed?'':'<rect x="1500" y="690" width="62" height="13" rx="1" fill="#a8281f" transform="rotate(-7 1531 696)"/><rect x="1500" y="690" width="14" height="13" fill="#8a1e17" transform="rotate(-7 1531 696)"/>')+NS.img('apt_case',1676,822,200,140)
    +(d.open?NS.img('apt_hall',112,236,300,640)+(f.env?'':NS.img('apt_env',200,800,120,64))+`<g id="aptLeaf" transform="translate(112 236) scale(${d.k} 1)">${NS.img('apt_leaf',0,0,300,640)}<rect width="300" height="640" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')+NS.DARK},
  apartment(first,at){const s=NS.st(),f=s.f;if(s.step==='tx')NS.set({step:'apt'});this._dr={open:0,k:1};NS.obj(this.aptGoal());NS.back('',null);$('nsCam')&&($('nsCam').hidden=true);
@@ -13713,7 +13713,7 @@ Object.assign(NSD,{
    hots:()=>{const d=this._dr;return[['win',490,210,360,440,'Window'],...(f.boxed?[]:[['ticket',1486,676,96,44,'Red ticket']]),['pc',1300,526,220,170,f.boxed?'Empty desk':'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
      ...(d.open&&!f.env?[['env',190,790,140,84,'Envelope']]:[]),['door',d.open?112:112,236,d.open?70:300,640,'Front door']]},
    on:async k=>{this._ax=NS.cx;if(this.ab)return;this.ab=true;try{await this.aptOn(k)}catch(e){console.warn('NS apartment',k,e)}this.ab=false;if(NS.el&&NS.mode==='still'&&NS.S&&NS.S.W===2000)NS.obj(this.aptGoal())}});
-  if(first&&!f.tx&&!f.apt0){NS.flag('apt0');NS.say([['*','Snow since breakfast. The people upstairs have taken their children away for Christmas.'],['*','For the first time in six months you can hear the man downstairs playing his records.']])}},
+  if(first&&!f.tx&&!f.apt0){NS.flag('apt0');(async()=>{await NS.say([['*','Snow since breakfast. The people upstairs have taken their children away for Christmas.'],['*','For the first time in six months you can hear the man downstairs playing his records.']]);if(!NS.el)return;await NS.wait(600);for(let i=0;i<3;i++){NS.sfx('knock');await NS.wait(380)}NS.flag('tx');NS.redraw();NS.obj(this.aptGoal())})()}},
  async aptOn(k){const s=NS.st(),f=s.f,d=this._dr;
   if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket'){if(f.inv&&!f.hall){NS.flag('hall');await NS.note('You hold the red counterfoil against the voucher. The numbers match. On the back of the ticket, a picture of a color television with a bow on it.');const t=await NS.ask([['turn','Turn it over'],['x','Put it down']],'','');if(t==='turn')await NS.note('SECOND PRIZE • A week for one at the Northstar Grand.');return NS.note('The record downstairs skips. Someone lifts the needle and sets it down a few bars too early.')}return NS.note('HALL’S DEPARTMENT STORE • Christmas Drawing • 614. A color television heads the list of prizes. At the fold, a week for one at Northstar.')}if(k==='mug')return NS.note('Cold.');
   if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
@@ -13722,12 +13722,12 @@ Object.assign(NSD,{
    if(!f.env){d.open=1;d.k=1;NS.redraw();await this.swing('aptLeaf',112,236,1,.16);d.k=.16;NS.redraw();return NS.note('The hall is empty. A stiff green envelope is on the mat.')}
    if(!f.inv)return NS.note('The hall is empty.');if(!f.packed||!f.q0||!f.boxed)return NS.note('You can hear the record start over downstairs.');
    const a=await NS.ask([['go','Leave for Northstar'],['n','Stay a minute']],'','The driver’s putting an old blanket down in the back of the wagon. He’s left a space just the size of your case.');if(a==='go'){if(!f.tear){NS.flag('tear');NS.sfx('paper');await NS.note('The red ticket is still under the clip on the desk. You pull it free and a corner tears off across the 4. The little scrap stays under the clip.')}return this.depart()}return}
-  if(k==='case'||k==='closet'){if(!f.inv)return NS.note(k==='case'?'You get it down by the handle. A dry-cleaning ticket falls out.':'Two good coats, the one you actually wear, and the suitcase on the top shelf.');if(f.packed)return NS.note(k==='case'?(f.boxed?'You’d have to get the whole thing out again.':'The keyboard fits along the bottom. The C-075 needs the space under the sweaters.'):'Empty hangers.');
+  if(k==='case'||k==='closet'){if(!f.inv)return NS.note(k==='case'?'You get it down by the handle. A dry-cleaning ticket falls out.':'Two good coats, the one you actually wear, and the suitcase on the top shelf.');if(f.packed)return NS.note(k==='case'?(f.boxed?'All packed.':'Everything’s in but the computer.'):'Empty hangers.');
    const a=await NS.ask([['go','Pack'],['stay','Stay home for now']],'','Two good coats, the one you actually wear, and the suitcase on the top shelf.');
    if(a==='stay'){await NS.note('You put the kettle on. The voucher stays on the desk.');return NS.exit()}return this.packScene()}
-  if(k==='pc'){if(f.boxed)return this.deskTop('There’s a clean rectangle in the dust.');if(!f.tx)return this.pc('tx');
-   const o=[];if(f.inv)o.push(['q',f.q0?'Private correspondence':'Open a private line']);o.push(['tx','Read the notice again']);if(f.inv&&f.q0)o.push(['box','Pack the computer']);o.push(['play','Play Compleat'],['x','Step away']);
-   const a=await NS.ask(o,'','The C-075. The notice is still on the screen.');
+  if(k==='pc'){if(f.boxed)return this.deskTop('There’s a clean rectangle in the dust.');if(!f.tx)return NS.note('The C-075 hums on the desk.');
+   const o=[];if(f.inv)o.push(['q',f.q0?'Private correspondence':'Open a private line']);if(f.inv&&f.q0)o.push(['box','Pack the computer']);o.push(['play','Play Compleat'],['x','Step away']);
+   const a=await NS.ask(o,'','The C-075.');
    if(a==='q')return this.pc('q');if(a==='tx')return this.pc('tx');if(a==='play')return NS.exit();if(a==='box'){if(!f.packed)return NS.note('Clothes first.');return this.plugScene('box',true)}}},
  async envelope(){const s=NS.st();
   await NS.card(`<h3>You’re invited!</h3><p>Come spend Christmas in the mountains. Leave the beds unmade, let somebody else do the shopping and come down to supper when you hear the bell. We’ve taken care of your room, your meals and the ride both ways.</p><p>Bring something warm to wear. We’re expecting snow.</p><p>With our compliments,<br>The Management<br>Northstar Grand Hotel &amp; Winter Resort</p>`,[['ok','Next']]);
@@ -13756,16 +13756,16 @@ Object.assign(NSD,{
   const say=async(who,t)=>{await this.crtType([...this.wrapT(t,this.CRT.cols-5,'').map((l,i)=>(i?'     ':(who+'>').padEnd(5))+l),'']);await NS.tapAny()},run=async L=>{for(const[w,t]of L){if(w==='MAP'){await NSD.mapFold();continue}if(w==='*')await NS.note(t);else if(w==='YOU'||w==='Q')await say(w,t);else await NS.say([[w,t]]);if(!NS.el)return false}return true};
   await this.crtType(['PRIVATE / Q','']);
   if(!f.q0){
-   if(!await run([['YOU','Did you send me something?'],['Q','No. What have you received?'],['YOU','According to the screen I’ve won a week at the Northstar Grand. Somebody just left an envelope outside with the tickets in it.'],['Q','Leave the machine connected, please. Have you had any dealings with the hotel?'],
+   if(!await run([['YOU','Somebody left an envelope outside my door. I’ve won a week at the Northstar Grand.'],['Q','Have you had any dealings with the hotel?'],
      ['YOU','No. I bought a pair of socks at Hall’s. The woman at the counter had me fill out a ticket while she went for change.'],['MAP',''],
      ['ANNOUNCER','Congratulations to the holder of ticket six-fourteen, who’ll be spending Christmas at the Northstar Grand. We’ll draw for the color television right after the news.'],
      ['YOU','That’s my number. Do you suppose somebody knows about us?'],['Q','It occurred to me. The number on the envelope, is it the same as the one in the paper?'],['YOU','Yes. I’ll ring them.']]))return;
    await this.crtType(['PRIVATE CONNECTION CLOSED','']);await NS.wait(400);NS.sfx('ring');
    if(!await run([['HALL’S','Reservations for the Christmas drawing? Hold on, I’ve got the winners on the other desk.'],['HALL’S','Six-fourteen. Yes, the car’s already gone out. You’ll need the bottom half of the ticket when you get there.'],
-     ['YOU ','Did you send me anything over the telephone this afternoon?'],['HALL’S','I tried you twice and got a busy signal. We finally sent the boy around with it. Did he catch you?'],['YOU ','I’ve got it. Thanks.']]))return;
+     ['YOU ','Thanks.']]))return;
    this.crtSet([]);await this.crtType(['PRIVATE / Q','']);
-   if(!await run([['YOU','The store checks out. They couldn’t get through to me.'],['Q','I believe them. There’s no incoming connection on the log. I’ve kept a copy of the notice.'],['YOU','I was hoping for the television.'],['Q','Have you been to Northstar before?'],['YOU','No. I had to get a map out just to see where it was.'],
-  ['YOU','Would you go?'],['Q','I’d want to know how that notice got in. I’ll see what I can find out. In the meantime I think you’ve earned a holiday.']]))return;
+   if(!await run([['YOU','The store checks out.'],['Q','Good.'],['YOU','I was hoping for the television.'],['Q','Have you been to Northstar before?'],['YOU','No. I had to get a map out just to see where it was.'],
+  ['YOU','Would you go?'],['Q','Go. You’ve earned a holiday. Take the machine with you.']]))return;
    const k=await NS.ask([['a','I can fit it in the case if I wear my coat.'],['b','Would a number at the hotel do?']],'','');
    if(!await run(k==='a'?[['YOU','I can fit it in the case if I wear my coat.'],['YOU','Have you any idea what this thing weighs?'],['Q','Yes.']]:[['YOU','Would a number at the hotel do?'],['Q','I’d rather we kept our conversations off the hotel switchboard. Could you manage the machine?'],['YOU','Well, if the driver can fasten the catches, I can sit on the lid.']]))return;
    if(!await run([['YOU','There’s a dining room on the front of the envelope. I keep looking at it and thinking about somebody else doing the dishes.'],['Q','I hope you get a room with a television.']]))return;
@@ -17075,11 +17075,13 @@ const NSK={CK:'c75_nscrt',open:null,lock:false,
  // a thought is chosen from what the operator has actually seen and what is still undone. Reading one changes nothing.
  think(){const s=NS.st(),f=s.f||{},d=s.d||{},r=s.room||{},day=s.day||1;if(s.step==='xmas')return NSD.TH&&NSD.TH[7]?NSD.TH[7].call(this,s,f,d,r):null;if(s.step!=='hotel'){if(NS.mode==='still'&&NS.S&&NS.S.think)return NS.S.think;if(s.step==='xhome'||s.step==='done')return null;return this.thinkHome(s,f)}
   if(NS.mode==='still'&&NS.S&&NS.S.think)return NS.S.think;const F=(NSD.TH&&NSD.TH[day])||this.TH[day];return F?F.call(this,s,f,d,r):null},
- thinkHome(s,f){if(s.step==='xhome'||s.step==='done')return null;if(!f.tx)return['I wonder who’s getting in touch this early.','I left the computer on.','I’ll read the notice on the C-075.'];
+ thinkHome(s,f){if(s.step==='xhome'||s.step==='done')return null;
   if(!f.inv)return f.env?['I wonder what’s inside.',null,null]:['I wasn’t expecting anybody.','I wonder if they left something.','I’ll open the front door and look down.'];
   if(!f.reg)return['There’s more than one sheet here.','I could slip that clip off.','I’ll turn the form over and sign it.'];
-  if(!f.hall&&!f.q0)return['I’d feel better hearing it from the store.','I’ve got the paper here somewhere.','I’ll call the store using the number in the newspaper.'];
-  return['I’ll have to make room for the computer.','I should check the cord.','I’ll unplug the C-075 and pack it under my sweaters.']},
+  if(!f.q0)return['Q should hear about this.','Nobody else can reach me on the C-075.','I’ll open a private line to Q.'];
+  if(!f.packed)return['A whole week away.','The suitcase is on the closet shelf.','I’ll pack my case.'];
+  if(!f.boxed)return['I’ll have to make room for the computer.','I should check the cord.','I’ll unplug the C-075 and pack it under my sweaters.'];
+  return['The car should be here by now.','I don’t want to keep the driver waiting.','I’ll go out the front door.']},
  TH:{
   1(s,f,d,r){if(!f.key)return['I’d like to get this case out of my hand.','I wonder if my room’s ready.','I’ll check in at the front desk.'];
    if(!f.mailed){const pc=s.pc;if(!pc)return (s.mv&&s.mv.r&&s.mv.r.hall)||r.unpacked?['I should check out the gift shop…','I could send myself something from here.','I’ll pick a postcard from the rack and choose a greeting.']:['I could do with a minute to myself.','I’ve got the number on my key.','I’ll go upstairs and open 207.'];
@@ -18422,6 +18424,22 @@ const quiet=async()=>{for(let i=0;i<200&&(NS.talking||($('nsDlg')&&$('nsDlg').cl
    if(k==='w'){const again=d.sawWalt;d.sawWalt=1;NS.save();await NS.note(again?'He’s still holding the door.':'You see the back seat of Walt’s car. Walt is standing outside it, holding the door for you.')}
    if(k==='d'){NS.sfx('bell');await NS.cut(async()=>NSW.go('arcade',15,7,1),400);return}
    if(k==='k'){d.knock=1;s.f.knock=1;NS.save();NS.sfx('knock');await NS.say([['*','You rap three times. Walt leans down and looks into the back seat.']])}}}}
+
+// Dec 18: the home screen carol follows the trip. Each day of Northstar has its own carol on the home screen instead of the
+// rotating playlist, and from Tuesday on it plays a little slower and more muffled, as if from another room.
+{const TR={1:'xm_joy',2:'xm_noel',3:'xm_angels',4:'xm_kings',5:'xm_holy',6:'xm_silent',7:'xm_kings',8:'xm_auld'},
+  FX={5:{r:.95,f:3200},6:{r:.86,f:1300},7:{r:.78,f:900}};
+ const day=()=>{try{const s=NS.st();if(!s||!s.step||s.step==='tx')return 0;if(s.step==='done')return 8;return Math.max(1,Math.min(8,s.day||1))}catch(e){return 0}};
+ NSD.homeTrack=()=>TR[day()]||null;
+ if(typeof XMAS!=='undefined'){const tk=XMAS.track.bind(XMAS),nx=XMAS.next.bind(XMAS);
+  XMAS.track=function(){return NSD.homeTrack()||tk()};
+  XMAS.next=function(){if(NSD.homeTrack())return;return nx()}}
+ if(typeof MUS!=='undefined'){const fd=MUS.fade.bind(MUS);
+  MUS.fade=function(n,v,d){try{if(v>0&&/^xm_/.test(n||'')&&n!=='xm_battle'&&AU.ctx){const e=MUS.el(n);if(e){
+     if(!e._nsF){const f=AU.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=20000;try{e.g.disconnect()}catch(x){}e.g.connect(f);f.connect(AU.mus);e._nsF=f}
+     const fx=NSD.homeTrack()===n?FX[day()]:null;e._nsF.frequency.value=fx?fx.f:20000;
+     e.a.preservesPitch=false;e.a.mozPreservesPitch=false;e.a.webkitPreservesPitch=false;e.a.playbackRate=fx?fx.r:1}}}catch(x){}
+   return fd(n,v,d)}}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
