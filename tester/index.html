@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1068">
+<meta name="c75-build" content="1069">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -16165,7 +16165,7 @@ for(const k of['bank','wreath','auto','clock','piano','trolley','cigs','souv','g
     if(k==='x')return;if(k==='choc'){r.choc=0;s.inv.choc=1;NS.save();NS.redraw();await NS.note('The foil leaves a gold fleck on your thumb.')}if(k==='pic')await NSD.shoot('room','A Room of My Own');
     if(k==='blk'){r.blanket=r.blanket?0:1;NS.save();NS.redraw();await NS.note(r.blanket?'A little orange light comes on. Warmth creeps up from your feet.':'The light goes out.')}
     if(k==='sleep'){if(await NSD.sleep())return}}},
-  async night(){const s=NS.st(),r=s.room;for(;;){const k=await NS.ask([['m','Matchbook'],['b','Pen'],['x','Close drawer']],'','A ballpoint and a matchbook slide to the front of the drawer.');
+  async night(){const s=NS.st(),r=s.room;for(;;){if(r.match&&r.pen)return NS.note('The drawer is empty.');const k=await NS.ask([...(r.match?[]:[['m','Matchbook']]),...(r.pen?[]:[['b','Pen']]),['x','Close drawer']],'',r.match?'A ballpoint rolls to the front of the drawer.':r.pen?'A matchbook slides to the front of the drawer.':'A ballpoint and a matchbook slide to the front of the drawer.');
     if(k==='x')return;if(k==='m'){await NS.note('NORTHSTAR GRAND HOTEL • Come back and see us!');if(!r.match){const a=await NS.ask([['y','Keep it'],['n','Put it back']],'','');if(a==='y'){r.match=1;NS.save();await NS.note('You put it in the pocket with your key.')}}}
     if(k==='b'){if(r.pen)continue;await NS.note('It says NORTHSTAR GRAND down the side in gold.');const a=await NS.ask([['y','Pocket it'],['n','Leave it']],'','');if(a==='y'){r.pen=1;NS.save();await NS.note('It takes a couple of circles on the blotter to get it going.')}}}},
   async win(){const s=NS.st(),r=s.room;for(;;){const k=await NS.ask([['look','Look outside'],['cur',r.curtains==='closed'?'Open curtains':'Draw the curtains'],['x','Step back']],'',(NS.st().day||1)>1?'The window faces the mountains.':'The last of the sun is on the peaks. You can just make out the road you came in on.');if(k==='x')return;
@@ -18128,7 +18128,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
    const st=await NS.ask([['s','Stay on the line'],['h','Hang up']],'','');if(st!=='s')return;
    await NS.say([[H,'I used to turn the hall light on before I opened a door. One morning a woman in that room woke up and looked straight at him. She had a train to catch. She’d asked me to wake her.'],['YOU','What happened to her?'],[H,'Her husband came down for the bags the day after Christmas. I had them both waiting by the door.'],[H,'He stood here at this counter and asked me who the other case belonged to.']]);f.woman=1;NS.save();
    await NS.ask([['h','Hang up']],'','')}});
- NSD.DR[6].night=function(){return NS.note('A ballpoint and a matchbook slide to the front of the drawer.')};
+ NSD.DR[6].night=function(){const r=NS.st().room||{};return NS.note(r.match&&r.pen?'The drawer is empty.':r.match?'A ballpoint rolls to the front of the drawer.':r.pen?'A matchbook slides to the front of the drawer.':'A ballpoint and a matchbook slide to the front of the drawer.')};
  // the people in the print, one look at a time, only what this player could know
  NSD.PEOPLE6=[s=>['The boy in the pajamas',(s.gm||{}).g33?'Billy. He’s still got the cap on.':'There are little squares all over his pajamas.'],s=>['The woman with the curlers',s.f.g09hair?'She asked you about the back of her hair.':'One of the pink rollers has come loose.']];
  NSD.printPeople=async function(){const s=NS.st(),L=this.PEOPLE6.map(f=>f(s)).filter(Boolean);for(;;){const k=await NS.ask([...L.map((r,i)=>[String(i),r[0]]),['x','Put it down']],'','');if(k==='x')return;await NS.note(L[+k][1])}};
