@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1070">
+<meta name="c75-build" content="1071">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -17565,7 +17565,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
    d.city=1;NS.save();this.goal()},
   // 02.03 the raffle tickets
   async haw(){const s=NS.st(),d=this.d();
-   if(!d.hawp){d.hawp=1;NS.save();await NS.say([[H,'Could I borrow your eyes? I’m getting two prices on these tickets and I’ve sold half the roll.']]);for(;;){const g=await NS.card('<svg viewBox="0 0 320 140" style="width:100%;display:block;background:#efe5cc"><path d="M20 60h40M260 60h40M150 62q10-10 20 0" stroke="#6a4a2a" stroke-width="5" fill="none"/><circle cx="105" cy="68" r="46" fill="#dfe9ec" stroke="#6a4a2a" stroke-width="6"/><circle cx="215" cy="68" r="46" fill="#dfe9ec" stroke="#6a4a2a" stroke-width="6"/><circle cx="92" cy="58" r="3.2" fill="#3a8a3a"/><path d="M190 40l14 10M228 86l10 6" stroke="#fff" stroke-width="3" opacity=".8"/></svg>',[['l','The left one'],['r','The right one']],'photo');if(g==='l')break;await NS.say([[H,'That one’s clean, dear. Try the other.']])}await NS.say([['*','She peels a green speck off the lens.'],[H,'Thank heaven. I was about to go after those poor people for another nickel.']])}
+   if(!d.hawp){d.hawp=1;NS.save();await NS.say([[H,'Could I borrow your eyes? I’m getting two prices on these tickets and I’ve sold half the roll.']]);await NS.say([['*','A green speck is stuck to the left lens of her glasses.']]);{const g=await NS.ask([['l','There’s something on your glasses.'],['r','Let me see the tickets.']],'','');if(g==='r')await NS.say([['*','Every ticket on the roll says the same price.'],['YOU','They all say the same. I think it’s your glasses.']])}await NS.say([['*','She peels a green speck off the lens.'],[H,'Thank heaven. I was about to go after those poor people for another nickel.']])}
    if(!d.env)return NS.say([[H,'Ed’s up on your floor with the morning delivery. He said to tell you he put something in with yours.']]);
    if(!d.hawv){await NS.ask([['s','Show the photograph']],'','');d.hawv=1;NS.save();await NS.say([[H,'Oh, you got the valley! May I?'],[H,'Well, look at that. You can see right down to the bridges. Mine was mostly sky.'],
      ['YOU',d.own?'I couldn’t see any bridges when I took it.':'Those are the two peaks outside my window. There’s nothing between them.'],[H,'It was like that the day I went up. I wasted most of a roll on fog and then I got this one.']])}
@@ -17573,7 +17573,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
     ['Can you drive there?',['You can drive as far as the ridge. That’s where the road turns back.']],
     ['Where did you take yours?',['Up on the observation deck, just where the boards change. Go early tomorrow, before the sun gets on the lenses.']],
     ...(s.f.mailed?[['Did my card go out?',[[H,'On the nine o’clock truck. It’ll beat you home by a country mile.']]]]:[])],'That’s all.');
-   if(!d.haw){d.haw=1;const short=(s.tok||0)<3;s.tok=Math.max(3,s.tok||0);NS.save();await NS.say([[H,'Did Ed put the little brass things in? Hold on to those. I used a quarter the first time and had to wait up there while they sent for a screwdriver.']]);if(short)NS.sfx('item');await NS.note('Out in the courtyard a band starts up.');this.goal()}},
+   if(!d.haw){d.haw=1;const short=(s.tok||0)<3;s.tok=Math.max(3,s.tok||0);NS.save();await NS.say([[H,'Did Ed put the little brass things in? Hold on to those. I used a quarter the first time and had to wait up there while they sent for a screwdriver.']]);if(short)NS.sfx('item');await NS.note('A band starts up beyond the courtyard gate.');this.goal()}},
   // 02.04 breakfast, and 02.09 supper
   async host(){const s=NS.st(),d=this.d(),W='WAITER';
    if(!s.f.eve){if(d.bfast)return NS.say([[W,'More coffee?']]);await NS.say([[W,'Pancakes are running about ten minutes behind. Can you wait that long?']]);
@@ -18985,6 +18985,7 @@ const NSG={KEY:'c75_nsart',off:false,deco:{lobby:1,lounge:1},
    case'win':bx(3,1,10,13,'BL');r(8,1,1,13,'BL');r(3,7,10,1,'BL');r(5,3,2,2,'GO');return;
    case'winin':bx(2,1,44,13,'BL');r(16,1,1,13,'BL');r(31,1,1,13,'BL');r(8,5,1,1,'W');r(24,9,1,1,'W');r(38,4,1,1,'W');return;
    case'lights':for(let i=0;i<10;i++)if((i+t2)%2===0)r(3+i*6,6+(i%2),1,1,['R','GO','G','BL','W'][i%5]);return;
+   case'gateopen':r(0,2,32,12,'K');bx(-1,-10,3,26,'OL');bx(30,-10,3,26,'OL');bx(2,-7,5,22,'OL');r(4,-5,1,18,'O2');bx(25,-7,5,22,'OL');r(27,-5,1,18,'O2');bx(1,-19,30,8,'OL');r(5,-16,3,2,'R');r(10,-16,3,2,'W');r(15,-16,3,2,'G');r(20,-16,3,2,'GO');r(25,-16,3,2,'R');return;
    case'gate':bx(0,-8,32,24,'OL');r(16,-8,1,24,'OL');for(let i=4;i<32;i+=6)r(i,-4,1,18,'O2');return;
    case'bench':bx(2,6,28,5,'OL');r(2,2,28,1,'OL');r(4,11,1,4,'OL');r(27,11,1,4,'OL');return;
    case'viewer':r(7,2,2,13,'OL');bx(3,-6,10,8,'GO');r(13,-3,2,2,'GO');r(4,14,8,1,'OL');return;
@@ -19271,7 +19272,7 @@ const NSK={CK:'c75_nscrt',open:null,lock:false,
  can(){if(!NS.el||this.open==='help')return false;if(NS.talking||NS._hold||NSCRT.game)return false;try{if($('nsModal').classList.contains('on'))return false}catch(e){}if(NS.mode==='world')return!NSW.busy&&!NSW.p.mv;return NS.mode==='still'&&!!NS.S&&!NS.S.nohelp},
  async helpBtn(){if(this.open==='help'){this.closeHelp();return}if(this.open==='map')this.closeMap(true);if(!this.can())return;let T=null;try{T=this.think()}catch(e){console.warn('northstar help',e)}if(!T||!T[0])return;
   this.open='help';NSW.held=-1;this.lock=true;const room=NS.mode==='world'&&NSW.m?(NSW.m.name||NSCRT.ROOM[NSW.m.id]||''):'';let lv=0;const gen=NS.gen;
-  try{for(;;){const o=[];if(lv===0&&T[1])o.push(['a','Another thought']);if(lv<2&&T[2])o.push(['h','Show me how']);o.push(['x','Close']);const p=NS.ask(o,room,T[lv]);if(NSCRT.dlg)NSCRT.dlg.help=1;const k=await p;if(gen!==NS.gen)break;if(k==='a')lv=1;else if(k==='h')lv=2;else break}}
+  try{for(;;){const o=[];if(lv===0&&T[1])o.push(['a','Another thought']);if(lv<2&&T[2])o.push(['h','Think harder']);o.push(['x','Close']);const p=NS.ask(o,room,T[lv]);if(NSCRT.dlg)NSCRT.dlg.help=1;const k=await p;if(gen!==NS.gen)break;if(k==='a')lv=1;else if(k==='h')lv=2;else break}}
   finally{if(this.open==='help')this.open=null}},
  closeHelp(){if(this.open!=='help')return;const b=[...document.querySelectorAll('#nsOpts button')].find(b=>b.dataset.k==='x');if(b)b.click()},
  // a thought is chosen from what the operator has actually seen and what is still undone. Reading one changes nothing.
@@ -19477,8 +19478,8 @@ Object.assign(NSK,{CW:64,COL:['#000000','#414FBB','#9DB5FF','#FFE434','#D9A21B',
  // id, what you can see of them, sprite, where they are by day, what happens, what comes back on Wednesday
  const G=NSD.GUESTS=[
  {id:'g09',n:'Woman in pink rollers',w:'WOMAN',dress:1,app:ap('bun','h4','c5'),at:{2:'hall',5:'hall'},
-  go:async d=>{const s=NS.st(),f=s.f;if(d===2){await say([['WOMAN','Go around behind me, honey. Can you see scalp anywhere?']]);await ask1('p','Point to the spot near the edge');await say([['WOMAN','Way over there? Hold on, let me get a pin.']]);f.g09hair=1;return mem('g09','hair')}
-   await say([['WOMAN','Would you look at this thing? Every time I take it out I find I’ve got my hand up here again.']]);const pr=s.proofs||{},o=[];if(pr.one&&pr.two)o.push(['m','Have you ever seen that picture of you by the fountain?']);o.push(['h','Hold the pin'],['x','Walk on']);const k=await NS.ask(o,'','');
+  go:async d=>{const s=NS.st(),f=s.f;if(d===2){await say([['WOMAN','Honey, look at the back of my head for me. Has one of these rollers come loose?'],['*','One pink roller is hanging by a few hairs behind her left ear.']]);const a=await NS.ask([['t','Tell her it’s the one behind her ear'],['f','Tuck it back in for her']],'','');if(a==='f')await say([['*','You wind it back up and she pins it without looking.'],['WOMAN','You’ve done that before. Thank you, honey.']]);else await say([['WOMAN','I knew I felt it go. Hold on, let me get a pin.']]);f.g09hair=1;return mem('g09','hair')}
+   await say([['WOMAN','Would you look at this pin? I take it out, and a minute later my hand is up here putting it back.']]);const pr=s.proofs||{},o=[];if(pr.one&&pr.two)o.push(['m','Have you ever seen that picture of you by the fountain?']);o.push(['h','Hold the pin'],['x','Walk on']);const k=await NS.ask(o,'','');
    if(k==='m'){await say([['YOU','Have you ever seen that picture of you by the fountain? There’s a man getting into his coat.'],['WOMAN','Oh, I made him go back for the one where I was laughing. He’d have had it framed crooked if I hadn’t drawn him a line.'],['YOU','Did he get it home?'],['WOMAN','I expect so. He was very careful with things.']]);return mem('g09','print')}
    if(k==='h'){f.g09pin=1;if(!got('g09'))mem('g09','pin');NS.save()}},
   rec:k=>k==='print'?'She wanted the one where she was laughing.':k==='hair'?'She asked you about the back of her hair.':null},
@@ -21081,6 +21082,20 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  NSD.ex.fig5=function(){};
  // while the dark edge is up, or while the keys are moving, the room's tune does not come back
  const mp=NSM.play;NSM.play=function(id){try{if(id!=='sleep'&&NS.el&&(NS.el.classList.contains('dread')||typing()))return}catch(e){}return mp.apply(this,arguments)};
+}
+// ===== Dec 20 (3): Saturday, from playing it. The carnival gate stands open where you can see it, with the bunting over it,
+// and the children say something a child would say. =====
+{const X=NSD.DX[2],DM=NSD.DM[2],open=()=>{const d=NSD.d();return!!(d.hawv||d.haw)},day2=()=>{const s=NS.st();return(s.day||1)===2&&s.step==='hotel'};
+ NSW.O.gateopen=[2,1,1,function(g,x,y,fr,o){try{NSG.thing(g,'gateopen',x,y,o||{},performance.now(),NSW.O.gateopen)}catch(e){}}];
+ {const c0=DM.court||{};DM.court=Object.assign({},c0,{objs:b=>{const o=c0.objs?c0.objs(b):b;return open()&&!NS.st().f.eve?o.concat([['banner',7,1],['gateopen',9,2,{k:'fairgate',name:'Carnival gate'}]]):open()?o.concat([['gateopen',9,2,{k:'fairgate',name:'Carnival gate'}]]):o}})}
+ X.fairgate=function(){try{NS.sfx('door')}catch(e){}return NS.cut(async()=>NSW.go('fair',7,12,3),120)};
+ const k3=NSD.glintKeys;NSD.glintKeys=function(){const r=k3.apply(this,arguments);try{const s=NS.st();if(day2()&&open()&&!s.f.eve&&NSW.m&&NSW.m.id==='court'&&NSD.booths()<2)return['fairgate']}catch(e){}return r};
+ // the snowmen, and the two who built them
+ const C='CHILD';X.kid1=X.kid2=function(){const f=NS.st().f||{};
+  if(f.george)return NS.say([[C,'George kept your button on all night.'],[C,'We made him a little boy. He gets to stay out as late as George does.']]);
+  if(f.georgeMet)return NS.say([[C,'We made George a little boy. He gets to stay out as late as George does.']]);
+  return NS.say([[C,'The big one is George. We made him a little boy.'],[C,'He gets to stay out as late as George does.']])};
+ X.george=function(){return NS.note((NS.st().f||{}).george?'George is wearing your button. A snowman half his height stands beside him.':'A little snowman stands beside the big one. Between them they have three buttons.')};
 }
 
 // every day has registered what it changes: wire the dispatch once
