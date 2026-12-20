@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1072">
+<meta name="c75-build" content="1073">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -21093,10 +21093,9 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  const k3=NSD.glintKeys;NSD.glintKeys=function(){const r=k3.apply(this,arguments);try{const s=NS.st();if(day2()&&open()&&!s.f.eve&&NSW.m&&NSW.m.id==='court'&&NSD.booths()<2)return['fairgate']}catch(e){}return r};
  // the snowmen, and the two who built them
  const C='CHILD';X.kid1=X.kid2=function(){const f=NS.st().f||{};
-  if(f.george)return NS.say([[C,'George kept your button on all night.'],[C,'We made him a little boy. He gets to stay out as late as George does.']]);
-  if(f.georgeMet)return NS.say([[C,'We made George a little boy. He gets to stay out as late as George does.']]);
-  return NS.say([[C,'The big one is George. We made him a little boy.'],[C,'He gets to stay out as late as George does.']])};
- X.george=function(){return NS.note((NS.st().f||{}).george?'George is wearing your button. A snowman half his height stands beside him.':'A little snowman stands beside the big one. Between them they have three buttons.')};
+  if(f.george)return NS.say([[C,'The snowman still has your button.'],[C,'We built him a little one so he isn’t by himself.']]);
+  return NS.say([[C,'That snowman is George.'],[C,'We built him a little one so he isn’t by himself.']])};
+ X.george=function(){return NS.note((NS.st().f||{}).george?'The big snowman is wearing your button. A snowman half his height stands beside him.':'A little snowman stands beside the big one. Between them they have three buttons.')};
 }
 // Day 4: the way out of the east passage onto the carpet was a blank wall. It is an opening now.
 {NSW.O.eastarch=[1,2,1,function(g,x,y,fr,o){try{NSG.thing(g,'eastarch',x,y,o||{},performance.now(),NSW.O.eastarch)}catch(e){}}];
