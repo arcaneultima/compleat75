@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1056">
+<meta name="c75-build" content="1057">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13887,7 +13887,7 @@ Object.assign(NSD,{
   if(on){o+='<g pointer-events="none" stroke="#f4fbff" stroke-linecap="round" fill="none">';for(let i=-5;i<=5;i++)o+=`<path d="M${700+i*12} 204 Q${700+i*19} 440 ${700+i*27} 700" stroke-width="3" opacity=".5" stroke-dasharray="26 18"><animate attributeName="stroke-dashoffset" from="44" to="0" dur="${(.24+((i+5)%3)*.05).toFixed(2)}s" repeatCount="indefinite"/></path>`;o+='</g>'}
   if(u.h)o+=`<g pointer-events="none" filter="url(#nsStm)" opacity="${u.c?.5:.75}"><ellipse cx="640" cy="560" rx="150" ry="110" fill="#fff"><animate attributeName="cy" values="600;470;600" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="790" cy="420" rx="130" ry="100" fill="#fff"><animate attributeName="cy" values="430;330;430" dur="6.5s" repeatCount="indefinite"/></ellipse></g>`;
   for(const[k,x,n]of[['h',610,'Hot tap'],['c',790,'Cold tap']])o+=`<g id="nsTap_${k}" class="ns-grab${!u[k]&&(k==='h'||u.h)?' ns-pulse':''}" data-t="${k}" transform="translate(${x} 550) rotate(${R[k]})" tabindex="0" role="button" aria-label="${n}. Turn it.">${NS.img('bath_tap_'+k,-65,-65,130,130)}<circle r="74" fill="#000" opacity="0"/></g>`;
-  o+=`<g transform="translate(482 46) scale(.2 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g>`;if(!u.h)o+=NSD.arwTurn(610,550,96);else if(!u.c)o+=NSD.arwTurn(790,550,96);
+  o+=`<g transform="translate(482 46) scale(.2 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g>`;if(!u.h)o+=NSD.arwTurn(610,550,84);else if(!u.c)o+=NSD.arwTurn(790,550,84);
   if(u.h&&u.c)o+=`<rect x="366" y="690" width="668" height="244" rx="10" fill="none" stroke="#ffd58a" stroke-width="6" pointer-events="none"><animate attributeName="opacity" values=".1;.75;.1" dur="1.5s" repeatCount="indefinite"/></rect>`;
   o+=`<rect id="nsTubH" x="366" y="670" width="668" height="270" fill="#000" opacity="0" tabindex="0" role="button" aria-label="The tub. Step in." style="cursor:pointer"/>`;return o+NS.DARK},
  // inside, facing the taps: water coming down at you, the curtain on your left to pull across
@@ -18468,15 +18468,14 @@ const quiet=async()=>{for(let i=0;i<200&&(NS.talking||($('nsDlg')&&$('nsDlg').cl
  const H=NSD.HANDS||(typeof NSH!=='undefined'?NSH:null);
  NSD.letterHTML=()=>`<div class="lh"><b>✦ NORTHSTAR GRAND ✦</b><small>HOTEL &amp; WINTER RESORT • ROUTE 9 • NORTHSTAR</small></div><p class="dt">December 15, 1975</p><p>Dear Guest,</p><p>Come spend Christmas in the mountains. Leave the beds unmade, let somebody else do the shopping and come down to supper when you hear the bell. We’ve taken care of your room, your meals and the ride both ways.</p><p>Bring something warm to wear. We’re expecting snow.</p><p>With our compliments,</p><span class="sg">The Management</span><p class="sm" style="margin-top:6px">Northstar Grand Hotel &amp; Winter Resort</p>`;
  NSD.voucherHTML=()=>`<div class="vh"><b>HALL’S</b><span>PREPAID TRAVEL VOUCHER</span></div><div class="vb"><p class="no">No. 614</p><p>Northstar Grand Hotel &amp; Winter Resort</p><p>Arrive Friday, December 19<br>Seven nights, including Christmas night</p><p style="font-size:12px">Your driver will call this afternoon.<br>Return car Friday, December 26 at ten.</p></div><div class="stub"><span class="no" style="font-size:11px">No. 614</span> &nbsp;•&nbsp; PRESENT AT THE DESK</div>`;}
-// Dec 19: anything you drag or turn gets a moving arrow that shows the direction.
-NSD.arw=(x1,y1,x2,y2,id)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,a=Math.atan2(dy,dx)*180/Math.PI,s=26;
-  return`<g ${id?`id="${id}"`:''} pointer-events="none" opacity=".95"><g><animateTransform attributeName="transform" type="translate" values="0 0;${(ux*s).toFixed(1)} ${(uy*s).toFixed(1)};0 0" dur="1.3s" repeatCount="indefinite"/>`
-   +`<g transform="translate(${x1} ${y1}) rotate(${a.toFixed(1)})"><path d="M0 0H${(L-34).toFixed(0)}" stroke="#241a10" stroke-width="22" stroke-linecap="round"/><path d="M${(L-52).toFixed(0)} -34L${L.toFixed(0)} 0L${(L-52).toFixed(0)} 34Z" fill="#241a10" stroke="#241a10" stroke-width="10" stroke-linejoin="round"/>`
-   +`<path d="M0 0H${(L-34).toFixed(0)}" stroke="#ffd58a" stroke-width="12" stroke-linecap="round"/><path d="M${(L-52).toFixed(0)} -34L${L.toFixed(0)} 0L${(L-52).toFixed(0)} 34Z" fill="#ffd58a"/></g></g></g>`};
-NSD.arwTurn=(cx,cy,r)=>{const p=(d)=>[(cx+r*Math.cos(d*Math.PI/180)).toFixed(1),(cy+r*Math.sin(d*Math.PI/180)).toFixed(1)],A=p(-150),B=p(60),arc=`M${A[0]} ${A[1]}A${r} ${r} 0 1 1 ${B[0]} ${B[1]}`;
-  return`<g pointer-events="none" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="-14 ${cx} ${cy};14 ${cx} ${cy};-14 ${cx} ${cy}" dur="1.5s" repeatCount="indefinite"/>`
-   +`<path d="${arc}" fill="none" stroke="#241a10" stroke-width="20" stroke-linecap="round"/><path d="${arc}" fill="none" stroke="#ffd58a" stroke-width="11" stroke-linecap="round"/>`
-   +`<g transform="translate(${B[0]} ${B[1]}) rotate(150)"><path d="M-30 -20L26 0L-30 20Z" transform="rotate(0)" fill="#ffd58a" stroke="#241a10" stroke-width="6" stroke-linejoin="round"/></g></g>`};
+// Dec 19: anything you drag or turn gets a small moving arrow that shows the direction.
+NSD.arw=(x1,y1,x2,y2,id)=>{const dx=x2-x1,dy=y2-y1,L0=Math.hypot(dx,dy)||1,ux=dx/L0,uy=dy/L0,L=Math.min(L0,74),ox=x1+ux*(L0-L)/2,oy=y1+uy*(L0-L)/2,a=Math.atan2(dy,dx)*180/Math.PI,s=10;
+  return`<g ${id?`id="${id}"`:''} pointer-events="none" opacity=".8"><g><animateTransform attributeName="transform" type="translate" values="0 0;${(ux*s).toFixed(1)} ${(uy*s).toFixed(1)};0 0" dur="1.6s" repeatCount="indefinite"/>`
+   +`<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) rotate(${a.toFixed(1)})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H${L}M${L-16} -13L${L} 0L${L-16} 13" stroke="#241a10" stroke-width="9"/><path d="M0 0H${L}M${L-16} -13L${L} 0L${L-16} 13" stroke="#ffd58a" stroke-width="4.5"/></g></g></g>`};
+NSD.arwTurn=(cx,cy,r)=>{const p=d=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d*Math.PI/180)],A=p(-120),B=p(-20),T=p(-20),ang=70,
+   d=`M${A[0].toFixed(1)} ${A[1].toFixed(1)}A${r} ${r} 0 0 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`,h=`<g transform="translate(${T[0].toFixed(1)} ${T[1].toFixed(1)}) rotate(${ang})"><path d="M-15 -12L0 0L-15 12" /></g>`;
+  return`<g pointer-events="none" opacity=".8" fill="none" stroke-linecap="round" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-8 ${cx} ${cy};10 ${cx} ${cy};-8 ${cx} ${cy}" dur="1.6s" repeatCount="indefinite"/>`
+   +`<g stroke="#241a10" stroke-width="9"><path d="${d}"/>${h}</g><g stroke="#ffd58a" stroke-width="4.5"><path d="${d}"/>${h}</g></g>`};
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
