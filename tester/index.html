@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1054">
+<meta name="c75-build" content="1055">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13153,7 +13153,7 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
  img(n,x,y,w,h,a=''){return`<image href="art/northstar/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${a}/>`},
  src(n){return`art/northstar/${n}.webp`},
  // ---------- guest registration (guide pp. 15-17). A guest, not an account: the profile name is never changed. ----------
- register(){const s=this.st(),g=this.gen;return new Promise(res=>{if(s.guest&&!s.guest.auto){res(true);return}
+ register(force){const s=this.st(),g=this.gen;return new Promise(res=>{if(s.guest&&!s.guest.auto){if(!force){res(true);return}s.draft=s.draft||{name:s.guest.name,app:{...s.guest.app}}}
   const D=s.draft||{name:this.cleanName(this.code())||'Guest',app:NSC.def()};D.app=NSC.clean(D.app);let tab=0,dir=0,walk=false,fr=0,undo=null,tm=null,shut=false;
   const el=document.createElement('div');el.className='reg';el.setAttribute('role','form');el.setAttribute('aria-label','Northstar guest registration');
   el.innerHTML=`<div class="rp"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><div class="rl"><svg class="crest" viewBox="0 0 230 62" aria-hidden="true"><g fill="#1c4438">${[[22,30],[38,38],[196,36],[212,28]].map(([x,h])=>`<path d="M${x} ${60-h}l5 ${h*.3}h-3l6 ${h*.3}h-4l7 ${h*.34}h-9v${h*.06}h-4v-${h*.06}h-9l7-${h*.34}h-4l6-${h*.3}h-3z"/>`).join('')}<path d="M52 60l30-24 9 7 20-25 22 26 8-6 34 22z"/></g><path d="M111 18l9 11-5 2-3-4-4 7-4-3-4 2z M82 36l6 6-4 2-2-2-4 3z M141 38l6 5-5 1-3-2z" fill="#f5ecd4"/><g stroke="#f5ecd4" stroke-width=".8" opacity=".55"><path d="M96 42l-10 14M104 40l-8 16M118 36l6 18M126 40l8 14M148 48l10 9M74 46l-8 10"/></g><path d="M48 60.5h134" stroke="#1c4438" stroke-width="1.6"/><path d="M111 0l1.8 5.6 5.2-2.6-2.6 5.2 5.6 1.8-5.6 1.8 2.6 5.2-5.2-2.6-1.8 5.6-1.8-5.6-5.2 2.6 2.6-5.2-5.6-1.8 5.6-1.8-2.6-5.2 5.2 2.6z" fill="#c9972f"/></svg>
@@ -13717,7 +13717,7 @@ Object.assign(NSD,{
  async aptOn(k){const s=NS.st(),f=s.f,d=this._dr;
   if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket'){if(f.reg)return NS.note('The letter from Northstar, with Hall’s voucher folded inside. No. 614.');
     const a=await NS.ask([['reg','Fill it out'],['x','Put it down']],'','The letter from Northstar. The registration form is still clipped behind it.');if(a!=='reg')return;
-    await NS.register();NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto)NS.flag('reg')}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']]);return}if(k==='mug')return NS.note('Cold.');
+    await NS.register(1);NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto)NS.flag('reg')}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']]);return}if(k==='mug')return NS.note('Cold.');
   if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
   if(k==='door'){if(!f.tx)return NS.note('Cold air comes in around your ankles. Nobody there.');
    if(d.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key');return}
@@ -13737,7 +13737,7 @@ Object.assign(NSD,{
   await NS.note('A glossy photograph is tucked into the sleeve behind the voucher. The lower edge is stuck under a strip of mounting paper.');
   const k=await NS.card(`<img src="${NS.src('j6')}" alt="A glossy photograph of the hotel between tall pines">`,[['turn','Turn it over'],['ok','Leave it on the desk',1]],'photo');
   if(k==='turn')await NS.card(`<p style="min-height:120px;padding-top:26px" class="hand">The photographs really don’t do it justice.</p><div style="height:26px;background:#d8cbb0;margin:0 -18px -14px"></div>`,[['ok','Leave it on the desk']]);
-  NS.flag('inv');const a=await NS.ask([['reg','Fill it out'],['later','Later']],'','A hotel registration form is clipped behind the letter.');if(a==='reg'){await NS.register();NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto){NS.flag('reg')}}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']])}else await NS.note('The form goes back under the clip.')},
+  NS.flag('inv');const a=await NS.ask([['reg','Fill it out'],['later','Later']],'','A hotel registration form is clipped behind the letter.');if(a==='reg'){await NS.register(1);NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto){NS.flag('reg')}}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']])}else await NS.note('The form goes back under the clip.')},
  // ---------- the terminal, close up. Text on the screen is the screen's own. ----------
  CRT:{x:478,y:451,w:443,h:355,cols:39,rows:15},
  wrapT(t,n,ind=''){const out=[];let l='';for(const w of String(t).split(' ')){if((l+(l?' ':'')+w).length>n-(out.length?ind.length:0)){out.push((out.length?ind:'')+l);l=w}else l+=(l?' ':'')+w}if(l)out.push((out.length?ind:'')+l);return out},
