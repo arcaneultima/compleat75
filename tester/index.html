@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1075">
+<meta name="c75-build" content="1076">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -17567,7 +17567,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
   async haw(){const s=NS.st(),d=this.d();
    if(!d.hawp){d.hawp=1;NS.save();await NS.say([[H,'Could I borrow your eyes? I’m getting two prices on these tickets and I’ve sold half the roll.']]);await NS.say([['*','A green speck is stuck to the left lens of her glasses.']]);{const g=await NS.ask([['l','There’s something on your glasses.'],['r','Let me see the tickets.']],'','');if(g==='r')await NS.say([['*','Every ticket on the roll says the same price.'],['YOU','They all say the same. I think it’s your glasses.']])}await NS.say([['*','She peels a green speck off the lens.'],[H,'Thank heaven. I was about to go after those poor people for another nickel.']])}
    if(!d.env)return NS.say([[H,'Ed’s up on your floor with the morning delivery. He said to tell you he put something in with yours.']]);
-   if(!d.hawv){await NS.ask([['s','Show the photograph']],'','');d.hawv=1;NS.save();await NS.say([[H,'Oh, you got the valley! May I?'],[H,'Well, look at that. You can see right down to the bridges. Mine was mostly sky.'],
+   if(!d.hawv){d.hawv=1;NS.save();await NS.say([['*','You lay the valley print on the counter.'],[H,'Oh, you got the valley! May I?'],[H,'Well, look at that. You can see right down to the bridges. Mine was mostly sky.'],
      ['YOU',d.own?'I couldn’t see any bridges when I took it.':'Those are the two peaks outside my window. There’s nothing between them.'],[H,'It was like that the day I went up. I wasted most of a roll on fog and then I got this one.']])}
    await this.menu(H,'',[['Has that valley got a name?',['Oh, now you’ve got me. They used to put the name up on that little film they run after the weather. It’s on the hotel channel.']],
     ['Can you drive there?',['You can drive as far as the ridge. That’s where the road turns back.']],
@@ -17999,7 +17999,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
    d.turn=1;s.inv.wet=1;NS.save();await NS.card('<div style="text-align:center;padding:14px 6px;background:#e9dfc6;border:1px solid #b9a987;font:700 12px/1.8 Georgia,serif;letter-spacing:.1em;color:#3a2f1c">NORTHSTAR GRAND • CHRISTMAS PARTY<br>ONE FOR THE GUEST / ONE FOR THE HOUSE</div>'+fine('Under the wet paper lies a group mount dated 1948. One empty oval has been rubbed thin by an eraser. The edges fit the unfinished portrait.'),[['ok','Take the damp mount']]);
    this.goal();return}
   NS.sfx('ring');await NS.note('A telephone rings on the counter. Before you reach it, a voice comes through the wall.');
-  await NS.say([[T,'Hello? Can you hear me?'],['YOU','I’m right here. Can you see me?'],[T,'Would you move away from the wall a little? I can’t get the door open.']]);await NS.ask([['s','Move away from the wall']],'','');
+  await NS.say([[T,'Hello? Can you hear me?'],['YOU','I’m right here. Can you see me?'],[T,'Would you move away from the wall a little? I can’t get the door open.']]);await NS.say([['*','You step back from the wall.']]);
   d.back=1;s.f.eve=1;NS.save();NS.sfx('door');await NS.cut(async()=>NSW.go('east',11,7,0),400);
   await NS.say([['*','A strip of yellow light widens across the floor. Tom shoulders the linen closet door open. One corner of a folded sheet comes loose over his arm.'],['*','Down the hall, past his elbow, you can see the brass plate on 207.'],[T,'You can let go. I’ve got the weight of it now.'],['YOU','Hang on. I want to see where we are before you shut that.'],['*','He holds the door open while you both look back. Where the studio stood, a small tin of floor wax sits on the shelf.'],[T,'All I could see under there was your shoe.'],
    [T,d.told?'It’s twenty past. I told Walt I’d come up and get you.':'Walt sent me up to look for you. I was going to try your room first, then I heard you in here.'],['*','Tom reaches past you for the sheets.']]);
@@ -18026,8 +18026,8 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
   await NS.say(a==='e'?[['YOU','Somebody took a picture of me asleep in here. I’ve got it in my hand.']]:a==='m'?[['YOU','I need the manager up here in two-oh-seven. I’m going to stay in my room till somebody comes.']]:[['*','The little brass slide rattles twice.']]);
   await NS.say([[H,'You’re inside, then. Stay on the line, dear. I’m coming up.'],['*','She sets the receiver down. Through it you hear her ask someone to mind the desk. Her heels cross the lobby.'],['*','The same footsteps come up the stairs outside.']]);NS.sfx('knock');await NS.wait(900);
   await NS.say([[H,'It’s Mrs. Hawberk. Leave the chain on if you like.']]);await NS.ask([['c','Open as far as the chain'],['s','Slide the print underneath']],'','');
-  await NS.note('She takes it by the edges and studies it for a long time.');await NS.ask([['t','Slide the chain free']],'','');
-  await NS.say([['*','It takes your whole shoulder against the door. The links rattle.'],['YOU','Every night I have to lean on it like this to get the chain across. I’d remember if I’d left it off.'],[H,'They swell up in the winter. I can hear you working at it from here.'],[H,'Would you like me to sit with you for a little while?']]);
+  await NS.note('She takes it by the edges and studies it for a long time.');
+  await NS.say([['*','You slide the chain free. It takes your whole shoulder against the door, and the links rattle.'],['YOU','Every night I have to lean on it like this to get the chain across. I’d remember if I’d left it off.'],[H,'They swell up in the winter. I can hear you working at it from here.'],[H,'Would you like me to sit with you for a little while?']]);
   const k=await NS.ask([['y','Would you come in and sit?'],['d','Could we sit downstairs?'],['a','I’d rather be on my own.']],H,'');d.sit=k;s.f.sit5=k;NS.save();
   await NS.note({y:'She takes the armchair and starts unpicking a crooked seam in her cuff. You leave both lamps on.',d:'She brings your quilt down to the lobby. The two of you sit beside the electric train. When the engine reaches the tunnel she turns it off.',a:'She pulls a chair into the hall. Under the door you can see the tips of her shoes.'}[k]);
   await NS.say([[H,'Would you bring me the key book, please? I want to see who signed for the spare on Friday.']]);
@@ -18045,7 +18045,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
   async night(){const d=this.d();if(d.blot)return NS.note('It shows the last turn of your signature in blue, backward.');if(!d.car)return NS.note('The nightstand drawer sticks.');
    await NS.say([['*','The nightstand drawer sticks. You pull it all the way out.'],['*','A square of blotting paper has slipped down the back. It has six little holes along one side, and it fits the rings in your album.']]);const k=await NS.ask([['t','Turn it over'],['x','Put it in the album']],'','');NS.st().inv.blot=1;if(k==='t'){d.blot=1;NS.save();return NS.note('It shows the last turn of your signature in blue, backward.')}NS.save()},
   async bath(o){const d=this.d();if(!d.back)return o?o():undefined;await NS.note('You wash the darkroom smell off your hands. It takes two tries.');return this.half5()},
-  async tree(o){const s=NS.st(),d=this.d();if(d.back&&(s.f.bird==='tree'||s.f.bird==='curtain')&&!d.birdfix){d.birdfix=1;NS.save();await NS.note('The felt bird’s facing the wall.');await NS.ask([['s','Straighten it']],'','');return NS.note('It stays put.')}return o()},
+  async tree(o){const s=NS.st(),d=this.d();if(d.back&&(s.f.bird==='tree'||s.f.bird==='curtain')&&!d.birdfix){d.birdfix=1;NS.save();await NS.note('The felt bird’s facing the wall.');return NS.note('You turn it to face the room. It stays put.')}return o()},
   async tv(){const d=this.d();if(!d.back)return NS.note('The set comes on. You turn the volume down again.');
    if(!d.half){d.tv=1;NS.save();await NS.card(this.mapShot('drive',1,{day:1,only:1,add:[]})+fine('The rear door of Walt’s car is open. Snow has begun to cover the seat.'),[['ok','Off']],'photo');return this.half5()}
    return NS.card(this.pic(this.mapShot('drive',1,{day:1,only:1,add:[]}),'<b style="position:absolute;left:6px;bottom:4px;font:700 11px monospace;color:#f4ecd8;text-shadow:0 0 2px #000">4:12</b>')+fine('The rear door of Walt’s car is open. Snow has begun to cover the seat.'),[['ok','Off']],'photo')},
@@ -18233,7 +18233,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
     if(k==='c'){d.book=2;d.asked=d.why=1;NS.save();await NS.note('You feel her let go of the cover.');continue}if(k==='s'){d.seam=1;NS.save();await NS.say([[H,'I had just enough of that thread left.']]);continue}
     d.left=1;NS.save();await NS.note('She lets you get as far as the door before calling after you.');return NS.say([[H,dear('Safe home, dear.','Safe home.')]])}},
   async walt(){const s=NS.st(),d=this.d(),f=s.f,W='WALT';if(!d.key)return NS.say([[W,'Mrs. Hawberk’ll want her key. I’ll be right here.']]);const front=f.garage==='p'||f.garage==='k';
-   if(front){await NS.say([['*','Walt has already cleared the boxes off the front seat. He opens the passenger door.'],[W,'Give me a nod when you’re ready.']]);await NS.ask([['n','Nod']],'','')}
+   if(front){await NS.say([['*','Walt has already cleared the boxes off the front seat. He opens the passenger door.'],[W,'Give me a nod when you’re ready.']]);await NS.say([['*','You nod.']])}
    else await NS.say([['*','Walt holds the rear door open. He keeps a hand on the roof until you’re seated.'],[W,'Watch that step.'],['YOU','Walt, do you still have that label with my address on it?'],[W,'In my pocket. You want it?'],['YOU','No. You hang on to it.']]);
    await this.blank('#17272d');for(const j of[3,2])await NS.card(`<img src="${NS.src('j'+j)}" alt="">`,[['ok','Next']],'photo');
    s.done[8]=1;s.step='xhome';s.inRoom=0;s.x7=Object.assign(s.x7||{},{home:1});NS.save();return this.home7()}};
@@ -19494,7 +19494,7 @@ Object.assign(NSK,{CW:64,COL:['#000000','#414FBB','#9DB5FF','#FFE434','#D9A21B',
  const X=(day,k,f)=>{NSD.DX[day]=NSD.DX[day]||{};const o0=NSD.DX[day][k];NSD.DX[day][k]=async function(o){const r=await f.call(this,o,o0);return r}};
  X(1,'news',async()=>{mem('g03','asleep');return note('He’s fallen asleep with the newspaper over his face. One thumb is holding his place in the racing results.')});
  X(2,'news',async()=>{mem('g03','asleep');await say([['MAN','Mind the cord.']]);return note('Without opening his eyes, he lifts a slipper so you can pass.')});
- X(1,'knit',async()=>{await say([['WOMAN','Twenty-six, twenty-seven …'],['WOMAN','There. Now, were you speaking to me?']]);await ask1('t','Touch the fringe of the scarf');await say([['WOMAN','Go ahead. I’ve got a whole row of plain now.']]);mem('g04','knit')});
+ X(1,'knit',async()=>{await say([['WOMAN','Twenty-six, twenty-seven …'],['WOMAN','There. Now, were you speaking to me?']]);await say([['YOU','I didn’t mean to make you lose count.'],['WOMAN','You didn’t. I’ve got a whole row of plain now.']]);mem('g04','knit')});
  X(5,'knit',async()=>{if(!got('g04'))mem('g04','knit');return note('She measures the new end against her thumb. About an inch.')});
  X(1,'child',async()=>{await say([['BOY','You watch this end. I’ll go down there.'],['BOY, ACROSS THE LOBBY','Is it out yet on yours?']]);mem('g33','train')});
  X(4,'child',async()=>{const s=NS.st();if(s.f.billy)return note(s.f.billy==='m'?'The new mark is half an inch above the others.':'A smudge above the other three marks.');
@@ -20021,8 +20021,8 @@ NSD.collar=function(o){const v=o.host||$('nsView');if(!v)return null;let el=$('n
 {const H='MRS. HAWBERK',T='TOM';
  NSD.hawSit=async function(mode){const s=NS.st(),d=this.d();
   if(mode!=='down'){await NS.say([[H,'It’s Mrs. Hawberk. Leave the chain on if you like.']]);await NS.ask([['c','Open as far as the chain'],['s','Slide the print underneath']],'','');
-   await NS.note('She takes it by the edges and studies it for a long time.');await NS.ask([['t','Slide the chain free']],'','');
-   await NS.say([['*','It takes your whole shoulder against the door. The links rattle.'],['YOU','Every night I have to lean on it like this to get the chain across. I’d remember if I’d left it off.'],[H,'They swell up in the winter. I can hear you working at it from here.']])}
+   await NS.note('She takes it by the edges and studies it for a long time.');
+   await NS.say([['*','You slide the chain free. It takes your whole shoulder against the door, and the links rattle.'],['YOU','Every night I have to lean on it like this to get the chain across. I’d remember if I’d left it off.'],[H,'They swell up in the winter. I can hear you working at it from here.']])}
   let k='d';
   if(mode!=='down'){await NS.say([[H,'Would you like me to sit with you for a little while?']]);k=await NS.ask([['y','Ask her to stay'],['d','Go down to the lobby with her'],['a','Say you’d rather be alone']],H,'')}
   d.sit=k;s.f.sit5=k;NS.save();
@@ -20127,7 +20127,7 @@ NSD.collar=function(o){const v=o.host||$('nsView');if(!v)return null;let el=$('n
   const st=await NS.ask([['s',how==='person'?'Stay at the counter':'Stay on the line'],['h',how==='person'?'Step away':'Hang up']],'','');if(st!=='s')return;
   if(how==='person')await NS.note('She turns toward the pantry and lowers her voice.');
   await say([[H,'I used to turn the hall light on before I opened a door. One morning a woman in that room woke up and looked straight at him. She had a train to catch. She’d asked me to wake her.'],['YOU','What happened to her?'],[H,'Her husband came down for the bags the day after Christmas. I had them both waiting by the door.'],['*','She starts to put the telephone down, then brings it back.'],[H,'He stood here at this counter and asked me who the other case belonged to.']]);f.woman=1;NS.save();
-  await NS.ask([['h',how==='person'?'Step away':'Hang up']],'','')};
+  await NS.say([['*',how==='person'?'You step back from the counter.':'You put the receiver down.']])};
  // the desk downstairs on Wednesday
  {const X=NSD.DX[6];X.haw=async function(){const s=NS.st(),d=this.d();
    if(d.alb)return this.desk6('person');
@@ -20221,7 +20221,7 @@ NSD.collar=function(o){const v=o.host||$('nsView');if(!v)return null;let el=$('n
   d.route='glass';NS.save();return this.toHome()};
  NSD.cover6=async function(tom){const d=this.d();await NS.say([['*','You drape the loose sheet over the lens. The ground glass goes dark.'],['*','A half-developed print is caught under the door. You pull it free. From this angle the writing is large enough to read.'],['*','The sentence is printed twice: once on the wet paper, once across the back of the hand holding it.']]);
   if(tom)await NS.say([['YOU','Will you hold this end a second? I want to see whether that comes off.']]);
-  await NS.ask([['r','Rub the ink']],'','');await NS.note('The ink stays on the hand as the paper moves.');d.route='paper';NS.save();return this.toHome()};
+  await NS.note('You rub at the ink with your thumb. It stays on the hand as the paper moves.');d.route='paper';NS.save();return this.toHome()};
  // Back at the machine
  NSD.atMachine=async function(tom){const s=NS.st(),d=this.d();
   await NS.say([['*','The chair at your desk is empty. The telephone lead rests across the keys, unplugged. The space bar rises under the lead.'],['*','On the screen a sentence is being typed into Friday’s history.'],...(tom?[['YOU','Don’t come in. I can see it moving.']]:[])]);
