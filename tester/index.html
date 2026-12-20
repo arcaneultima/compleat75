@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1060">
+<meta name="c75-build" content="1061">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -20703,6 +20703,36 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
 .reg.crt .ok{background:#55FF55;color:#000!important;text-shadow:none;box-shadow:0 0 12px #55FF5588;font-size:16px!important}
 .reg.crt .un{border:2px solid #FF5555;color:#FF5555!important}
 `;document.head.appendChild(st)}
+// Dec 20: Ed is really in the hall on Saturday morning, and you see who he is before he speaks.
+{const dm=NSD.DM[2]||(NSD.DM[2]={}),h0=dm.hall||{};
+ dm.hall=Object.assign({},h0,{npcs:b=>{const base=h0.npcs?h0.npcs(b):b,d=NSD.d();return d.edGone?base:(base||[]).concat([{k:'ed',name:'Ed',x:18,y:6,dir:1,app:NSD.CAST.ed}])}});
+ const X=NSD.DX[2],c0=X.cambox,INTRO=['*','A man in a windbreaker is working his way down the hall with a stack of green envelopes. The red stitching on his pocket says ED.'];
+ const meet=async d=>{if(d.edMet)return;d.edMet=1;NS.save();await NS.say([INTRO])};
+ X.cambox=async function(){const d=this.d(),first=!d.env;if(first)await meet(d);const r=await c0.apply(this,arguments);
+  if(first&&!d.edGone){d.edGone=1;NS.save();await NS.note('Ed carries the rest of his envelopes down the stairs.');try{if(NS.mode==='world'){const p=NSW.p;NSW.go(NSW.m.id,p.x,p.y,p.dir)}}catch(e){}}return r};
+ X.ed=async function(){const d=this.d();await meet(d);return NS.say([['ED','Two-oh-seven? Yours is in the box by your door.']])}}
+// Dec 20: one photograph has to be taken on Friday: the mountains. Saturday's envelope is always your own.
+{const mtn=s=>!!(s.shots&&(s.shots.mtn_win||s.shots.mtn_over)),d1=s=>(s.day||1)===1,NOPIC=['YOU','I haven’t taken my picture of the mountains.'];
+ const up=s=>!!(s.f.key&&((s.room&&s.room.unpacked)||(s.mv&&s.mv.r&&s.mv.r.hall)));
+ // the parcel points at the window
+ const p0=NSD.R.parcel;NSD.R.parcel=async function(){const s=NS.st(),had=!!s.inv.cam,r=await p0.apply(this,arguments);
+  if(!had&&s.inv.cam&&d1(s)&&!mtn(s))await NS.say([['YOU',s.shots.room?'I want one of the mountains too, while there’s light on them.':'I want a picture of the mountains while there’s light on them.']]);return r};
+ // the box by the door will not take the camera before that picture
+ const c0=NSD.ex.cambox;NSD.ex.cambox=async function(){const s=NS.st();
+  if(d1(s)&&s.inv.cam&&!mtn(s)){if(s.f.camdep){s.f.camdep=0;NS.save();await NS.note('You take the camera back out of the box.');try{NSD.camBtn()}catch(e){}}return NS.say([NOPIC])}
+  return c0.apply(this,arguments)};
+ // bed
+ const s0=NSD.sleep;NSD.sleep=async function(){const s=NS.st();
+  if(d1(s)){if(!s.inv.cam){await NS.say([['YOU','I haven’t opened the parcel on the desk.']]);return false}
+   if(!mtn(s)){if(s.f.camdep){s.f.camdep=0;NS.save();try{NSD.camBtn()}catch(e){}}await NS.say([NOPIC]);return false}}
+  return s0.apply(this,arguments)};
+ // "Leave the camera out and turn in" really leaves it out
+ const n0=NSD.nextMorning;NSD.nextMorning=function(){const s=NS.st();if(s.day===2&&s.inv.cam&&!s.f.camdep&&!(s.d&&s.d.env)){s.f.camdep=1;NS.save()}return n0.apply(this,arguments)};
+ // the line at the top, the Help thoughts and the glint all know about it
+ const g0=NSD.goal;NSD.goal=function(){const r=g0.apply(this,arguments);try{const s=NS.st();if(d1(s)&&s.step==='hotel'&&s.f.key&&s.f.mailed&&up(s)){if(!s.inv.cam)NS.obj('Open the parcel in 207.');else if(!mtn(s))NS.obj('Take a picture of the mountains.')}}catch(e){}return r};
+ const t0=NSD.TH[1];NSD.TH[1]=function(s,f,d,r){if(up(s)){if(!s.inv.cam)return['There’s a red parcel in my room.','The tag says it’s something to remember them by.','I’ll unwrap the red parcel in 207.'];
+   if(!mtn(s))return['I’d like a picture of the mountains.','My window faces them.','I’ll look out the window in 207 and take a photograph.']}return t0.apply(this,arguments)};
+ const k0=NSD.glintKeys;NSD.glintKeys=function(){try{const s=NS.st();if(d1(s)&&s.step==='hotel'&&up(s)){if(!s.inv.cam)return['parcel'];if(!mtn(s))return['win']}}catch(e){}return k0.apply(this,arguments)}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
