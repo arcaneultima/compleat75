@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1073">
+<meta name="c75-build" content="1074">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -17576,13 +17576,13 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
    if(!d.haw){d.haw=1;const short=(s.tok||0)<3;s.tok=Math.max(3,s.tok||0);NS.save();await NS.say([[H,'Did Ed put the little brass things in? Hold on to those. I used a quarter the first time and had to wait up there while they sent for a screwdriver.']]);if(short)NS.sfx('item');await NS.note('A band starts up beyond the courtyard gate.');this.goal()}},
   // 02.04 breakfast, and 02.09 supper
   async host(){const s=NS.st(),d=this.d(),W='WAITER';
-   if(!s.f.eve){if(d.bfast)return NS.say([[W,'More coffee?']]);await NS.say([[W,'Pancakes are running about ten minutes behind. Can you wait that long?']]);
+   if(!s.f.eve){if(d.bfast)return NS.say([[W,'Would you like more coffee?']]);await NS.say([[W,'Pancakes are running about ten minutes behind. Can you wait that long?']]);
     const k=await NS.ask([['p','Pancakes'],['e','Eggs'],['c','Coffee will do.']],W,'');d.bfast=k;NS.save();await NS.note({p:'The butter comes in a little square with a pine tree pressed into it.',e:'You have to work your way through quite a lot of potatoes to find the second egg.',c:'The waiter slips two pieces of toast onto your saucer on his way past.'}[k]);
     await NS.say([['*','Ed is writing numbers on a stack of envelopes at the end of the counter.']]);
     if(d.env&&!d.hawv){d.edv=1;NS.save();await NS.say([['ED','Hold it by the edge, would you? Look at the stonework under there. Mrs. Hawberk’s been trying to get that sharp for years. She keeps hers in the top drawer.']])}return}
-   if(d.supper)return NS.say([[W,'Night now.']]);await NS.say([[W,'Chicken and dumplings. I’d get your order in before the band comes through.']]);
+   if(d.supper)return NS.say([[W,'Have a good night.']]);await NS.say([[W,'Chicken and dumplings. I’d get your order in before the band comes through.']]);
    if(s.dinner&&s.dinner.drink)await NS.note(`He brings ${String(s.dinner.drink).toLowerCase()} on his way past, without asking.`);else{await NS.say([[W,'What’ll you have with it? There’s hot cider, coffee or milk.']]);const k=await NS.ask([['Hot cider','Hot cider'],['Coffee','Coffee'],['Milk','Milk']],W,'');s.dinner=Object.assign(s.dinner||{},{drink:k})}
-   d.supper=1;NS.save();await NS.say([[W,'Night now.']]);this.goal()},
+   d.supper=1;NS.save();await NS.say([[W,'Have a good night.']]);this.goal()},
   // 02.05 the courtyard and the doughnuts
   async george(){const s=NS.st();if(s.f.george){await NS.say([['*','George has your button and a new companion half his height.']]);const k=await NS.ask([['l','The little fellow'],['x','Step back']],'','');if(k==='l')await NS.say([['CHILD','That’s George’s little boy. He gets to stay out as late as George.']]);return}
    return NS.note('A little snowman stands beside George. Between them they’ve got three buttons.')},
@@ -20828,16 +20828,16 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  const edHall=X.ed;X.ed=async function(){const d=this.d();if(NSW.m&&NSW.m.id==='dining'){if(d.env&&!d.edv)return showEd(d);return NS.say([['ED','She keeps hers in the top drawer.']])}return edHall.apply(this,arguments)};
  // breakfast and supper: whoever you spoke to answers, Ed is only mentioned when he is there, and supper is eaten
  const meal=async function(W){const s=NS.st(),d=this.d();
-  if(!s.f.eve){if(d.bfast)return NS.say([[W,'More coffee?']]);await NS.say([[W,'Pancakes are running about ten minutes behind. Can you wait that long?']]);
+  if(!s.f.eve){if(d.bfast)return NS.say([[W,'Would you like more coffee?']]);await NS.say([[W,'Sit anywhere you like. Pancakes are running about ten minutes behind. Can you wait that long?'],['*','You take the table by the window.']]);
    const k=await NS.ask([['p','Pancakes'],['e','Eggs'],['c','Coffee will do.']],W,'');d.bfast=k;sv();
    await NS.note({p:'The butter comes in a little square with a pine tree pressed into it.',e:'You have to work your way through quite a lot of potatoes to find the second egg.',c:'The waiter slips two pieces of toast onto your saucer on his way past.'}[k]);
    if(edDown()){await NS.say([['*','Ed is at the corner table, writing numbers on a stack of envelopes.']]);if(d.env&&!d.edv)await showEd(d)}return}
-  if(d.supper)return NS.say([[W,'Night now.']]);await NS.say([[W,'Chicken and dumplings. I’d get your order in before the band comes through.']]);
+  if(d.supper)return NS.say([[W,'Have a good night.']]);await NS.say([[W,'Take the table by the window. It’s chicken and dumplings tonight, and I’d order before the band comes through.'],['*','You sit down and unfold the napkin.']]);
   if(s.dinner&&s.dinner.drink)await NS.note(`The waiter brings ${String(s.dinner.drink).toLowerCase()} on his way past, without asking.`);
   else{await NS.say([[W,'What’ll you have with it? There’s hot cider, coffee or milk.']]);const k=await NS.ask([['Hot cider','Hot cider'],['Coffee','Coffee'],['Milk','Milk']],W,'');s.dinner=Object.assign(s.dinner||{},{drink:k})}
   await NS.fade(1,300);await NS.wait(500);await NS.fade(0,300);
   await NS.note('You are halfway through the dumplings when the band comes through. The tuba has to go round by the kitchen.');
-  d.supper=1;sv();await NS.say([[W,'Night now.']]);this.goal()};
+  d.supper=1;sv();await NS.say([['*','You leave the napkin beside your plate and get up.'],[W,'Have a good night. Breakfast starts at seven.']]);this.goal()};
  X.host=function(){return meal.call(this,'HOSTESS')};X.wait=function(){return meal.call(this,'WAITER')};
  X.din1=function(o){return NS.st().f.eve?o():NS.say([['DINER','Get the pancakes. They’re worth the wait.']])};
  // the bed, by the time of day
@@ -20875,8 +20875,8 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
     if(g.id==='g37'&&m.id==='lobby'&&day>=3&&day<=5){const taken=(x,y)=>(L||[]).concat(out).some(q=>q!==n&&q.x===x&&q.y===y);for(const[x,y]of[[3,8],[3,9],[3,7],[4,8],[4,9]]){let ok=false;try{ok=!taken(x,y)&&this.safe(m,(L||[]).concat(out.filter(q=>q!==n)),x,y)}catch(e){}if(ok){n.x=x;n.y=y;n.dir=1;break}}}}}catch(e){}return out};
  const sd=NSH.seed;NSH.seed=function(){const r=sd.apply(this,arguments);try{const s=NS.st();if((s.day||1)===3&&s.step==='hotel'&&NSW.m&&NSW.m.id==='lobby')NSW.npcs=NSW.npcs.filter(n=>n.k!=='pianist0'&&n.k!=='pianist')}catch(e){}return r};
  // the dining room on a day with no meal in the story
- X.host=function(){return NS.say([['HOSTESS',NS.st().f.eve?'Night now.':'Sit anywhere you like.']])};
- X.wait=function(){return NS.say([['WAITER',NS.st().f.eve?'Have a good evening.':'More coffee?']])};
+ X.host=function(){return NS.say([['HOSTESS',NS.st().f.eve?'Have a good night.':'Sit anywhere you like.']])};
+ X.wait=function(){return NS.say([['WAITER',NS.st().f.eve?'Have a good evening.':'Would you like more coffee?']])};
  X.din1=function(o){return NS.st().f.eve?o():NS.say([['DINER','Get the pancakes. They’re worth the wait.']])};
  // the bed and the mountains by the hour
  NSD.bed3=function(){const s=NS.st(),d=this.d(),r=s.room;if(s.f.eve)return r.choc?'Somebody’s turned down the quilt and left a little chocolate on the pillow.':'Somebody’s turned down the quilt.';
@@ -20933,7 +20933,7 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  // "I've been downstairs" only if you have been
  const hc=NSD.hallCam;NSD.hallCam=function(how){try{const s=NS.st(),d=this.d();if(how==='down'&&s.f.sit5!=='d'&&!d.down6)how='saw'}catch(e){}return hc.call(this,how)}}
 // Checkout morning: the dining room speaks for the hour
-{const X=NSD.DX[8]||(NSD.DX[8]={});X.host=function(){return NS.say([['HOSTESS','Sit anywhere you like.']])};X.wait=function(){return NS.say([['WAITER','More coffee?']])};X.din1=function(){return NS.say([['DINER','Get the pancakes. They’re worth the wait.']])}}
+{const X=NSD.DX[8]||(NSD.DX[8]={});X.host=function(){return NS.say([['HOSTESS','Sit anywhere you like.']])};X.wait=function(){return NS.say([['WAITER','Would you like more coffee?']])};X.din1=function(){return NS.say([['DINER','Get the pancakes. They’re worth the wait.']])}}
 // Dec 20: the registration screen. A Back key you can see, a bigger figure, and a frame on the photograph that belongs to the screen.
 {const st=document.createElement('style');st.textContent=`
 #ns .reg.crt .bk{opacity:1!important;color:#55FFFF!important;font:700 13px 'Courier New',monospace!important;border:2px solid #00AAAA!important;border-radius:0!important;background:#000!important;padding:3px 9px!important;min-height:0!important;left:14px!important;top:8px!important;letter-spacing:.04em;text-shadow:0 0 6px currentColor}
@@ -21101,6 +21101,38 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
 {NSW.O.eastarch=[1,2,1,function(g,x,y,fr,o){try{NSG.thing(g,'eastarch',x,y,o||{},performance.now(),NSW.O.eastarch)}catch(e){}}];
  const M=NSD.DM[4],e0=M.east||{};M.east=Object.assign({},e0,{objs:b=>{const o=e0.objs?e0.objs(b):b;let ex=[];try{ex=NSW.maps.east.exits;if(typeof ex==='function')ex=ex()}catch(e){}return(ex||[]).some(e=>e[2]==='carpet')?o.concat([['eastarch',13,7,{k:'eastarch',name:'Passage'}]]):o}});
  (NSD.DX[4]=NSD.DX[4]||{}).eastarch=function(){try{NS.sfx('door')}catch(e){}return NS.cut(async()=>NSW.go('carpet',1,7,2),120)}}
+// ===== Dec 20 (4): the Northstar Express gets its own screen. A loop of track, a village inside it, two farms, a station and
+// the hatbox tunnel. You hold the button to run the train and let go to stop it at the platform. =====
+{const F=NSF,X=NSD.DX[2],x0=30,x1=226,y0=56,y1=160,r=38,A=Math.PI*r/2,T=x1-x0-2*r,S=y1-y0-2*r,LEN=2*T+2*S+4*A,
+  DST=T+A+S+A+T/2,DHB=T+A+S+A+T+A/2,K=(DHB-DST)/.2,D0=DST-.8*K;
+ const at=d=>{d=((d%LEN)+LEN)%LEN;if(d<T)return[x0+r+d,y0];d-=T;if(d<A){const a=-Math.PI/2+d/r;return[x1-r+Math.cos(a)*r,y0+r+Math.sin(a)*r]}d-=A;
+  if(d<S)return[x1,y0+r+d];d-=S;if(d<A){const a=d/r;return[x1-r+Math.cos(a)*r,y1-r+Math.sin(a)*r]}d-=A;if(d<T)return[x1-r-d,y1];d-=T;
+  if(d<A){const a=Math.PI/2+d/r;return[x0+r+Math.cos(a)*r,y1-r+Math.sin(a)*r]}d-=A;if(d<S)return[x0,y1-r-d];d-=S;const a=Math.PI+d/r;return[x0+r+Math.cos(a)*r,y0+r+Math.sin(a)*r]};
+ let bg=null;const back=()=>{if(bg)return bg;const c=document.createElement('canvas');c.width=256;c.height=224;const g=c.getContext('2d'),R=(x,y,w,h,k)=>F.r(g,Math.round(x),Math.round(y),w,h,k),B=(x,y,w,h,k)=>F.b(g,Math.round(x),Math.round(y),w,h,k);
+   R(0,0,256,224,'K');for(let i=0;i<34;i++)R((i*53)%256,(i*37+11)%224,1,1,'W');
+   for(let d=0;d<LEN;d+=7){const[x,y]=at(d);R(x-2,y-2,5,5,'O2')}for(let d=0;d<LEN;d+=1.5){const[x,y]=at(d);R(x,y,1,1,'OL')}
+   const pine=(x,y)=>{R(x-1,y,3,2,'G');R(x-3,y+2,7,2,'G');R(x-5,y+4,11,2,'G');R(x-1,y+6,2,4,'O2')};
+   for(let i=0;i<4;i++){const x=90+i*20,y=96;B(x,y+2,11,10,'W');R(x-1,y,13,2,'R');R(x+4,y+6,3,4,'GO')}R(120,82,2,10,'W');R(118,80,6,2,'GO');pine(78,112);pine(176,104);pine(150,122);
+   for(const[x,y]of[[58,22],[168,26]]){B(x,y+4,18,12,'R');R(x-1,y+2,20,2,'W');R(x+7,y+9,4,7,'DR');R(x+24,y+12,22,1,'OL');for(let j=0;j<4;j++)R(x+25+j*6,y+9,1,6,'OL')}pine(40,30);pine(214,20);pine(236,188);pine(18,196);
+   B(110,y1+10,36,16,'OL');R(108,y1+8,40,2,'R');R(124,y1+18,8,8,'O2');R(100,y1+6,56,1,'OL');
+   bg=c;return c};
+ const paint=(g,now)=>{const t=NSD._tr,R=(x,y,w,h,k)=>F.r(g,Math.round(x),Math.round(y),w,h,k);g.imageSmoothingEnabled=false;g.drawImage(back(),0,0);
+   const d=D0+Math.min(1.04,t.p)*K,blink=Math.floor(now/160)%2;
+   // the station sign and the people waiting on the platform
+   R(118,y1+13,20,3,t.now&&blink?'GO':'W');for(const[i,k]of[[0,'W'],[1,'GO'],[2,'BL'],[3,'W'],[4,'R']]){R(104+i*11,y1+3,2,3,k);R(104+i*11,y1+2,2,1,'OL')}
+   for(let i=3;i>=1;i--){const[x,y]=at(d-11*i);R(x-3,y-3,7,6,['BL','G','GO'][i-1]);R(x-3,y+3,2,1,'W');R(x+2,y+3,2,1,'W')}
+   {const[x,y]=at(d);R(x-4,y-4,9,8,'R');R(x-1,y-7,3,3,'GO');R(x-4,y+4,2,1,'W');R(x+3,y+4,2,1,'W');if(t.run){R(x+(blink?2:-3),y-11,2,2,'W');R(x+(blink?-2:3),y-15,2,2,'W')}}
+   // the hatbox, over the track
+   {const[x,y]=at(DHB);R(x-11,y-10,22,19,'K');F.b(g,Math.round(x-11),Math.round(y-10),22,19,'OL');R(x-10,y-9,20,3,'R');R(x-10,y-4,20,2,'W');R(x-10,y+1,20,3,'R');R(x-10,y+6,20,2,'W')}};
+ const dw=NSW.draw;NSW.draw=function(now){if(NSD._tr){const c=document.getElementById('nsCv');if(c){try{const n=now||performance.now();paint(c.getContext('2d'),n);try{NSCRT.present(n)}catch(e){}return}catch(e){}}}return dw.apply(this,arguments)};
+ NSD.trainRun=function(){const ST=.8,t=NSD._tr||(NSD._tr={p:0}),txt=now=>{NSCRT.game=[['Hold the button to run.','#FFFFFF'],['Let go to stop at the station.','#FFFFFF'],['',''],[now?'CHILD: NOW!':'','#FFFF55']]};
+  t.p=0;t.now=false;t.run=false;NS.talking=true;txt(false);
+  return this.hold((el,fin,up)=>{const p=el*.3;t.p=p;t.run=!up;t.now=Math.abs(p-ST)<.07;txt(t.now);if(up){t.run=false;fin(Math.abs(p-ST)<.075?'ok':p<ST?'short':'over');return false}if(p>=1.02){t.run=false;fin('over')}}).then(v=>{NSCRT.game=null;NS.talking=false;t.now=false;return v})};
+ const kg=NSD.glintKeys;NSD.glintKeys=function(){if(NSD._tr)return[];return kg.apply(this,arguments)};
+ const t0=X.tchild;X.tchild=async function(){const d=this.d();if((d.b||{}).train)return t0.apply(this,arguments);
+  try{await NS.fade(1,220)}catch(e){}NSD._tr={p:0,now:false,run:false};try{await NS.fade(0,220)}catch(e){}
+  try{return await t0.apply(this,arguments)}finally{try{await NS.fade(1,200)}catch(e){}NSD._tr=null;NSCRT.game=null;try{await NS.fade(0,200)}catch(e){}}};
+}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
