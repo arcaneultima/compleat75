@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1058">
+<meta name="c75-build" content="1059">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13166,7 +13166,8 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
    <div class="star"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l1.6 5.2 4.8-2.6-2.6 4.8 5.2 1.6-5.2 1.6 2.6 4.8-4.8-2.6-1.6 5.2-1.6-5.2-4.8 2.6 2.6-4.8-5.2-1.6 5.2-1.6-2.6-4.8 4.8 2.6z" fill="currentColor"/></svg></div></div></div>`;
   const wrap=document.createElement('div');wrap.className='regw';el.querySelector('.rp').insertAdjacentHTML('afterbegin','<button class="bk" id="rgB" aria-label="Back. Your choices are kept.">◀ Back</button>');wrap.appendChild(el);this.modal(wrap);{const h=el.querySelector('h2');for(let f=parseFloat(getComputedStyle(h).fontSize);h.scrollWidth>h.clientWidth+1&&f>11;f-=.5)h.style.setProperty('font-size',f+'px','important')}
   const q=i=>el.querySelector(i),DIRS=[0,2,3,1],keep=()=>{if(shut)return;D.name=this.cleanName(q('#rgN').value);s.draft={name:D.name,app:{...D.app}};this.save()};
-  const pv=()=>{const p=q('#rgP').getContext('2d');p.clearRect(0,0,64,64);p.drawImage(NSC.portrait(D.app),0,0);const c=q('#rgS').getContext('2d');c.clearRect(0,0,24,32);c.drawImage(NSC.sheet(D.app),(walk?[1,0,2,0][fr%4]:0)*24,DIRS[dir]*32,24,32,0,0,24,32);try{NS.crtSprite&&NS.crtSprite(q('#rgS'))}catch(e){}};
+  const pv=()=>{const p=q('#rgP').getContext('2d');p.clearRect(0,0,64,64);p.drawImage(NSC.portrait(D.app),0,0);const c=q('#rgS').getContext('2d');let real=false;try{if(typeof NSF!=='undefined'&&NSF.who){const cv=q('#rgS');if(cv.width!==16){cv.width=16;cv.height=24;cv.classList.add('real')}c.clearRect(0,0,16,24);NSF.who(c,null,D.app,0,9,DIRS[dir],walk?(fr%4)+1:0);real=true}}catch(e){}
+   if(!real){c.clearRect(0,0,24,32);c.drawImage(NSC.sheet(D.app),(walk?[1,0,2,0][fr%4]:0)*24,DIRS[dir]*32,24,32,0,0,24,32)}try{NS.crtSprite&&NS.crtSprite(q('#rgS'))}catch(e){}};
   const ops=()=>{const O=q('#rgO');O.innerHTML='';el.querySelectorAll('.rtabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab));
    for(const k of NSC.TABS[tab][1]){if(k==='scarfc'&&D.app.scarf==='none')continue;const L=NSC.CAT[k],cur=L.findIndex(x=>x[0]===D.app[k]),r=document.createElement('div');r.className='row';
     if(NSC.SWATCH[k])r.innerHTML=`<span>${NSC.LABEL[k]}<em>${L[cur][1]}</em></span><div class="sw" style="--n:${L.length>10?Math.ceil(L.length/2):L.length}" role="radiogroup" aria-label="${NSC.LABEL[k]}">${L.map(x=>`<button data-v="${x[0]}" style="background:${x[2]}" aria-pressed="${x[0]===D.app[k]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join('')}</div>`;
@@ -18496,6 +18497,8 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
 .reg.crt .wk{border:2px solid #00AAAA;background-color:#000;background-image:linear-gradient(#00550066 1px,transparent 1px),linear-gradient(90deg,#00550066 1px,transparent 1px);background-size:12px 12px;box-shadow:inset 0 0 14px #003a3a}
 .reg.crt .wk .gp::after{background:#00AAAA55}
 .reg.crt .wk canvas{filter:drop-shadow(0 0 3px #ffffff55)}
+.reg.crt .wk canvas.real{width:64px;height:96px;margin:-50px 0 0 -32px}
+.reg.crt .wk .gp::after{bottom:calc(50% - 50px);width:44px;margin-left:-22px}
 .reg.crt .ar i{border-right-color:#FFFF55;filter:drop-shadow(0 0 3px #FFFF55)}
 .reg.crt .ar.r i{border-left-color:#FFFF55}
 .reg.crt .rtabs button{border:2px solid #00AAAA;border-radius:0;background:#000;color:#55FFFF!important;font:700 14px 'Courier New',monospace!important;text-shadow:0 0 6px currentColor;letter-spacing:.04em}
