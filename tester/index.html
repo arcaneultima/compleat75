@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1055">
+<meta name="c75-build" content="1056">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13706,11 +13706,11 @@ Object.assign(NSD,{
  aptBody(){const f=NS.st().f,d=this._dr||{open:0,k:1};
   return NS.img('apt',0,0,2000,1000)+`<defs><filter id="nsBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter></defs>`
    +(f.boxed?'':NS.img('apt_pc',1284,520,330,290)+(1?'':'<ellipse cx="1388" cy="602" rx="70" ry="56" fill="#9dffc0" opacity=".42" filter="url(#nsBlur)" pointer-events="none"/><rect x="1352" y="588" width="46" height="5" fill="#9dffc0" opacity=".85"/><rect x="1352" y="600" width="28" height="5" fill="#9dffc0" opacity=".85"/>'))
-   +(f.inv?'<g transform="rotate(-6 1531 698)"><rect x="1494" y="686" width="74" height="22" rx="1" fill="#efe6cf"/><rect x="1494" y="686" width="74" height="6" fill="#3f6b4a"/><line x1="1550" y1="692" x2="1550" y2="708" stroke="#8a7d63" stroke-width="1.2" stroke-dasharray="2 2"/></g>':'')+NS.img('apt_case',1676,822,200,140)
+   +(f.inv?'<g transform="rotate(-7 1516 683)"><rect x="1486" y="640" width="60" height="43" rx="1.5" fill="#f3ead2" stroke="#8a7d63" stroke-width="1"/><rect x="1486" y="640" width="60" height="9" fill="#3f6b4a"/><path d="M1493 657h46M1493 664h46M1493 671h30" stroke="#a69a80" stroke-width="2"/></g>':'')+NS.img('apt_case',1676,822,200,140)
    +(d.open?NS.img('apt_hall',112,236,300,640)+(f.env?'':NS.img('apt_env',200,800,120,64))+`<g id="aptLeaf" transform="translate(112 236) scale(${d.k} 1)">${NS.img('apt_leaf',0,0,300,640)}<rect width="300" height="640" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')+NS.DARK},
  apartment(first,at){const s=NS.st(),f=s.f;if(s.step==='tx')NS.set({step:'apt'});this._dr={open:0,k:1};NS.obj(this.aptGoal());NS.back('',null);$('nsCam')&&($('nsCam').hidden=true);
   NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:at||(first||!f.tx?1400:(this._ax||1400)),body:()=>this.aptBody(),
-   hots:()=>{const d=this._dr;return[['win',490,210,360,440,'Window'],...(f.inv?[['ticket',1486,676,96,44,'Letter']]:[]),['pc',1300,526,220,170,f.boxed?'Empty desk':'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
+   hots:()=>{const d=this._dr;return[['win',490,210,360,440,'Window'],...(f.inv?[['ticket',1470,626,96,70,'Letter']]:[]),['pc',1300,526,220,170,f.boxed?'Empty desk':'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['case',1690,820,180,130,'Suitcase'],['closet',1680,232,280,580,'Closet'],
      ...(d.open&&!f.env?[['env',190,790,140,84,'Envelope']]:[]),['door',d.open?112:112,236,d.open?70:300,640,'Front door']]},
    on:async k=>{this._ax=NS.cx;if(this.ab)return;this.ab=true;try{await this.aptOn(k)}catch(e){console.warn('NS apartment',k,e)}this.ab=false;if(NS.el&&NS.mode==='still'&&NS.S&&NS.S.W===2000)NS.obj(this.aptGoal())}});
   if(first&&!f.tx&&!f.apt0){NS.flag('apt0');(async()=>{await NS.say([['*','Friday, December 19, 1975.']]);if(!NS.el)return;await NS.wait(600);NS.sfx('knock');NS.flag('tx');NS.redraw();NS.obj(this.aptGoal());NSD.knockLoop()})()}else if(f.tx&&!f.env&&!f.dopen)NSD.knockLoop();},
@@ -13718,7 +13718,7 @@ Object.assign(NSD,{
   if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket'){if(f.reg)return NS.note('The letter from Northstar, with Hall’s voucher folded inside. No. 614.');
     const a=await NS.ask([['reg','Fill it out'],['x','Put it down']],'','The letter from Northstar. The registration form is still clipped behind it.');if(a!=='reg')return;
     await NS.register(1);NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto)NS.flag('reg')}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']]);return}if(k==='mug')return NS.note('Cold.');
-  if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
+  if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el)NS.redraw();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
   if(k==='door'){if(!f.tx)return NS.note('Cold air comes in around your ankles. Nobody there.');
    if(d.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key');return}
    if(!f.env){d.open=1;d.k=1;f.dopen=1;NS.save();NS.redraw();await this.swing('aptLeaf',112,236,1,.16);d.k=.16;NS.redraw();return NS.note('The hall is empty. A stiff green envelope is on the mat.')}
@@ -13778,7 +13778,7 @@ Object.assign(NSD,{
  GARMS:[['Sweater','sweater'],['Shirt','shirt'],['Coat','coat'],['Slacks','slacks']],
  packScene(){const s=NS.st();s.pk=s.pk||{};NS.back('STEP BACK',()=>{NS.back('',null);this.apartment(false,1700)});NS.obj('Drag your clothes into the suitcase.');
   NS.hands({focus:[400,30,600,940],body:()=>{const p=s.pk;return NS.img('pack',0,0,1400,1000)+[0,1,2,3].filter(i=>p[i]).map((i,n)=>NS.img('fold_'+this.GARMS[i][1],532+((n%2)*166),734+Math.floor(n/2)*64,170,70)).join('')
-     +[0,1,2,3].filter(i=>!p[i]).map(i=>`<g class="ns-grab" data-g="${i}" data-x="${530+i*114}" transform="translate(${530+i*114} 150)" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}. Drag it into the suitcase.">${NS.img('garm_'+this.GARMS[i][1],-75,-26,150,350)}<rect x="-66" y="-20" width="132" height="330" fill="#000" opacity="0"/></g>`).join('')+NS.DARK},
+     +[0,1,2,3].filter(i=>!p[i]).map(i=>`<g class="ns-grab" data-g="${i}" data-x="${530+i*114}" transform="translate(${530+i*114} 150)" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}. Drag it into the suitcase.">${NS.img('garm_'+this.GARMS[i][1],-75,-26,150,350)}<rect x="-66" y="-20" width="132" height="330" fill="#000" opacity="0"/></g>`).join('')+([0,1,2,3].some(i=>!p[i])?NSD.arw(700,500,700,690):'')+NS.DARK},
    bind:sv=>sv.querySelectorAll('.ns-grab').forEach(g=>{const i=+g.dataset.g,bx=+g.dataset.x;let st=null,mv=false;
     g.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false;g.style.cursor='grabbing'};
     g.onpointermove=e=>{if(!st)return;const p=NS.pt(e),dx=p.x-st.x,dy=p.y-st.y;if(Math.abs(dx)+Math.abs(dy)>8)mv=true;g.setAttribute('transform',`translate(${bx+dx} ${150+dy})`)};
@@ -13796,14 +13796,15 @@ Object.assign(NSD,{
  plugNow(){const u=this.su;return u.order.find(k=>!u.done[k])},
  plugBody(){const u=this.su,I=NS.img,now=this.plugNow(),desk=u.rev?!u.pc:u.pc,cabs=u.rev?u.order.filter(k=>!u.done[k]):(u.pc?u.order.filter(k=>u.done[k]||k===now):[]),
    pos=k=>u.rev||u.done[k]?this.CAB[k].seat:this.CAB[k].rest,P=k=>`<path id="nsCp_${k}" d="${this.cabD(this.CAB[k],...pos(k))}" stroke="#1c1a1c" stroke-width="9" fill="none" stroke-linecap="round"/>`,
-   lift=(y,lbl)=>`<clipPath id="nsRim"><rect width="1400" height="781"/></clipPath><g clip-path="url(#nsRim)"><g id="nsLift" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="${lbl}">${I('plug_pc',510,y,380,300)}<rect x="520" y="${y}" width="360" height="${y>600?100:290}" fill="#000" opacity="0"/></g></g>`;
+   lift=(y,lbl)=>`<clipPath id="nsRim"><rect width="1400" height="781"/></clipPath><g clip-path="url(#nsRim)"><g id="nsLift" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="${lbl}">${I('plug_pc',510,y,380,300)}<rect x="520" y="${y}" width="360" height="${y>600?100:290}" fill="#000" opacity="0"/></g></g>`+(y>600?NSD.arw(700,740,700,540):NSD.arw(700,560,700,760));
   let o=I(u.bg,0,0,1400,1000)+cabs.filter(k=>k!=='kbd').map(P).join('');
   const live=u.rev?u.carton&&!u.pc:u.carton&&!u.pc;
   if(desk&&!(u.rev&&live))o+=I('plug_pc',510,342,380,300);if(desk)o+=I('plug_kb',490,628,420,50);
   if(u.rev){o+=I(u.carton&&!u.pc?'plug_case_open':'plug_case_closed',500,690,400,300,u.carton?'':'id="nsCarton" class="ns-grab'+(now?'':' ns-pulse')+'" tabindex="0" role="button" aria-label="Suitcase"');if(live)o+=lift(342,'Computer. Lower it into the suitcase.')}
   else if(!u.pc){o+=u.carton?I('plug_case_open',500,690,400,300)+lift(694,'Computer. Lift it onto the desk.'):I('plug_case_closed',500,690,400,300,'id="nsCarton" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="Suitcase"')}
   o+=cabs.filter(k=>k==='kbd').map(P).join('')+cabs.map(k=>{const C=this.CAB[k],[x,y]=pos(k),on=k===now&&(u.rev||u.pc);return`<g id="nsPl_${k}" ${on?`class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="${C.name}"`:''} transform="translate(${x} ${y})">${I(C.im,-45,-65,90,110)}<circle r="62" fill="#000" opacity="0"/></g>`}).join('');
-  if(!u.rev&&u.pc&&now){const C=this.CAB[now];o+=`<g id="nsSock" tabindex="0" role="button" aria-label="${C.sock}" transform="translate(${C.tgt[0]} ${C.tgt[1]})" style="cursor:pointer"><circle r="46" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8" opacity=".9"><animate attributeName="r" values="42;50;42" dur="1.4s" repeatCount="indefinite"/></circle><circle r="60" fill="#000" opacity="0"/></g>`}
+  if(!u.rev&&u.pc&&now){const C=this.CAB[now];o+=`<g id="nsSock" tabindex="0" role="button" aria-label="${C.sock}" transform="translate(${C.tgt[0]} ${C.tgt[1]})" style="cursor:pointer"><circle r="46" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8" opacity=".9"><animate attributeName="r" values="42;50;42" dur="1.4s" repeatCount="indefinite"/></circle><circle r="60" fill="#000" opacity="0"/></g>`;{const[rx,ry]=C.rest,[tx,ty]=C.tgt,L=Math.hypot(tx-rx,ty-ry),ux=(tx-rx)/L,uy=(ty-ry)/L;o+=`<g id="nsLdA">${NSD.arw(rx+ux*80,ry+uy*80,tx-ux*70,ty-uy*70)}</g>`}}
+  if(u.rev&&now){const C=this.CAB[now],[sx,sy]=C.seat,[rx,ry]=C.rest,L=Math.hypot(rx-sx,ry-sy)||1,ux=(rx-sx)/L,uy=(ry-sy)/L;o+=`<g id="nsLdA">${NSD.arw(sx+ux*70,sy+uy*70,sx+ux*190,sy+uy*190)}</g>`}
   return o+NS.DARK},
  plugBind(sv){const u=this.su;if(!u)return;const now=this.plugNow(),key=(el,f)=>{el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};el.onclick=e=>{e.stopPropagation();if(e.detail===0||el.id==='nsCarton'||el.id==='nsTgt')f()}},again=()=>{NS.redraw()};
   const cablesDone=!now,C=now&&this.CAB[now];
@@ -13824,7 +13825,7 @@ Object.assign(NSD,{
   const win=()=>{if(won)return;won=true;NS.sfx('key');u.done[now]=1;const g=NS.gen;if(!u.rev)place(...C.seat);setTimeout(()=>{if(g!==NS.gen||this.su!==u)return;again();if(!u.rev&&!this.plugNow())this.plugEnd()},NS.k(340))};
   const back=()=>{const from=[...pos],t0=performance.now();const f=n=>{if(won)return;const t=Math.min(1,(n-t0)/180);place(from[0]+(home[0]-from[0])*t,from[1]+(home[1]-from[1])*t);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
   const pick=on=>{sel=on;plug.style.filter=on?'drop-shadow(0 0 10px #ffd58a)':''};
-  plug.onpointerdown=e=>{if(NS.talking||won)return;e.preventDefault();e.stopPropagation();NS.awake();try{plug.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false};
+  plug.onpointerdown=e=>{if(NS.talking||won)return;e.preventDefault();e.stopPropagation();NS.awake();try{plug.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false;const ar=sv.querySelector('#nsLdA');if(ar)ar.style.display='none'};
   plug.onpointermove=e=>{if(!st)return;const p=NS.pt(e);if(!mv&&Math.hypot(p.x-st.x,p.y-st.y)<10)return;mv=true;place(p.x,p.y)};
   plug.onpointerup=()=>{if(!st)return;st=null;const d=Math.hypot(pos[0]-C.tgt[0],pos[1]-C.tgt[1]);
    if(u.rev){if(!mv||d>70)return win();back();return}
@@ -13838,7 +13839,7 @@ Object.assign(NSD,{
  d7Body(){const d=this._d7;return NS.img('d207',0,0,1400,1000)+(d.open?NS.img('d207_in',540,190,320,680)+`<g id="d7Leaf" transform="translate(540 190) scale(${d.k} 1)">${NS.img('d207_leaf',0,0,320,680)}<rect width="320" height="680" fill="#000" opacity="${((1-d.k)*.5).toFixed(2)}"/></g>`:'')
    +`<rect id="d7Door" x="540" y="190" width="320" height="680" fill="#000" opacity="0" tabindex="0" role="button" aria-label="The door to 207" style="cursor:pointer"/>`
    +(d.unl?'':`<g id="d7Tgt" transform="translate(834 572)" tabindex="0" role="button" aria-label="Lock" style="cursor:pointer"><circle r="40" fill="none" stroke="#ffd58a" stroke-width="5" stroke-dasharray="10 8"><animate attributeName="r" values="36;44;36" dur="1.4s" repeatCount="indefinite"/></circle><circle r="56" fill="#000" opacity="0"/></g>
-     <g id="d7Key" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="Room key. Drag it to the lock." transform="translate(700 850)">${NS.img("key207",-112,-52,225,105)}<circle r="84" fill="#000" opacity="0"/></g>`)+NS.DARK},
+     <g id="d7Key" class="ns-grab ns-pulse" tabindex="0" role="button" aria-label="Room key. Drag it to the lock." transform="translate(700 850)">${NS.img("key207",-112,-52,225,105)}<circle r="84" fill="#000" opacity="0"/></g><g id="d7Arw">${NSD.arw(742,770,812,628)}</g>`)+NS.DARK},
  async door207(){const s=NS.st(),f=s.f;if(!s.inv.key){await NS.note('A brass plate says 207. There’s a little box beside the door.');return}
   this._d7={open:0,k:1,unl:!!f.d207,busy:0};NS.back('STEP BACK',()=>{NS.back('',null);NS.cut(async()=>NSW.go('hall',16,6,3),120)});$('nsCam').hidden=true;
   await NS.fade(1,200);NS.hands({focus:[430,130,540,820],body:()=>this.d7Body(),bind:sv=>this.d7Bind(sv)});NS.obj(f.d207?'Open the door.':'Drag your key to the lock.');await NS.fade(0,260)},
@@ -13847,7 +13848,7 @@ Object.assign(NSD,{
   door.onclick=e=>{e.stopPropagation();open()};door.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};if(!key)return;
   const rest=[700,850],T=[834,572];let pos=[...rest],st=null,mv=false,sel=false;const place=(x,y)=>{pos=[x,y];key.setAttribute('transform',`translate(${x} ${y})`)};
   const win=()=>{d.unl=1;NS.flag('d207');NS.sfx('key');NS.redraw();NS.obj('Open the door.');NS.toast('The key sticks halfway round. A little pressure against the door and it turns the rest of the way.',3600)};
-  key.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{key.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false};
+  key.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{key.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false;const ar=sv.querySelector('#d7Arw');if(ar)ar.style.display='none'};
   key.onpointermove=e=>{if(!st)return;const p=NS.pt(e);if(!mv&&Math.hypot(p.x-st.x,p.y-st.y)<10)return;mv=true;place(p.x-60,p.y)};
   key.onpointerup=()=>{if(!st)return;st=null;if(mv){if(Math.hypot(pos[0]+60-T[0],pos[1]-T[1])<=80)return win();place(...rest);NS.toast('The lock is under the knob.')}else{sel=!sel;key.style.filter=sel?'drop-shadow(0 0 10px #ffd58a)':'';NS.sfx('click')}};
   key.onpointercancel=()=>{st=null;place(...rest)};key.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();win()}};key.onclick=e=>{e.stopPropagation();if(e.detail===0)win()};
@@ -13872,7 +13873,7 @@ Object.assign(NSD,{
  // the suitcase lies open on the carpet; each piece is dragged up onto the rail
  unpackScene(){const s=NS.st();s.up=s.up||{};NS.back('STEP BACK',()=>{NS.back('',null);this.room()});NS.obj('Drag your clothes up into the wardrobe.');
   NS.hands({focus:[400,30,600,940],body:()=>{const p=s.up;return NS.img('unpack',0,0,1400,1000)+[0,1,2,3].filter(i=>p[i]).map(i=>NS.img('garm_'+this.GARMS[i][1],455+i*114,124,150,350)).join('')
-     +[0,1,2,3].filter(i=>!p[i]).map((i,n)=>{const x=532+(n%2)*166,y=736+Math.floor(n/2)*66;return`<g class="ns-grab" data-g="${i}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}. Drag it up into the wardrobe.">${NS.img('fold_'+this.GARMS[i][1],0,0,170,70)}<rect x="-8" y="-8" width="186" height="86" fill="#000" opacity="0"/></g>`}).join('')+NS.DARK},
+     +[0,1,2,3].filter(i=>!p[i]).map((i,n)=>{const x=532+(n%2)*166,y=736+Math.floor(n/2)*66;return`<g class="ns-grab" data-g="${i}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${this.GARMS[i][0]}. Drag it up into the wardrobe.">${NS.img('fold_'+this.GARMS[i][1],0,0,170,70)}<rect x="-8" y="-8" width="186" height="86" fill="#000" opacity="0"/></g>`}).join('')+([0,1,2,3].some(i=>!p[i])?NSD.arw(700,700,700,510):'')+NS.DARK},
    bind:sv=>sv.querySelectorAll('.ns-grab').forEach(g=>{const i=+g.dataset.g,bx=+g.dataset.x,by=+g.dataset.y;let st=null,mv=false;
     g.onpointerdown=e=>{if(NS.talking)return;e.preventDefault();e.stopPropagation();NS.awake();try{g.setPointerCapture(e.pointerId)}catch(x){}st=NS.pt(e);mv=false;g.style.cursor='grabbing';NS.sfx('grab')};
     g.onpointermove=e=>{if(!st)return;const p=NS.pt(e),dx=p.x-st.x,dy=p.y-st.y;if(Math.abs(dx)+Math.abs(dy)>8)mv=true;g.setAttribute('transform',`translate(${bx+dx} ${by+dy})`)};
@@ -13886,7 +13887,7 @@ Object.assign(NSD,{
   if(on){o+='<g pointer-events="none" stroke="#f4fbff" stroke-linecap="round" fill="none">';for(let i=-5;i<=5;i++)o+=`<path d="M${700+i*12} 204 Q${700+i*19} 440 ${700+i*27} 700" stroke-width="3" opacity=".5" stroke-dasharray="26 18"><animate attributeName="stroke-dashoffset" from="44" to="0" dur="${(.24+((i+5)%3)*.05).toFixed(2)}s" repeatCount="indefinite"/></path>`;o+='</g>'}
   if(u.h)o+=`<g pointer-events="none" filter="url(#nsStm)" opacity="${u.c?.5:.75}"><ellipse cx="640" cy="560" rx="150" ry="110" fill="#fff"><animate attributeName="cy" values="600;470;600" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="790" cy="420" rx="130" ry="100" fill="#fff"><animate attributeName="cy" values="430;330;430" dur="6.5s" repeatCount="indefinite"/></ellipse></g>`;
   for(const[k,x,n]of[['h',610,'Hot tap'],['c',790,'Cold tap']])o+=`<g id="nsTap_${k}" class="ns-grab${!u[k]&&(k==='h'||u.h)?' ns-pulse':''}" data-t="${k}" transform="translate(${x} 550) rotate(${R[k]})" tabindex="0" role="button" aria-label="${n}. Turn it.">${NS.img('bath_tap_'+k,-65,-65,130,130)}<circle r="74" fill="#000" opacity="0"/></g>`;
-  o+=`<g transform="translate(482 46) scale(.2 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g>`;
+  o+=`<g transform="translate(482 46) scale(.2 1)" pointer-events="none">${NS.img('bath_curtain',0,0,520,880)}</g>`;if(!u.h)o+=NSD.arwTurn(610,550,96);else if(!u.c)o+=NSD.arwTurn(790,550,96);
   if(u.h&&u.c)o+=`<rect x="366" y="690" width="668" height="244" rx="10" fill="none" stroke="#ffd58a" stroke-width="6" pointer-events="none"><animate attributeName="opacity" values=".1;.75;.1" dur="1.5s" repeatCount="indefinite"/></rect>`;
   o+=`<rect id="nsTubH" x="366" y="670" width="668" height="270" fill="#000" opacity="0" tabindex="0" role="button" aria-label="The tub. Step in." style="cursor:pointer"/>`;return o+NS.DARK},
  // inside, facing the taps: water coming down at you, the curtain on your left to pull across
@@ -13894,7 +13895,7 @@ Object.assign(NSD,{
   o+='<g pointer-events="none" stroke="#f4fbff" stroke-linecap="round" fill="none">';for(let i=-7;i<=7;i++)o+=`<path d="M${770+i*10} 226 Q${770+i*30} 620 ${770+i*60} 1010" stroke-width="${3+Math.abs(i)*.2}" opacity=".5" stroke-dasharray="34 22"><animate attributeName="stroke-dashoffset" from="56" to="0" dur="${(.2+((i+7)%3)*.045).toFixed(2)}s" repeatCount="indefinite"/></path>`;o+='</g>';
   o+=`<g pointer-events="none" filter="url(#nsStm)" opacity=".6"><ellipse cx="700" cy="760" rx="190" ry="130" fill="#fff"><animate attributeName="cy" values="800;640;800" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="860" cy="520" rx="150" ry="120" fill="#fff"><animate attributeName="cy" values="540;420;540" dur="6.5s" repeatCount="indefinite"/></ellipse></g>`;
   o+=`<g clip-path="url(#nsCc)" pointer-events="none">${NS.img('bath_in_curtain',340,0,300,1000)}</g>`+(k<.99?`<rect id="nsCcE" x="${e-5}" y="150" width="10" height="700" rx="5" fill="#ffd58a" pointer-events="none"><animate attributeName="opacity" values=".15;.8;.15" dur="1.5s" repeatCount="indefinite"/></rect>`:'')
-   +`<rect id="nsCurtH" class="ns-grab" x="${e-80}" y="100" width="150" height="800" fill="#000" opacity="0" tabindex="0" role="button" aria-label="Shower curtain. Pull it across."/>`+(k>=.99?'<rect width="1400" height="1000" fill="#1a1420" opacity=".14" pointer-events="none"/>':'');return o+NS.DARK},
+   +`<rect id="nsCurtH" class="ns-grab" x="${e-80}" y="100" width="150" height="800" fill="#000" opacity="0" tabindex="0" role="button" aria-label="Shower curtain. Pull it across."/>`+(k<.99?NSD.arw(e+250,500,e+60,500,'nsCcA'):'')+(k>=.99?'<rect width="1400" height="1000" fill="#1a1420" opacity=".14" pointer-events="none"/>':'');return o+NS.DARK},
  showerScene(){this.sh={h:0,c:0,k:.2};NS.back('STEP BACK',()=>{NS.back('',null);this.water(0);this.room()});NS.obj(this.shGoal());
   NS.hands({focus:[380,0,700,1000],body:()=>this.shBody(),bind:sv=>this.shBind(sv)})},
  water(on){try{if(typeof NSM!=='undefined')NSM.water(on)}catch(e){}},
@@ -13910,7 +13911,7 @@ Object.assign(NSD,{
   NS.hands({focus:[430,0,720,1000],body:()=>this.shInBody(),bind:sv=>this.shInBind(sv)});await NS.fade(0,300)},
  shInBind(sv){const u=this.sh,h=sv.querySelector('#nsCurtH'),r=sv.querySelector('#nsCcR'),ed=sv.querySelector('#nsCcE');if(!h||!r)return;let st=null;
   const set=k=>{u.k=Math.max(.14,Math.min(1,k));const e=640-300*u.k;r.setAttribute('x',e);r.setAttribute('width',300*u.k);h.setAttribute('x',e-80);ed&&ed.setAttribute('x',e-5)},shut=()=>{set(1);NS.redraw();this.shDone()};
-  h.onpointerdown=e=>{if(NS.talking||u.done)return;e.preventDefault();e.stopPropagation();NS.awake();try{h.setPointerCapture(e.pointerId)}catch(x){}st={x:NS.pt(e).x,k:u.k};NS.sfx('grab')};
+  h.onpointerdown=e=>{if(NS.talking||u.done)return;e.preventDefault();e.stopPropagation();NS.awake();try{h.setPointerCapture(e.pointerId)}catch(x){}st={x:NS.pt(e).x,k:u.k};NS.sfx('grab');const ar=sv.querySelector('#nsCcA');if(ar)ar.style.display='none'};
   h.onpointermove=e=>{if(!st)return;set(st.k+(st.x-NS.pt(e).x)/300)};const up=()=>{if(!st)return;st=null;if(u.k>=.5)shut()};h.onpointerup=up;h.onpointercancel=up;
   h.onclick=e=>{e.stopPropagation();if(e.detail===0&&!u.done)shut()};h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!u.done){e.preventDefault();shut()}}},
  shDone(){if(this.sh.done)return;this.sh.done=1;const g=NS.gen;NS.sfx('curtain');(async()=>{NS.obj('');NS.back('',null);await NS.wait(500);if(g!==NS.gen)return;await NS.fade(1,700);await NS.wait(1500);if(g!==NS.gen)return;this.water(0);const r=NS.st().room;r.shower=1;r.bath=1;NS.save();this.room();NS.lookAt(300);await NS.fade(0,500);NS.sfx('item');
@@ -18467,6 +18468,15 @@ const quiet=async()=>{for(let i=0;i<200&&(NS.talking||($('nsDlg')&&$('nsDlg').cl
  const H=NSD.HANDS||(typeof NSH!=='undefined'?NSH:null);
  NSD.letterHTML=()=>`<div class="lh"><b>✦ NORTHSTAR GRAND ✦</b><small>HOTEL &amp; WINTER RESORT • ROUTE 9 • NORTHSTAR</small></div><p class="dt">December 15, 1975</p><p>Dear Guest,</p><p>Come spend Christmas in the mountains. Leave the beds unmade, let somebody else do the shopping and come down to supper when you hear the bell. We’ve taken care of your room, your meals and the ride both ways.</p><p>Bring something warm to wear. We’re expecting snow.</p><p>With our compliments,</p><span class="sg">The Management</span><p class="sm" style="margin-top:6px">Northstar Grand Hotel &amp; Winter Resort</p>`;
  NSD.voucherHTML=()=>`<div class="vh"><b>HALL’S</b><span>PREPAID TRAVEL VOUCHER</span></div><div class="vb"><p class="no">No. 614</p><p>Northstar Grand Hotel &amp; Winter Resort</p><p>Arrive Friday, December 19<br>Seven nights, including Christmas night</p><p style="font-size:12px">Your driver will call this afternoon.<br>Return car Friday, December 26 at ten.</p></div><div class="stub"><span class="no" style="font-size:11px">No. 614</span> &nbsp;•&nbsp; PRESENT AT THE DESK</div>`;}
+// Dec 19: anything you drag or turn gets a moving arrow that shows the direction.
+NSD.arw=(x1,y1,x2,y2,id)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,a=Math.atan2(dy,dx)*180/Math.PI,s=26;
+  return`<g ${id?`id="${id}"`:''} pointer-events="none" opacity=".95"><g><animateTransform attributeName="transform" type="translate" values="0 0;${(ux*s).toFixed(1)} ${(uy*s).toFixed(1)};0 0" dur="1.3s" repeatCount="indefinite"/>`
+   +`<g transform="translate(${x1} ${y1}) rotate(${a.toFixed(1)})"><path d="M0 0H${(L-34).toFixed(0)}" stroke="#241a10" stroke-width="22" stroke-linecap="round"/><path d="M${(L-52).toFixed(0)} -34L${L.toFixed(0)} 0L${(L-52).toFixed(0)} 34Z" fill="#241a10" stroke="#241a10" stroke-width="10" stroke-linejoin="round"/>`
+   +`<path d="M0 0H${(L-34).toFixed(0)}" stroke="#ffd58a" stroke-width="12" stroke-linecap="round"/><path d="M${(L-52).toFixed(0)} -34L${L.toFixed(0)} 0L${(L-52).toFixed(0)} 34Z" fill="#ffd58a"/></g></g></g>`};
+NSD.arwTurn=(cx,cy,r)=>{const p=(d)=>[(cx+r*Math.cos(d*Math.PI/180)).toFixed(1),(cy+r*Math.sin(d*Math.PI/180)).toFixed(1)],A=p(-150),B=p(60),arc=`M${A[0]} ${A[1]}A${r} ${r} 0 1 1 ${B[0]} ${B[1]}`;
+  return`<g pointer-events="none" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="-14 ${cx} ${cy};14 ${cx} ${cy};-14 ${cx} ${cy}" dur="1.5s" repeatCount="indefinite"/>`
+   +`<path d="${arc}" fill="none" stroke="#241a10" stroke-width="20" stroke-linecap="round"/><path d="${arc}" fill="none" stroke="#ffd58a" stroke-width="11" stroke-linecap="round"/>`
+   +`<g transform="translate(${B[0]} ${B[1]}) rotate(150)"><path d="M-30 -20L26 0L-30 20Z" transform="rotate(0)" fill="#ffd58a" stroke="#241a10" stroke-width="6" stroke-linejoin="round"/></g></g>`};
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
