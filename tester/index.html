@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1067">
+<meta name="c75-build" content="1068">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15080,7 +15080,7 @@ const NSPT=(()=>{
   const over=b=>{for(let i=0;i<S*S;i++)if(b.px[i]>>>24)out.px[i]=b.px[i]},put=(b,rp)=>{outline(b,rp);over(b)};
   const sol=(b,pr,rp,q)=>P.solid(b,pr,rp,Object.assign({light:LIGHT},q||{}));
   const c=k=>col(k,a[k]),skin=c('skin'),hairHex=c('hairc'),SK=ramp(skin,6,{lo:.52,hi:1.17,shift:9,sat:1.12}),HR=ramp(hairHex,6,{lo:.4,hi:1.5,shift:28}),CT=ramp(c('coatc'),6),SC=ramp(c('scarfc'),6),CR=ramp(CREAM,5,{lo:.62,hi:1.08,shift:16}),GOLD=P.col(hx('#e2b05e')),GOLDd=P.col(hx('#b98a3a'));
-  const hs=HAIR[a.hair]||HAIR.sidepart,hat=a.hat||'none',hatted=hat!=='none'&&hat!=='muffs',v=hs.vol||0,top=hs.top||0,cx=48,w={s:-3,m:0,l:4}[a.build]||0,ex=o.expr||'neutral';
+  const hs=HAIR[a.hair]||HAIR.sidepart,hat=a.hat||'none',hatted=hat!=='none'&&hat!=='muffs',v=hs.vol||0,top=hs.top||0,cx=48,w={s:-5,m:0,l:6}[a.build]||0,ex=o.expr||'neutral';
   const sl=Math.min((hs.side||0)*4.5,62),longBack=!hs.none&&(hs.back>9||hs.side>8),endY=longBack?Math.min(99,66+Math.min(33,(Math.max(hs.back,hs.side)-8)*4.5)):0;
   // ---------- hair behind the head and shoulders ----------
   if(!hs.none){
@@ -15172,7 +15172,7 @@ const NSPT=(()=>{
    // the hair's shadow on the forehead
    const raw=b.px.slice();outline(b,RP);for(let i=0;i<S*S;i++)if(!(raw[i]>>>24)&&(b.px[i]>>>24)&&HR.indexOf(out.px[i])>=0)b.px[i]=0;for(let y=1;y<S;y++)for(let x=0;x<S;x++)if(!(raw[y*S+x]>>>24)&&(raw[(y-1)*S+x]>>>24))step(out,x,y,SK,-1);over(b)}
   // ---------- glasses ----------
-  const G=a.glasses||'none';if(G!=='none'){const gold=G==='round'||G==='aviator',fc=P.col(hx(gold?'#e2a82c':G==='shades'?'#141418':'#2a2a30')),fd=P.col(hx(gold?'#b98222':G==='shades'?'#141418':'#2a2a30')),b=layer();
+  const G=a.glasses||'none';if(G!=='none'){const gold=G==='round'||G==='aviator',dk=/^s[678]$/.test(a.skin||''),fc=P.col(hx(gold?'#e2a82c':G==='shades'?'#141418':dk?'#d3d7dd':'#2a2a30')),fd=P.col(hx(gold?'#b98222':G==='shades'?'#141418':dk?'#9198a2':'#2a2a30')),b=layer();
    for(const ex0 of[40,56]){
     if(G==='round'||G==='aviator'){for(let y=-9;y<=10;y++)for(let x=-9;x<=9;x++){const ry=G==='aviator'&&y>0?7.4:5.9,r=Math.hypot(x/6.6,(y-.5)/ry);if(r<1&&r>.78)set(b,ex0+x,44+y,y>2?fd:fc)}}
     else if(G==='shades'){for(let y=-4;y<=5;y++)for(let x=-7;x<=7;x++)if(Math.abs(x)+Math.max(0,y-2)*1.2<8.4&&!(y===-4&&Math.abs(x)===7))set(b,ex0+x,44+y,fc);for(let i=0;i<4;i++)set(b,ex0-4+i,42+((i>1)?-1:0)+1-(i>>1),P.col([90,90,104]))}
@@ -15187,7 +15187,7 @@ const NSPT=(()=>{
   if(hat==='fedora'){const FD=ramp('#7a5c40',6),BD=ramp('#2a1c14',6,{lo:.6,hi:1.6}),BRm=ramp('#5a422e',6),b=layer();sol(b,[P.ell(cx,18,15.5,13),P.ell(cx,25,16.5,8)],FD,{k:2.5});for(let y=6;y<17;y++)step(b,cx-1,y,FD,-1);for(let y=7;y<14;y++){step(b,cx-7,y+2,FD,1);step(b,cx+6,y+3,FD,-1)}
    for(let i=0;i<S*S;i++){const k=FD.indexOf(b.px[i]);const y=(i/S)|0;if(k>=0&&y>=22&&y<=26)b.px[i]=BD[k]}put(b,FD);const k=layer();sol(k,[P.ell(cx,32.5,35,5.6)],BRm,{k:1});put(k,BRm)}
   if(hat==='muffs'){const MB=ramp('#4a4a52',6),b=layer();for(let t=0;t<=1;t+=.004){const an=Math.PI*(1+t),x=cx+Math.cos(an)*21.5,y=44+Math.sin(an)*27;for(const d of[0,1])set(b,x,y+d,MB[x<cx?3:2])}outline(b,MB);over(b);const k=layer();sol(k,[P.ell(26.5,47,6.5,8.2),P.ell(69.5,47,6.5,8.2)],SC,{k:1.2});lines(k,SC,20,77,2,38,57);put(k,SC)}
-  if(hat==='trapper'){const TR=ramp('#9a6238',6,{shift:10}),b=layer();sol(b,[P.ell(cx,23,22,14.5),P.cap(26.5,34,25.5,61,6.6,5.6),P.cap(69.5,34,70.5,61,6.6,5.6)],TR,{k:2.4});put(b,TR);const f=layer(),pr=[];for(let x=27;x<=69;x+=6)pr.push(P.ell(x,32.5,5.4,5.2));pr.push(P.ell(25.5,62,5.2,4.4),P.ell(70.5,62,5.2,4.4));sol(f,pr,CR,{k:1.3});put(f,CR)}
+  if(hat==='trapper'){const TR=ramp('#6f3f24',6,{shift:3}),b=layer();sol(b,[P.ell(cx,23,22,14.5),P.cap(26.5,34,25.5,61,6.6,5.6),P.cap(69.5,34,70.5,61,6.6,5.6)],TR,{k:2.4});put(b,TR);const f=layer(),pr=[];for(let x=27;x<=69;x+=6)pr.push(P.ell(x,32.5,5.4,5.2));pr.push(P.ell(25.5,62,5.2,4.4),P.ell(70.5,62,5.2,4.4));sol(f,pr,CR,{k:1.3});put(f,CR)}
   if(hat==='beret'){const BR=ramp('#8a2f38',6),BD=ramp('#5a1f26',6),b=layer();sol(b,[P.ell(44,20,26.5,11.5,-.1),P.ell(53,25,18,8)],BR,{k:3});sol(b,[P.cap(47,6,48,10,1.3)],BR);put(b,BR);const k=layer();sol(k,[P.cap(30,31,66,31,2.3)],BD,{k:1});put(k,BD)}
   if(hat==='bell'){const RD=ramp('#c0302a',6),b=layer();sol(b,[P.cap(34,14,62,14,6.4),P.cap(34,23,62,23,6.8)],RD,{k:3});for(let i=0;i<S*S;i++){const k=RD.indexOf(b.px[i]),y=(i/S)|0;if(k>=0&&y>=25&&y<=28)b.px[i]=(((i%S)+y)&1)?GOLD:GOLDd}put(b,RD);set(out,cx,17,GOLD);set(out,cx+1,17,GOLDd);set(out,cx,18,GOLDd);set(out,cx+1,18,GOLD)}
   if(hat==='cap'){const NV=ramp('#2c3e66',6),IK=ramp('#1a2230',6,{lo:.6,hi:1.8}),b=layer();sol(b,[P.ell(cx,23,22,13.5)],NV,{k:3});for(let i=0;i<S*S;i++){const k=NV.indexOf(b.px[i]),y=(i/S)|0;if(k>=0&&y>=29)b.px[i]=NV[Math.max(0,k-2)]}put(b,NV);const k=layer();sol(k,[P.ell(cx,35,22,4.4)],IK,{k:1});put(k,IK);for(const[x,y]of[[47,19],[48,19],[47,20],[48,20],[49,19],[49,20]])set(out,x,y,(x+y)&1?GOLD:GOLDd)}
@@ -17144,7 +17144,7 @@ NSD.kingMatch=function(){const x=this.x7(),me=[...PROF.d.pick];let ai=['MADNESS'
 // and bring the player back afterwards.
 if(typeof EV!=='undefined'&&typeof V!=='undefined'&&typeof HUB!=='undefined'){
  const on7=()=>typeof S!=='undefined'&&S&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7';
- const king=()=>{const x=NSD.x7();if(x.line)return false;x.line=1;try{PROF.save()}catch(e){}try{K7.cue();K7.say('“You have been very difficult to photograph.”',5200)}catch(e){}return true};
+ const king=()=>{const x=NSD.x7();if(x.line)return false;x.line=1;try{PROF.save()}catch(e){}try{K7.cue()}catch(e){}return true};
  const cl=V.compileLine;V.compileLine=async function(w,li){await cl.call(this,w,li);try{if(!on7())return;const K=NSD._k||(NSD._k={me:0,ai:0});K[w]=(K[w]||0)+1;if(K[w]>=2&&!S.winner&&king())await sleep(1800)}catch(e){}};
  const go=V.gameOver;V.gameOver=async function(){if(!on7())return go.apply(this,arguments);if(FAST||AUTO)return;try{if(king())await sleep(2400);await K7.finale(S.winner==='me')}catch(e){}};
  const rs=REW.show;REW.show=function(R,win,cfg){if(cfg&&cfg.ev&&cfg.ev.k==='ns7')return Promise.resolve();return rs.apply(this,arguments)};
@@ -17645,7 +17645,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
 {const H='MRS. HAWBERK',W='WORKER';
  NSD.MORN[3]=async function(){const s=NS.st(),d=this.d(),r=s.room;d.up=1;s.f.eve=0;NS.save();this.room();
   await NS.say([['*',s.tok?'The room is full of sun. You carry the tokens to the window in your fist. They leave three cold circles in your palm.':'The room is full of sun.'],['*','A breakfast bag hangs from the doorknob. Inside are an orange and a Sunday paper folded round it.']]);
-  const k=await NS.card(`<h3>THE NORTHSTAR COURIER</h3><p><b>LOCAL BOY, 9, WINS SECOND ANNUAL NORTHSTAR PIE EATING CONTEST</b></p><p>${s.f.conductor?'It’s the little conductor. He’s still wearing the cap.':'A little boy in a conductor’s cap holds up an empty tin.'}</p>`,[['b','Back page'],['ok','Put it down',1]]);
+  const k=await NS.card(`<h3>THE NORTHSTAR COURIER</h3><p><b>LOCAL BOY, 9, WINS SECOND ANNUAL NORTHSTAR PIE EATING CONTEST</b></p><p>${s.f.conductor?'It’s the little conductor. He’s still wearing the cap.':'A little boy in a conductor’s cap holds up an empty tin.'}</p><p style="border-top:1px solid #0003;padding-top:6px;margin-bottom:0"><b>OBSERVATION DECK OPENS THIS MORNING</b><br>The three new viewers above the overlook take hotel tokens. Coins jam them.</p>`,[['b','Back page'],['ok','Put it down',1]]);
   if(k==='b')await NS.card('<p>For a clear view from the observation deck, keep the sun behind you. Kindly replace the lens caps in wet weather.</p>',[['ok','Put it down']]);
   if(r.donut){await NS.note(`The ${r.donut} doughnut has gone a little stiff. Ten seconds over the coffee steam does wonders.`);r.donut='';NS.save();NS.redraw()}this.goal()};
  NSD.GOAL[3]=(s,d)=>!d.seen?'The observation deck is up past the overlook.':!d.film?(s.f.eve?'The Sunday film is on Channel 12, after the weather.':'Head back to the hotel.'):'Turn in when you’re ready.';
@@ -17803,13 +17803,13 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
      if(k==='f'){s.proofs.flap=1;await NS.note('It’s the one where she’s looking at you.')}NS.save()}}
    await NS.say([['*','In the main window four photographs stand on folded price cards.']]);
    await NS.card(this.mapShot('court',0,{day:1})+`<p style="margin:8px 0 0;font-size:13px">${(s.f.couple||s.strip)?'Harold and Ruth are standing in the snow.':'A couple is standing in the snow.'} ${took?'You remember having to lean to the left to get both of them in.':'He’s holding his hat against his chest.'}</p>`,[['ok','Next']],'photo');
-   await NS.card('<div style="height:150px;background:radial-gradient(ellipse at 42% 46%,#e2d3ad 0,#cdb98c 46%,#a8926a 100%);position:relative;overflow:hidden;box-shadow:inset 0 0 26px #5a452880"><i style="position:absolute;left:36%;top:30%;width:9%;height:46%;border-radius:40% 40% 8% 8%;background:#8a744e;opacity:.34;filter:blur(3px)"></i><i style="position:absolute;left:52%;top:22%;width:5%;height:9%;border-radius:50%;background:#f4ecd6;opacity:.5;filter:blur(2px)"></i><span style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;letter-spacing:2px;color:#6a5a42">SUMMER PICNIC</span></div><p style="margin:8px 0 0;font-size:13px">The print has faded to the color of tea. You can still make out the waiter in shirtsleeves, reaching for a softball. He looks about twenty years younger.</p>',[['ok','Next']],'photo');
+   await NS.card('<img src="'+NS.src('ph_picnic')+'" alt="" style="width:100%;display:block"><p style="margin:8px 0 0;font-size:13px">The waiter is in shirtsleeves, stretching for a softball on the hotel lawn. He looks about twenty years younger.</p>',[['ok','Next']],'photo');
    await NS.card(this.mapShot('drive',1)+'<p style="margin:8px 0 0;font-size:13px">The hotel driveway is empty. The first flakes of snow are catching in the flash.</p>',[['ok','Next']],'photo');
    const k=await NS.card(this.printPic('arrival',s.room,{})+'<p style="margin:8px 0 0;font-size:13px">You are getting out of the hotel wagon, with one foot on the door sill and one on the ground. You’re looking down to see where the ice is.</p>',[['r','Look at the chrome'],['ok','The price card',1]],'photo');
    if(k==='r')await NS.note('The reflection’s too bright. All you can make out of the photographer is a little square of white.');
    await NS.card('<h3>ARRIVALS • One print included</h3><p style="text-align:center">Additional copies 35¢ each</p>',[['ok','Press the brass button']]);NS.sfx('item');
    if(!s.inv.arrival){s.inv.arrival=1;s.album=this.album().concat([['arrival','Arrivals • December 19',{}]]);NS.save()}d.studio=1;NS.save();
-   await NS.say([['*','An envelope slides into the tray. It holds your arrival print and a folded strip of scenic proofs.']]);this.goal()},
+   await NS.say([['*','An envelope slides into the tray. It holds your arrival print and a folded strip of scenic proofs.'],['*','The lamps come on round the square, one shop at a time.'],['YOU','I’ve been out longer than I meant to be.']]);this.goal()},
   // 04.08 the jetty
   cboat(){return NS.note('It’s tied round a suitcase handle set in the stone.')},clake(){return NS.note('Long ripples lift the reflection of the palace steps, one step at a time.')},
   cland(){return NS.note('A chain runs across the steps. Beyond it you can see the far end of a long wooden table.')},
@@ -17939,7 +17939,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
    if(d.back){if(!d.thread){d.thread=1;NS.save();await NS.say([[H,'You’ve got a little white thread on you, dear. Here, let me get it.']])}return this.desk7()}
    if(d.car&&!d.ed)return this.edScene('desk');if(d.car&&!d.four&&d.napkin==='desk'){NSD._fvAt='desk';return this.fourViews()}if(d.car)return NS.say([[H,'Walt’s going down at four. If you leave your things inside the door Tom can pick them up after lunch.']]);
    await NS.say([['YOU','I’d like to go home today. I’m paid up till Friday, but I don’t need anything back.'],[H,'Of course. Walt’s going down at four. If you leave your things inside the door Tom can pick them up after lunch.'],['*','She starts a luggage label.'],[H,'Where shall I put you down for?'],['YOU','Same place he picked me up.'],
-    ['*','She takes the address strip out of your key envelope and copies it without asking.']]);d.car=1;NS.save();this.goal()},
+    ['*','She takes the address strip out of your key envelope and copies it without asking.'],...(d.ed?[]:[[H,'You’ve time for breakfast first. Ed has the mail spread across your table.']])]);d.car=1;NS.save();this.goal()},
   lphone(o){return o?o():undefined},
   // 05.05 the luggage label
   async bell(){const s=NS.st(),d=this.d();
@@ -18034,8 +18034,8 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
   await NS.note(k==='a'?'The tips of her shoes draw back as she settles into the chair.':'She takes off her glasses and cleans them on the hem of her skirt.');d.haw=1;s.f.keybook=1;NS.save();await NS.wait(2200);NS.sfx('click');await NS.wait(900);
   return this.endDay('<div style="text-align:center"><p style="margin:0 0 8px">December 23 • The Second Copy</p><p style="margin:0"><b>Wednesday • Christmas Eve</b></p></div>',{quiet:1})};
  NSD.copy5=async function(){const s=NS.st(),d=this.d();if(d.copy)return;await NS.say([['*','You lift the album out of your coat pocket. An envelope slips out of the front where you put the arrival photograph.']]);
-  await NS.card('<div style="margin:0 auto;max-width:240px;padding:26px 12px;background:#3d6b52;color:#efe6cf;text-align:center;font:italic 15px Georgia,serif">A second copy for the guest.</div>',[['ok','Open']]);try{NSM.stop()}catch(e){}
-  await NS.card(this.secondCopy(),[['ok','Turn it over']],'photo');await NS.card(this.secondBack(),[['ok','Lock']]);s.inv.copy2=1;d.copy=1;NS.save();await NS.note('The chain is on. You put it on yourself when you came in.');this.goal()};
+  await NS.card('<div style="margin:0 auto;max-width:240px;padding:26px 12px;background:#3d6b52;color:#efe6cf;text-align:center;font:italic 15px Georgia,serif">A second copy for the guest.</div>',[['ok','Open']]);try{NSM.stop()}catch(e){}try{NSD.fx.dread(70);NS.sfx('low')}catch(e){}
+  await NS.card(this.secondCopy(),[['ok','Turn it over']],'photo');NS.sfx('heart');await NS.card(this.secondBack(),[['ok','Lock']]);s.inv.copy2=1;d.copy=1;NS.save();NS.sfx('chain');await NS.say([['*','The chain is on. You put it on yourself when you came in.'],['YOU','I want somebody else to look at this picture.']]);this.goal()};
  NSD.DR[5]=Object.assign(NSD.DR[5],{
   async pc(){const s=NS.st(),d=this.d(),r=s.room;
    if(!d.back){if(d.car&&!d.packed){const k=await NS.ask([['p','Pack'],['loc','Local copy'],['x','Step back']],'','');if(k==='loc')return P.local();if(k!=='p')return;d.packed=1;r.pcset=0;NS.save();NS.redraw();await NS.note('You wind the telephone lead around the keyboard. This time you leave the sweater on the outside until you’ve found room for the plug.');return this.goal()}return P.roomPc()}
@@ -19204,7 +19204,13 @@ const NSK={CK:'c75_nscrt',open:null,lock:false,
    <rect x="4" y="4" width="992" height="646" rx="62" fill="url(#dkLit)"/>
    <circle cx="295" cy="304" r="243" fill="#050506"/><circle cx="295" cy="304" r="236" fill="none" stroke="#c7651f" stroke-width="4.5"/><circle cx="295" cy="304" r="236" fill="none" stroke="#f0a060" stroke-width="1" opacity=".5"/><circle cx="295" cy="304" r="230" fill="url(#dkRing)"/>
    ${[206,182,158].map(r=>`<circle cx="295" cy="304" r="${r}" fill="none" stroke="#050506" stroke-width="5"/><circle cx="295" cy="${304+2}" r="${r-5}" fill="none" stroke="#2c2c2e" stroke-width="1.6" opacity=".8"/>`).join('')}
-   ${well(635,141,72)}${well(848,141,72)}${well(628,389,97)}${well(845,389,105)}</svg>`},
+   ${well(635,141,72)}${well(848,141,72)}${well(628,389,97)}${well(845,389,105)}
+   ${[[60,56],[940,56],[60,548],[940,548]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${[24,-38,61,-12][i]})"><circle r="11" fill="#060607"/><circle r="8.6" fill="#2b2b2d"/><circle r="8.6" fill="none" stroke="#4a4a4d" stroke-width="1" opacity=".7"/><path d="M-6.4 0H6.4" stroke="#09090a" stroke-width="2.6"/></g>`).join('')}
+   <circle cx="104" cy="56" r="15" fill="#ff7a2a" opacity=".16"/><circle cx="104" cy="56" r="7.5" fill="#1a0c05"/><circle cx="104" cy="56" r="5.6" fill="#ff8a3a"/><circle cx="102.4" cy="54.2" r="2" fill="#ffe2c2" opacity=".9"/>
+   ${[[635,253,'MAP'],[848,253,'HELP'],[628,546,'CAMERA'],[845,546,'ACTION']].map(([x,y,s])=>`<text x="${x}" y="${y+1.8}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="26" letter-spacing="5" fill="#000" opacity=".9">${s}</text><text x="${x}" y="${y}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="26" letter-spacing="5" fill="#b9ae96" opacity=".8">${s}</text>`).join('')}
+   <rect x="22" y="603" width="956" height="9" rx="4" fill="#000" opacity=".4"/>
+   ${[[616,.5,'#2a1508'],[622,.3,'#a8683a'],[633,.4,'#2a1508'],[645,.3,'#a8683a']].map(([y,o,c],i)=>`<path d="M${30+i*9} ${y}q150 ${i%2?5:-4} 320 1t300 ${i%2?-4:5} 310 -1" stroke="${c}" stroke-width="2" fill="none" opacity="${o}"/>`).join('')}
+   <ellipse cx="730" cy="630" rx="26" ry="5" fill="#2a1508" opacity=".5"/><ellipse cx="730" cy="630" rx="12" ry="2.4" fill="#1a0c05" opacity=".7"/></svg>`},
  svgLive(){const P=118/2,L=184,cross=`M${-P} ${-L}h${2*P}a14 14 0 0 1 14 14v${L-P-14}h${L-P-14}a14 14 0 0 1 14 14v${2*P-28}a14 14 0 0 1-14 14h${-(L-P-14)}v${L-P-14}a14 14 0 0 1-14 14h${-2*P}a14 14 0 0 1-14-14v${-(L-P-14)}h${-(L-P-14)}a14 14 0 0 1-14-14v${-(2*P-28)}a14 14 0 0 1 14-14h${L-P-14}v${-(L-P-14)}a14 14 0 0 1 14-14z`;
   const tri=(x,y,r)=>`<path d="M0 -15L14 11H-14Z" transform="translate(${x} ${y}) rotate(${r})" fill="#eadfc6"/>`;
   const cap=(id,x,y,r,red,icon)=>`<g class="dk-cap" id="${id}"><ellipse class="sh" cx="${x}" cy="${y+9}" rx="${r}" ry="${r}" fill="#000" opacity=".75"/><g class="top"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${red?'dkRed':'dkCap'})"/><circle cx="${x}" cy="${y}" r="${r-1.5}" fill="none" stroke="${red?'#ff9a86':'#5a5a5d'}" stroke-width="2" opacity=".45"/><ellipse cx="${x-r*.22}" cy="${y-r*.36}" rx="${r*.5}" ry="${r*.3}" fill="#fff" opacity="${red?.13:.05}"/><g class="ic" transform="translate(${x} ${y})" fill="none" stroke="#ece3cc" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">${icon}</g></g></g>`;
@@ -19740,6 +19746,64 @@ const NSPH={I:{},ok:false,C:{},
  if(typeof AIX!=='undefined'){const dc=AIX.decide;AIX.decide=async function(w){let k7=false;try{k7=w==='ai'&&S&&!S.sim&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7'}catch(e){}if(!k7)return dc.apply(this,arguments);
   // the Swede's search, with two guesses at your hand and a shorter think, so he doesn't sit there for long on a phone
   S.lvl.ai=4;const X=AIX.X,keep={n4:X.n4,t4:X.t4,k4:X.k4,d4:X.d4};X.n4=2;X.t4=800;X.k4=9;X.d4=3;try{return await dc.apply(this,arguments)}finally{Object.assign(X,keep)}}}
+}
+// ===== Dec 20: the King at his own table. He does not speak. He leans in when the turn is his, the room recoils when you
+// take a row, the wall answers when he takes one, and he arrives instead of simply being there. Everything here moves by
+// transform and opacity only, and a slow phone sheds the costly effects by itself. =====
+{const app=()=>$('app'),live=()=>{try{return K7.on&&typeof S!=='undefined'&&S&&!S.sim&&S.cfg&&S.cfg.ev&&S.cfg.ev.k==='ns7'}catch(e){return false}},
+  quick=()=>{try{return(typeof FAST!=='undefined'&&FAST)||(typeof AUTO!=='undefined'&&AUTO)}catch(e){return false}},
+  rows=w=>{try{return S.p[w].protos.filter(p=>p.compiled).length}catch(e){return 0}};
+ const st=document.createElement('style');st.textContent=`
+#k7 .king{transform-origin:50% 30%;transition:opacity 2.4s ease-out,translate 2.8s cubic-bezier(.2,.7,.2,1),scale 1.8s ease-in-out}
+#k7.k7pre .king{opacity:0;translate:-50% -9%}
+#k7.k7pre .wall{filter:brightness(.1)!important}
+#k7.k7pre .glow,#k7.k7pre .cdl{opacity:0}
+#k7.k7snap .king,#k7.k7snap .wall,#k7.k7snap .cdl{transition:none!important}
+#k7 .cdl{transition:opacity 1.2s}
+#k7.k7his .king{scale:1.07;translate:-50% 1.5%}
+#k7.k7loom .king{scale:1.17;translate:-50% 3.5%}
+#k7.k7flinch .king{scale:.95;translate:-50% -2.5%;transition:scale .22s ease-out,translate .22s ease-out}
+#k7.k7flinch .wall{filter:brightness(.36) saturate(.6)!important;transition:filter .25s!important}
+#k7.k7flinch .mask img.o{opacity:0!important;transition:opacity .2s!important}
+#k7.k7flinch .ey{opacity:0!important;transition:opacity .25s!important}
+#k7 .tat{transition:filter .3s}#k7.k7flinch .tat{filter:brightness(.42)}
+#k7v .k7pulse,#k7v .k7warm{position:absolute;inset:0;pointer-events:none;opacity:0}
+#k7v .k7pulse{background:radial-gradient(ellipse 95% 62% at 50% 16%,#d7c03477,#d7c03422 46%,#0000 74%);animation:k7pulse 2.2s ease-out forwards}
+#k7v .k7warm{background:radial-gradient(ellipse 80% 60% at 12% 30%,#ffc97a55,#ffb45a1c 48%,#0000 76%);animation:k7pulse 1.7s ease-out forwards}
+@keyframes k7pulse{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+#k7.k7s2 .tbl{animation-timing-function:steps(128)!important}
+#app.k7m.k7s2 #cards .cd.ownai{animation-timing-function:steps(8)!important}
+#k7.k7lo .wall i{animation:none!important}#k7.k7lo .wall i:nth-child(1){opacity:1!important}
+#k7.k7lo .tbl,#k7.k7lo .glow,#k7.k7lo .ey{animation:none!important}
+#k7v.k7lo::after{animation:none!important}#k7v.k7lo::before{animation:none!important;opacity:.1}
+#app.k7lo #cards .cd.ownai,#app.k7lo .plaque{animation:none!important}#app.k7lo .k7gone b{display:none!important}
+#k7.rm .king{transition:opacity 1s!important;scale:1!important}`;document.head.appendChild(st);
+ const once=(cls,ms)=>{const e=K7.el;if(!e)return;e.classList.add(cls);clearTimeout(K7['_'+cls]);K7['_'+cls]=setTimeout(()=>{try{K7.el&&K7.el.classList.remove(cls)}catch(_){}},ms)},
+  veil=(cls,ms)=>{try{if(!K7.veil)return;const i=document.createElement('i');i.className=cls;K7.veil.appendChild(i);setTimeout(()=>i.remove(),ms)}catch(_){}};
+ // porcelain struck once, and something heavy shifting behind it
+ const s0=K7.snd;K7.snd=function(k){if(k!=='tink')return s0.apply(this,arguments);try{const c=AU.ctx;if(!c||!AU.ok())return;const t=c.currentTime,out=AU.sfx||AU.mus||c.destination;
+   for(const[f,g,d]of[[1870,.09,.5],[2795,.04,.32],[92,.3,.5]]){const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);if(f<200)o.frequency.exponentialRampToValueAtTime(46,t+d);og.gain.setValueAtTime(g,t);og.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(og);og.connect(out);o.start(t);o.stop(t+d+.05)}}catch(e){}};
+ Object.assign(K7,{
+  // whose turn it is shows on him
+  turn(){try{if(!this.el)return;const his=live()&&!this._fin&&!S.winner&&S.turn==='ai';if(his!==this._his){this._his=his;this.el.classList.toggle('k7his',his)}}catch(e){}},
+  // you take a row: the room shuts for a moment, the way it will if you win
+  flinch(){if(!this.el||this._fin)return;once('k7flinch',1500);veil('k7warm',1750);this.snd('tink')},
+  // he takes a row: the light comes off the wall and he rises over the table
+  loom(){if(!this.el)return;once('k7loom',2000);veil('k7pulse',2300)},
+  // a slow phone keeps the room and loses only what repaints every frame
+  perf(){cancelAnimationFrame(this._raf);const p={n:0,t0:0,bad:0};const tick=t=>{if(!this.on||!this.el)return;if(!p.t0)p.t0=t;p.n++;
+    if(t-p.t0>=3000){const fps=p.n*1000/(t-p.t0);p.n=0;p.t0=t;if(document.visibilityState==='visible'){if(fps<33){if(++p.bad>=2){this.low();return}}else p.bad=0}}
+    this._raf=requestAnimationFrame(tick)};this._raf=requestAnimationFrame(tick)},
+  low(){for(const e of[this.el,this.veil,app()])e&&e.classList.add('k7lo')}});
+ // he arrives: the wall comes up out of the dark and he comes down into the candlelight
+ const s1=K7.start;K7.start=function(){const r=s1.apply(this,arguments);try{this._his=false;const e=this.el,a=app();a&&a.classList.remove('k7lo');
+   if(e&&!quick()&&!e.classList.contains('rm')){e.classList.add('k7pre','k7snap');void e.offsetWidth;e.classList.remove('k7snap');setTimeout(()=>{try{e.classList.remove('k7pre')}catch(_){}},420)}this.perf()}catch(_){}return r};
+ const s2=K7.stop;K7.stop=function(){cancelAnimationFrame(this._raf);this._his=false;const a=app();a&&a.classList.remove('k7lo');return s2.apply(this,arguments)};
+ const g0=K7.gone;K7.gone=function(li){const was=(()=>{try{const ln=V.lane(li);return!ln||ln.classList.contains('k7dead')}catch(e){return true}})();const r=g0.apply(this,arguments);try{if(this.on&&!was&&!quick())this.loom()}catch(_){}return r};
+ if(typeof V!=='undefined'){const rr=V.render;V.render=function(){if(K7.on)K7.turn();return rr.apply(this,arguments)}}
+ // the first time either of you holds two rows he opens his eyes, and they stay open. He says nothing.
+ if(typeof compileLine==='function'){const cl=compileLine;compileLine=async function(w,li){const r=await cl.apply(this,arguments);
+   try{if(live()&&!quick()){if(w==='me')K7.flinch();if(!S.winner&&Math.max(rows('me'),rows('ai'))>=2){const x=NSD.x7();if(!x.line){x.line=1;try{PROF.save()}catch(e){}}if(K7.el&&!K7.el.classList.contains('cue')){await sleep(w==='me'?1500:600);K7.cue()}}}}catch(e){}return r}}
 }
 
 // ===== NORTHSTAR · Draft 8, Day 1 (Friday) =====
@@ -20601,7 +20665,7 @@ NSD.overlap4=async function(){const s=NS.st(),d=this.d();
     d.seam=1;NS.save();await NS.card(seam+fine('You’re looking at a seam. There are three stitches of dark thread, and a little loose end where someone bit it off.'),[['ok','Put it down']],'photo');
     await NS.say([['YOU','Where have I seen stitching like that?']]);continue}
    if(k==='t'&&d.seam){await NS.card(V.t[1]()+fine('The same three stitches run along the bottom of the flag.'),[['ok','Put it down']],'photo');d.four=1;NS.save();
-    if(!NSD._fvAt)await NS.say([['YOU','Excuse me. If you were putting a flag out on that balcony, where would you fasten it?'],[W,'I’d have to get somebody to hold on to me. Why?'],['*','He reaches to straighten the tablecloth. His four fingers disappear under the hem.'],['YOU','Could you leave that, please? Just for a minute.']]);this.goal();return}
+    if(!NSD._fvAt)await NS.say([['YOU','Excuse me. If you were putting a flag out on that balcony, where would you fasten it?'],[W,'I’d have to get somebody to hold on to me. Why?'],['*','He reaches to straighten the tablecloth. His four fingers disappear under the hem.'],['YOU','Could you leave that, please? Just for a minute.'],...(d.car?[]:[['YOU','When does Walt drive down next?'],[W,'Mrs. Hawberk keeps his book at the front desk.']])]);this.goal();return}
    seen[k]=1;NS.save();await NS.card(V[k][1]()+fine(V[k][2]),[['ok','Put it down']],'photo')}};
 }
 const quiet=async()=>{for(let i=0;i<200&&(NS.talking||($('nsDlg')&&$('nsDlg').classList.contains('on'))||document.querySelector('#nsModal .ns-btns button'));i++)await NS.wait(150)};
@@ -20719,7 +20783,7 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  const X=NSD.DX[2],c0=X.cambox,INTRO=['*','A man in a windbreaker is working his way down the hall with a stack of green envelopes. The red stitching on his pocket says ED.'];
  const meet=async d=>{if(d.edMet)return;d.edMet=1;NS.save();await NS.say([INTRO])};
  X.cambox=async function(){const d=this.d(),first=!d.env;if(first)await meet(d);const r=await c0.apply(this,arguments);
-  if(first&&!d.edGone){d.edGone=1;NS.save();await NS.note('Ed carries the rest of his envelopes down the stairs.');try{if(NS.mode==='world'){const p=NSW.p;NSW.go(NSW.m.id,p.x,p.y,p.dir)}}catch(e){}}return r};
+  if(first&&!d.edGone){d.edGone=1;NS.save();await NS.say([...(d.hawv?[]:[['ED','Ask Mrs. Hawberk about that one. She was selling postcards off that desk before I had this route.']]),['*','Ed carries the rest of his envelopes down the stairs.']]);try{if(NS.mode==='world'){const p=NSW.p;NSW.go(NSW.m.id,p.x,p.y,p.dir)}}catch(e){}}return r};
  X.ed=async function(){const d=this.d();await meet(d);return NS.say([['ED','Two-oh-seven? Yours is in the box by your door.']])}}
 // Dec 20: one photograph has to be taken on Friday: the mountains. Saturday's envelope is always your own.
 {const mtn=s=>!!(s.shots&&(s.shots.mtn_win||s.shots.mtn_over)),d1=s=>(s.day||1)===1,NOPIC=['YOU','I haven’t taken my picture of the mountains.'];
@@ -20868,6 +20932,74 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  const hc=NSD.hallCam;NSD.hallCam=function(how){try{const s=NS.st(),d=this.d();if(how==='down'&&s.f.sit5!=='d'&&!d.down6)how='saw'}catch(e){}return hc.call(this,how)}}
 // Checkout morning: the dining room speaks for the hour
 {const X=NSD.DX[8]||(NSD.DX[8]={});X.host=function(){return NS.say([['HOSTESS','Sit anywhere you like.']])};X.wait=function(){return NS.say([['WAITER','More coffee?']])};X.din1=function(){return NS.say([['DINER','Get the pancakes. They’re worth the wait.']])}}
+// Dec 20: the registration screen. A Back key you can see, a bigger figure, and a frame on the photograph that belongs to the screen.
+{const st=document.createElement('style');st.textContent=`
+#ns .reg.crt .bk{opacity:1!important;color:#55FFFF!important;font:700 13px 'Courier New',monospace!important;border:2px solid #00AAAA!important;border-radius:0!important;background:#000!important;padding:3px 9px!important;min-height:0!important;left:14px!important;top:8px!important;letter-spacing:.04em;text-shadow:0 0 6px currentColor}
+#ns .reg.crt .rl{padding-top:22px!important}
+.reg.crt .wk canvas.real{width:80px!important;height:120px!important;margin:-62px 0 0 -40px!important}
+.reg.crt .wk .gp::after{bottom:calc(50% - 62px)!important;width:54px!important;margin-left:-27px!important}
+.reg.crt .pc>span{color:#55FFFF!important;opacity:.85!important;letter-spacing:.18em}
+.reg.crt .pc .id{filter:drop-shadow(0 0 10px #00AAAA55)}
+.reg.crt .nm>span:first-child{color:#55FFFF!important}
+.reg.crt .ar{filter:drop-shadow(0 0 5px #FFFF55aa)}`;document.head.appendChild(st)}
+// ===== Dec 20: cues in the scene, and the frightening moments given a sound and a change in the light. =====
+{// a few more sounds in the same square-wave voice
+ const s0=NSM.sfx;NSM.sfx=function(n,a){const F={
+   sting(){const o=AU.out(0,.6);AU.osc(o,{type:'square',f:110,f2:104,dur:1.5,g:.07,a:.004});AU.osc(o,{type:'square',f:116.5,f2:124,dur:1.5,g:.06,a:.004});AU.osc(o,{type:'sawtooth',f:55,dur:1.7,g:.08,a:.004});AU.osc(o,{type:'square',f:1865,dur:.5,g:.014});AU.nz(o,{f:2400,f2:600,q:.7,dur:.35,g:.24})},
+   low(){const o=AU.out(0,.45);AU.osc(o,{type:'square',f:55,dur:3.4,g:.05,a:.7});AU.osc(o,{type:'square',f:58.3,dur:3.4,g:.045,a:.7});AU.osc(o,{type:'square',f:110,f2:108,dur:3,g:.016,a:1})},
+   heart(){const o=AU.out(0,.15);[0,.95].forEach(t=>{AU.osc(o,{type:'square',f:70,t,dur:.1,g:.11});AU.osc(o,{type:'square',f:60,t:t+.2,dur:.14,g:.09})})},
+   keys(){const o=AU.out(0,0);for(let i=0;i<9;i++){const t=i*.09+(i%3)*.02;AU.nz(o,{t,type:'highpass',f:3000,dur:.014,g:.2});AU.osc(o,{type:'square',f:1320+(i%4)*110,t,dur:.012,g:.02})}},
+   chain(){const o=AU.out(0,.2);[0,.07,.17].forEach(t=>AU.nz(o,{t,f:1900,q:3,dur:.05,g:.26}));AU.osc(o,{type:'square',f:2200,dur:.02,g:.02})},
+   creak(){const o=AU.out(0,.35);AU.osc(o,{type:'square',f:150,f2:96,dur:.7,g:.035,a:.05})}}[n];
+  if(!F)return s0.apply(this,arguments);if(!AU.ok())return false;try{F()}catch(e){}return true};
+ // the light: a flash, a shake of the picture, and a dark edge that stays for a while
+ const st=document.createElement('style');st.textContent=`
+#nsFx{position:absolute;inset:0;pointer-events:none;z-index:58;opacity:0}
+#nsDread{position:absolute;inset:0;pointer-events:none;z-index:44;opacity:0;transition:opacity 1.8s;background:radial-gradient(ellipse at 50% 42%,transparent 32%,#000000d0 100%)}
+#ns.dread #nsDread{opacity:1}
+#ns.dread #nsModal{background:#050203f2}`;document.head.appendChild(st);
+ const FX=NSD.fx={_t:0,
+  ok(){try{return!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return true}},
+  lay(id){let e=document.getElementById(id);if(!e&&NS.el){e=document.createElement('div');e.id=id;NS.el.appendChild(e)}return e},
+  flash(col,ms){const e=this.lay('nsFx');if(!e)return;e.style.transition='none';e.style.background=col||'#fff';e.style.opacity=this.ok()?'.8':'.3';void e.offsetWidth;e.style.transition='opacity '+(ms||280)+'ms ease-out';e.style.opacity='0'},
+  shake(){if(!this.ok())return;try{const v=document.getElementById('nsView');v&&v.animate&&v.animate([{transform:'translate(0,0)'},{transform:'translate(-5px,1px)'},{transform:'translate(4px,-1px)'},{transform:'translate(-2px,0)'},{transform:'translate(0,0)'}],{duration:280})}catch(e){}},
+  dread(sec){const el=NS.el;if(!el)return;this.lay('nsDread');clearTimeout(this._t);void el.offsetWidth;el.classList.add('dread');this._t=setTimeout(()=>{try{NS.el&&NS.el.classList.remove('dread')}catch(e){}},(sec||40)*1000)},
+  calm(){clearTimeout(this._t);try{NS.el&&NS.el.classList.remove('dread')}catch(e){}},
+  quiet(){try{NSM.stop()}catch(e){}}};
+ const S=n=>{try{NS.sfx(n)}catch(e){}},later=(ms,f)=>setTimeout(()=>{try{f()}catch(e){}},NS.k?NS.k(ms):ms);
+ // lines and cards that carry a sound or a change in the light with them
+ const LN=[
+  [/^You.re standing in the covered arcade/,()=>{FX.flash('#f4f0e2',420);S('low')}],
+  [/^I know that shoe/,()=>S('heart')],
+  [/^The mount slips\. Two prints fall/,()=>{S('drop');FX.shake()}],
+  [/^A telephone rings on the counter/,()=>S('ring')],
+  [/^A strip of yellow light widens across the floor/,()=>{S('door');FX.calm()}],
+  [/^The cart lies across the linen door/,()=>{FX.quiet();S('creak')}],
+  [/^Something heavy wheels back an inch/,()=>{S('creak');FX.shake()}],
+  [/^The cupboard door swings back/,()=>{S('door');FX.dread(60)}],
+  [/^The chair at your desk is empty/,()=>{FX.quiet();S('low')}],
+  [/^The keys are moving anyway/,()=>{S('keys');later(900,()=>S('keys'))}],
+  [/^They were standing right over me/,()=>S('heart')]];
+ const CD=[
+  [/A print is coming out of the wall/,()=>{FX.quiet();S('low');FX.dread(45)}],
+  [/On the ground glass, the chair at your desk slides out/,()=>{S('low');later(700,()=>S('keys'))}],
+  [/That isn.t what you said/,()=>{S('keys');FX.dread(40)}]];
+ const hit=(T,t)=>{try{t=String(t||'');for(const[r,f]of T)if(r.test(t)){f();return}}catch(e){}};
+ const ln=NS.line;NS.line=function(who,text){hit(LN,text);return ln.apply(this,arguments)};
+ const cd=NS.card;NS.card=function(html){hit(CD,html);return cd.apply(this,arguments)};
+ // Wednesday: the moment the people round the bed come up through the paper
+ const pl=NSD.printLamp;NSD.printLamp=function(){let had=1;try{had=this.d().alb}catch(e){}const p=pl.apply(this,arguments);
+  if(!had){const iv=setInterval(()=>{try{if(this.d().alb){clearInterval(iv);FX.quiet();S('sting');FX.flash('#2a0606',520);FX.dread(50)}}catch(e){clearInterval(iv)}},90);Promise.resolve(p).then(()=>clearInterval(iv),()=>clearInterval(iv))}return p};
+ // a new morning starts in ordinary light
+ const nm=NSD.nextMorning;if(nm)NSD.nextMorning=function(){FX.calm();return nm.apply(this,arguments)};
+ // Sunday evening: the lounge television tells you the film is on
+ {const DM=NSD.DM[3]||(NSD.DM[3]={}),l0=DM.lobby||{};DM.lobby=Object.assign({},l0,{onEnter(){try{const s=NS.st(),d=this.d();if(s.f.eve&&d.seen&&!d.film&&!d.tvCue){d.tvCue=1;NS.save();S('tv');NS.say([['*','Behind the lounge door a television is warming up. An announcer says the Sunday picture starts at seven on Channel 12.']])}}catch(e){}return l0.onEnter?l0.onEnter.apply(this,arguments):this.goal()}})}
+ // Wednesday morning: last night's print is where you can see it
+ {const m6=NSD.MORN[6];NSD.MORN[6]=async function(){const r=await m6.apply(this,arguments);try{const s=NS.st(),d=this.d();if(!d.alb&&!d.cue6&&!d.truck){d.cue6=1;NS.save();
+    await NS.say([['*',NS.mode==='world'?'Last night’s print has worked its way out of your coat pocket. The white sky shows through the paper, and there are shapes in the dark part of the picture.'
+     :s.room&&s.room.lamp?'Last night’s print is lying on the desk. Where the lamp shines through one corner, you can make out shapes in the dark part of the picture.'
+     :'Last night’s print is lying on the desk. The dark part of the picture is too dark to read without a light behind it.']])}}catch(e){}return r}}
+}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
