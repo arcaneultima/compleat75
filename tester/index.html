@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1071">
+<meta name="c75-build" content="1072">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18985,6 +18985,7 @@ const NSG={KEY:'c75_nsart',off:false,deco:{lobby:1,lounge:1},
    case'win':bx(3,1,10,13,'BL');r(8,1,1,13,'BL');r(3,7,10,1,'BL');r(5,3,2,2,'GO');return;
    case'winin':bx(2,1,44,13,'BL');r(16,1,1,13,'BL');r(31,1,1,13,'BL');r(8,5,1,1,'W');r(24,9,1,1,'W');r(38,4,1,1,'W');return;
    case'lights':for(let i=0;i<10;i++)if((i+t2)%2===0)r(3+i*6,6+(i%2),1,1,['R','GO','G','BL','W'][i%5]);return;
+   case'eastarch':r(0,1,2,30,'K');r(0,0,6,1,'OL');r(0,31,6,1,'OL');r(5,0,1,3,'OL');r(5,29,1,3,'OL');for(let i=0;i<4;i++){r(1+i*4,5,3,1,'R');r(1+i*4,26,3,1,'R')}return;
    case'gateopen':r(0,2,32,12,'K');bx(-1,-10,3,26,'OL');bx(30,-10,3,26,'OL');bx(2,-7,5,22,'OL');r(4,-5,1,18,'O2');bx(25,-7,5,22,'OL');r(27,-5,1,18,'O2');bx(1,-19,30,8,'OL');r(5,-16,3,2,'R');r(10,-16,3,2,'W');r(15,-16,3,2,'G');r(20,-16,3,2,'GO');r(25,-16,3,2,'R');return;
    case'gate':bx(0,-8,32,24,'OL');r(16,-8,1,24,'OL');for(let i=4;i<32;i+=6)r(i,-4,1,18,'O2');return;
    case'bench':bx(2,6,28,5,'OL');r(2,2,28,1,'OL');r(4,11,1,4,'OL');r(27,11,1,4,'OL');return;
@@ -21097,6 +21098,10 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
   return NS.say([[C,'The big one is George. We made him a little boy.'],[C,'He gets to stay out as late as George does.']])};
  X.george=function(){return NS.note((NS.st().f||{}).george?'George is wearing your button. A snowman half his height stands beside him.':'A little snowman stands beside the big one. Between them they have three buttons.')};
 }
+// Day 4: the way out of the east passage onto the carpet was a blank wall. It is an opening now.
+{NSW.O.eastarch=[1,2,1,function(g,x,y,fr,o){try{NSG.thing(g,'eastarch',x,y,o||{},performance.now(),NSW.O.eastarch)}catch(e){}}];
+ const M=NSD.DM[4],e0=M.east||{};M.east=Object.assign({},e0,{objs:b=>{const o=e0.objs?e0.objs(b):b;let ex=[];try{ex=NSW.maps.east.exits;if(typeof ex==='function')ex=ex()}catch(e){}return(ex||[]).some(e=>e[2]==='carpet')?o.concat([['eastarch',13,7,{k:'eastarch',name:'Passage'}]]):o}});
+ (NSD.DX[4]=NSD.DX[4]||{}).eastarch=function(){try{NS.sfx('door')}catch(e){}return NS.cut(async()=>NSW.go('carpet',1,7,2),120)}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
