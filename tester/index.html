@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1077">
+<meta name="c75-build" content="1078">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -17808,8 +17808,8 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
    const k=await NS.card(this.printPic('arrival',s.room,{})+'<p style="margin:8px 0 0;font-size:13px">You are getting out of the hotel wagon, with one foot on the door sill and one on the ground. You’re looking down to see where the ice is.</p>',[['r','Look at the chrome'],['ok','The price card',1]],'photo');
    if(k==='r')await NS.note('The reflection’s too bright. All you can make out of the photographer is a little square of white.');
    await NS.card('<h3>ARRIVALS • One print included</h3><p style="text-align:center">Additional copies 35¢ each</p>',[['ok','Press the brass button']]);NS.sfx('item');
-   if(!s.inv.arrival){s.inv.arrival=1;s.album=this.album().concat([['arrival','Arrivals • December 19',{}]]);NS.save()}d.studio=1;NS.save();
-   await NS.say([['*','An envelope slides into the tray. It holds your arrival print and a folded strip of scenic proofs.'],['*','The lamps come on round the square, one shop at a time.'],['YOU','I’ve been out longer than I meant to be.']]);this.goal()},
+   if(!s.inv.arrival){s.inv.arrival=1;s.album=this.album().concat([['arrival','Arrivals • December 19',{}]]);NS.save()}d.studio=1;const nm4=!s.f.carcosa;if(nm4)s.f.carcosa=1;NS.save();
+   await NS.say([['*','An envelope slides into the tray. It holds your arrival print and a folded strip of scenic proofs.'],...(nm4?[['*','The return address on the flap reads NORTHSTAR PHOTOGRAPHY, WATER STREET, CARCOSA.'],['YOU','Carcosa.']]:[]),['*','The lamps come on round the square, one shop at a time.'],['YOU','I’ve been out longer than I meant to be.']]);this.goal()},
   // 04.08 the jetty
   cboat(){return NS.note('It’s tied round a suitcase handle set in the stone.')},clake(){return NS.note('Long ripples lift the reflection of the palace steps, one step at a time.')},
   cland(){return NS.note('A chain runs across the steps. Beyond it you can see the far end of a long wooden table.')},
@@ -20087,7 +20087,7 @@ NSD.collar=function(o){const v=o.host||$('nsView');if(!v)return null;let el=$('n
     ...tail(1),['*','He hands you the stocking and folds the quilt over his arm.'],[T,'I can come up with you if you want to get your things.']]);d.tom=1;NS.save();
    const k=await NS.ask([['a','I’d appreciate it. Would you go in first?'],['r','I’m going to see how bad the road is.'],['m','I’ll go up in a minute.']],T,'');d.lobbyAns=k;NS.save();
    if(k==='a'){await NS.say([['*','He checks the room, pulls the curtains and waits outside with the cart.']]);s.inRoom=1;NS.save();return this.room()}
-   return NS.say([['*','Tom wheels the quilt off toward the lift.']])}
+   return NS.say([['*','Tom carries the quilt off toward the stairs.']])}
   if(w==='c'||w==='t'){d.up=1;d.env=1;f.eve=0;f.camdep=0;NS.save();NSD._trail=[];this.room();
    NS.sfx('knock');await NS.wait(300);
    await NS.say([['*','The door tries to open an inch and meets the chair. A cup rattles against its saucer in the hall.'],...(w==='t'?[['*','A folded newspaper slides under the door. Half the crossword is done.']]:[]),
