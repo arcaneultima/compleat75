@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1057">
+<meta name="c75-build" content="1058">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13155,18 +13155,18 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
  // ---------- guest registration (guide pp. 15-17). A guest, not an account: the profile name is never changed. ----------
  register(force){const s=this.st(),g=this.gen;return new Promise(res=>{if(s.guest&&!s.guest.auto){if(!force){res(true);return}s.draft=s.draft||{name:s.guest.name,app:{...s.guest.app}}}
   const D=s.draft||{name:this.cleanName(this.code())||'Guest',app:NSC.def()};D.app=NSC.clean(D.app);let tab=0,dir=0,walk=false,fr=0,undo=null,tm=null,shut=false;
-  const el=document.createElement('div');el.className='reg';el.setAttribute('role','form');el.setAttribute('aria-label','Northstar guest registration');
+  const el=document.createElement('div');el.className='reg crt';el.setAttribute('role','form');el.setAttribute('aria-label','Northstar guest registration');
   el.innerHTML=`<div class="rp"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><div class="rl"><svg class="crest" viewBox="0 0 230 62" aria-hidden="true"><g fill="#1c4438">${[[22,30],[38,38],[196,36],[212,28]].map(([x,h])=>`<path d="M${x} ${60-h}l5 ${h*.3}h-3l6 ${h*.3}h-4l7 ${h*.34}h-9v${h*.06}h-4v-${h*.06}h-9l7-${h*.34}h-4l6-${h*.3}h-3z"/>`).join('')}<path d="M52 60l30-24 9 7 20-25 22 26 8-6 34 22z"/></g><path d="M111 18l9 11-5 2-3-4-4 7-4-3-4 2z M82 36l6 6-4 2-2-2-4 3z M141 38l6 5-5 1-3-2z" fill="#f5ecd4"/><g stroke="#f5ecd4" stroke-width=".8" opacity=".55"><path d="M96 42l-10 14M104 40l-8 16M118 36l6 18M126 40l8 14M148 48l10 9M74 46l-8 10"/></g><path d="M48 60.5h134" stroke="#1c4438" stroke-width="1.6"/><path d="M111 0l1.8 5.6 5.2-2.6-2.6 5.2 5.6 1.8-5.6 1.8 2.6 5.2-5.2-2.6-1.8 5.6-1.8-5.6-5.2 2.6 2.6-5.2-5.6-1.8 5.6-1.8-2.6-5.2 5.2 2.6z" fill="#c9972f"/></svg>
-   <h2><b>N</b>ORTHSTAR <b>G</b>RAND <b>H</b>OTEL</h2><div class="sub">GUEST REGISTRATION</div>
+   <h2>NORTHSTAR GRAND HOTEL</h2><div class="sub">GUEST REGISTRATION</div>
    <label class="nm"><span>Guest mark</span><input id="rgN" type="hidden" value="${esc(D.name)}"><span id="rgM" style="flex:1;min-height:34px;border-bottom:1.5px solid #2a1c14;display:block" aria-label="Guest mark. Not signed yet."></span></label>
    <div class="pv"><div class="pc"><div class="id"><svg viewBox="0 0 17 40" aria-hidden="true"><path d="M4 12v19a4.5 4.5 0 0 0 9 0V8a3.3 3.3 0 0 0-6.6 0v20a1.6 1.6 0 0 0 3.2 0V12" fill="none" stroke="#9aa0a6" stroke-width="1.7" stroke-linecap="round"/></svg><canvas id="rgP" width="64" height="64" aria-label="Portrait"></canvas></div><span>PORTRAIT</span></div>
-    <div class="pc" style="flex:1"><div class="wk"><button class="ar" id="rgL" aria-label="Turn left"><i></i></button><button class="gp" id="rgW" aria-label="Walking sprite. Tap to start or stop walking."><canvas id="rgS" width="24" height="32"></canvas></button><button class="ar r" id="rgR" aria-label="Turn right"><i></i></button></div><span>WALKING SPRITE</span></div></div></div>
+    <div class="pc" style="flex:1"><div class="wk"><button class="ar" id="rgL" aria-label="Turn left"><i></i></button><button class="gp" id="rgW" aria-label="Walking sprite. Tap to start or stop walking."><canvas id="rgS" width="24" height="32"></canvas></button><button class="ar r" id="rgR" aria-label="Turn right"><i></i></button></div><span>IN THE HOTEL</span></div></div></div>
    <div class="rr"><div class="rtabs" role="tablist">${NSC.TABS.map((t,i)=>`<button role="tab" data-t="${i}">${t[0]}</button>`).join('')}</div><div class="ops" id="rgO" role="tabpanel"></div>
    <div class="ft"><button class="rz" id="rgZ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><g fill="currentColor"><circle cx="12" cy="7" r="1.2"/><circle cx="7" cy="12.5" r="1.1"/><circle cx="8.5" cy="17" r="1.1"/><circle cx="16.5" cy="12" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="17.5" cy="17.5" r="1.1"/></g></svg>Shuffle</button><button class="un" id="rgU" hidden>Undo</button><button class="ok" id="rgK">Use portrait</button></div>
    <div class="star"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l1.6 5.2 4.8-2.6-2.6 4.8 5.2 1.6-5.2 1.6 2.6 4.8-4.8-2.6-1.6 5.2-1.6-5.2-4.8 2.6 2.6-4.8-5.2-1.6 5.2-1.6-2.6-4.8 4.8 2.6z" fill="currentColor"/></svg></div></div></div>`;
   const wrap=document.createElement('div');wrap.className='regw';el.querySelector('.rp').insertAdjacentHTML('afterbegin','<button class="bk" id="rgB" aria-label="Back. Your choices are kept.">◀ Back</button>');wrap.appendChild(el);this.modal(wrap);{const h=el.querySelector('h2');for(let f=parseFloat(getComputedStyle(h).fontSize);h.scrollWidth>h.clientWidth+1&&f>11;f-=.5)h.style.setProperty('font-size',f+'px','important')}
   const q=i=>el.querySelector(i),DIRS=[0,2,3,1],keep=()=>{if(shut)return;D.name=this.cleanName(q('#rgN').value);s.draft={name:D.name,app:{...D.app}};this.save()};
-  const pv=()=>{const p=q('#rgP').getContext('2d');p.clearRect(0,0,64,64);p.drawImage(NSC.portrait(D.app),0,0);const c=q('#rgS').getContext('2d');c.clearRect(0,0,24,32);c.drawImage(NSC.sheet(D.app),(walk?[1,0,2,0][fr%4]:0)*24,DIRS[dir]*32,24,32,0,0,24,32)};
+  const pv=()=>{const p=q('#rgP').getContext('2d');p.clearRect(0,0,64,64);p.drawImage(NSC.portrait(D.app),0,0);const c=q('#rgS').getContext('2d');c.clearRect(0,0,24,32);c.drawImage(NSC.sheet(D.app),(walk?[1,0,2,0][fr%4]:0)*24,DIRS[dir]*32,24,32,0,0,24,32);try{NS.crtSprite&&NS.crtSprite(q('#rgS'))}catch(e){}};
   const ops=()=>{const O=q('#rgO');O.innerHTML='';el.querySelectorAll('.rtabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab));
    for(const k of NSC.TABS[tab][1]){if(k==='scarfc'&&D.app.scarf==='none')continue;const L=NSC.CAT[k],cur=L.findIndex(x=>x[0]===D.app[k]),r=document.createElement('div');r.className='row';
     if(NSC.SWATCH[k])r.innerHTML=`<span>${NSC.LABEL[k]}<em>${L[cur][1]}</em></span><div class="sw" style="--n:${L.length>10?Math.ceil(L.length/2):L.length}" role="radiogroup" aria-label="${NSC.LABEL[k]}">${L.map(x=>`<button data-v="${x[0]}" style="background:${x[2]}" aria-pressed="${x[0]===D.app[k]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join('')}</div>`;
@@ -13180,9 +13180,9 @@ const NS={el:null,gen:0,talking:false,mode:'',fast:false,
   const fin=ok=>{clearInterval(tm);this.unmodal();res(ok)};
   wrap.querySelector('#rgB').onclick=()=>{keep();fin(false)};
   let stage=0;q('#rgK').onclick=()=>{const n=this.cleanName(q('#rgN').value)||this.cleanName(this.code())||'Guest';if(g!==this.gen)return;
-   if(!stage){stage=1;q('#rgK').textContent='Sign here';q('#rgM').style.boxShadow='0 0 0 2px #c9972f';this.sfx('click');return}if(stage>1)return;stage=2;
+   if(!stage){stage=1;q('#rgK').textContent='Sign here';q('#rgM').style.boxShadow='0 0 0 2px #FFFF55';this.sfx('click');return}if(stage>1)return;stage=2;
    const mark=(Math.random()*4e9)>>>0||7;shut=true;s.guest={name:n,app:NSC.clean(D.app),ver:1,crop:'id64',mark};s.draft=null;this.save();this.sfx('paper');
-   try{q('#rgM').style.boxShadow='';q('#rgM').innerHTML=this.markSvg(190);q('#rgM').setAttribute('aria-label','Guest mark. Signed.')}catch(e){}setTimeout(()=>fin(true),this.k(900))};
+   try{q('#rgM').style.boxShadow='';q('#rgM').innerHTML=this.markSvg(190,'#55FFFF');q('#rgM').setAttribute('aria-label','Guest mark. Signed.')}catch(e){}setTimeout(()=>fin(true),this.k(900))};
   ops();pv()})}};
 
 // ===== NORTHSTAR · the top-down hotel: 256x224, 16x16 tiles, one tile every 160 ms, tap-to-walk, d-pad, one EXAMINE button =====
@@ -18476,6 +18476,42 @@ NSD.arwTurn=(cx,cy,r)=>{const p=d=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d
    d=`M${A[0].toFixed(1)} ${A[1].toFixed(1)}A${r} ${r} 0 0 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`,h=`<g transform="translate(${T[0].toFixed(1)} ${T[1].toFixed(1)}) rotate(${ang})"><path d="M-15 -12L0 0L-15 12" /></g>`;
   return`<g pointer-events="none" opacity=".8" fill="none" stroke-linecap="round" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-8 ${cx} ${cy};10 ${cx} ${cy};-8 ${cx} ${cy}" dur="1.6s" repeatCount="indefinite"/>`
    +`<g stroke="#241a10" stroke-width="9"><path d="${d}"/>${h}</g><g stroke="#ffd58a" stroke-width="4.5"><path d="${d}"/>${h}</g></g>`};
+
+// Dec 19: the guest registration is drawn as a screen, like the hotel itself: black glass, lit letters, scan lines.
+// The portrait stays a paper photograph clipped to it. The walking figure is shown in the same colours the hotel shows it in.
+NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getContext('2d',{willReadFrequently:true}),im=x.getImageData(0,0,cv.width,cv.height),d=im.data,T=NSCRT.lut(),P=NSCRT.PAL.map(c=>NSCRT.hx(c));
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128){d[i+3]=0;continue}const c=P[T[(d[i]>>3)*1024+(d[i+1]>>3)*32+(d[i+2]>>3)]]||[255,255,255];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}x.putImageData(im,0,0)};
+{const st=document.createElement('style');st.textContent=`
+.reg.crt{background:#19191b;background-image:linear-gradient(160deg,#2a2a2e,#101012);border-radius:16px;padding:11px;box-shadow:0 14px 36px #000,inset 0 0 0 1px #3a3a40,inset 0 2px 0 #4a4a52;color:#55FFFF;font:700 13px/1.2 'Courier New',monospace;letter-spacing:.04em}
+.reg.crt .rp{background:#000;background-image:radial-gradient(ellipse at 50% 45%,#06181a 0,#000 75%);border:2px solid #000;border-radius:12px;box-shadow:inset 0 0 26px #000,inset 0 0 0 1px #0a2a2a;text-shadow:0 0 6px currentColor}
+.reg.crt .rp::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:12px;background:repeating-linear-gradient(rgba(0,0,0,.34) 0 1px,transparent 1px 3px);z-index:5}
+.reg.crt .cn,.reg.crt .crest,.reg.crt .star{display:none}
+.reg.crt h2{font:700 clamp(14px,5vw,21px)/1 'Courier New',monospace!important;color:#55FFFF;letter-spacing:.08em;transform:none;margin-top:30px}
+.reg.crt .sub{color:#FFFF55;font:700 11px/1 'Courier New',monospace;border-top:2px solid #00AAAA;border-bottom:2px solid #00AAAA;letter-spacing:.34em;text-indent:.34em}
+.reg.crt .bk{color:#55FF55!important;font:700 13px 'Courier New',monospace!important;text-shadow:0 0 6px currentColor}
+.reg.crt .nm>span{color:#55FFFF}
+.reg.crt #rgM{border-bottom:2px solid #00AAAA!important}
+.reg.crt .pc{color:#AAAAAA;font-size:10px}
+.reg.crt .id{text-shadow:none;z-index:6}
+.reg.crt .wk{border:2px solid #00AAAA;background-color:#000;background-image:linear-gradient(#00550066 1px,transparent 1px),linear-gradient(90deg,#00550066 1px,transparent 1px);background-size:12px 12px;box-shadow:inset 0 0 14px #003a3a}
+.reg.crt .wk .gp::after{background:#00AAAA55}
+.reg.crt .wk canvas{filter:drop-shadow(0 0 3px #ffffff55)}
+.reg.crt .ar i{border-right-color:#FFFF55;filter:drop-shadow(0 0 3px #FFFF55)}
+.reg.crt .ar.r i{border-left-color:#FFFF55}
+.reg.crt .rtabs button{border:2px solid #00AAAA;border-radius:0;background:#000;color:#55FFFF!important;font:700 14px 'Courier New',monospace!important;text-shadow:0 0 6px currentColor;letter-spacing:.04em}
+.reg.crt .rtabs button[aria-selected=true]{background:#55FFFF;color:#000!important;text-shadow:none;box-shadow:0 0 10px #55FFFF88}
+.reg.crt .ops{border-top:2px dotted #00AAAA}
+.reg.crt .row{border-bottom:2px dotted #00555a}
+.reg.crt .row>span{font-size:13px;color:#55FFFF}
+.reg.crt .row>span em{color:#55FF55}
+.reg.crt .stp b{font-weight:700;font-size:14px;color:#FFFFFF}
+.reg.crt .sw button{border-radius:0;border:1px solid #000}
+.reg.crt .sw button[aria-pressed=true]{box-shadow:0 0 0 2px #000,0 0 0 4px #FFFFFF,0 0 10px #ffffffaa}
+.reg.crt .ft button{border-radius:0;font:700 15px 'Courier New',monospace!important;letter-spacing:.06em;text-shadow:0 0 6px currentColor}
+.reg.crt .rz{background:#000;border:2px solid #55FFFF;color:#55FFFF!important}
+.reg.crt .ok{background:#55FF55;color:#000!important;text-shadow:none;box-shadow:0 0 12px #55FF5588;font-size:16px!important}
+.reg.crt .un{border:2px solid #FF5555;color:#FF5555!important}
+`;document.head.appendChild(st)}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
