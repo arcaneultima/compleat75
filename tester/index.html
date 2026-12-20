@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1066">
+<meta name="c75-build" content="1067">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -15670,7 +15670,7 @@ const NSD={ex:{},
   s.dinner={drink:dr,food:fd,dessert:ds};NS.flag('dined');await NS.say([[W,'Enjoy the rest of your evening. Merry Christmas.']])};
  // ---------- lounge, east passage, upstairs ----------
  N('lphone','Dial nine for an outside line. Zero will get you the front desk.');N('lboard','TOMORROW · ANNUAL WINTER CARNIVAL · 12:00 PM – 5:00 PM · Fun for the whole family!');N('lradio','Somebody has left the console radio on a station playing carols, very low.');
- N('linen','LINEN. The passage ends here, at the closet door. It’s locked.');N('estair','The east staircase. It comes out by the dining room.');N('enddoor','The door at the end of the hall. It’s shut.');
+ N('linen','LINEN. The passage ends here, at the closet door. It’s locked.');N('estair','The east staircase. It comes out by the dining room.');N('enddoor','The door at the end of the hall is shut.');
  N('kitchen','KITCHEN. Staff only. Something in there smells like cinnamon.');N('urn','Coffee, cocoa and a plate of shortbread. Complimentary.');N('lbooks','Paperback westerns, a road atlas and four years of Reader’s Digest.');
  for(const n of[201,202,203,204,205,206])N('d'+n,`Room ${n}. ${n===201?'It overlooks the east landing.':'Somebody else’s holiday.'}`);
  E.cambox=async()=>{const s=NS.st();if(!s.inv.cam){await NS.note('A little wooden box beside your door, with a padded compartment.');return}if(s.f.camdep){await NS.note('Your camera is inside. Your photographs will be delivered in the morning.');return}
@@ -17039,7 +17039,7 @@ NSD.fakeMenu=async function(){const s=NS.st(),d=this.d(),seen=d.fm=d.fm||{};try{
  await NS.note('The refrigerator motor switches off.');return this.endDay('',{quiet:1})};
 NSD.DX[6]={cambox(){return NS.note('The little wooden box beside your door. Empty.')},shoes(){return NS.note('A pair of brown shoes sits neatly beside the box. A stocking has been tucked into each toe.')},
  up207(){const p=NSW.p;return NS.note(p.x<12?'A hand holds the curtain back. It has drawn the curtain a little farther.':p.x>12?'A hand holds the curtain back. It lets some cloth slip through the fingers.':'A hand holds the curtain back.')},
- enddoor(){return NS.note(this.d().call?'The end door is propped open with a bentwood chair.':'The door at the end of the hall. It’s shut.')},
+ enddoor(){return NS.note(this.d().call?'The end door is propped open with a bentwood chair.':'The door at the end of the hall is shut.')},
  async c1pc(){const d=this.d();if(d.c1chair){return NS.note('So is the reflection.')}d.c1pc=1;NS.save();return NS.say([['*','The screen is dark.'],['*','In the glass you can see yourself standing at the desk.'],['*','There’s somebody sitting in the chair.']])},
  c1chair(){const d=this.d();if(d.c1pc){d.c1chair=1;NS.save()}return NS.note('The drawer is empty.')},c1bed(){return NS.note('Everything is exactly as you left it. There’s a soft dent in the bed.')},
  async c1frames(){await NS.note('A row of framed photographs on the desk shows you at the gift shop choosing a card.');const k=await NS.ask([['i','Inspect the last one'],['x','Step back']],'','');if(k==='i')return NS.note('From the other side of the glass counter, beneath your hands. You can see the stamp before you pressed it down.')},
@@ -17161,7 +17161,7 @@ NSD.MORN[8]=async function(){const s=NS.st(),d=this.d();d.up=1;d.env=1;s.f.eve=0
 NSD.GOAL[8]=(s,d)=>!d.packed?'Friday, December 26. Pack your suitcase.':!d.key?'Return your key at the front desk.':'Walt is waiting out front.';
 NSD.RH[8]=s=>[['mirror',2338,250,112,600,'Mirror']];
 NSD.DR[8]={mirror(){return NS.note('You raise a hand. Your reflection raises the correct one at once.')},
- paint(){return NS.card(`<img src="${NS.src('winter')}" alt=""><p style="margin:8px 0 0;font-size:13px">Snow on the bank. A line of trees.</p>`,[['ok','Step back']],'photo')},
+ paint(){return NS.card(`<img src="${NS.src('winter')}" alt=""><p style="margin:8px 0 0;font-size:13px">There’s snow on the bank and a line of trees.</p>`,[['ok','Step back']],'photo')},
  tv(){return NS.note('A man in a checked jacket is explaining how to get candle wax out of a tablecloth.')},
  win(){return NS.card(this.MTN(0,'300 150 1100 700')+'<p style="margin:8px 0 0;font-size:13px">You can see straight through the gap in the mountains to the hills behind them.</p>',[['ok','Step back']],'photo')},
  tree(){return NS.note('The tree.')},desk(){return NS.note('The writing desk.')},bath(){return NS.note('You’ve had your shower.')},phone(){return NS.note('The car is at ten.')},
@@ -18218,7 +18218,7 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
  // ---------- 08.02 the desk and the drive ----------
  NSD.DM[8]={lobby:{npcs:b=>b.concat([{k:'bell',name:'Tom',x:10,y:11,dir:1,app:NSD.CAST.bell}]),onEnter(){}},drive:{npcs:b=>b.filter(n=>n.k==='walt').map(n=>Object.assign({},n,{name:'Walt'})),onEnter(){}}};
  NSD.DX[8]={cambox(){return NS.note('The box is empty.')},
-  async bell(){const s=NS.st(),d=this.d(),f=s.f;if(d.tom)return NS.say([[T,f.handleUp?'Handle up. I remember.':'I’ve got it.']]);d.tom=1;NS.save();
+  async bell(){const s=NS.st(),d=this.d(),f=s.f;if(!d.packed)return NS.say([[T,'I’ll carry your case down as soon as it’s packed.']]);if(d.tom)return NS.say([[T,f.handleUp?'Handle up. I remember.':'I’ve got it.']]);d.tom=1;NS.save();
    await NS.say([[T,'Still got that computer in here?'],['YOU','Yes. Mind the handle.'],[T,f.handleUp?'Handle up. I remember.':'I’ve got it.']]);
    if(f.escort)await NS.say([[T,'It’s all right. I sat out on the stairs a while after you went in. Just in case you called.']]);
    if(f.tomResp)await NS.say([[T,'You won’t say anything about the sheets, will you?'],['YOU','What sheets?']])},
@@ -20503,10 +20503,10 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
  NSD.nick7=async function(where){const x=this.x7();if(x.bead)return;x.bead=1;NS.save();const tear=!!(NS.st().f||{}).tear;
   if(where==='door')await NS.note('A bit of cord has caught in the door. Your fingers go to it before you look.');
   else await NS.note('A little square of paper slips from the back.');
-  await NS.card(beads(0)+fine('A Christmas table, a child’s chair, a bit of string running into a sleeve. One wooden bead in a saucer. Another under a folded napkin.'),[['ok','Look closer']],'photo');
+  await NS.card(beads(0)+fine('It shows a Christmas table and a child’s chair, with a bit of string running into a sleeve. One wooden bead sits in a saucer. Another is under a folded napkin.'),[['ok','Look closer']],'photo');
   await NS.say([['YOU','The blue one goes on first. You have to turn it round or the thread catches.']]);
   await NS.card(beads(1)+fine('For a second it’s in colour. The bead in the saucer is blue, with a crescent chipped out of its hole. A small thumbnail turns it and the string slips through.'),[['ok','Next']],'photo');
-  await NS.card(beads(0)+fine(tear?'Black and white again. Under the saucer, a torn paper corner. Half of a 4.':'Black and white again. The napkin hasn’t moved.'),[['ok','Put it down']],'photo');
+  await NS.card(beads(0)+fine(tear?'It’s black and white again. Under the saucer there’s a torn paper corner with half of a 4 on it.':'Black and white again. The napkin hasn’t moved.'),[['ok','Put it down']],'photo');
   await NS.say([['YOU',tear?'That’s from my voucher.':'Where did I get that from?']])};
  // ---------- Checkout: the card that comes back ----------
  NSD.groupPrep=async function(){};
@@ -20866,6 +20866,8 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  NSD.ex.tom6=function(){return NS.say([['TOM','I’ve loosened the top on the coffee. Mind you take it by the handle.']])};
  // "I've been downstairs" only if you have been
  const hc=NSD.hallCam;NSD.hallCam=function(how){try{const s=NS.st(),d=this.d();if(how==='down'&&s.f.sit5!=='d'&&!d.down6)how='saw'}catch(e){}return hc.call(this,how)}}
+// Checkout morning: the dining room speaks for the hour
+{const X=NSD.DX[8]||(NSD.DX[8]={});X.host=function(){return NS.say([['HOSTESS','Sit anywhere you like.']])};X.wait=function(){return NS.say([['WAITER','More coffee?']])};X.din1=function(){return NS.say([['DINER','Get the pancakes. They’re worth the wait.']])}}
 
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
