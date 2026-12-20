@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1053">
+<meta name="c75-build" content="1054">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -13715,7 +13715,9 @@ Object.assign(NSD,{
    on:async k=>{this._ax=NS.cx;if(this.ab)return;this.ab=true;try{await this.aptOn(k)}catch(e){console.warn('NS apartment',k,e)}this.ab=false;if(NS.el&&NS.mode==='still'&&NS.S&&NS.S.W===2000)NS.obj(this.aptGoal())}});
   if(first&&!f.tx&&!f.apt0){NS.flag('apt0');(async()=>{await NS.say([['*','Friday, December 19, 1975.']]);if(!NS.el)return;await NS.wait(600);NS.sfx('knock');NS.flag('tx');NS.redraw();NS.obj(this.aptGoal());NSD.knockLoop()})()}else if(f.tx&&!f.env&&!f.dopen)NSD.knockLoop();},
  async aptOn(k){const s=NS.st(),f=s.f,d=this._dr;
-  if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket')return NS.note('The letter from Northstar, with Hall’s voucher folded inside. No. 614.');if(k==='mug')return NS.note('Cold.');
+  if(k==='win')return NS.note('Somebody’s cleared a space for a car. It’s filling in again.');if(k==='tv')return NS.note('A little girl unwraps a bicycle. You’ve seen her get that bicycle twice since lunch.');if(k==='cal')return NS.note('You’ve drawn a box around Christmas. The only thing in it is a reminder to put the trash out a day late.');if(k==='ticket'){if(f.reg)return NS.note('The letter from Northstar, with Hall’s voucher folded inside. No. 614.');
+    const a=await NS.ask([['reg','Fill it out'],['x','Put it down']],'','The letter from Northstar. The registration form is still clipped behind it.');if(a!=='reg')return;
+    await NS.register();NS.unmodal();try{const g=NS.st().guest;if(g&&!g.auto)NS.flag('reg')}catch(e){}if(NS.st().f.reg&&!NS.st().f.q0)await NS.say([['YOU','Q should hear about this.']]);return}if(k==='mug')return NS.note('Cold.');
   if(k==='env'){NS.flag('env');NS.sfx('paper');NS.redraw();await this.envelope();if(NS.el&&this._dr.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key')}return}
   if(k==='door'){if(!f.tx)return NS.note('Cold air comes in around your ankles. Nobody there.');
    if(d.open){await this.swing('aptLeaf',112,236,d.k,1,550);this._dr={open:0,k:1};NS.redraw();NS.sfx('key');return}
