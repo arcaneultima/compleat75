@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1069">
+<meta name="c75-build" content="1070">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18033,9 +18033,9 @@ NSD.paintingPic=function(lampOff){const s=NS.st(),F=(s.fri||{}).room||s.room,b=t
   await NS.say([[H,'Would you bring me the key book, please? I want to see who signed for the spare on Friday.']]);
   await NS.note(k==='a'?'The tips of her shoes draw back as she settles into the chair.':'She takes off her glasses and cleans them on the hem of her skirt.');d.haw=1;s.f.keybook=1;NS.save();await NS.wait(2200);NS.sfx('click');await NS.wait(900);
   return this.endDay('<div style="text-align:center"><p style="margin:0 0 8px">December 23 • The Second Copy</p><p style="margin:0"><b>Wednesday • Christmas Eve</b></p></div>',{quiet:1})};
- NSD.copy5=async function(){const s=NS.st(),d=this.d();if(d.copy)return;await NS.say([['*','You lift the album out of your coat pocket. An envelope slips out of the front where you put the arrival photograph.']]);
-  await NS.card('<div style="margin:0 auto;max-width:240px;padding:26px 12px;background:#3d6b52;color:#efe6cf;text-align:center;font:italic 15px Georgia,serif">A second copy for the guest.</div>',[['ok','Open']]);try{NSM.stop()}catch(e){}try{NSD.fx.dread(70);NS.sfx('low')}catch(e){}
-  await NS.card(this.secondCopy(),[['ok','Turn it over']],'photo');NS.sfx('heart');await NS.card(this.secondBack(),[['ok','Lock']]);s.inv.copy2=1;d.copy=1;NS.save();NS.sfx('chain');await NS.say([['*','The chain is on. You put it on yourself when you came in.'],['YOU','I want somebody else to look at this picture.']]);this.goal()};
+ NSD.copy5=async function(){const s=NS.st(),d=this.d();if(d.copy)return;try{NSM.stop()}catch(e){}await NS.say([['*','You lift the album out of your coat pocket. An envelope slips out of the front where you put the arrival photograph.']]);
+  await NS.card('<div style="margin:0 auto;max-width:240px;padding:26px 12px;background:#3d6b52;color:#efe6cf;text-align:center;font:italic 15px Georgia,serif">A second copy for the guest.</div>',[['ok','Open']]);NS.talking=true;if(!(await NS.wait(1500)))return;
+  {const p=NS.card(NSD.develop?NSD.develop(this.secondCopy()):this.secondCopy(),[['ok','Turn it over']],'photo');try{NSD.fxHold(4300);setTimeout(()=>{try{NSD.fx.dread(70);NS.sfx('low')}catch(e){}},NS.k(2300))}catch(e){}await p}NS.sfx('heart');await NS.card(this.secondBack(),[['ok','Lock']]);s.inv.copy2=1;d.copy=1;NS.save();NS.sfx('chain');await NS.say([['*','The chain is on. You put it on yourself when you came in.'],['YOU','I want somebody else to look at this picture.']]);this.goal()};
  NSD.DR[5]=Object.assign(NSD.DR[5],{
   async pc(){const s=NS.st(),d=this.d(),r=s.room;
    if(!d.back){if(d.car&&!d.packed){const k=await NS.ask([['p','Pack'],['loc','Local copy'],['x','Step back']],'','');if(k==='loc')return P.local();if(k!=='p')return;d.packed=1;r.pcset=0;NS.save();NS.redraw();await NS.note('You wind the telephone lead around the keyboard. This time you leave the sweater on the outside until you’ve found room for the plug.');return this.goal()}return P.roomPc()}
@@ -20626,7 +20626,7 @@ NSW.O.blood=[1,1,0,(g,x,y,f,o={})=>{const v=(o.v||0)%4,D=[[[3,9,2,2],[9,5,1,1],[
    add('A hand comes down on the other side of the glass, flat over the answer. There’s a pale circle on the third finger where a ring would fit.');await NS.wait(1800);
    add('It stays there a long time. Then it lifts away.');await NS.wait(1200)}
   if(bt)bt.style.visibility='';await pr;
-  await NS.fade(1,400);await NS.wait(700);await NS.fade(0,400);await NS.note('You don’t leave the chair. The window goes from white to grey to black.');
+  await NS.fade(1,400);await NS.wait(700);await NS.fade(0,400);await NS.note((NS.st().room.curtains==='closed'?'You don’t leave the chair. The curtains go from white to grey to black.':'You don’t leave the chair. The window goes from white to grey to black.'));
   return this.endDay('<div style="text-align:center"><p style="margin:0 0 8px">December 24 • Christmas Eve</p><p style="margin:0"><b>Thursday • Christmas Morning</b></p></div>',{quiet:1})};
  NSD.toHome=async function(){const d=this.d();d.cam=1;NS.save();try{NSM.stop()}catch(e){}await this.blank('#0b0f14');return this.fakeMenu()};
  // the help line once the keys are moving
@@ -20989,7 +20989,7 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  const cd=NS.card;NS.card=function(html){hit(CD,html);return cd.apply(this,arguments)};
  // Wednesday: the moment the people round the bed come up through the paper
  const pl=NSD.printLamp;NSD.printLamp=function(){let had=1;try{had=this.d().alb}catch(e){}const p=pl.apply(this,arguments);
-  if(!had){const iv=setInterval(()=>{try{if(this.d().alb){clearInterval(iv);FX.quiet();S('sting');FX.flash('#2a0606',520);FX.dread(50)}}catch(e){clearInterval(iv)}},90);Promise.resolve(p).then(()=>clearInterval(iv),()=>clearInterval(iv))}return p};
+  if(!had){FX.quiet();const iv=setInterval(()=>{try{if(this.d().alb){clearInterval(iv);S('sting');FX.flash('#2a0606',520);FX.dread(50)}}catch(e){clearInterval(iv)}},90);Promise.resolve(p).then(()=>clearInterval(iv),()=>clearInterval(iv))}return p};
  // a new morning starts in ordinary light
  const nm=NSD.nextMorning;if(nm)NSD.nextMorning=function(){FX.calm();return nm.apply(this,arguments)};
  // Sunday evening: the lounge television tells you the film is on
@@ -20999,6 +20999,88 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
     await NS.say([['*',NS.mode==='world'?'Last night’s print has worked its way out of your coat pocket. The white sky shows through the paper, and there are shapes in the dark part of the picture.'
      :s.room&&s.room.lamp?'Last night’s print is lying on the desk. Where the lamp shines through one corner, you can make out shapes in the dark part of the picture.'
      :'Last night’s print is lying on the desk. The dark part of the picture is too dark to read without a light behind it.']])}}catch(e){}return r}}
+}
+// ===== Dec 20 (2): frightening moments you watch instead of read. The camera glass moves, the keys go down in the room,
+// the second copy comes up slowly out of blank paper, and a few things in the walking hotel are wrong without a word. =====
+{const FX=NSD.fx,S=n=>{try{NS.sfx(n)}catch(e){}},later=(ms,f)=>setTimeout(()=>{try{f()}catch(e){}},NS.k?NS.k(ms):ms),
+  hex=(k,id,fb)=>{try{const r=(NSC.CAT[k]||[]).find(x=>x[0]===id);return(r&&r[2])||fb}catch(e){return fb}},
+  sh=(c,k)=>{try{return NSW.shade(c,k)}catch(e){return c}},
+  me=()=>{let a={};try{a=NS.guest().app||{}}catch(e){}return{coat:hex('coatc',a.coatc,'#3d4148'),hair:hex('hairc',a.hairc,'#46301f'),trou:hex('trou',a.trou,'#2b2f3a'),skin:'#c99a78'}},
+  hold=ms=>{try{const b=document.querySelector('#nsModal .ns-btns');if(!b)return;b.style.visibility='hidden';later(ms,()=>{try{b.style.visibility=''}catch(e){}})}catch(e){}};
+ NSD.fxHold=hold;
+ const st=document.createElement('style');st.textContent=`
+.nsGlass .gCh{animation:nsGC 1.15s 1s both}
+@keyframes nsGC{0%,22%{transform:translate(10px,-38px) scale(.84)}34%,60%{transform:translate(4px,-16px) scale(.93)}74%,100%{transform:none}}
+.nsGlass .gWk{opacity:0;animation:nsGW 1.7s steps(1) 2.5s both}
+@keyframes nsGW{0%{opacity:1;transform:translate(-340px,0)}16%{opacity:1;transform:translate(-262px,-7px)}32%{opacity:1;transform:translate(-190px,0)}48%{opacity:1;transform:translate(-120px,-7px)}64%{opacity:1;transform:translate(-56px,0)}80%{opacity:1;transform:translate(0,-5px)}100%{opacity:0;transform:none}}
+.nsGlass .gSt{animation:nsGS .55s ease-in 4.2s both}
+@keyframes nsGS{0%{opacity:0;transform:translateY(-74px)}2%{opacity:1;transform:translateY(-74px)}100%{opacity:1;transform:none}}
+.nsGlass .gGl{opacity:.34;animation:nsGG0 5.1s steps(1) both,nsGG .7s steps(2) 5.1s infinite}
+@keyframes nsGG0{0%{opacity:0}100%{opacity:.34}}@keyframes nsGG{0%{opacity:.46}50%{opacity:.26}100%{opacity:.46}}
+.nsGlass .gA1{animation:nsGA .34s steps(1) 5s infinite}.nsGlass .gA2{animation:nsGA .34s steps(1) 5.17s infinite}
+@keyframes nsGA{0%{transform:none}50%{transform:translateY(-6px)}100%{transform:none}}
+.nsGlass.rm *{animation:none!important}
+.nsDev{background:#e4dcc6;overflow:hidden}.nsDev>*{animation:nsDev 4.4s ease-in both}
+@keyframes nsDev{0%{opacity:.03;filter:contrast(.2) brightness(1.7) blur(3px)}50%{opacity:.5;filter:contrast(.5) brightness(1.35) blur(1.2px)}100%{opacity:1;filter:none}}
+.nsDev.rm>*{animation:none!important}
+#nsKeysG .ky{animation:nsKy 2.3s steps(1) infinite}
+@keyframes nsKy{0%{transform:none}5%{transform:translateY(3px)}11%{transform:none}}
+#nsKeysG .gl{animation:nsKg .5s steps(2) infinite}@keyframes nsKg{0%{opacity:.16}50%{opacity:.04}100%{opacity:.16}}
+#nsKeysG .ln{transform-box:fill-box;transform-origin:0 50%;animation:nsKl 3.4s steps(14) infinite}@keyframes nsKl{0%{transform:scaleX(.05)}90%,100%{transform:scaleX(1)}}
+#nsKeysG .cu{animation:nsKc .8s steps(1) infinite}@keyframes nsKc{0%{opacity:1}50%{opacity:0}}`;document.head.appendChild(st);
+ // a plain wooden chair seen from behind, drawn about the point where its feet meet the floor
+ const chair=()=>{const W='#5c3f29',D='#3c2819',L='#7a573a';return`<rect x="-56" y="-139" width="8" height="132" fill="${D}"/><rect x="48" y="-139" width="8" height="132" fill="${D}"/>
+   <rect x="-74" y="-157" width="148" height="18" rx="3" fill="${W}"/><rect x="-74" y="-157" width="148" height="5" rx="2" fill="${L}"/>
+   <rect x="-66" y="-296" width="12" height="296" fill="${W}"/><rect x="54" y="-296" width="12" height="296" fill="${W}"/>
+   <rect x="-66" y="-302" width="132" height="27" rx="7" fill="${W}"/><rect x="-62" y="-299" width="124" height="5" rx="2" fill="${L}"/><rect x="-54" y="-238" width="108" height="14" rx="3" fill="${W}"/>`};
+ // ---------- the camera in the cupboard: the chair moves, somebody walks into the frame and sits down at your desk ----------
+ NSD.glassLive=function(){const c=me();let h=this.glassSvg({empty:1});
+  const walk=`<g class="gWk"><rect x="-30" y="-12" width="26" height="12" fill="#1c1612"/><rect x="4" y="-12" width="26" height="12" fill="#1c1612"/><rect x="-27" y="-300" width="22" height="290" fill="${c.trou}"/><rect x="5" y="-300" width="22" height="290" fill="${sh(c.trou,.85)}"/>
+    <rect x="-52" y="-560" width="104" height="278" rx="10" fill="${c.coat}"/><rect x="-66" y="-540" width="16" height="214" rx="7" fill="${sh(c.coat,.8)}"/><rect x="50" y="-540" width="16" height="214" rx="7" fill="${sh(c.coat,.8)}"/><circle cx="-58" cy="-316" r="9" fill="${c.skin}"/><circle cx="58" cy="-316" r="9" fill="${c.skin}"/></g>`;
+  const sit=`<g class="gSt"><rect x="-36" y="-142" width="24" height="134" fill="${sh(c.trou,.85)}"/><rect x="12" y="-142" width="24" height="134" fill="${sh(c.trou,.85)}"/><rect x="-40" y="-12" width="30" height="12" fill="#1c1612"/><rect x="10" y="-12" width="30" height="12" fill="#1c1612"/>
+    <g class="gA1"><rect x="-78" y="-326" width="20" height="96" rx="9" fill="${sh(c.coat,.78)}"/></g><g class="gA2"><rect x="58" y="-326" width="20" height="96" rx="9" fill="${sh(c.coat,.78)}"/></g>
+    <path d="M-60 -326q60 -28 120 0l-8 172h-104z" fill="${c.coat}"/><path d="M0 -336v178" stroke="${sh(c.coat,.8)}" stroke-width="3"/>
+    <rect x="-11" y="-356" width="22" height="22" fill="${c.skin}"/><circle cx="-31" cy="-384" r="6" fill="${c.skin}"/><circle cx="31" cy="-384" r="6" fill="${c.skin}"/><ellipse cx="0" cy="-388" rx="30" ry="36" fill="${c.hair}"/><path d="M-26 -372q26 16 52 0v16q-26 12 -52 0z" fill="${sh(c.hair,.8)}"/></g>`;
+  const live=`<rect class="gGl" x="524" y="544" width="104" height="84" rx="14" fill="#7dfca0"/><g transform="translate(646 905)">${walk}${sit}<g class="gCh">${chair()}</g></g>`;
+  h=h.replace('<rect x="380" y="400" width="720" height="520" fill="#d9e3d0" opacity=".08"/>',live+'<rect x="380" y="400" width="720" height="520" fill="#d9e3d0" opacity=".08"/>');
+  if(!FX.ok())h=h.replace('class="nsGlass"','class="nsGlass rm"');return h};
+ // ---------- the second copy fills in out of blank paper ----------
+ NSD.develop=function(html){return`<div class="nsDev${FX.ok()?'':' rm'}">${html}</div>`};
+ const cd=NS.card;NS.card=function(html,btns,cls){try{if(typeof html==='string'&&/On the ground glass, the chair at your desk slides out/.test(html)){
+    // if you are out in the hall, the room is not how you left it when you go back in
+    try{const s=NS.st(),d=NSD.d();if(!s.inRoom&&!d.curt6){d.curt6=1;s.room.curtains=s.room.curtains==='closed'?'open':'closed';NS.save()}}catch(e){}
+    const p=cd.call(this,NSD.glassLive(),btns,cls);hold(5600);FX.quiet();
+    later(1100,()=>S('creak'));later(1750,()=>S('creak'));for(const t of[2600,2880,3150,3420,3700])later(t,()=>S('step'));later(4250,()=>S('low'));later(5100,()=>S('keys'));later(6200,()=>S('keys'));return p}}catch(e){}
+  return cd.apply(this,arguments)};
+ // ---------- 207: the keys go down by themselves ----------
+ const keysSvg=()=>{let k='';for(let i=0;i<13;i++)k+=`<rect class="ky" x="${514+i*12}" y="638" width="9" height="5" rx="1" fill="#e6dcc2" style="animation-delay:${(-((i*7)%13)*.177).toFixed(2)}s"/>`;
+  return`<g id="nsKeysG" pointer-events="none"><rect class="gl" x="526" y="546" width="100" height="80" rx="14" fill="#9dffb8"/><rect class="ln" x="544" y="604" width="58" height="3" fill="#b8ffd0"/><rect class="cu" x="606" y="601" width="6" height="8" fill="#b8ffd0"/>${k}
+   <path d="M500 668q4 -22 22 -24t40 -4 34 2" fill="none" stroke="#211a16" stroke-width="3" stroke-linecap="round"/><rect x="594" y="637" width="12" height="7" rx="2" fill="#2b221c"/></g>`};
+ const chairSvg=()=>`<g pointer-events="none"><ellipse cx="604" cy="984" rx="92" ry="8" fill="#000" opacity=".22"/><g transform="translate(604 982) scale(1.04)">${chair()}</g></g>`;
+ let kOn=0;const typing=()=>{try{const s=NS.st(),d=s.d||{};return s.day===6&&s.step==='hotel'&&d.machine&&!d.cam}catch(e){return false}};
+ const keysLoop=()=>{if(kOn)return;kOn=1;const tick=()=>{try{if(!NS.el||!typing()){kOn=0;return}const m=document.getElementById('nsModal');
+    if(NS.mode==='still'&&NS.st().inRoom&&!NS.talking&&!(m&&m.className==='on')&&document.getElementById('nsKeysG'))S('keys')}catch(e){kOn=0;return}setTimeout(tick,2300)};setTimeout(tick,2300)};
+ const rb=NSD.roomBody;NSD.roomBody=function(){let b=rb.apply(this,arguments);try{const s=NS.st(),d=s.d||{};if(s.day===6&&s.step==='hotel'&&d.machine){let x='';
+    if(!d.cam){b=b.replace('r207_pc_off','r207_pc_on');x+=keysSvg();keysLoop()}x+=chairSvg();const at=b.indexOf('<defs><pattern id="nsScan"');b=at>0?b.slice(0,at)+x+b.slice(at):b+x}}catch(e){}return b};
+ NSD.atMachine=async function(tom){const d=this.d();d.machine=1;NS.save();try{NS.redraw()}catch(e){}
+  try{NS.lookAt(Math.max(NS.vw/2,Math.min(NS.S.W-NS.vw/2,700)))}catch(e){}
+  FX.quiet();S('low');S('keys');later(950,()=>S('keys'));later(1900,()=>S('keys'));
+  const g=NS.gen;NS.talking=true;await NS.wait(2600);if(g===NS.gen)NS.talking=false;
+  if(tom)await NS.say([['YOU','Stay out there, Tom. I can see it.']])};
+ // ---------- the walking hotel: a man in a dark coat and hat, twice, and never a word ----------
+ const MAN={build:'m',skin:'s2',hair:'sidepart',hairc:'h7',face:'none',coat:'overcoat',coatc:'c6',trou:'slacks',scarf:'none',scarfc:'k1',glasses:'none',hat:'fedora'};
+ // Day 4: he stands in the east passage with his face to the wall. Touch him and he turns to look at you, then turns back.
+ {const M=NSD.DM[4]||(NSD.DM[4]={}),e0=M.east||{};M.east=Object.assign({},e0,{npcs:b=>{const n=e0.npcs?e0.npcs(b):b,d=NSD.d();return d.terr?n:(n||[]).concat([{k:'wallg',name:'Guest',x:10,y:7,dir:3,app:MAN}])}})}
+ NSD.ex.wallg=function(t){try{const n=t&&t.npc;if(!n||n._tn)return;n._tn=1;const p=NSW.p,d0=3;n.dir=p.x<n.x?1:p.x>n.x?2:p.y<n.y?3:0;setTimeout(()=>{try{n.dir=d0;n._tn=0}catch(e){}},NS.k?NS.k(1600):1600)}catch(e){}};
+ // Day 5: when you come up after the arcade he is ahead of you in the hall. He walks to the end and goes into the linen cupboard.
+ {const M=NSD.DM[5]||(NSD.DM[5]={}),h0=M.hall||{},on=d=>d.back&&!d.case&&!d.hallFig;
+  M.hall=Object.assign({},h0,{npcs:b=>{const n=h0.npcs?h0.npcs(b):b;return on(NSD.d())?(n||[]).concat([{k:'fig5',name:'',x:13,y:7,dir:2,app:MAN}]):n},
+   onEnter(base){try{const d=this.d();if(on(d)){d.hallFig=1;NS.save();const n=NSW.npcs.find(q=>q.k==='fig5');if(n){n.walk=[[20,6]];n.pause=1;n.wait=performance.now()+(NS.k?NS.k(450):450);let c=0;
+       const iv=setInterval(()=>{try{c++;if(!NSW.m||NSW.m.id!=='hall'||n.hide){clearInterval(iv);return}if((n.x===20&&n.y===6&&!n.mv)||c>80){clearInterval(iv);n.hide=true;n.walk=null;S('door')}}catch(e){clearInterval(iv)}},120)}}}catch(e){}
+    return h0.onEnter?h0.onEnter.call(this,base):(base?base.call(this):this.goal())}})}
+ NSD.ex.fig5=function(){};
+ // while the dark edge is up, or while the keys are moving, the room's tune does not come back
+ const mp=NSM.play;NSM.play=function(id){try{if(id!=='sleep'&&NS.el&&(NS.el.classList.contains('dread')||typing()))return}catch(e){}return mp.apply(this,arguments)};
 }
 
 // every day has registered what it changes: wire the dispatch once
