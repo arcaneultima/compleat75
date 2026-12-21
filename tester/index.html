@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1078">
+<meta name="c75-build" content="1079">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18985,7 +18985,10 @@ const NSG={KEY:'c75_nsart',off:false,deco:{lobby:1,lounge:1},
    case'win':bx(3,1,10,13,'BL');r(8,1,1,13,'BL');r(3,7,10,1,'BL');r(5,3,2,2,'GO');return;
    case'winin':bx(2,1,44,13,'BL');r(16,1,1,13,'BL');r(31,1,1,13,'BL');r(8,5,1,1,'W');r(24,9,1,1,'W');r(38,4,1,1,'W');return;
    case'lights':for(let i=0;i<10;i++)if((i+t2)%2===0)r(3+i*6,6+(i%2),1,1,['R','GO','G','BL','W'][i%5]);return;
-   case'eastarch':r(0,1,2,30,'K');r(0,0,6,1,'OL');r(0,31,6,1,'OL');r(5,0,1,3,'OL');r(5,29,1,3,'OL');for(let i=0;i<4;i++){r(1+i*4,5,3,1,'R');r(1+i*4,26,3,1,'R')}return;
+   case'vdesk0':bx(0,2,32,8,'OL');r(2,10,1,5,'OL');r(29,10,1,5,'OL');return;
+  case'vcase':bx(2,6,12,9,'O2');r(6,4,4,2,'OL');r(2,10,12,1,'OL');return;
+  case'vtree':r(14,26,4,5,'O2');for(let i=0;i<11;i++)r(15-i,3+i*2,2+i*2,2,'G');if(o&&o.lights)for(const[a,b]of[[14,8],[10,14],[19,13],[7,20],[15,19],[23,21]])r(a,b,2,2,t2?'GO':'W');if(o&&o.orn)for(const[a,b]of[[12,11],[18,17],[9,23],[21,24],[15,24]])r(a,b,2,2,'R');if(o&&o.top){r(15,-3,2,8,'GO');r(12,0,8,2,'GO')}return;
+  case'eastarch':r(0,1,2,30,'K');r(0,0,6,1,'OL');r(0,31,6,1,'OL');r(5,0,1,3,'OL');r(5,29,1,3,'OL');for(let i=0;i<4;i++){r(1+i*4,5,3,1,'R');r(1+i*4,26,3,1,'R')}return;
    case'gateopen':r(0,2,32,12,'K');bx(-1,-10,3,26,'OL');bx(30,-10,3,26,'OL');bx(2,-7,5,22,'OL');r(4,-5,1,18,'O2');bx(25,-7,5,22,'OL');r(27,-5,1,18,'O2');bx(1,-19,30,8,'OL');r(5,-16,3,2,'R');r(10,-16,3,2,'W');r(15,-16,3,2,'G');r(20,-16,3,2,'GO');r(25,-16,3,2,'R');return;
    case'gate':bx(0,-8,32,24,'OL');r(16,-8,1,24,'OL');for(let i=4;i<32;i+=6)r(i,-4,1,18,'O2');return;
    case'bench':bx(2,6,28,5,'OL');r(2,2,28,1,'OL');r(4,11,1,4,'OL');r(27,11,1,4,'OL');return;
@@ -19209,7 +19212,7 @@ const NSK={CK:'c75_nscrt',open:null,lock:false,
    ${well(635,141,72)}${well(848,141,72)}${well(628,389,97)}${well(845,389,105)}
    ${[[60,56],[940,56],[60,548],[940,548]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${[24,-38,61,-12][i]})"><circle r="11" fill="#060607"/><circle r="8.6" fill="#2b2b2d"/><circle r="8.6" fill="none" stroke="#4a4a4d" stroke-width="1" opacity=".7"/><path d="M-6.4 0H6.4" stroke="#09090a" stroke-width="2.6"/></g>`).join('')}
    <circle cx="104" cy="56" r="15" fill="#ff7a2a" opacity=".16"/><circle cx="104" cy="56" r="7.5" fill="#1a0c05"/><circle cx="104" cy="56" r="5.6" fill="#ff8a3a"/><circle cx="102.4" cy="54.2" r="2" fill="#ffe2c2" opacity=".9"/>
-   ${[[635,253,'MAP'],[848,253,'HELP'],[628,546,'CAMERA'],[845,546,'ACTION']].map(([x,y,s])=>`<text x="${x}" y="${y+1.8}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="26" letter-spacing="5" fill="#000" opacity=".9">${s}</text><text x="${x}" y="${y}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="26" letter-spacing="5" fill="#b9ae96" opacity=".8">${s}</text>`).join('')}
+   ${[[635,253,'MAP'],[848,253,'HELP'],[628,546,'RUN'],[845,546,'ACTION']].map(([x,y,s])=>`<text x="${x}" y="${y+1.8}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="26" letter-spacing="5" fill="#000" opacity=".9">${s}</text><text x="${x}" y="${y}" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="26" letter-spacing="5" fill="#b9ae96" opacity=".8">${s}</text>`).join('')}
    <rect x="22" y="603" width="956" height="9" rx="4" fill="#000" opacity=".4"/>
    ${[[616,.5,'#2a1508'],[622,.3,'#a8683a'],[633,.4,'#2a1508'],[645,.3,'#a8683a']].map(([y,o,c],i)=>`<path d="M${30+i*9} ${y}q150 ${i%2?5:-4} 320 1t300 ${i%2?-4:5} 310 -1" stroke="${c}" stroke-width="2" fill="none" opacity="${o}"/>`).join('')}
    <ellipse cx="730" cy="630" rx="26" ry="5" fill="#2a1508" opacity=".5"/><ellipse cx="730" cy="630" rx="12" ry="2.4" fill="#1a0c05" opacity=".7"/></svg>`},
@@ -19224,7 +19227,7 @@ const NSK={CK:'c75_nscrt',open:null,lock:false,
     <circle r="30" fill="#0c0c0d" opacity=".55"/>${tri(0,-126,0)}${tri(126,0,90)}${tri(0,126,180)}${tri(-126,0,270)}</g></g>
    ${cap('dkMap',635,141,72,0,'<path d="M-30 -22L-10 -30L10 -22L30 -30V22L10 30L-10 22L-30 30Z"/><path d="M-10 -30V22M10 -22V30"/>')}
    ${cap('dkHelp',848,141,72,0,'<text x="0" y="27" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="78" fill="#ece3cc" stroke="none">?</text>')}
-   ${cap('dkCam',628,389,97,0,'<path d="M-40 -20h18l8 -13h28l8 13h18a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-80a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6z"/><circle cx="0" cy="5" r="15"/>')}
+   ${cap('dkCam',628,389,97,0,'<path d="M-34 -26l28 26-28 26M4 -26l28 26-28 26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')}
    ${cap('dkEx',845,389,105,1,'')}</svg>`},
  css(){if(this._css)return;this._css=1;const s=document.createElement('style');s.textContent=`
 #ns:not(.still) #nsPad{display:flex!important;flex:1;min-height:0;min-width:0;align-items:center;justify-content:center;margin:4px 0 calc(6px + env(safe-area-inset-bottom));padding:0;gap:0}
@@ -21168,6 +21171,176 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
   for(let n=1;n<=8;n++){const M=NSD.DM[n]||(NSD.DM[n]={}),b0=M.lobby||{},l0=M.lounge||{};
    M.lobby=Object.assign({},b0,{exits:b=>(b0.exits?b0.exits(b):b).map(e=>e[2]==='lounge'?[e[0],e[1],'lounge',12,8,1]:e)});
    M.lounge=Object.assign({},l0,{exits:b=>(l0.exits?l0.exits(b):b).filter(e=>e[2]!=='lobby').concat([[13,8,'lobby',10,2,0]])})}}catch(e){console.warn('northstar lounge',e)}
+}
+
+// ===== NORTHSTAR · the rebuilt story (plan of Dec 20) =====
+// Day 1 only so far. Everything the player reads on Day 1 comes from this file: the old Day 1 text is not used.
+// The card is the only cause, the hotel is a normal hotel, and people say what they mean.
+{const H='MRS. HAWBERK',T='TOM',W='WALT';
+ const V2=NSD.V2={on:true,run:0,ab:false,
+  d(){const s=NS.st();return s.d||(s.d={})},
+  // a new game of the rebuilt story; the guest's look is kept
+  fresh(){let g=null;try{g=NS.st().guest}catch(e){}PROF.d.ns=NS.def();const s=NS.st();if(g&&!g.auto)s.guest=g;s.v2={n:1};s.day=1;s.step='v2apt';s.d={};NS.save();return s},
+
+  // ---------- what you are doing, and the three Help thoughts ----------
+  goalText(){const s=NS.st(),f=s.f,d=this.d();
+   if(s.step==='v2apt'){if(!f.tx)return'';if(!f.env)return'Somebody knocked at the door.';if(!f.packed||!f.boxed)return'Pack for the trip.';return'The car is here.'}
+   if(!d.key)return'Check in at the front desk.';if(!d.room)return'Go up to room 207.';if(!d.pc)return'Set up the computer.';return'Look around, then go to bed in 207.'},
+  think(){const s=NS.st(),f=s.f,d=this.d();
+   if(s.step==='v2apt'){if(!f.env)return['Somebody knocked.','I wasn’t expecting anyone.','I’ll open the front door.'];
+    if(!f.packed||!f.boxed)return['A week away needs a bag.','I want my clothes and my computer.','I’ll pack the suitcase and the computer.'];
+    return['The car is waiting.','It’s parked in the street.','I’ll go out the front door.']}
+   if(!d.key)return['I should check in.','The front desk is inside, straight ahead.','I’ll talk to the woman at the front desk.'];
+   if(!d.room)return['I’d like to see my room.','Room 207 is up the stairs at the far end of the lobby.','I’ll go up to 207.'];
+   if(!d.pc)return['I brought the computer for a reason.','The desk in my room is empty.','I’ll set the computer up on the desk.'];
+   return['There’s time to look around.','The lounge, the dining room and the gift shop are off the lobby.','When I’m done I’ll go to bed in 207.']},
+  goal(){try{const s=NS.st();NS.obj(this.goalText());if(NS.mode==='still'&&NS.S)NS.S.think=this.think()}catch(e){}},
+  glints(){const s=NS.st(),d=this.d();if(s.step!=='hotel')return[];if(!d.key)return['haw','desk'];if(d.room&&!d.pc)return['rdesk'];return[]},
+
+  // ---------- the gamepad: the camera button is a RUN button ----------
+  pad(){try{const b=$('nsCam');if(!b||b._v2)return;b._v2=1;b.hidden=false;b.setAttribute('aria-label','Run');b.onclick=null;
+    new MutationObserver(()=>{if(b.hidden)b.hidden=false}).observe(b,{attributes:true,attributeFilter:['hidden']});
+    b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault()},true);
+    const on=()=>{V2.run=1},off=()=>{V2.run=0};b.addEventListener('pointerdown',on);for(const ev of['pointerup','pointercancel','pointerleave','blur'])b.addEventListener(ev,off)}catch(e){}},
+
+  // ---------- home: the letter, the bag, the computer ----------
+  letter(){return NS.card('<div style="background:#f3ead2;border:1px solid #b9a987;padding:14px 12px;font:14px/1.6 Georgia,serif;color:#2c2416"><p style="text-align:center;margin:0 0 8px;font-weight:700;letter-spacing:.08em">NORTHSTAR GRAND HOTEL</p><p style="margin:0 0 8px">Congratulations. You have won a week’s stay over Christmas, with every expense paid.</p><p style="margin:0 0 8px">Friday, December 19 to Friday, December 26.</p><p style="margin:0">Our driver will collect you this afternoon.</p></div>',[['ok','Put it down']])},
+  apartment(){const s=NS.st(),f=s.f;NSD._dr=NSD._dr||{open:0,k:1};NS.back('',null);try{$('nsCam').hidden=false}catch(e){}
+   NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:1400,body:()=>NSD.aptBody(),think:this.think(),
+    hots:()=>{const d=NSD._dr;return[['win',490,210,360,440,'Window'],...(f.inv?[['ticket',1470,626,96,70,'Letter']]:[]),['pc',1300,526,220,170,f.boxed?'Empty desk':'Computer'],['tv',836,580,200,316,'Television'],['case',1690,820,180,130,'Suitcase'],
+      ...(d.open&&!f.env?[['env',190,790,140,84,'Envelope']]:[]),['door',112,236,d.open?70:300,640,'Front door']]},
+    on:async k=>{if(V2.ab)return;V2.ab=true;try{await V2.aptOn(k)}catch(e){console.warn('northstar v2 home',k,e)}V2.ab=false;V2.goal()}});
+   this.goal();
+   if(!f.apt0){NS.flag('apt0');(async()=>{await NS.say([['*','Friday, December 19, 1975.']]);if(!NS.el)return;await NS.wait(600);NS.sfx('knock');await NS.note('Somebody knocks at the front door.');NS.flag('tx');NS.redraw();V2.goal()})()}},
+  async aptOn(k){const s=NS.st(),f=s.f,d=NSD._dr;
+   if(k==='win')return NS.note('Snow is coming down over the street.');
+   if(k==='tv')return NS.note('The television is showing a Christmas parade.');
+   if(k==='ticket')return this.letter();
+   if(k==='env'){f.env=1;f.inv=1;NS.save();NS.sfx('paper');NS.redraw();await this.letter();
+    await NS.say([['YOU','I don’t remember entering anything.'],['YOU','I’ve never heard of the Northstar Grand, either.'],['YOU','It’s a free week. I’ll go.']]);
+    if(!s.guest||s.guest.auto){await NS.note('A registration card is clipped to the letter. You fill it in.');await NS.register();NS.unmodal()}return}
+   if(k==='case'){if(!f.inv)return NS.note('Your suitcase is on the floor by the closet.');if(f.packed)return NS.note('Your suitcase is packed.');
+    f.packed=1;NS.save();NS.redraw();await NS.note('You pack enough clothes for a week.');return this.ready()}
+   if(k==='pc'){if(f.boxed)return NS.note('The desk is empty. The computer is packed.');if(!f.inv)return NS.note('Your computer. You play Compleat on it.');
+    f.boxed=1;NS.save();NS.redraw();await NS.say([['*','You pack the computer and its cables into their case.'],['YOU','Q is away until after Christmas, so nobody will be on the line. I can still play Compleat.']]);return this.ready()}
+   if(k==='door'){if(!f.tx)return NS.note('The front door.');
+    if(!d.open&&!f.env){NSD._dr={open:1,k:.16};f.dopen=1;NS.save();NS.redraw();return NS.note('Nobody is in the hall. A green envelope is lying on the mat.')}
+    if(!f.env)return NS.note('The envelope is still on the mat.');
+    if(!f.packed||!f.boxed)return NS.note('You aren’t packed yet.');
+    const a=await NS.ask([['go','Go down to the car'],['n','Not yet']],'','A station wagon is waiting in the street.');if(a==='go')return this.journey()}},
+  async ready(){const f=NS.st().f;if(f.packed&&f.boxed&&!f.horn){f.horn=1;NS.save();await NS.wait(700);NS.sfx('horn');await NS.note('A car horn sounds in the street below.')}},
+
+  // ---------- the drive ----------
+  async journey(){const s=NS.st();if(!s.guest||s.guest.auto){const ok=await NS.register();NS.unmodal();if(!ok)return}
+   const CAP=['A suitcase beside a station wagon.','A snowy highway.','A roadside diner with Christmas lights.','A winding mountain road.','WELCOME TO NORTHSTAR.','The hotel, between tall pine trees.'],
+    L=[[['DRIVER','Afternoon. I’m Walt. I drive for the Northstar Grand.']],[['YOU','How far is it?'],[W,'About three hours. Most of it is uphill.']],[['*','You stop once for coffee.']],
+     [[W,'You’ll like it up there. A lot of our guests come back every year.']],[['*','A sign at the side of the road says WELCOME TO NORTHSTAR.']],[['*','Walt pulls up at the front steps of the hotel.']]];
+   await NS.fade(1);NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#17272d"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');await NS.fade(0);
+   for(let i=0;i<6;i++){$('nsModal').className='on';$('nsModal').innerHTML=`<div class="ns-card photo" style="transform:rotate(${[-2,1.5,-1,2,-1.5,1][i]}deg)"><img src="${NS.src('j'+(i+1))}" alt="${CAP[i]}"><p style="text-align:center;margin:8px 0 0;font-size:13px">${CAP[i]}</p></div>`;NS.sfx('paper');await NS.say(L[i])}
+   $('nsModal').className='';$('nsModal').innerHTML='';
+   s.step='hotel';s.day=1;s.d={};s.inRoom=0;NS.save();await NS.fade(1,300);NSW.go('drive',5,9,0);await NS.fade(0,400);this.goal()},
+
+  // ---------- doors that are not open today ----------
+  async shut(which){const P={court:['drive',14,7,2,'A sign on the path says the winter carnival opens tomorrow at noon.'],east:['lobby',45,20,2,'This door leads to the east passage. There is nothing down there for guests tonight.']}[which];
+   await NS.note(P[4]);if(NSW.p.x!==P[1]||NSW.p.y!==P[2])NSW.go(P[0],P[1],P[2],P[3])},
+  async door207(){const d=this.d();if(!d.key){await NS.note('Room 207 is locked. The key is at the front desk.');return NSW.go('hall',16,6,3)}
+   await NS.cut(async()=>NSW.go('r207',7,10,3),200);if(!d.room){d.room=1;NS.save();await NS.note('This is room 207. Your suitcase is already at the foot of the bed.')}this.goal()},
+
+  // ---------- the tree in your room ----------
+  async tree(){const s=NS.st(),t=s.room.tree,J=[['lights','String the lights','You wind the string of lights round the tree and plug it in.'],['orn','Hang the ornaments','You hang the glass ornaments one at a time.'],['top','Put the star on top','You stand on your toes and fit the star on the top.']];
+   let first=true;for(;;){const left=J.filter(j=>!t[j[0]]);if(!left.length)return NS.note(first?'Your Christmas tree. You decorated it yourself.':'The tree is finished. It looks good.');
+    const k=await NS.ask([...left.map(j=>[j[0],j[1]]),['x','Leave it']],'',first?'A small Christmas tree stands in the corner. A box of decorations is beside it.':'');first=false;if(k==='x')return;
+    const j=J.find(q=>q[0]===k);if(!j)return;t[k]='y';NS.save();try{NSW.build(NSW.m)}catch(e){}await NS.note(j[2])}},
+
+  // ---------- bed: the end of the day ----------
+  async sleep(){const k=await NS.ask([['s','Go to sleep'],['x','Not yet']],'','Going to sleep ends the day.');if(k!=='s')return;
+   await NS.fade(1,700);await NS.note('You sleep through the night.');
+   await NS.card('<div style="text-align:center"><p style="margin:0 0 8px">Friday, December 19</p><p style="margin:0"><b>End of Day 1</b></p></div>',[['ok','Good night']]);
+   const s=NS.st();s.step='v2end';NS.save();await NS.fade(0,300);return this.ended()},
+  async ended(){NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');
+   const k=await NS.card('<div style="text-align:center"><p style="margin:0 0 8px"><b>That is the end of Day 1.</b></p><p style="margin:0">Day 2 is being rebuilt and is not in this build yet.</p></div>',[['x','Back to Compleat'],['again','Play Day 1 again']]);
+   if(k==='again'){this.fresh();return NSD.enter()}NS.exit()}};
+
+ // ---------- what every person and thing says on Day 1 ----------
+ const N=t=>()=>NS.note(t),d=()=>V2.d();
+ V2.X={
+  // the drive
+  walt:()=>NS.say([[W,d().key?'Enjoy your week.':'The front desk is straight through those doors. Enjoy your week.']]),
+  bell:async()=>{const D=d();if(!D.tom){D.tom=1;NS.save();return NS.say([['*','The bellhop’s badge says TOM.'],[T,'Welcome to the Northstar Grand. I’ll take your case up to your room.'],['YOU','Thank you.']])}
+   return NS.say([[T,D.key?'Your case is in 207.':'You check in at the front desk. It’s straight through the doors.']])},
+  hsign:N('The sign says NORTHSTAR GRAND HOTEL.'),snowman:N('Somebody has built a snowman beside the drive.'),wagon:N('Walt’s station wagon.'),auto:N('A guest’s car with snow on the roof.'),
+  wreath:N('A Christmas wreath.'),bank:N('Snow, shovelled off the drive.'),road:N('The road back down the mountain.'),
+  // the lobby
+  haw:async()=>{const D=d();if(D.key)return NS.say([[H,'Room 207 is up the stairs at the far end of the lobby. The carnival opens tomorrow at noon.']]);
+   await NS.say([['*','The name plate on the desk says MRS. HAWBERK.'],[H,'Welcome to the Northstar Grand. You must be our prize winner.'],['YOU','That’s me. I have the letter here.'],
+    [H,'You’re in room 207. The stairs are at the far end of the lobby. Here is your key.']]);NS.sfx('key');D.key=1;NS.save();
+   await NS.say([[H,'Supper is on in the dining room until eight. The lounge and the gift shop are off the lobby too.'],[H,'The winter carnival opens tomorrow at noon, out past the courtyard. There are three games this year.'],['YOU','Thank you.']])},
+  news:async()=>{const D=d();if(!D.harold){D.harold=1;NS.save();return NS.say([['MAN','Good evening. I’m Harold. That’s my wife Ruth with the knitting.'],['HAROLD','We come up every Christmas. You’ll enjoy the carnival tomorrow.']])}
+   return NS.say([['HAROLD','Ruth never misses the shooting gallery.']])},
+  knit:async()=>{const D=d();if(!D.ruth){D.ruth=1;NS.save();return NS.say([['WOMAN','Hello. I’m Ruth. Is this your first time here?'],['YOU','Yes. I won the week in a drawing.'],['RUTH','Then you’re lucky. It’s a lovely hotel.']])}
+   return NS.say([['RUTH','Harold and I will be at the carnival tomorrow. Come and say hello.']])},
+  child:async()=>{const D=d();if(!D.peter){D.peter=1;NS.save();return NS.say([['BOY','I’m Peter. Are you going to the carnival tomorrow?'],['YOU','I think so.'],['PETER','There’s a ski game. I’m going to win it.']])}
+   return NS.say([['PETER','It opens at noon. I asked.']])},
+  pianist:N('The pianist is playing carols. He nods at you.'),pianist0:N('The pianist is playing carols. He nods at you.'),
+  hearth:N('The fire is lit. The lobby is warm.'),sleeper:N('A man is asleep in the armchair.'),rack:N('A rack of brochures about the hotel.'),clock:N('The lobby clock.'),
+  mailbox:N('A red mailbox for guests’ letters.'),trolley:N('A luggage trolley.'),piano:N('A grand piano.'),cigs:N('A cigarette machine.'),
+  register:()=>NS.note(d().key?'The guest register. Your name is the last one in it.':'The guest register is open on the desk.'),
+  dish:async()=>{const D=d();if(D.mint)return NS.note('A dish of peppermints.');D.mint=1;NS.save();return NS.note('A dish of peppermints. You take one.')},
+  xtree:N('The lobby Christmas tree. It reaches the ceiling.'),dshop:N('The gift shop.'),ddine:N('The dining room.'),dlounge:N('The lounge.'),
+  // the lounge
+  lphone:N('A house telephone.'),lbooks:N('Paperbacks left behind by other guests.'),lradio:N('The radio is playing Christmas carols.'),
+  lboard:()=>NS.card('<div style="background:#efe5cc;border:1px solid #b9a987;padding:12px;font:13px/1.7 Georgia,serif;color:#2c2416"><p style="text-align:center;margin:0 0 8px;font-weight:700;letter-spacing:.06em">THIS WEEK AT THE NORTHSTAR GRAND</p><p style="margin:0 0 6px">Winter carnival, every day from noon, past the courtyard.</p><p style="margin:0 0 6px">Supper in the dining room until eight.</p><p style="margin:0">Gift shop and lounge open until nine.</p></div>',[['ok','Step back']]),
+  // the dining room
+  host:()=>NS.say([['HOSTESS','Good evening. Supper is served until eight. Sit anywhere you like.']]),
+  wait:async()=>{const D=d();if(D.ate)return NS.say([['WAITER','I hope you enjoyed your supper.']]);await NS.say([['WAITER','Tonight it’s pot roast. Would you like supper?']]);
+   const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);await NS.fade(0,300);return NS.note('You eat supper. The pot roast is good.')},
+  din1:N('A couple is eating supper.'),din2:N('A man is eating alone.'),wtable:N('A table by the window. It is snowing outside.'),kitchen:N('The kitchen door. It is for staff.'),
+  // the gift shop
+  shop:async()=>{const D=d();if(!D.june){D.june=1;NS.save();return NS.say([['SHOPKEEPER','Hello. I’m June, and this is my shop. Have a look around.']])}return NS.say([['JUNE','We’re open until nine every night.']])},
+  souv:N('Mugs, key rings and little pine trees in jars.'),globes:N('Snow globes with the hotel inside.'),
+  cards:N('A rack of Christmas cards. There are snowmen, reindeer and a church in the snow.'),
+  // upstairs
+  urn:N('Coffee and cocoa, free for guests.'),d201:N('Room 201. The door is shut.'),d203:N('Room 203. The door is shut.'),d205:N('Room 205. The door is shut.'),enddoor:N('Room 209. The door is shut.'),
+  // room 207
+  rdesk:async()=>{const D=d();if(!D.pc){D.pc=1;NS.save();try{NSW.build(NSW.m)}catch(e){}return NS.say([['*','You set the computer up on the desk and plug it in.'],['YOU','Now I can play Compleat whenever I like.']])}
+   const k=await NS.ask([['use','Play Compleat'],['x','Leave it']],'','The computer is ready.');if(k==='use')NS.exit()},
+  rbed:()=>V2.sleep(),rwin:N('It is snowing on the mountains. The carnival grounds are dark until tomorrow.'),rtree:()=>V2.tree(),rchair:N('The desk chair.'),rcase:N('Your suitcase. Your clothes are still folded inside.')};
+ V2.X.desk=V2.X.haw;V2.X.shopk=V2.X.shop;
+
+ // ---------- room 207 as a room you walk around ----------
+ NSW.O.vdesk0=[2,1,1,function(g,x,y,fr,o){try{NSG.thing(g,'vdesk0',x,y,o||{},performance.now(),NSW.O.vdesk0)}catch(e){}}];
+ NSW.O.vtree=[2,2,1,function(g,x,y,fr,o){try{NSG.thing(g,'vtree',x,y,o||{},performance.now(),NSW.O.vtree)}catch(e){}}];
+ NSW.O.vcase=[1,1,1,function(g,x,y,fr,o){try{NSG.thing(g,'vcase',x,y,o||{},performance.now(),NSW.O.vcase)}catch(e){}}];
+ NSW.add('r207',['################','################','################','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#WWWWWWWWWWWWWW#','#######ee#######','                ','                '],
+  {objs:[],npcs:[],zones:[],exits:[[7,11,'hall',16,6,0],[8,11,'hall',16,6,0]],onEnter(){NSD.goal()}});
+ try{NSCRT.ROOM.r207='207'}catch(e){}
+
+ // ---------- who and what is where on Day 1 ----------
+ NSD.DM[1]={
+  drive:{exits:b=>b.map(e=>e[2]==='court'?[e[0],e[1],()=>V2.shut('court')]:e)},
+  lobby:{exits:b=>b.map(e=>e[2]==='lounge'?[e[0],e[1],'lounge',12,8,1]:e[2]==='east'?[e[0],e[1],()=>V2.shut('east')]:e)},
+  lounge:{npcs:()=>[],exits:()=>[[13,8,'lobby',10,2,0]]},
+  shop:{objs:b=>b.map(o=>o[0]==='rack'?['rack',o[1],o[2],{k:'cards',name:'Christmas cards'}]:o)},
+  hall:{objs:b=>b.filter(o=>!(o[3]&&o[3].k==='cambox')),exits:b=>b.map(e=>typeof e[2]==='string'?e:[e[0],e[1],()=>V2.door207()])},
+  r207:{objs:()=>{const s=NS.st(),D=V2.d(),t=s.room.tree||{};return[['pbed',9,4,{k:'rbed',name:'Bed'}],[D.pc?'pdesk':'vdesk0',3,4,{k:'rdesk',name:D.pc?'Computer':'Desk'}],['pchair',2,5,{k:'rchair',name:'Chair'}],
+    ['vtree',12,8,{k:'rtree',name:'Christmas tree',lights:!!t.lights,orn:!!t.orn,top:!!t.top}],['winin',6,2,{k:'rwin',name:'Window'}],['vcase',10,7,{k:'rcase',name:'Suitcase'}],['sconce',2,2,{on:true}],['sconce',13,2,{on:true}]]}}};
+ NSD.DX[1]=Object.assign({},V2.X);NSD.DR[1]={};   // listed here too so the engine counts each one as a thing you can touch
+ NSD.TH[1]=function(){return V2.think()};NSD.GOAL[1]=function(){return V2.goalText()};
+ {const gk=NSD.glintKeys;NSD.glintKeys=function(){try{if(NS.st().v2)return V2.glints()}catch(e){}return gk.apply(this,arguments)}}
+
+ // ---------- only this file answers when you touch something ----------
+ {const ex0=NSW.examine;NSW.examine=async function(t){let on=false;try{on=!!NS.st().v2}catch(e){}if(!on)return ex0.apply(this,arguments);
+   if(NS.talking||this.p.mv||this.busy)return;const[fx,fy]=this.front();t=t||this.thing(fx,fy)||this.thing(this.p.x,this.p.y);if(!t)return;const f=V2.X[t.k];if(!f)return;
+   this.busy=true;this.held=-1;if(t.npc){const p=this.p;t.npc.dir=[3,2,1,0][p.dir]}try{await f.call(V2,t)}catch(e){console.warn('northstar v2',t.k,e)}this.busy=false;this.tgt();V2.goal()}}
+ // nobody stands around who has nothing to say
+ {const go0=NSW.go;NSW.go=function(){const r=go0.apply(this,arguments);try{const s=NS.st();if(s.v2&&s.step==='hotel'){NSW.npcs=NSW.npcs.filter(n=>V2.X[n.k]);V2.goal()}}catch(e){}return r}}
+ // RUN: hold the button and each step takes about half the time
+ {let base=NSW.STEP;try{Object.defineProperty(NSW,'STEP',{configurable:true,get(){return V2.run?Math.round(base*.55):base},set(v){base=v}})}catch(e){}}
+
+ // ---------- the way in ----------
+ NSD.enter=function(){let s=NS.st();if(!s.v2)s=V2.fresh();NS.open();NS.guest();NS.obj('');V2.pad();
+  if(s.step==='v2apt')return V2.apartment();if(s.step==='v2end')return V2.ended();
+  const p=s.pos&&NSW.maps[s.pos.map]?s.pos:{map:'drive',x:5,y:9,dir:0};NSW.go(p.map,p.x,p.y,p.dir);V2.goal()};
 }
 
 // every day has registered what it changes: wire the dispatch once
