@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1080">
+<meta name="c75-build" content="1081">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -21186,14 +21186,18 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
   goalText(){const s=NS.st(),f=s.f,d=this.d();
    if(s.step==='v2apt'){if(!f.tx)return'';if(!f.env)return'Somebody knocked at the door.';if(!f.packed||!f.boxed)return'Pack for the trip.';return'The car is here.'}
    if(!d.key)return'Check in at the front desk.';if(!d.room)return'Go up to room 207.';if(!d.pc)return'Set up the computer.';return'Look around, then go to bed in 207.'},
-  think(){const s=NS.st(),f=s.f,d=this.d();
-   if(s.step==='v2apt'){if(!f.env)return['Somebody knocked.','I wasn’t expecting anyone.','I’ll open the front door.'];
-    if(!f.packed||!f.boxed)return['A week away needs a bag.','I want my clothes and my computer.','I’ll pack. The suitcase is on the floor by the closet.'];
-    return['The car is waiting.','It’s parked in the street.','I’ll go out the front door.']}
-   if(!d.key)return['I should check in.','The front desk is inside, straight ahead.','I’ll talk to the woman at the front desk.'];
-   if(!d.room)return['I’d like to see my room.','Room 207 is up the stairs at the far end of the lobby.','I’ll go up to 207.'];
-   if(!d.pc)return['I brought the computer for a reason.','The desk in my room is empty.','I’ll set the computer up on the desk.'];
-   return['There’s time to look around.','The lounge, the dining room and the gift shop are off the lobby.','When I’m done I’ll go to bed in 207.']},
+  // one table for the Help thoughts and for the thing each thought points at, so the two cannot drift apart
+  plan(){const s=NS.st(),f=s.f,d=this.d(),D=NSD._dr||{};
+   if(s.step==='v2apt'){if(!f.tx)return{t:null,go:null};
+    if(!f.env)return D.open?{t:['There’s an envelope on the mat.','Nobody was at the door when I opened it.','I’ll pick up the envelope.'],go:{still:'env'}}:{t:['Somebody knocked.','I wasn’t expecting anyone.','I’ll open the front door.'],go:{still:'door'}};
+    if(!f.packed||!f.boxed)return{t:['A week away needs a bag.','I want my clothes and my computer.','I’ll pack. The suitcase is on the floor by the closet.'],go:{still:'case'}};
+    return{t:['The car is waiting.','It’s parked in the street.','I’ll go out the front door.'],go:{still:'door',pick:'go'}}}
+   if(s.step!=='hotel')return{t:null,go:null};
+   if(!d.key)return{t:['I should check in.','The front desk is inside, straight ahead.','I’ll talk to the woman at the front desk.'],go:{map:'lobby',thing:'haw'}};
+   if(!d.room)return{t:['I’d like to see my room.','Room 207 is up the stairs at the far end of the lobby.','I’ll go up to 207.'],go:{map:'r207'}};
+   if(!d.pc)return{t:['I brought the computer for a reason.','The desk in my room is empty.','I’ll set the computer up on the desk.'],go:{map:'r207',thing:'rdesk'}};
+   return{t:['There’s time to look around.','The lounge, the dining room and the gift shop are off the lobby.','When I’m done I’ll go to bed in 207.'],go:{map:'r207',thing:'rbed',pick:'s'}}},
+  think(){return this.plan().t},target(){return this.plan().go},
   goal(){try{const s=NS.st();NS.obj(this.goalText());if(NS.mode==='still'&&NS.S)NS.S.think=this.think()}catch(e){}},
   glints(){const s=NS.st(),d=this.d();if(s.step!=='hotel')return[];if(!d.key)return['haw','desk'];if(d.room&&!d.pc)return['rdesk'];return[]},
 
@@ -21245,7 +21249,7 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
 
   // ---------- doors that are not open today ----------
   async shut(which){const P={court:['drive',14,7,2,'A sign on the path says the winter carnival opens tomorrow at noon.'],east:['lobby',45,20,2,'This door leads to the east passage. There is nothing down there for guests tonight.']}[which];
-   await NS.note(P[4]);if(NSW.p.x!==P[1]||NSW.p.y!==P[2])NSW.go(P[0],P[1],P[2],P[3])},
+   await NS.note(P[4]);if(NSW.p.x!==P[1]||NSW.p.y!==P[2]){try{NSL._raw=1;NSW.go(P[0],P[1],P[2],P[3])}finally{NSL._raw=0}}},
   async door207(){const d=this.d();if(!d.key){await NS.note('Room 207 is locked. The key is at the front desk.');return NSW.go('hall',16,6,3)}
    await NS.cut(async()=>NSW.go('r207',7,10,3),200);if(!d.room){d.room=1;NS.save();await NS.note('This is room 207. Your suitcase is already at the foot of the bed.')}this.goal()},
 
@@ -21327,6 +21331,7 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
   hall:{objs:b=>b.filter(o=>!(o[3]&&o[3].k==='cambox')),exits:b=>b.map(e=>typeof e[2]==='string'?e:[e[0],e[1],()=>V2.door207()])},
   r207:{objs:()=>{const s=NS.st(),D=V2.d(),t=s.room.tree||{};return[['pbed',9,4,{k:'rbed',name:'Bed'}],[D.pc?'pdesk':'vdesk0',3,4,{k:'rdesk',name:D.pc?'Computer':'Desk'}],['pchair',2,5,{k:'rchair',name:'Chair'}],
     ['vtree',12,8,{k:'rtree',name:'Christmas tree',lights:!!t.lights,orn:!!t.orn,top:!!t.top}],['winin',6,2,{k:'rwin',name:'Window'}],['vcase',10,7,{k:'rcase',name:'Suitcase'}],['sconce',2,2,{on:true}],['sconce',13,2,{on:true}]]}}};
+ try{NSK.ROOMOF.r207='r207'}catch(e){} // the map screen draws room 207 and marks the player in it
  NSD.DX[1]=Object.assign({},V2.X);NSD.DR[1]={};   // listed here too so the engine counts each one as a thing you can touch
  NSD.TH[1]=function(){return V2.think()};NSD.GOAL[1]=function(){return V2.goalText()};
  {const gk=NSD.glintKeys;NSD.glintKeys=function(){try{if(NS.st().v2)return V2.glints()}catch(e){}return gk.apply(this,arguments)}}
@@ -21343,7 +21348,10 @@ NS.crtSprite=function(cv){if(typeof NSCRT==='undefined')return;const x=cv.getCon
  // ---------- the way in ----------
  NSD.enter=function(){let s=NS.st();if(!s.v2)s=V2.fresh();NS.open();NS.guest();NS.obj('');V2.pad();
   if(s.step==='v2apt')return V2.apartment();if(s.step==='v2end')return V2.ended();
-  const p=s.pos&&NSW.maps[s.pos.map]?s.pos:{map:'drive',x:5,y:9,dir:0};NSW.go(p.map,p.x,p.y,p.dir);V2.goal()};
+  let p=s.pos&&NSW.maps[s.pos.map]?s.pos:{map:'drive',x:5,y:9,dir:0};
+  // the lobby shifts the coordinates it is given, so a saved place there has to go in untouched; a place off the map falls back to the front door
+  const mp=NSW.maps[p.map],W=mp.rows[0].length,H=mp.rows.length;if(!(p.x>=0&&p.y>=0&&p.x<W&&p.y<H))p=p.map==='lobby'&&NSL.D&&NSL.D.port&&NSL.D.port.drive?{map:'lobby',x:NSL.D.port.drive[0],y:NSL.D.port.drive[1],dir:NSL.D.port.drive[2]}:{map:'drive',x:5,y:9,dir:0};
+  try{NSL._raw=1;NSW.go(p.map,p.x,p.y,p.dir)}finally{NSL._raw=0}V2.goal()};
 }
 
 // every day has registered what it changes: wire the dispatch once
