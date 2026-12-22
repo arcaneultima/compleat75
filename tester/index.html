@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1085">
+<meta name="c75-build" content="1086">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18514,7 +18514,7 @@ const NSX={lv:0,orig:new WeakMap(),taps:0,t:0,n:0,
  LK:{A:'Λ',E:'Ξ',O:'Θ',S:'§',N:'И',R:'Я',T:'†',M:'Ш',U:'Ц',Y:'Ψ',H:'Н',P:'Þ',D:'Ð',B:'ß',I:'|',L:'Γ',C:'('},
  // past Day 5 the patch notes would give the ending away, so they wait until the event is finished
  hold(){try{const s=PROF.d.ns;return!!(s&&!s.v2&&NS.live()&&s.step!=='done'&&(s.day||1)>=6)}catch(e){return false}},
- level(){try{const s=PROF.d.ns;if(!s||s.v2||!NS.live()||s.step==='done')return 0;const d=s.day||1;return d>7?0:Math.max(0,Math.min(6,d-1))}catch(e){return 0}},
+ level(){try{const s=PROF.d.ns;if(s&&s.v2)return NS.live()&&s.day===5&&s.d&&s.d.up?2:0;if(!s||!NS.live()||s.step==='done')return 0;const d=s.day||1;return d>7?0:Math.max(0,Math.min(6,d-1))}catch(e){return 0}},
  rm(){try{return!!CFX.opt().rm}catch(e){return false}},
  zal(n){let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(0x300+Math.floor(Math.random()*0x6f));return s},
  rotStr(src,lv){const p=[0,.012,.04,.09,.18,.34,.85][lv],z=[0,0,0,.03,.1,.22,.75][lv],sw=[0,0,0,0,.05,.14,.3][lv];let s=src;const t=src.trim();
@@ -21317,14 +21317,14 @@ const NSPAPER={
 // The card is the only cause, the hotel is a normal hotel, and people say what they mean.
 {const H='MRS. HAWBERK',T='TOM',W='WALT';
  const V2=NSD.V2={on:true,run:0,ab:false,
-  d(){const s=NS.st();return s.d||(s.d={})},say(){const d=NS.st().day;return d===4?V2.X4:d===3?V2.X3:d===2?V2.X2:V2.X},
+  d(){const s=NS.st();return s.d||(s.d={})},say(){const d=NS.st().day;return d===5?V2.X5:d===4?V2.X4:d===3?V2.X3:d===2?V2.X2:V2.X},
   // a new game of the rebuilt story; the guest's look is kept
   fresh(){let g=null;try{g=NS.st().guest}catch(e){}PROF.d.ns=NS.def();const s=NS.st();if(g&&!g.auto)s.guest=g;s.v2={n:1};s.day=1;s.step='v2apt';s.d={};NS.save();return s},
 
   // ---------- what you are doing, and the three Help thoughts ----------
   goalText(){const s=NS.st(),f=s.f,d=this.d();
    if(s.step==='v2apt'){if(!f.tx)return'';if(!f.env)return'Somebody knocked at the door.';if(!f.packed||!f.boxed)return'Pack for the trip.';return'The car is here.'}
-   if(s.day===2)return V2.goal2();if(s.day===3)return V2.goal3();if(s.day===4)return V2.goal4();
+   if(s.day===2)return V2.goal2();if(s.day===3)return V2.goal3();if(s.day===4)return V2.goal4();if(s.day===5)return V2.goal5();
    if(!d.key)return'Check in at the front desk.';if(!d.room)return'Go up to room 207.';if(!d.pc)return'Set up the computer.';return'Look around, then go to bed in 207.'},
   // one table for the Help thoughts and for the thing each thought points at, so the two cannot drift apart
   plan(){const s=NS.st(),f=s.f,d=this.d(),D=NSD._dr||{};
@@ -21333,7 +21333,7 @@ const NSPAPER={
     if(!f.packed||!f.boxed)return{t:['A week away needs a bag.','I want my clothes and my computer.','I’ll pack. The suitcase is on the floor by the closet.'],go:{still:'case'}};
     return{t:['The car is waiting.','It’s parked in the street.','I’ll go out the front door.'],go:{still:'door',pick:'go'}}}
    if(s.step!=='hotel')return{t:null,go:null};
-   if(s.day===2)return V2.plan2();if(s.day===3)return V2.plan3();if(s.day===4)return V2.plan4();
+   if(s.day===2)return V2.plan2();if(s.day===3)return V2.plan3();if(s.day===4)return V2.plan4();if(s.day===5)return V2.plan5();
    if(!d.key)return{t:['I should check in.','The front desk is inside, straight ahead.','I’ll talk to the woman at the front desk.'],go:{map:'lobby',thing:'haw'}};
    if(!d.room)return{t:['I’d like to see my room.','Room 207 is up the stairs at the far end of the lobby.','I’ll go up to 207.'],go:{map:'r207'}};
    if(!d.pc)return{t:['I brought the computer for a reason.','The desk in my room is empty.','I’ll set the computer up on the desk.'],go:{map:'r207',thing:'rdesk'}};
@@ -21405,12 +21405,13 @@ const NSPAPER={
    const k=await NS.ask([['s','Go to sleep'],['x','Not yet']],'','Going to sleep ends the day.');if(k!=='s')return;
    if(s.day===3){s.step='v2dream';NS.save();await NS.fade(1,900);return V2.dream1()}
    if(s.day===4){await NS.fade(1,900);return V2.dream2()}
+   if(s.day===5){await NS.fade(1,900);return V2.dream3()}
    await NS.fade(1,700);await NS.note('You sleep through the night.');return this.dayEnd('Good night')},
-  DATE:['','Friday, December 19','Saturday, December 20','Sunday, December 21','Monday, December 22'],
+  DATE:['','Friday, December 19','Saturday, December 20','Sunday, December 21','Monday, December 22','Tuesday, December 23'],
   async dayEnd(btn){const s=NS.st();await NS.card(`<div style="text-align:center"><p style="margin:0 0 8px">${this.DATE[s.day]}</p><p style="margin:0"><b>End of Day ${s.day}</b></p></div>`,[['ok',btn]]);
    s.step='v2end';NS.save();await NS.fade(0,300);return this.ended()},
   async ended(){NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');
-   const n=NS.st().day,last=n>=4,k=await NS.card(`<div style="text-align:center"><p style="margin:0 0 8px"><b>That is the end of Day ${n}.</b></p><p style="margin:0">${last?`Day ${n+1} is being rebuilt and is not in this build yet.`:`Day ${n+1} is ${this.DATE[n+1]}.`}</p></div>`,
+   const n=NS.st().day,last=n>=5,k=await NS.card(`<div style="text-align:center"><p style="margin:0 0 8px"><b>That is the end of Day ${n}.</b></p><p style="margin:0">${last?`Day ${n+1} is being rebuilt and is not in this build yet.`:`Day ${n+1} is ${this.DATE[n+1]}.`}</p></div>`,
     [...(last?[]:[['next','Start Day '+(n+1)]]),['x','Back to Compleat'],['again',`Play Day ${n} again`]]);
    if(k==='next')return this.startDay(n+1);if(k==='again'&&n>1)return this.startDay(n);
    if(k==='again'){this.fresh();return NSD.enter()}NS.exit()}};
@@ -21494,7 +21495,7 @@ const NSPAPER={
 
  // ---------- the way in ----------
  NSD.enter=function(){let s=NS.st();if(!s.v2)s=V2.fresh();NS.open();NS.guest();NS.obj('');V2.pad();
-  if(s.step==='v2apt')return V2.apartment();if(s.step==='v2end')return V2.ended();if(s.step==='v2dream'){if(s.day===4){NS.el.classList.add('still');NS.mode='still';$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';return V2.dayEnd('Wake up')}return V2.dream1()}
+  if(s.step==='v2apt')return V2.apartment();if(s.step==='v2end')return V2.ended();if(s.step==='v2dream'){if(s.day>=4){NS.el.classList.add('still');NS.mode='still';$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';return V2.dayEnd('Wake up')}return V2.dream1()}
   let p=s.pos&&NSW.maps[s.pos.map]?s.pos:{map:'drive',x:5,y:9,dir:0};
   // the lobby shifts the coordinates it is given, so a saved place there has to go in untouched; a place off the map falls back to the front door
   const mp=NSW.maps[p.map],W=mp.rows[0].length,H=mp.rows.length;if(!(p.x>=0&&p.y>=0&&p.x<W&&p.y<H))p=p.map==='lobby'&&NSL.D&&NSL.D.port&&NSL.D.port.drive?{map:'lobby',x:NSL.D.port.drive[0],y:NSL.D.port.drive[1],dir:NSL.D.port.drive[2]}:{map:'drive',x:5,y:9,dir:0};
@@ -21647,7 +21648,7 @@ const NSPAPER={
     const a=this.ang*Math.PI/180,cx=Math.cos(a),cy=Math.sin(a);for(let i=2;i<8;i++)R(g,this.ox+cx*i*11-1,this.oy+cy*i*11-1,2,2,'A');R(g,this.ox-10,this.oy-10,20,20,'N');R(g,this.ox+cx*12-3,this.oy+cy*12-3,6,6,'T');this.bulb(g,this.ox,this.oy,this.cur);this.bulb(g,this.ox-26,this.oy,this.nx);
     if(this.shot)this.bulb(g,this.shot.x,this.shot.y,this.shot.c);this.front(g);const n=String(this.pts);BIG(g,n,this.ox-n.length*8,144-8,'W')},
    result(){return`The last fuse blew. You cleared ${this.lev-1} ${this.lev===2?'string':'strings'} of lights.`}});G.fill(1);return G};
- V2.GAMES={ski,gifts,shoot,lights};
+ V2.GAMES={ski,gifts,shoot,lights};V2.GK={S,rush,C,R,spr,T,TC,clamp,TREE,SK,GIFT,GUN,BIG};
  // ---------- the score board ----------
  V2.BOARD={ski:[['PETER',2000],['WALT',1200],['HAROLD',500]],gifts:[['RUTH',1800],['PETER',1000],['HAROLD',400]],shoot:[['RUTH',1800],['TOM',1000],['HAROLD',400]],lights:[['HAROLD',5000],['GUS',2800],['PETER',1200]]};
  V2.TITLE={ski:'SKI RUN',gifts:'CATCH THE PRESENTS',shoot:'SHOOTING GALLERY',lights:'TANGLED LIGHTS'};
@@ -21819,6 +21820,7 @@ const NSPAPER={
   // loose strokes of paint round the edge, so it never has an outline
   for(let i=0;i<34*k+8;i++){const u=R()*2-1;g.strokeStyle=C[Math.floor(R()*4)];g.lineWidth=1+R()*2.5;const x=cx+u*(hw+9),y=top+14+R()*(214-top)+u*u*14;g.beginPath();g.moveTo(x,y);g.lineTo(x+(R()-.5)*8,y+5+R()*9);g.stroke()}};
  let cvD=null;const calm=()=>{try{return NSCRT.still||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+ V2.DS={thing,hit,low,bedOn,bedTo,bedOff,loadScream,scream:()=>sBuf};
  {const q0=NSCRT.quant;NSCRT.quant=function(src){const im=q0.apply(this,arguments);if(!DR)return im;const o=new Uint32Array(im.data.buffer);if(DR.black){o.fill(0xff000000);return im}
    if(!cvD){cvD=document.createElement('canvas');cvD.width=256;cvD.height=224}const g=cvD.getContext('2d',{willReadFrequently:true}),t=DR.t,k=DR.k,rm=calm(),burst=rm?0:Math.max(0,DR.burst);g.putImageData(im,0,0);
    if(k>0)thing(g,k,Math.floor(t*(k>.5?7:4)));g.fillStyle=`rgba(3,2,10,${.12+k*.3})`;g.fillRect(0,0,256,224);
@@ -22021,6 +22023,227 @@ const NSPAPER={
    if(t<2.75){const m=phrase(D(0)),k=Math.min(1,(W-22)/m._w),u=Math.max(0,Math.min(1,(t-.7)/1.25));g.setTransform(dp,0,0,dp,0,0);g.drawImage(m,0,0,m.width*u,m.height,W/2-m._w*k/2,HH*.47-m._h*k/2,m._w*k*u,m._h*k)}
    else if(t>7.7){g.drawImage(ik,0,0);if(t>20.2)g.drawImage(hk,0,0);if(t>23.2)spew(dt,t);if(t>28.75){const u=(t-28.75)/1.25,z=1+u*u*u*6.2,X=G.cx*dp,Y=(G.cy+.50*G.u)*dp;TP.setTransform(1,0,0,1,0,0);TP.globalCompositeOperation='copy';TP.drawImage(c,0,0);g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.setTransform(z,0,0,z,X-X*z+(c.width/2-X)*u,Y-Y*z+(c.height*.5-Y)*u);g.drawImage(tmp,0,0);g.setTransform(1,0,0,1,0,0)}}
   },33)})};
+}
+
+// ===== NORTHSTAR · Day 5: the four carnival games go wrong. Each one starts as the game the player knows. Then the ski run
+// has no bottom, the presents fall from nobody, every target is the sign, and the lights leave their wire. Nobody can lose
+// and nothing is saved from them. Same flat colours as the real games. =====
+{const V2=NSD.V2,{S,rush,C,R,spr,T,TC,clamp,TREE,SK,GIFT,GUN,BIG}=V2.GK,SG=['.............', '........Y....', '.......YY....', '.......Y.....', '......YY...Y.', '....YYYY..YY.', '...YY.YYYYY..', '...YYYY.Y...Y', '.Y.YYYY.Y.YY.', '.Y..YYY.Y....', '.YY..Y.YYY...', '.YYYYYYY..YY.', '.Y..YYY......', '.Y..YY.......', '.Y..YY.......', '....YY.......', '....Y........'],SB=['..............................', '..............................', '...................Y..........', '..................YY..........', '..................YY..........', '..................Y...........', '.................YY...........', '.................YY...........', '................YY............', '................YY............', '................YY........Y...', '............YYYYY........YY...', '..........YYYYYYYY......YY....', '.........YYYYYYYYYY....YY.....', '........YYY...YYYYYY..YY......', '........YYY...YY..YY..........', '........YY...YYY..YYY.........', '........YY...YY....YY.......Y.', '........YY...YY....YY.....YY..', '..Y.....YY..YYY....YY..YYY....', '...Y.....YYYYYY....YY.........', '...Y.....YYYYY.....YY.........', '...Y........YY....YYY.........', '....Y.......YY....YY..........', '...YYY.....YYY...YYY..YY......', '..YY.YY....YYY..YYY....YYYYY..', '..YY..YYY..YYY.YYY............', '..Y.....YYYYYYYYY.............', '..Y.......YYYY................', '..Y........YY.................', '..Y........YY.................', '..Y........YY.................', '..Y........YY.................', '..Y.......YYY.................', '..Y.......YYY.................', '..Y.......YY..................', '..........YY..................', '.........YYY..................', '.........YY...................'],
+ low=(f,f2,d,g)=>{try{if(AU.ok())AU.osc(AU.out(0,.2),{type:'triangle',f,f2,dur:d,g,a:.01})}catch(e){}},calm=()=>{try{return!!NS.st().calm||NSCRT.still}catch(e){return false}},
+ // the first part of each is the real game, with losing switched off
+ wrap=(id,when,o)=>{const G=V2.GAMES[id](),st=G.step,pt=G.paint,tx=G.text;G.w=-1;G.bad=1;
+  G.step=function(dt,I){if(this.w<0){if(id==='ski'&&this.falls>1)this.falls=1;if(id==='gifts'&&this.lives<2)this.lives=2;if(id==='lights'&&this.fuse<2)this.fuse=2;if(id==='shoot'&&this.shots<8)this.shots=8;st.call(this,dt,I);this.over=0;if(when(this)||this.t>16){this.w=0;this.streak=0;o.start.call(this)}return}
+   this.t+=dt;this.w+=dt;this.fx(dt);o.step.call(this,dt,I)};
+  G.paint=function(g){return this.w<0?pt.call(this,g):o.paint.call(this,g)};G.text=function(){return this.w<0?tx.call(this):o.text.call(this)};G.result=()=>'';return G};
+
+ // 1. the bottom of the hill comes up again and again. Then the flags stop, then the trees, then the snow, then the skier
+ const ski=()=>wrap('ski',G=>G.past>=6&&G.down<=0&&G.z<=0,{
+  start(){const y=this.d+64;this.falls=0;this.down=0;this.n=0;this.gate=this.gate.filter(q=>q.y<y+250);this.log=[];this.ramp=[];this.cane=[];this.tree=this.tree.filter(q=>q.y<y+560);this.fin=y+420;this.lines=[this.fin];this.oth=[];this.z=0;this.vz=0;this.h=0},
+  step(dt,I){let to=I.dir;if(I.tx!=null)to=clamp((I.tx-this.px)/12,-1,1);this.h+=clamp(to*2-this.h,-10*dt,10*dt);const v=118+Math.min(130,this.w*5);this.px=clamp(this.px+this.h*60*dt,24,232);this.d+=v*dt;const y=this.d+64;
+   this.trail.push([this.px,y]);if(this.trail.length>90)this.trail.shift();rush(Math.min(1,.4+this.w*.02));for(const q of this.gate)if(!q.done&&q.y<y){q.done=2}
+   for(const o of this.oth)o.k=Math.min(1,o.k+dt*.7);
+   if(y>this.fin){this.n++;this.shake=0;this.tell('FINISH '+this.n,1.3);if(this.n<3)S('win');else low(90-this.n*6,40,1.1,.3);this.fin+=v*(this.n<4?2.7:2.1);this.lines.push(this.fin);const s=this.n%2?1:-1;this.oth.push({x:s*(20+this.n*13),k:0,p:this.n*1.7})}
+   if((I.press&&this.n>=3)||this.n>=8){rush();this.over=1;low(70,30,1.4,.3)}},
+  text(){return[[`SKI RUN  ${this.pts}`,'#FFFF55'],[this.n?`Finish line ${this.n}`:'The bottom is close.','#FFFFFF'],['',''],[this.n>=3?'ACTION stops.':this.hint(' '),'#55FFFF']]},
+  paint(g){const inv=this.n>=5,F=inv?'K':'W',a=inv?'W':'A',Y=y=>y-this.d;R(g,0,0,256,224,F);if(this.n<4)for(let i=0;i<20;i++){const y=((i*97-this.d)%240+240)%240-8,x=(i*61)%250;R(g,x,y,8,2,'A')}
+   // other tracks, beside yours, going on ahead of you
+   for(const o of this.oth)for(let y=0;y<230*o.k;y+=6){const q=y+this.d,x=128+o.x+Math.sin(q/46+o.p)*9;R(g,x-6,y,2,4,a);R(g,x+4,y,2,4,a)}
+   for(const t of this.trail){const y=Y(t[1])+10;if(y>-4){R(g,t[0]-6,y,2,2,a);R(g,t[0]+4,y,2,2,a)}}
+   for(const q of this.gate){const y=Y(q.y);if(y>-20&&y<250)for(const s of[-1,1]){const X=q.x+s*q.w/2;R(g,X-1,y-18,2,18,'K');R(g,s<0?X-11:X+1,y-18,10,8,'Y')}}
+   for(const f of this.lines){const y=Y(f);if(y>-20&&y<240)for(let i=0;i<16;i++){R(g,i*16,y,8,6,inv?'Y':'K');R(g,i*16+8,y+6,8,6,inv?'Y':'K')}}
+   for(const t of this.tree){const y=Y(t.y);if(y>-10&&y<262)spr(g,TREE,t.x-14,y-38,4)}
+   if(this.n<6)spr(g,SK[Math.abs(this.h)<.5?0:1],this.px-10,42,4,this.h>0);
+   R(g,0,0,256,34,F);R(g,0,34,256,2,inv?'Y':'B');this.front(g);BIG(g,this.pts,16,10,inv?'Y':'B')}});
+
+ // 2. the moon is two moons, the town grows and goes dark, and nobody is dropping the presents any more
+ const TOWN=[[0,40,30],[52,28,20],[92,44,38],[148,28,22],[188,68,30]];
+ const gifts=()=>wrap('gifts',G=>G.got>=7&&G.rest<=0,{
+  start(){this.k=0;this.next=.4;this.sx0=this.sx;for(const q of this.p){q.c='Y';q.k='gift'}},
+  step(dt,I){this.k=Math.min(1,this.w/9);if(I.tx!=null)this.x+=clamp(I.tx-this.x,-440*dt,440*dt);else this.x+=I.dir*235*dt;this.x=clamp(this.x,28,228);
+   this.next-=dt;const end=this.w>16;if(this.next<=0&&!end){this.next=this.w<12?.5:.34;const x=30+((this.p.length*83+Math.floor(this.w*37))%196);this.p.push({x,x0:x,y:this.w<4?54:-10,c:'Y',k:'gift',w:0,ph:0});if(this.w<4)S('drop',0,x)}
+   if(end&&!this.p.length&&!this.last){this.last={x:128,y:-30};low(60,34,2.4,.3)}
+   const top=207-28,f=74-this.k*26;for(const q of this.p){q.y+=f*dt;if(q.y+8>=top&&q.y<206&&Math.abs(q.x-this.x)<25){q.dead=1;this.pts=Math.max(0,this.pts-Math.ceil(this.pts*.16)-10);low(150-this.k*60,70,.35,.16)}else if(q.y>214)q.dead=1}this.p=this.p.filter(q=>!q.dead);
+   // the last one is coming to you
+   if(this.last){const L=this.last;L.y+=(34+L.y*.16)*dt;L.x+=clamp(this.x-L.x,-90*dt,90*dt);if(L.y>150){this.dark=(this.dark||0)+dt;if(this.dark>.9)this.over=1}}},
+  text(){return[[`PRESENTS  ${this.pts}`,'#FFFF55'],['',''],[this.w<6?'Sacks 2':'','#FFFFFF'],[this.last?'It is for you.':this.w<9?"Don't catch the coal!":'',"#55FFFF"]]},
+  paint(g){if(this.dark>.12){R(g,0,0,256,224,'K');return}const k=this.k,q=Math.floor(k*8)/8;R(g,0,0,256,224,k<.45?'B':'K');for(let i=0;i<34;i++)R(g,(i*53+17)%256,(i*29+5)%120+4,2,2,k<.45?'W':'V');
+   const sun=(x,y,r)=>{R(g,x-r,y-r+4,r*2,r*2-8,'Y');R(g,x-r+4,y-r,r*2-8,r*2,'Y');const z=r-4;R(g,x-z,y-z+4,z*2,z*2-8,'K');R(g,x-z+4,y-z,z*2-8,z*2,'K')};
+   if(k<.25){R(g,212,16,16,24,'Y');R(g,208,20,24,16,'Y')}else{sun(220-q*20,30+q*8,16+q*8);if(k>.4)sun(66,58,12+q*6)}
+   TOWN.forEach(([x,w,h],i)=>{const H=h+q*(46+(i*37)%50),W=w-q*14,X=x+q*7,y=206-H;R(g,X,y,W,H,k<.45?'K':'M');if(k>.5){R(g,X+W/2-3,y-22*q,6,24,'M')}for(let a=X+6,j=0;a<X+W-6;a+=12,j++)if((j+i*2)/12>k)R(g,a,y+8,4,6,'Y')});R(g,0,206,256,18,k<.45?'W':'V');
+   for(const p of this.p)spr(g,GIFT,p.x-10,p.y-10,4,false,'Y');if(this.last){const L=this.last,z=8;spr(g,GIFT,L.x-20,L.y-20,z,false,'Y')}
+   for(let i=0;i<2;i++){const y=206-(i+1)*14;R(g,this.x-25,y,50,4,'W');R(g,this.x-25,y+4,50,8,'R')}this.front(g);BIG(g,this.pts,16,10,'W')}});
+
+ // 3. the targets are all the sign. Shooting one makes another
+ const shoot=()=>wrap('shoot',G=>G.hits>=6,{
+  start(){this.cv=0;this.sg=[];this.lat=[];for(let r=0;r<4;r++)for(let c=0;c<8;c++)this.lat.push([18+c*31.4,22+r*40]);this.lat.sort((a,b)=>Math.hypot(a[0]-128,a[1]-62)-Math.hypot(b[0]-128,b[1]-62));this.dive=[];this.sled=null;this.add=.8;this.drop=0;this.dy=0;this.pop=[]},
+  step(dt,I){if(I.tx!=null)this.x+=clamp(I.tx-this.x,-440*dt,440*dt);else this.x+=I.dir*165*dt;this.x=clamp(this.x,14,242);this.cool-=dt;
+   if((I.press||I.btn)&&this.cool<=0&&!this.full){this.cool=.24;this.shots++;this.b.push({x:this.x,y:180});S('shot',0,this.x)}
+   for(const q of this.r)q.x+=q.v*dt*Math.max(0,1-this.w*.35);
+   // the real targets stop, and turn over one at a time
+   this.cv-=dt;if(this.r.length&&this.w>1.2&&this.cv<=0){this.cv=.34;const q=this.r.shift();const l=this.lat.shift();if(l)this.sg.push({x:clamp(q.x,16,240),y:this.y(q),tx:l[0],ty:l[1],t:0});low(120,118,.16,.14);S('miss')}
+   for(const s of this.sg){s.t+=dt;const u=Math.min(1,s.t*.7);s.x+=(s.tx-s.x)*u*dt*4;s.y+=(s.ty-s.y)*u*dt*4;s.f=Math.max(0,(s.f||0)-dt)}
+   const more=()=>{const l=this.lat.shift();if(!l)return;this.sg.push({x:l[0],y:l[1],tx:l[0],ty:l[1],t:0,f:.2});low(86,60,.4,.22)};
+   for(const b of this.b){b.y-=300*dt;const s=this.sg.find(s=>Math.abs(s.x-b.x)<14&&Math.abs(s.y+16-b.y)<18);if(s&&!b.dead){b.dead=1;s.f=.25;more()}}this.b=this.b.filter(b=>!b.dead&&b.y>8);
+   if(!this.r.length&&!this.full){this.add-=dt;if(this.add<=0){this.add=.75;more()}if(!this.lat.length){this.full=1;this.hold=1.3;this.b=[]}}
+   // when there is no room left they come down
+   if(this.full){this.hold-=dt;if(this.hold<=0&&!this.dark){this.hold=Math.max(.16,.5-this.drop*.03);this.drop++;this.dy+=10;low(74,38,.3,.34);if(this.dy>150)this.dark=.001}if(this.dark){this.dark+=dt;if(this.dark>1)this.over=1}}},
+  text(){return[[`GALLERY  ${this.pts}`,'#FFFF55'],['',''],[`Shots ${this.shots}`,'#FFFFFF'],[this.full?'':"Don't miss.",'#55FFFF']]},
+  paint(g){R(g,0,0,256,224,'K');if(this.dark)return;for(let i=0;i<16;i++)R(g,i*16,0,16,8,i%2?'W':'R');const YR=[46,78,110];if(this.sg.length<9)for(const y of YR)R(g,0,y+14,256,4,'T');R(g,0,198,256,26,'N');
+   for(const q of this.r){const L={star:['..Y..','YYYYY','.YYY.','YY.YY'],bell:['..R..','.RRR.','.RRR.','RRRRR','..R..'],goose:['WW...','.W..W','.WWWW','.WWW.','..W..'],box:['OOOOO','O.O.O','O.O.O','OOOOO']}[q.k];spr(g,L,q.x-10,this.y(q)-8,4)}
+   for(const b of this.b)R(g,b.x-1,b.y-4,2,8,'W');spr(g,GUN,this.x-10,182,4);for(const s of this.sg)spr(g,SG,Math.round(s.x)-13,Math.round(s.y+this.dy)-2,2,false,'Y');if(this.w>=0)for(const s of this.sg)if(s.f>0&&!calm())spr(g,SG.map(r=>r.replace(/Y/g,'W')),Math.round(s.x)-13,Math.round(s.y+this.dy)-2,2);
+   for(let i=0;i<Math.min(48,this.shots);i++)R(g,8+i*5,208,2,8,'Y')}});
+
+ // 4. every bulb goes yellow, and then they leave the wire
+ const PT=(()=>{const L=[];SB.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==='Y')L.push([x,y])});const out=[];for(const p of L)if(!out.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1.5))out.push(p);return out.map(([x,y])=>[128+(x-15)*5.2,108+(y-20)*5.1])})();
+ const lights=()=>wrap('lights',G=>G.t>9&&!G.roll&&!G.shot&&G.out<=0&&G.b.length>10,{
+  start(){this.shot=null;this.fly=0;this.yl=0;this.L=this.b.filter(q=>q.p>-6).map(q=>{const[x,y]=this.at(q.p);return{x,y,c:q.c,o:1}});this.tick=.3},
+  step(dt,I){if(I.tx!=null)this.ang=Math.atan2(I.ty-this.oy,I.tx-this.ox)*180/Math.PI;else if(I.dir)this.ang+=I.dir*150*dt;
+   if(I.press&&!this.shot&&this.fly<=0){const a=this.ang*Math.PI/180;this.shot={x:this.ox,y:this.oy,vx:Math.cos(a)*330,vy:Math.sin(a)*330};S('jump')}
+   if(this.shot){const q=this.shot;q.x+=q.vx*dt;q.y+=q.vy*dt;const h=this.L.find(b=>Math.hypot(b.x-q.x,b.y-q.y)<12);if(h||q.x<-9||q.x>265||q.y<-9||q.y>233){this.shot=null;if(h){const a=Math.random()*6.3;this.L.push({x:clamp(h.x+Math.cos(a)*12,8,248),y:clamp(h.y+Math.sin(a)*12,10,214),c:9,o:1});low(110,108,.2,.12)}else S('miss')}}
+   this.tick-=dt;if(this.tick<=0&&this.yl<this.L.length){this.tick=Math.max(.05,.24-this.yl*.007);this.L[this.yl++].c=9;if(this.yl%2)low(196,194,.07,.07)}
+   if(this.yl>=this.L.length&&!this.fly){this.fly=.001;this.shot=null;const P=PT.slice(),B=this.L;while(B.length<P.length)B.push({...B[Math.floor(Math.random()*B.length)]});B.length=P.length;P.sort((a,b)=>a[1]-b[1]);B.sort((a,b)=>a.y-b.y);B.forEach((b,i)=>{b.x0=b.x;b.y0=b.y;b.tx=P[i][0];b.ty=P[i][1];b.dl=Math.random()*.9});low(52,50,5,.22)}
+   if(this.fly){this.fly+=dt;for(const b of this.L){const u=clamp((this.fly-.4-b.dl)/1.9,0,1),e=u*u*(3-2*u);b.x=b.x0+(b.tx-b.x0)*e;b.y=b.y0+(b.ty-b.y0)*e}
+    // it stays there, lit, long enough to be read. Then it goes out from the bottom
+    if(this.fly>7){const n=Math.floor((this.fly-7)*50);let k=0;for(let i=this.L.length-1;i>=0&&k<n;i--,k++)if(this.L[i].o){this.L[i].o=0;if(k%4===0)low(98,60,.05,.08)}if(this.fly>8.4+this.L.length/50)this.over=1}}},
+  text(){return[[`LIGHTS  ${this.pts}`,'#FFFF55'],['',''],['',''],[this.fly?'':'Match three.','#55FFFF']]},
+  paint(g){R(g,0,0,256,224,'K');const f=this.fly,near=f>3.4&&f<7;if(!f||f<1){for(let i=0;i<this.LEN;i+=6){const[x,y]=this.at(i);R(g,x-1,y-1,6,2,'D')}}
+   if(!f){const a=this.ang*Math.PI/180;R(g,this.ox-10,this.oy-10,20,20,'N');R(g,this.ox+Math.cos(a)*12-3,this.oy+Math.sin(a)*12-3,6,6,'T');R(g,this.ox-4,this.oy-4,8,8,'Y')}
+   if(this.shot)R(g,this.shot.x-4,this.shot.y-4,8,8,'Y');const dim=near&&!calm()&&(f%1.4)>1.25;for(const b of this.L)if(b.o){if(b.c===9){const z=f>1.5?4:f?6:10;R(g,b.x-z/2,b.y-z/2,z,z,dim?'O':'Y')}else this.bulb(g,b.x,b.y,b.c)}}});
+ V2.BAD={ski,gifts,shoot,lights};
+
+ // ---------- the board afterwards. The scores are still there. The names of the people you can't find are not ----------
+ {const pb=V2.paintBoard,NO={PETER:1,RUTH:1,HAROLD:1};V2.paintBoard=function(g,G,k){if(!G.bad)return pb.apply(this,arguments);const o=V2.BOARD[G.id];V2.BOARD[G.id]=o.map(b=>[NO[b[0]]?'':b[0],b[1]]);try{return pb.apply(this,arguments)}finally{V2.BOARD[G.id]=o}}}
+ V2.play5=async function(id){const D=V2.d();V2.touch();await NS.fade(1,220);
+  try{const G=V2.G=V2.BAD[id]();NSW.held=-1;V2.I={dir:0,tx:null,press:0,btn:0};NS.talking=true;NS._hold={down(){if(V2.I.tx==null||V2.I.ex)V2.I.press=1;V2.I.btn=1},up(){V2.I.btn=0}};NSCRT.game=G.text();await NS.fade(0,220);
+   await new Promise(r=>{G.done=r;G.run=1});G.run=0;NS._hold=null;NSCRT.game=null;NSW.held=-1;NS.talking=false;D['g_'+id]=1;NS.save();await NS.wait(500);G.board=performance.now();await NS.wait(3600)}
+  finally{try{NSD.SND2.rush()}catch(e){}NS._hold=null;NSCRT.game=null;NS.talking=false;await NS.fade(1,200);V2.G=null;await NS.fade(0,200)}};
+}
+
+// ===== NORTHSTAR · the rebuilt story, Day 5 (Tuesday, December 23): the games go wrong, nobody knows your friends, and the third dream =====
+{const V2=NSD.V2,s_=()=>NS.st(),eve=()=>!!s_().f.eve,dr=()=>!!s_().f.dream,d=()=>V2.d(),H='MRS. HAWBERK',DS=V2.DS,calm=()=>{try{return!!s_().calm||NSCRT.still||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}},
+ ASK=[['shoot','aR','Ruth','She plays the shooting gallery every afternoon.','The gallery is at the back on the right. I’ll go there first.'],['ski','aP','Peter','He spends every afternoon on the ski run.','The ski run is at the back on the left. I’ll go there.'],['lights','aH','Harold','His game is the one with the lights.','It’s the booth at the end of the path. I’ll go there.']],left=()=>ASK.filter(a=>!d()[a[1]]);
+ V2.WAKE[5]=[['*','Tuesday, December 23.'],['YOU','I had another dream. There was a yellow book, and somebody was screaming.'],['YOU','I shouted at Harold and Ruth yesterday. I want to say sorry.'],['YOU','They’ll be out at the carnival by now.']];
+ V2.goal5=function(){const D=d();if(dr())return NSW.m&&NSW.m.id==='khall'?(CH&&CH.on?'Hold RUN and keep going.':''):'';if(eve())return'It’s a free evening. Go to bed in 207 when you’re done.';
+  if(D.desk)return'Go over to the fire.';if(!left().length)return'Ask Mrs. Hawberk about your friends.';return left().length===3?'Look for Harold and Ruth at the carnival.':`Ask about ${left().map(a=>a[2]).join(' and ')} at the carnival.`};
+ V2.plan5=function(){const D=d(),L=left();
+  if(dr())return NSW.m&&NSW.m.id==='khall'?{t:['This hallway doesn’t end.','Something is coming up behind me.','I’ll hold RUN and keep going.'],go:{map:'khall',run:1}}:{t:['I’m dreaming. This is a theatre.','Everybody here is watching the curtain.','I’ll go up on the stage and look behind it.'],go:{map:'kstage',thing:'scurt',pick:'go'}};
+  if(eve())return{t:['I can’t trust what I see.','Supper is on in the dining room.','When I’m done I’ll go to bed in 207.'],go:{map:'r207',thing:'rbed',pick:'s'}};
+  if(D.desk)return{t:['Mrs. Hawberk says they were never here.','They always sat by the fire in the lobby.','I’ll go over to the fire.'],go:{map:'lobby',thing:'knit'}};
+  if(!L.length)return{t:['Nobody at the carnival has heard of them.','Mrs. Hawberk checks every guest in.','I’ll ask her at the front desk.'],go:{map:'lobby',thing:'haw'}};
+  if(NSW.m&&NSW.m.id==='fair')return{t:[`I haven’t found ${L[0][2]}.`,L[0][3],L[0][4]],go:{map:'fair',thing:L[0][0],pick:'play'}};
+  return{t:['I want to say sorry to Harold and Ruth.','They’ve been at the carnival every afternoon.','It’s past the courtyard. I’ll look for them there.'],go:{map:'fair'}}};
+ {const sd=V2.startDay;V2.startDay=async function(n){if(n===5){const k=await NS.card('<div style="text-align:center"><p style="margin:0 0 8px"><b>Before you play Day 5</b></p><p style="margin:0">The end of this day has flashing static, sudden loud noise and a scream. It could affect people with photosensitive epilepsy.</p></div>',[['go','Play it as it is'],['calm','Play a calmer version'],['x','Not now',1]]);if(k==='x')return this.ended();s_().calm=k==='calm'?1:0;CH=null;NS.save()}return sd.apply(this,arguments)}}
+
+ // ---------- the carnival: you ask, they send you to the board, and the board has no name on it ----------
+ const booth=(id,who,key,before,again,after)=>async()=>{const D=d();if(D['g_'+id])return NS.say(again);
+   if(!D['b_'+id]){await NS.say(before);D['b_'+id]=1;NS.save()}
+   const k=await NS.ask([['play',{ski:'Play the ski run',gifts:'Play Catch the Presents',shoot:'Play the shooting gallery',lights:'Play Tangled Lights'}[id]],['x','Not now']],who,{ski:'Steer between the flags and jump the logs.',gifts:'Catch every present and leave the coal.',shoot:'You have one minute. Hit without missing and your points go up.',lights:'Three of a colour go out. Don’t let the string reach the fuse box.'}[id]);if(k!=='play')return;
+   await V2.play5(id);await NS.say(after);if(key){D[key]=1;NS.save();if(!left().length)await NS.say([['YOU','All three of them were here yesterday. I’ll ask Mrs. Hawberk.']])}V2.goal()};
+ const N=t=>()=>NS.note(t);
+ // the picture breaks up for a moment
+ let st0=0;V2.fuzz=ms=>{st0=performance.now()+ms;DS.hit('highpass',1800,0,ms/1000,.2);DS.low(70,40,.5,.2)};
+ V2.fire=async function(){V2.fuzz(calm()?180:420);await NS.wait(calm()?120:260);NSW.npcs=NSW.npcs.filter(n=>n.k!=='news'&&n.k!=='knit');d().sat=1;NS.save();try{NSM.stop()}catch(e){}await NS.wait(500);
+  await NS.say([['*','There is nobody here.'],['*','You put your hand on the seat of the chair. It is cold.'],['YOU','They were standing right here. I saw them.'],['*','The man in the other armchair is still asleep.'],['YOU','I don’t know what I’m seeing anymore.']]);
+  await NS.fade(1,900);s_().f.eve=1;NS.save();NSW.go('r207',8,6,0);await NS.wait(700);await NS.fade(0,700);
+  await NS.say([['*','You go up to your room and sit on the bed until it gets dark.'],['YOU','I’m not telling anybody about this.'],['YOU','I’ll eat something and go to sleep.']])};
+ V2.X5=Object.assign({},V2.X4,{
+  ski:booth('ski','WALT','aP',[['YOU','Is Peter here today?'],['WALT','Who’s Peter?'],['YOU','The boy who’s been on your ski run all week. He has the best score. His name’s at the top of the board.'],['WALT','I don’t remember a boy. The board comes up when you finish a run, if you want to look.']],[['WALT','The run’s open if you want another go.'],['YOU','No, thank you.']],
+   [['YOU','It wouldn’t stop. I kept going past the finish line.'],['WALT','You were on there for about a minute. It looked fine to me.'],['YOU','And Peter’s name is gone from the board.'],['WALT','That top score has been there all week. I don’t know who set it.']]),
+  shoot:booth('shoot','TOM','aR',[['YOU','Have you seen Ruth? She plays this every afternoon.'],['TOM','I don’t know anybody called Ruth.'],['YOU','She’s here with her husband. She has the best score on this game.'],['TOM','Nobody has told me their name. Have a go, and we’ll look at the board after.']],[['TOM','Do you want another go?'],['YOU','No. I’ve had enough of that one.']],
+   [['YOU','The targets changed. They all turned into the sign from that yellow card.'],['TOM','I was watching. They were stars and bells, the same as always.'],['YOU','Ruth’s name isn’t on the board.'],['TOM','I’m sorry. I don’t know who that is.']]),
+  lights:booth('lights','GUS','aH',[['YOU','Has Harold been by? He’s good at this one.'],['GUS','I don’t know a Harold.'],['YOU','He’s an older man with a newspaper. He has the best score.'],['GUS','You’re the first person I’ve seen today. Go ahead, the lights are on.']],[['GUS','The lights are still on if you want them.'],['YOU','Not today.']],
+   [['YOU','The bulbs came off the wire.'],['GUS','They’re all still on it. I’m looking at them.'],['YOU','Harold’s name was at the top of that board.'],['GUS','That line has been blank as long as I’ve been here.']]),
+  gifts:booth('gifts','HOSTESS',null,[['HOSTESS','Good afternoon. It’s very quiet today.']],[['HOSTESS','Would you like to play again?'],['YOU','No, thank you.']],[['YOU','Where did Santa go?'],['HOSTESS','He was there the whole time. Would you like to sit down for a minute?'],['YOU','No. I’m all right.']]),
+  haw:async()=>{const D=d();if(eve())return NS.say([[H,'Good evening. Did you get some rest?'],['YOU','Yes, thank you.']]);
+   if(D.desk)return NS.say([[H,'If you aren’t feeling well, I can call the doctor in town.'],['YOU','I’m only tired.']]);
+   if(left().length)return NS.say([['YOU','I want to say sorry to Harold and Ruth for yesterday.'],[H,'Most people go out to the carnival in the afternoon. You could try there.']]);
+   await NS.say([['YOU','Which room are Harold and Ruth in?'],[H,'What’s their last name?'],['YOU','I never asked. They’re a married couple. They come here every Christmas and sit by the fire.'],['*','Mrs. Hawberk runs her finger down the guest register.'],[H,'Nobody called Harold or Ruth has checked in this week.'],['YOU','What about Peter? He’s about ten.'],[H,'There aren’t any children staying with us.'],
+    ['YOU','You told me I was frightening him! That was yesterday, right over there!'],[H,'You were upset about a shop yesterday. It was only you and me in the lobby.'],['*','She turns the register around so you can read it. Their names aren’t there.'],['YOU','I’m sorry. I haven’t been sleeping well.']]);D.desk=1;NS.save();
+   for(const q of V2._pair||[])if(!NSW.npcs.some(n=>n.k===q.k)){const w=((NSL.D||{}).who||{})[q.k]||[q.x,q.y,q.dir];NSW.npcs.push({...q,x:w[0],y:w[1],fx:w[0],fy:w[1],dir:w[2],fr:0})}},
+  news:()=>V2.fire(),knit:()=>V2.fire(),fchair:()=>NS.note(d().sat?'The chair is empty.':'Harold and Ruth aren’t here.'),
+  register:()=>NS.note(d().desk?'There is no Harold, Ruth or Peter in the guest register.':'The guest register. Your name is in it.'),swall:N('There is only wall where the gift shop door was.'),
+  mailbox:N('A red mailbox for guests’ letters.'),rack:N('A rack of brochures about the hotel.'),pianist0:()=>NS.note(eve()?'The pianist is playing the same carol he played this afternoon.':'The pianist is playing carols. He nods at you.'),
+  walt:()=>NS.say([['WALT','Evening. They’ve ploughed the road down the mountain, if anybody needs to get home early.']]),bell:()=>NS.say([['TOM','Good evening. I’ve shut the gallery for tonight.']]),
+  host:()=>NS.say([['HOSTESS','Good evening. Sit anywhere you like.']]),
+  wait:async()=>{const D=d();if(!eve())return NS.say([['WAITER','We’re setting the tables. Supper starts when it gets dark.']]);if(D.ate)return NS.say([['WAITER','Good night.']]);await NS.say([['WAITER','Tonight it’s fish pie. Would you like supper?']]);
+   const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);NSW.npcs=NSW.npcs.filter(n=>n.k!=='din2');await NS.fade(0,300);return NS.note('You eat supper. When you look up, the man who was eating alone is gone. You didn’t see him leave.')},
+  din1:N('A couple is eating supper. For a second you think it’s Harold and Ruth.'),din2:N('A man is eating alone.'),
+  rwin:()=>NS.note(eve()?'It is dark. All the lamps at the carnival are out.':'You can see the carnival from here. There is nobody walking around.'),
+  // Dream 3
+  sh:async()=>{if(!d().dh){d().dh=1;await NS.say([['YOU','Harold? I’ve been looking for you all day.']])}return NS.note('Harold is watching the curtain. He doesn’t answer.')},
+  sr:N('Ruth is knitting. The scarf is yellow now, and it goes all the way down to the floor.'),sp:N('Peter is watching the curtain. His lips are moving, but you can’t hear anything.'),sj:N('June has a yellow card in her lap. She is watching the curtain.'),
+  seats:N('The other seats are empty.'),
+  scurt:async()=>{await NS.note('You can hear somebody breathing on the other side of the curtain.');const k=await NS.ask([['go','Go through the curtain'],['x','Step back']],'','');if(k!=='go')return;NS.sfx('curtain');await NS.cut(async()=>NSW.go('khall',7,42,3),500);await NS.say([['YOU','This should be the back of the stage. It’s a hallway.']])}});
+ for(let i=0;i<70;i++)V2.X5['x'+i]=()=>{};
+ V2.X5.desk=V2.X5.haw;for(const k of['child','shop','shopk','cards','dshop'])delete V2.X5[k];
+
+ // ---------- the theatre, and the hallway that is put together in front of you while you run ----------
+ const R1='#HHHHHPPPPHHHHH#',R0='#PPPPPPPPPPPPPP#';
+ NSW.add('kstage',['################','################','################','################',R0,R0,'#######PP#######',R0,...[8,10,12,14,16,18,20].flatMap(()=>[R1,R0]),R0,'################'],{objs:[],npcs:[],exits:[],zones:[[1,8,5,13,'seats','Seats'],[10,8,5,13,'seats','Seats'],[2,3,12,1,'scurt','Curtain']],onEnter(){V2.goal()}});
+ const SEG={'e':['######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######'],'a':['######PPPP######','######PPPP######','######PPPP######','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####HHHPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPHHH#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####HHHPPP#####','#####PPPPPP#####','#####PPPPPP#####','#####PPPPPP#####','######PPPP######','######PPPP######','######PPPP######'],'b':['######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','##PPPPPPPP######','##PPPPPPPP######','##PPPPPPPP######','##PPPPPPPP######','##PPPP##########','##PPPP##########','##PPPP##########','##PPPP##########','##PPPP##########','##PPPP##########','##PPPPPPPP######','##PPPPPPPP######','##PPPPPPPP######','##PPPPPPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######'],'c':['######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPPPPPP##','######PPPPPPPP##','######PPPPPPPP##','######PPPPPPPP##','##########PPPP##','##########PPPP##','##########PPPP##','##########PPPP##','##########PPPP##','##########PPPP##','######PPPPPPPP##','######PPPPPPPP##','######PPPPPPPP##','######PPPPPPPP##','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######'],'d':['######PPPP######','######PPPP######','######PPPP######','###PPPPPPPPPP###','###PPPPPPPPPP###','###PPPPPPPPPP###','###PPPPPPPPPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPP####PPP###','###PPPPPPPPPP###','###PPPPPPPPPP###','###PPPPPPPPPP###','###PPPPPPPPPP###','######PPPP######','######PPPP######'],'s':['######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','################','################','################'],'z':['################','################','################','################','################','################','################','#######dd#######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######','######PPPP######']};SEG.v=Array(24).fill('################');const VOID={d:new Uint32Array(256*384).fill(0xff000000)},EXA=[];NSW.add('khall',[...SEG.e,...SEG.s,...SEG.e],{objs:[],npcs:[],exits:EXA,zones:[],onEnter(){V2.hall0()}});
+ for(const[k,n]of[['kstage','k7_kstage'],['khall','k7_khalls']]){const m=NSW.maps[k];NSA.all[k]=n;m.alien=n;m.alienAll=1;m.paint=function(g){g.fillStyle=NSA.KEY;g.fillRect(0,0,256,m.H*16)};try{NSCRT.ROOM[k]=''}catch(e){}}
+ const P=(k,name,x,y,a,o)=>Object.assign({k,name,x,y,dir:3,app:(NSD.CAST||{})[a]},o||{});
+ {const M=NSD.DM[4],fill=()=>{const L=[],A=['news','knit','child','shop'];let i=0;for(let y=8;y<21;y+=2)for(const x of[1,2,3,4,5,10,11,12,13,14]){const q=A[(i*7+y)%4];L.push(P('x'+i,'',x,y,q,q==='child'?{small:1}:q==='knit'?{dress:1}:{}));i++}return L};
+  NSD.DM[5]=Object.assign({},M,{
+   lobby:Object.assign({},M.lobby,{npcs:b=>{V2._pair=b.filter(n=>n.k==='news'||n.k==='knit').map(n=>({...n}));return M.lobby.npcs(b).filter(n=>n.k!=='child'&&(d().desk&&!d().sat&&!eve()||(n.k!=='news'&&n.k!=='knit')))},zones:b=>M.lobby.zones(b).concat([[4,5,1,1,'fchair','Chair'],[10,5,1,1,'fchair','Chair']])}),
+   fair:Object.assign({},M.fair,{npcs:()=>M.fair.npcs().filter(n=>!['child','knit','news'].includes(n.k))}),
+   dining:Object.assign({},M.dining,{npcs:b=>M.dining.npcs(b).filter(n=>!(n.k==='din2'&&d().ate))}),
+   kstage:{npcs:()=>V2._full?fill():[P('sr','Ruth',5,8,'knit'),P('sh','Harold',4,8,'news'),P('sp','Peter',10,8,'child',{small:1}),P('sj','June',11,8,'shop')],onEnter(){V2.goal()}}})}
+ NSD.DX[5]=Object.assign({},V2.X5);NSD.DR[5]={};NSD.TH[5]=function(){return V2.think()};NSD.GOAL[5]=function(){return V2.goalText()};if(NSD.MORN)delete NSD.MORN[5];
+
+ // ==================== DREAM 3 ====================
+ // CH: s are the three pieces of hallway in use (above, here, below), y is where the thing is, in tiles
+ let CH=null;V2.CH=()=>CH;const LEN=()=>calm()?20:32,PIC={},pics=()=>{for(const k in SEG)if(k!=='v')NSA.load('k7_khall'+k)};
+ const lay=()=>{const m=NSW.maps.khall;m.rows=CH.s.flatMap(k=>SEG[k]);EXA.length=0;if(CH.s[0]==='z')EXA.push([7,7,()=>V2.out3()],[8,7,()=>V2.out3()]);CH.pic=null},
+  next=()=>{const L='abcdae'.split('').filter(k=>k!==CH.s[0]);return L[Math.floor(Math.random()*L.length)]};
+ // the picture of the whole hallway, put together from its pieces
+ {const of0=NSA.of;NSA.of=function(m){if(!m||m.id!=='khall'||!CH)return of0.apply(this,arguments);const F=calm()?0:Math.floor(performance.now()/340)%3;if(!CH.pic)CH.pic=[null,null,null];let p=CH.pic[F];if(p)return p;const b=CH.s.map(k=>{if(k==='v')return VOID;const q=NSA.bd['k7_khall'+k];return q&&(q[F]||q[0])});if(b.some(q=>!q)){pics();return CH.pic.find(q=>q)||null}
+   p={w:256,h:1152,d:PIC[F]||(PIC[F]=new Uint32Array(256*1152))};b.forEach((q,i)=>p.d.set(q.d.subarray(0,256*384),i*256*384));return CH.pic[F]=p}}
+ V2.hall0=function(o){pics();o=o||{};CH=Object.assign({on:false,t:0,k:0,y:0,walk:0,caught:0,n:0,need:LEN(),s:['e','s','v'],burst:0,ft:0},o);lay();const p=NSW.p;p.x=p.fx=7;p.y=p.fy=42;p.dir=3;p.mv=false;NSW.path=null;NSW.after=null;NSW.STEP=205;V2.goal()};
+ {const go0=NSW.go;NSW.go=function(id){if(id!=='khall'&&CH){CH=null;DS.bedOff();NSW.STEP=160}return go0.apply(this,arguments)}}
+ // the hallway moves under you: walk off the top of one piece and there is another
+ const shift=()=>{const p=NSW.p;if(p.mv||!CH)return;let k=0;if(p.y<24&&CH.s[0]!=='z'){CH.s=[CH.on&&CH.t>CH.need?'z':next(),CH.s[0],CH.s[1]];k=24;CH.n++}else if(p.y>=48&&CH.s[2]!=='s'&&CH.s[2]!=='v'){CH.s=[CH.s[1],CH.s[2],next()];k=-24}if(!k)return;p.y+=k;p.fy=p.y;CH.y+=k;if(NSW.dot)NSW.dot[1]+=k;lay()};
+ // a thumb that never left the pad still counts when you can move again
+ const thumb=()=>{const e=document.querySelector('#nsDp button.on');if(e)NSW.held=+e.dataset.d};
+ const start=async()=>{CH.wait=1;NSW.held=-1;NSW.path=null;await NS.wait(200);DS.low(58,30,1.2,.5);DS.hit('lowpass',300,80,.9,.5);await NS.say([['*','Something heavy is coming up the hallway behind you.'],['YOU','I have to run.']]);if(!CH)return;try{NSM.stop()}catch(e){}CH.on=true;CH.y=NSW.p.y+10;CH.wait=0;thumb();DS.loadScream();DS.bedOn();V2.goal()};
+ const caught=async()=>{const c=CH.caught+1,t=CH.t;CH.on=false;CH.black=1;NSW.busy=true;NSW.held=-1;NSW.path=null;NS.talking=true;DS.bedOff();
+  try{const b=DS.scream();if(AU.ok()&&b){const x=AU.ctx,q=x.createBufferSource(),g=x.createGain();q.buffer=b;g.gain.value=.7;q.connect(g);g.connect(AU.sfx);q.start();q.stop(x.currentTime+1.15)}}catch(e){}
+  await NS.wait(2100);NS.talking=false;NSW.busy=false;if(!CH)return;
+  // each time you get up there is less of it left. After the third you are let out
+  if(c>=3)return V2.out3();V2.hall0({caught:c,t:0,need:Math.max(7,(CH.need-t)*.7),black:1,s:['a','e','e']});await NS.wait(300);if(!CH)return;CH.black=0;CH.on=true;CH.y=NSW.p.y+11;thumb();DS.bedOn();V2.goal()};
+ {const dw=NSW.draw;let last=0;NSW.draw=function(now){if(CH&&this.m&&this.m.id==='khall'){const n=performance.now(),dt=Math.min(.1,(n-last)/1000);last=n;CH.burst-=dt;shift();
+    if(!CH.on&&!CH.wait&&!CH.black&&CH.n>=1&&!NS.talking&&!this.busy&&!NSW.p.mv&&(CH.s[1]!=='s')&&NSW.p.y<38)start().catch(e=>console.warn('northstar hall',e));
+    if(CH.on&&!NS.talking&&!(typeof NSK!=='undefined'&&NSK.open)&&!document.hidden){CH.t+=dt;const gap=CH.y-this.p.fy,v=(gap>9?8.5:gap>4.5?5:4.3)*(1+Math.min(.12,CH.n*.012))*Math.pow(.82,CH.caught)*(calm()?.85:1);CH.y=Math.min(CH.y-(CH.t<1.1?0:v*dt),this.p.fy+13);CH.k=Math.max(0,Math.min(1,(10.5-(CH.y-this.p.fy))/9.6));
+     CH.ft-=dt*(1+CH.k);if(CH.ft<=0){CH.ft=.62;const k=CH.k;DS.low(64+k*8,34,.32,.22+k*.3);DS.hit('lowpass',240+k*200,90,.22,.2+k*.3);if(k>.45&&!calm())CH.burst=.1;DS.bedTo(.004+k*k*.05)}
+     if(CH.y-this.p.fy<.75&&!this.busy)caught().catch(e=>console.warn('northstar hall',e))}}else last=performance.now();return dw.apply(this,arguments)}}
+ // the way out is the way onto the stage. Every seat is taken
+ let EN=null;const clap=(g,p)=>{try{if(AU.ok())AU.nz(AU.out(p||0,.35),{type:'bandpass',f:1100+Math.random()*700,f2:900,q:1.1,dur:.05,g})}catch(e){}};
+ V2.out3=async function(){const s=s_();s.step='v2dream';s.pos=null;NS.save();NSW.busy=true;NSW.held=-1;NSW.path=null;await NS.fade(1,CH&&CH.black?1:350);DS.bedOff();try{WARP.stop();NSM.stop()}catch(e){}
+  s.step='hotel';V2._full=1;NSW.go('kstage',7,4,0);NSW.busy=true;NS.talking=true;s.step='v2dream';s.pos=null;NS.save();try{WARP.stop();NSM.stop()}catch(e){}EN={t:0,n:0,dark:0,c:0};await NS.fade(0,900);
+  await new Promise(r=>{EN.done=r});V2.clapped=1;await NS.wait(900);V2._full=0;EN=null;NS.talking=false;NSW.busy=false;try{NSW.stop()}catch(e){}
+  delete s.f.dream;s.pos=null;NS.save();NS.el.classList.add('still');NS.mode='still';$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';return V2.dayEnd('Wake up')};
+ {const dw=NSW.draw;let last=0;NSW.draw=function(now){const n=performance.now(),dt=Math.min(.1,(n-last)/1000);last=n;if(EN&&EN.done){EN.t+=dt;const t=EN.t;
+    // one pair of hands, then more, then all of them. The lights go out from the back row to the front, and it stops
+    if(t>1.6){EN.c-=dt;if(EN.c<=0){const u=Math.min(1,(t-1.6)/6.6);EN.n++;EN.c=.62*Math.pow(1-u,1.6)+.028;clap(.16+u*.22,(Math.random()*2-1)*u);if(u>.35)clap(.1+u*.16,Math.random()*2-1)}}
+    const D=t<4?0:Math.min(9,Math.floor((t-4)/.56)+1);if(D!==EN.dark){EN.dark=D;DS.hit('lowpass',700,120,.16,.5);DS.low(90,50,.2,.2)}
+    if(t>9.4){const f=EN.done;EN.done=null;EN.dark=99;f()}
+    for(const q of this.npcs)if(/^x\d/.test(q.k)){const i=+q.k.slice(1);q.fy=q.y-(t>1.6+(i*37%50)/10&&Math.floor(t*(5+i%3)+i)%2?.12:0)}}return dw.apply(this,arguments)}}
+ let cv=null;{const q0=NSCRT.quant;NSCRT.quant=function(src){const im=q0.apply(this,arguments),now=performance.now(),fz=now<st0;if(!fz&&!CH&&!EN)return im;const o=new Uint32Array(im.data.buffer);
+   if(CH&&CH.black||EN&&EN.dark>=9){o.fill(0xff000000);return im}
+   if(EN){for(let y=224-EN.dark*16-(EN.dark?8:0);y<224;y++)if(y>=0)o.fill(0xff000000,y*256,y*256+256);return im}
+   const k=CH?CH.on?CH.k:0:.7,rm=calm(),burst=fz&&!rm?1:CH&&CH.burst>0&&!rm?1:0;if(k<=0&&!burst&&!fz)return im;
+   if(!cv){cv=document.createElement('canvas');cv.width=256;cv.height=224}const g=cv.getContext('2d',{willReadFrequently:true});g.putImageData(im,0,0);
+   if(CH&&k>0){const x=NSW.p.fx*16+8;CH.x=CH.x==null?x:CH.x+(x-CH.x)*.07;g.save();g.translate(Math.round(CH.x-122),0);DS.thing(g,k*.98,Math.floor(now/(k>.5?140:240)));g.restore();g.fillStyle=`rgba(3,2,10,${.06+k*.22})`;g.fillRect(0,0,256,224)}
+   for(let i=0;i<(burst?6:0);i++){const y=Math.floor(Math.random()*210),h=3+Math.floor(Math.random()*18),x=Math.round((Math.random()-.5)*(fz?60:30));g.drawImage(cv,0,y,256,h,x,y,256,h)}
+   const out=g.getImageData(0,0,256,224),p=new Uint32Array(out.data.buffer),m=Math.floor(57344*(fz?.34:Math.min(.2,.004+k*k*.1+(burst?.07:0)))*(rm?.4:1));for(let i=0;i<m;i++){const v=30+Math.floor(Math.random()*150);p[Math.floor(Math.random()*57344)]=(255<<24|v<<16|v<<8|v)>>>0}return out}}
+ {const u0=NSCRT.ui;NSCRT.ui=function(g){const o=u0.apply(this,arguments);if(CH&&CH.on&&CH.t<6&&!NS.talking&&!NSK.open)this.text(g,'Hold RUN and keep going.',12,this.SH-this.CH+14,'#FFFFFF');return o}}
+ V2.dream3=async function(){const s=s_();s.f.dream=1;delete d().dh;NS.save();V2._full=0;try{NSM.stop();NSA.load('k7_kstage');pics()}catch(e){}for(let i=0;i<50&&!NSA.of(NSW.maps.kstage);i++)await NS.wait(100);DS.loadScream();NSW.go('kstage',7,22,3);await NS.wait(500);await NS.fade(0,1400);await NS.say([['YOU','I’m in a theatre.']]);V2.goal()};
+
+ // ---------- the screen starts to slip: a letter here and there, and once in a while a whole line for a moment. Nothing stops answering ----------
+ {const t0=NSCRT.text,on=()=>{try{const s=s_();return s.v2&&s.day===5&&s.step==='hotel'&&!s.f.dream&&s.d&&s.d.up&&!V2.G&&NS.mode==='world'}catch(e){return false}},J='#%&$/=+*';
+  NSCRT.text=function(g,s,x,y,col){if(!on()||typeof s!=='string')return t0.apply(this,arguments);const n=performance.now(),slot=Math.floor(n/2400),u=n%2400;
+   if(slot%11===7&&u<150&&s.length>5&&s.length<34&&!calm())return t0.call(this,g,(slot%2?'CLOSE THE BOOK':'THERE WAS A DOOR HERE').slice(0,Math.max(14,s.length)),x,y,col);
+   if(slot%3===1&&u<260){let o='';for(let i=0;i<s.length;i++)o+=s[i]!==' '&&(i*7+Math.floor(y)*3+slot*13)%19===0?J[(i+slot)%8]:s[i];s=o}return t0.call(this,g,s,x,y,col)}}
 }
 
 // every day has registered what it changes: wire the dispatch once
