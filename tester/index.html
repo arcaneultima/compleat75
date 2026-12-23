@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1090">
+<meta name="c75-build" content="1091">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -21368,7 +21368,7 @@ const NSPAPER={
    dish:`<path d="M6 26 a13 13 0 0 1 26 0Z" fill="none" stroke="${I}" stroke-width="1.7"/><circle cx="19" cy="10.5" r="2.2" fill="${R}"/><path d="M3 29.5 H35 M10 24 a9 9 0 0 1 5 -7" fill="none" stroke="${I}" stroke-width="1.7" stroke-linecap="round"/>`,
    gift:`<path d="M6 15 H32 V21 H6Z M8.5 21 H29.5 V34 H8.500Z" fill="none" stroke="${I}" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.5 15 H21.5 V34 H16.500Z" fill="${R}"/><path d="M19 15 C10 14 9 5 14 6 C18 7 19 12 19 15 C19 12 20 7 24 6 C29 5 28 14 19 15Z" fill="none" stroke="${R}" stroke-width="1.7"/>`}[k];return`<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">${g}</svg>`},
  notice(){this.init();const row=(k,t)=>`<div class="pp-row">${this.icon(k)}<span>${t}</span></div>`;
-  return NS.card(`<div class="pp-board"><div class="pp-sheet"><i class="pp-pin" style="left:10px"></i><i class="pp-pin" style="right:10px"></i>${this.crest(176)}<div class="pp-rule" style="margin:6px 0 8px">${this.small()}</div><p class="pp-title">THIS WEEK AT THE NORTHSTAR GRAND</p>${row('tent','Winter carnival, every day from noon, past the courtyard.')}${row('dish','Supper in the dining room until eight.')}${NS.st().day>=4?row('lamp','The lounge is open until nine.'):row('gift','Gift shop and lounge open until nine.')}</div></div>`,[['ok','Step back']],'paper')}};
+  return NS.card(`<div class="pp-board"><div class="pp-sheet"><i class="pp-pin" style="left:10px"></i><i class="pp-pin" style="right:10px"></i>${this.crest(176)}<div class="pp-rule" style="margin:6px 0 8px">${this.small()}</div><p class="pp-title">THIS WEEK AT THE NORTHSTAR GRAND</p>${row('tent','Winter carnival, from noon, past the courtyard. Closed Christmas Eve and Christmas Day.')}${row('dish','Supper in the dining room until eight.')}${NS.st().day>=4?row('lamp','The lounge is open until nine.'):row('gift','Gift shop and lounge open until nine.')}</div></div>`,[['ok','Step back']],'paper')}};
 
 // ===== NORTHSTAR · the rebuilt story (plan of Dec 20) =====
 // Day 1 only so far. Everything the player reads on Day 1 comes from this file: the old Day 1 text is not used.
@@ -21585,7 +21585,7 @@ const NSPAPER={
   for(let i=3;i<n-1;i++){const y=250+i*sp+sp/2,k=i%6;if(k===5)log.push({x:line(y),y,w:60});else if(k===2&&i>4)ramp.push({x:line(y),y});else if(k===0||k===3){const s=Math.random()<.5?-1:1,cx=clamp(line(y)+s*34,24,232);for(let j=0;j<3;j++)cane.push({x:cx,y:y-14+j*14})}}
   for(let i=0;i<n;i++)for(let j=0;j<(i<4?1:3);j++){const y=290+i*sp+rnd(-18,30);let tx=0,okk=false;for(let t=0;t<24&&!okk;t++){tx=rnd(16,240);okk=Math.abs(tx-line(y))>40&&!log.some(l=>Math.abs(l.y-y)<26&&Math.abs(l.x-tx)<44)&&!cane.some(c=>Math.abs(c.y-y)<26&&Math.abs(c.x-tx)<20)&&!ramp.some(l=>l.y<y&&y-l.y<30&&Math.abs(l.x-tx)<30)}if(okk)tree.push({x:tx,y})}
   const end=250+n*sp,G=base('ski',{per:4,ink:'B',px:128,h:0,d:0,z:0,vz:0,got:0,past:0,falls:0,down:0,spin:0,tr:0,tuck:0,trail:[],gate,tree,log,ramp,cane,
-   text(){return[[`SKI RUN  ${this.pts}`,'#FFFF55'],[`Streak ${this.streak}  x${this.mult()}`,this.mult()>1?'#FFFF55':'#FFFFFF'],[`Falls ${this.falls} of 3`,this.falls>1?'#FF5555':'#FFFFFF'],[this.hint('ACTION jumps. Down is fast.'),'#55FFFF']]},
+   text(){return[[`SKI RUN  ${this.pts}`,'#FFFF55'],[`Streak ${this.streak}  x${this.mult()}`,this.mult()>1?'#FFFF55':'#FFFFFF'],[`Falls ${this.falls} of 3`,this.falls>1?'#FF5555':'#FFFFFF'],[this.hint('ACTION jumps. Down speeds up.'),'#55FFFF']]},
    fall(){this.falls++;this.down=1;this.h=0;this.z=0;this.vz=0;this.lost();this.shake=.3;S('crash',0,this.px);this.boom(this.px,62,['W','A','W'],16)},
    step(dt,I){this.t+=dt;this.fx(dt);if(this.t<.75)return;if(this.down>0){this.down-=dt;rush(0);if(this.down<=0&&this.falls>=3){rush();this.over=1;S('over')}return}
     const air=this.z>0||this.vz>0;let to=I.dir;if(I.tx!=null)to=clamp((I.tx-this.px)/12,-1,1);this.h+=clamp(to*2-this.h,-10*dt,10*dt);const a=Math.abs(this.h);this.tuck=I.down?1:0;
@@ -21776,7 +21776,7 @@ const NSPAPER={
   wait:async()=>{if(!eve())return NS.say([['WAITER','We’re setting the tables. Supper starts when the carnival closes.']]);const D=d();if(D.ate)return NS.say([['WAITER','I hope you enjoyed your supper.']]);await NS.say([['WAITER','Tonight it’s roast chicken. Would you like supper?']]);
    const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);await NS.fade(0,300);return NS.note('You eat supper. You were hungry after the carnival.')},
   din1:N('A couple is eating supper.'),din2:N('A man is eating alone.'),
-  rwin:()=>NS.note(eve()?'The lamps at the carnival are still lit. It is snowing again.':'You can see the carnival from here. There are people at the booths.'),
+  rwin:()=>NS.note(eve()?'The lamps at the carnival are still lit. It is snowing.':'You can see the carnival from here. There are people at the booths.'),
   // outside
   george:N('This snowman has coal buttons and a scarf.'),bench:N('Somebody has brushed the snow off this bench.'),osign:N('The sign says WINTER CARNIVAL and points to the gate in the fence.'),
   // the carnival
@@ -21835,7 +21835,7 @@ const NSPAPER={
  // ---------- what every person and thing says on Day 3 ----------
  const N=t=>()=>NS.note(t),E=(a,b)=>()=>NS.say(eve()?b:a),meet=async(k,L)=>{if(d()[k])return false;d()[k]=1;NS.save();await NS.say(L);return true};
  V2.X3=Object.assign({},V2.X2,{
-  haw:E([['MRS. HAWBERK','Good afternoon. The carnival is open again if you’d like to play some more.'],['MRS. HAWBERK','The mailbox by the front doors is emptied first thing tomorrow, so there’s still time for a card.']],[['MRS. HAWBERK','Good evening. Did you have a nice day?'],['YOU','I felt a little sick earlier. I’m all right now.'],['MRS. HAWBERK','I’m sorry to hear that. Try to get some rest.']]),
+  haw:E([['MRS. HAWBERK','Good afternoon. The carnival is open again if you’d like to play some more.'],['MRS. HAWBERK','The mailbox by the front doors is emptied first thing tomorrow, so there’s still time for a card.']],[['MRS. HAWBERK','Good evening. Did you have a nice day?'],['YOU','I felt a little sick this afternoon. I think I need some sleep.'],['MRS. HAWBERK','I’m sorry to hear that. Try to get some rest.']]),
   walt:()=>NS.say([['WALT','Evening. More snow on the way tonight.']]),bell:()=>NS.say([['TOM','Good evening. The gallery is shut until tomorrow.']]),
   news:async()=>{if(await meet('harold',[['MAN','We haven’t met. I’m Harold. My wife Ruth and I come up every Christmas.']]))return;return NS.say(eve()?[['HAROLD','We go home on Friday. This week always goes by too fast.']]:[['HAROLD','Ruth and I send our daughter a card from here every year.'],['HAROLD','June keeps them on a rack in the gift shop.']])},
   knit:async()=>{if(await meet('ruth',[['WOMAN','Hello. I’m Ruth. I’m here with my husband Harold.']]))return;return NS.say(eve()?[['RUTH','The scarf is nearly finished. Do you think Peter will like red?'],['YOU','I think he will.']]:[['RUTH','I’m knitting a scarf for Peter. He lost his on the ski run.']])},
@@ -21933,7 +21933,7 @@ const NSPAPER={
   if(eve())return NS.note('There is only a wall here.');
   if(!D.gone){await NS.say([['*','There is only a wall where the gift shop door was.'],['YOU','The door was right here. I walked through it yesterday.'],['*','You run your hand along the wall. There is no gap in it.'],['YOU','Mrs. Hawberk will know what happened.']]);D.gone=1;NS.save();return}
   if(!D.askH||!D.askR)return NS.note('There is only a wall where the gift shop door was.');
-  const k=await NS.ask([['knock','Knock on the wall'],['x','Step back']],'','You know the door was here.');if(k!=='knock')return;
+  const k=await NS.ask([['knock','Knock on the wall'],['x','Step back']],'','The wall is smooth where the door was.');if(k!=='knock')return;
   NS.sfx('knock');await NS.say([['*','You knock on the wall. It sounds solid.'],['YOU','June! Are you in there?']]);
   NS.sfx('knock');await NS.wait(350);NS.sfx('knock');try{NSM.stop()}catch(e){}
   await NS.say([['*','You bang on the wall with your fists. The pianist stops playing.'],['YOU','There was a door here! I was in the shop yesterday! I bought a card!']]);
@@ -21952,7 +21952,7 @@ const NSPAPER={
   if(!D.harold||!D.ruth){D.harold=D.ruth=1;NS.save();await NS.say([['MAN','We haven’t met. I’m Harold, and this is my wife Ruth. We come up every Christmas.']])}
   await NS.say([['YOU','Do you know what happened to the gift shop?'],['HAROLD','I didn’t know there was one. Ruth, is there a gift shop here?'],['RUTH','I’ve never seen one, and we’ve been coming here for eleven years.'],['YOU','You must have seen it. It’s next to the Christmas tree. June sells cards there.'],['RUTH','I don’t know anybody called June.'],['YOU','I was in there yesterday! I bought a card from her!'],['*','You are shouting. Ruth puts her knitting down and looks at Harold.'],['HAROLD','Are you feeling all right?'],['YOU',D.askH?'I’ll show you. It was right over there.':'I’m going to ask at the front desk.']]);D.askR=1;NS.save()};
  V2.X4=Object.assign({},V2.X3,{
-  haw:async()=>{const D=d();if(eve())return NS.say([[H,'Good evening. Are you feeling better?'],['YOU','Yes. I’m sorry about this afternoon.'],[H,'There’s no need to apologize. Try to get some rest.']]);
+  haw:async()=>{const D=d();if(eve())return NS.say([[H,'Good evening. Are you feeling better?'],['YOU','Yes. I’m sorry about this afternoon.'],[H,'There’s no need to apologize. I hope you sleep well tonight.']]);
    if(!D.gone)return NS.say([[H,'Good afternoon. The carnival is open until it gets dark, the same as yesterday.']]);
    if(D.askH)return NS.say([[H,'I’m sorry I couldn’t help you with the shop.']]);
    await NS.say([['YOU','What happened to the gift shop?'],[H,'I’m sorry, which shop do you mean?'],['YOU','The one in this lobby, next to the Christmas tree. A woman called June runs it.'],[H,'There isn’t a gift shop in the hotel, and nobody called June works here.'],['YOU','She sold me a Christmas card yesterday. I put it in that mailbox.'],[H,'The mail went out first thing this morning, so I can’t check for you.'],
@@ -21969,7 +21969,7 @@ const NSPAPER={
    if(D.ate)return NS.say([['WAITER','Good night.']]);await NS.say([['WAITER','Tonight it’s baked ham. Would you like supper?']]);
    const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);await NS.fade(0,300);return NS.note('You eat supper. The people at the next table keep looking at you.')},
   din1:N('A couple is eating supper. They stop talking when you look at them.'),din2:N('A man is eating alone. He is looking at you.'),
-  rwin:()=>NS.note(eve()?'It is dark, and it is snowing again.':'You can see the carnival from here. There are people at the booths.'),
+  rwin:()=>NS.note(eve()?'It is dark, and it is still snowing.':'You can see the carnival from here. There are people at the booths.'),
   // Dream 2
   cwall:N('There are two black suns over the city.'),cedge:N('This is the carpet from the hotel. It ends here.'),cboat:N('A white boat is tied to the end of the jetty. There is nobody in it.'),clake:N('You can’t see the bottom of the lake.'),
   cfount:N('The fountain is running, but you can’t hear the water.'),ctree:N('There is a Christmas tree in the window. It is the one from your room.'),studio:N('There is a rack of Christmas cards in the window. All of them are yellow.'),cstand:N('There is nothing on this small stand.'),
@@ -22163,7 +22163,7 @@ const NSPAPER={
    if(this.fly){this.fly+=dt;for(const b of this.L){const u=clamp((this.fly-.4-b.dl)/1.9,0,1),e=u*u*(3-2*u);b.x=b.x0+(b.tx-b.x0)*e;b.y=b.y0+(b.ty-b.y0)*e}
     // it stays there, lit, long enough to be read. Then it goes out from the bottom
     if(this.fly>7){const n=Math.floor((this.fly-7)*50);let k=0;for(let i=this.L.length-1;i>=0&&k<n;i--,k++)if(this.L[i].o){this.L[i].o=0;if(k%4===0)low(98,60,.05,.08)}if(this.fly>8.4+this.L.length/50)this.over=1}}},
-  text(){return[[`LIGHTS  ${this.pts}`,'#FFFF55'],['',''],['',''],[this.fly?'':'Match three.','#55FFFF']]},
+  text(){return[[`LIGHTS  ${this.pts}`,'#FFFF55'],['',''],['',''],[this.fly?'':'Match 3.','#55FFFF']]},
   paint(g){R(g,0,0,256,224,'K');const f=this.fly,near=f>3.4&&f<7;if(!f||f<1){for(let i=0;i<this.LEN;i+=6){const[x,y]=this.at(i);R(g,x-1,y-1,6,2,'D')}}
    if(!f){const a=this.ang*Math.PI/180;R(g,this.ox-10,this.oy-10,20,20,'N');R(g,this.ox+Math.cos(a)*12-3,this.oy+Math.sin(a)*12-3,6,6,'T');R(g,this.ox-4,this.oy-4,8,8,'Y')}
    if(this.shot)R(g,this.shot.x-4,this.shot.y-4,8,8,'Y');const dim=near&&!calm()&&(f%1.4)>1.25;for(const b of this.L)if(b.o){if(b.c===9){const z=f>1.5?4:f?6:10;R(g,b.x-z/2,b.y-z/2,z,z,dim?'O':'Y')}else this.bulb(g,b.x,b.y,b.c)}}});
@@ -22205,12 +22205,12 @@ const NSPAPER={
   await NS.fade(1,900);s_().f.eve=1;NS.save();NSW.go('r207',8,6,0);await NS.wait(700);await NS.fade(0,700);
   await NS.say([['*','You go up to your room and sit on the bed until it gets dark.'],['YOU','I’m not telling anybody about this.'],['YOU','I’ll eat something and go to sleep.']])};
  V2.X5=Object.assign({},V2.X4,{
-  ski:booth('ski','WALT','aP',[['YOU','Is Peter here today?'],['WALT','Who’s Peter?'],['YOU','The boy who’s been on your ski run all week. He has the best score. His name’s at the top of the board.'],['WALT','I don’t remember a boy. The board comes up when you finish a run, if you want to look.']],[['WALT','The run’s open if you want to try again.'],['YOU','No, thank you.']],
-   [['YOU','It wouldn’t stop. I kept going past the finish line.'],['WALT','You were on there for about a minute. It looked fine to me.'],['YOU','And Peter’s name is gone from the board.'],['WALT','That top score has been there all week. I don’t know who set it.']]),
-  shoot:booth('shoot','TOM','aR',[['YOU','Have you seen Ruth? She plays this every afternoon.'],['TOM','I don’t know anybody called Ruth.'],['YOU','She’s here with her husband. She has the best score on this game.'],['TOM','Nobody has told me their name. Play a round and we’ll look at the board after.']],[['TOM','Do you want to play again?'],['YOU','No. I’ve had enough of that one.']],
+  ski:booth('ski','WALT','aP',[['YOU','Is Peter here today?'],['WALT','Who’s Peter?'],['YOU','The boy who’s been on your ski run all week. His name’s on the board.'],['WALT','I don’t remember a boy. The board comes up when you finish a run, if you want to look.']],[['WALT','The run’s open if you want to try again.'],['YOU','No, thank you.']],
+   [['YOU','It wouldn’t stop. I kept going past the finish line.'],['WALT','You were on there for about a minute. It looked fine to me.'],['YOU','And Peter’s name is gone from the board.'],['WALT','That score has been there all week. I don’t know who set it.']]),
+  shoot:booth('shoot','TOM','aR',[['YOU','Have you seen Ruth? She plays this every afternoon.'],['TOM','I don’t know anybody called Ruth.'],['YOU','She’s here with her husband. Her name’s on the board for this game.'],['TOM','Nobody has told me their name. Play a round and we’ll look at the board after.']],[['TOM','Do you want to play again?'],['YOU','No. I’ve had enough of that one.']],
    [['YOU','The targets changed. They all turned into the sign from that yellow card.'],['TOM','I was watching. They were stars and bells, the same as always.'],['YOU','Ruth’s name isn’t on the board.'],['TOM','I’m sorry. I don’t know who that is.']]),
-  lights:booth('lights','GUS','aH',[['YOU','Has Harold been by? He’s good at this one.'],['GUS','I don’t know a Harold.'],['YOU','He’s an older man with a newspaper. He has the best score.'],['GUS','You’re the first person I’ve seen today. Go ahead, the lights are on.']],[['GUS','The lights are still on if you want them.'],['YOU','Not today.']],
-   [['YOU','The bulbs came off the wire.'],['GUS','They’re all still on it. I’m looking at them.'],['YOU','Harold’s name was at the top of that board.'],['GUS','That line has been blank as long as I’ve been here.']]),
+  lights:booth('lights','GUS','aH',[['YOU','Has Harold been by? He’s good at this one.'],['GUS','I don’t know a Harold.'],['YOU','He’s an older man with a newspaper. His name’s on your board.'],['GUS','You’re the first person I’ve seen today. Go ahead, the lights are on.']],[['GUS','The lights are still on if you want them.'],['YOU','Not today.']],
+   [['YOU','The bulbs came off the wire.'],['GUS','They’re all still on it. I’m looking at them.'],['YOU','Harold’s name was on that board.'],['GUS','That line has been blank as long as I’ve been here.']]),
   gifts:booth('gifts','HOSTESS',null,[['HOSTESS','Good afternoon. It’s very quiet today.']],[['HOSTESS','Would you like to play again?'],['YOU','No, thank you.']],[['YOU','Where did Santa go?'],['HOSTESS','He was there the whole time. Would you like to sit down for a minute?'],['YOU','No. I’m all right.']]),
   haw:async()=>{const D=d();if(eve())return NS.say([[H,'Good evening. Did you get some rest?'],['YOU','Yes, thank you.']]);
    if(D.desk)return NS.say([[H,'If you aren’t feeling well, I can call the doctor in town.'],['YOU','I’m only tired.']]);
