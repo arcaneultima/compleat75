@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1091">
+<meta name="c75-build" content="1092">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -22545,33 +22545,43 @@ const NSPAPER={
 // every day has registered what it changes: wire the dispatch once
 NSD.dayWire();
 
-// ===== NORTHSTAR · test panel (tester builds). A small tab in the corner: DAY n puts the save at the start of that day with every earlier day
-// finished, then restarts the app so it comes up exactly as a player would find it. Not shown under ?nons (the test harness). =====
-if(!Q.has('nons')){const DONE={"f":{"apt0":1,"tx":1,"env":1,"inv":1,"packed":1,"q0":1,"boxed":1,"walt":1,"bell":"y","lobbyIn":1,"key":1,"hawq":1,"d207":1,"r207":1,"shot":1,"tree":1,"rs":1,"q1":1,"mailed":1,"eve":1,"george":1,"couple":1,"worker":1,"worker2":1,"overlook":1,"dined":1,"camdep":1},"inv":{"key":1,"mint":1,"cam":1,"button":0},"film":19,"shots":{"room":"A Room of My Own","rtree":"A Little Christmas","mtn_win":"The Mountains","hotel":"The Northstar Grand","mtn_over":"A Beautiful View"},"vouch":2,"wake":"8","pc":{"front":"pc_collage","msg":"teasing","stamp":"bell","name":""},"fri":{"room":{"unpacked":1,"camera":0,"choc":1,"blanket":0,"curtains":"open","tv":0,"ch":12,"tree":{"lights":"multi","garland":"gold","orn":"mix","top":"star","base":"red","on":1},"lamp":1,"socks":0,"bath":1,"tray":"Hot chocolate","pillow":0,"pen":0,"match":0,"pcset":1,"marsh":11,"shower":1},"shots":{"room":"A Room of My Own","rtree":"A Little Christmas","mtn_win":"The Mountains","hotel":"The Northstar Grand","mtn_over":"A Beautiful View"},"dined":true,"clock":"11:46","at":0},"room":{"unpacked":1,"camera":0,"choc":1,"blanket":0,"curtains":"open","tv":0,"ch":12,"tree":{"lights":"multi","garland":"gold","orn":"mix","top":"star","base":"red","on":1},"lamp":0,"socks":0,"bath":1,"tray":"Hot chocolate","pillow":0,"pen":0,"match":0,"pcset":1,"marsh":11,"shower":1},"done":{"1":1},"pk":{"0":1,"1":1,"2":1,"3":1},"mapv":2,"up":{"0":1,"1":1,"2":1,"3":1},"dinner":{"drink":"Hot cider","food":"ham","dessert":"pie"}};
- const p=document.createElement('div');p.className='ns-dev';let open=false;const css=document.createElement('style');css.textContent=`.ns-dev{position:fixed;right:4px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:99999;font:11px monospace;color:#fff}
-.ns-dev .tab{background:rgba(0,0,0,.6);border:1px solid #6b5a2c;color:#a8904a;border-radius:5px;padding:3px 6px;font:700 10px monospace;opacity:.75}
-.ns-dev .pn{background:rgba(0,0,0,.94);border:1px solid #ffd36a;border-radius:8px;padding:8px;margin-bottom:6px;width:240px}.ns-dev .pn b{color:#ffd36a}
-.ns-dev .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}.ns-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:4px;padding:7px 0;font:700 11px monospace}
-.ns-dev .pn button.on{background:#ffd36a;color:#000;border-color:#ffd36a}.ns-dev .pn button.w{grid-column:span 2}`;document.head.appendChild(css);
- const base=()=>{const cur=NS.st(),n=NS.def();n.guest=cur.guest;return n},room=()=>JSON.parse(JSON.stringify(NS.def().room||{})),
-  put=s=>{PROF.d.ns=s;PROF.save();location.reload()},
-  done=()=>{const s=Object.assign(base(),JSON.parse(JSON.stringify(DONE)));if(s.pc&&s.guest)s.pc.name=s.guest.name||'';return s},
-  // the rebuilt story: the save as it is at the end of the day before, so the first card offers the day
-  v2s=(day,step)=>{const s=base();Object.assign(s.f,{apt0:1,tx:1,env:1,inv:1,packed:1,boxed:1,horn:1,lobbyIn:1});s.v2={n:1};s.day=day;s.step=step||'v2end';s.pos=null;s.d={key:1,room:1,pc:1,tom:1,harold:1,ruth:1,peter:1,june:1,m_ski:1,m_gifts:1,m_shoot:1,m_lights:1};s.keep=Object.assign({},s.d);s.best={};return s},
-  jump=n=>{if(n<=1)return put(base());if(n===8){const s=v2s(7,'hotel');s.x7={won:1,res:'w'};return put(s)}return put(v2s(n-1))},
-  act=a=>{if(a==='lost'){open=false;draw();const s=v2s(7,'hotel');s.back7=JSON.stringify(v2s(6));s.x7={};PROF.d.ns=s;PROF.save();try{NSD.V2.lose7()}catch(e){}return}if(a==='reset'){delete PROF.d.ns;PROF.save();location.reload();return}
-   if(a==='hotel'){const s=base();Object.assign(s.f,{apt0:1,tx:1,env:1,inv:1,packed:1,q0:1,boxed:1});s.v2={n:1};s.d={};s.step='hotel';s.inRoom=0;s.pos={map:'drive',x:5,y:9,dir:0};return put(s)}
-   if(a==='bed'){const s=v2s(1,'hotel');s.d={key:1,room:1,pc:1};s.pos={map:'r207',x:8,y:6,dir:0};return put(s)}},
-  draw=()=>{let s;try{s=NS.st()}catch(e){return}p.innerHTML=(open?`<div class="pn"><b>NORTHSTAR TEST</b><br>day ${s.day} · ${s.step}${s.done&&s.done[1]?' · day 1 done':''}
-  <div class="g">${[1,2,3,4,5,6,7].map(n=>`<button data-j="${n}" class="${s.day===n?'on':''}">DAY ${n}</button>`).join('')}<button data-j="8" class="${s.day===8?'on':''}">WIN</button></div>
-  <div class="g">${[['F','LOBBY'],['','OLD LOBBY']].map(([k,t])=>`<button class="w ${(typeof NSL!=='undefined'&&NSL.d===k)?'on':''}" data-p="${k}">${t}</button>`).join('')}</div>
-  <div class="g"><button class="w ${(typeof NSK!=='undefined'&&NSK.crtOn())?'on':''}" data-v="1">CRT ON</button><button class="w ${(typeof NSK!=='undefined'&&!NSK.crtOn())?'on':''}" data-v="0">CRT OFF</button><button class="w" data-a="lost">LOSE</button></div>
-  <div class="g"><button class="w ${(typeof NSG!=='undefined'&&!NSG.off)?'on':''}" data-g="1">NEW ART</button><button class="w ${(typeof NSG!=='undefined'&&NSG.off)?'on':''}" data-g="0">OLD ART</button></div>
-  <div class="g"><button class="w" data-a="hotel">D1 ARRIVE</button><button class="w" data-a="bed">D1 BEDTIME</button><button class="w" data-a="reset">RESET EVENT</button></div>
-  <small style="opacity:.7">DAY buttons restart the app at the start of that day. WIN and LOSE go to the two endings of Day 7 without the match.</small></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST · D'+s.day}</button>`;
-   p.querySelector('.tab').onclick=e=>{e.stopPropagation();open=!open;draw()};p.querySelectorAll('[data-v]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSK.setCrt(b.dataset.v==='1')}catch(_){}draw()});p.querySelectorAll('[data-j]').forEach(b=>b.onclick=e=>{e.stopPropagation();jump(+b.dataset.j)});p.querySelectorAll('[data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();act(b.dataset.a)});p.querySelectorAll('[data-g]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSG.set(b.dataset.g==='1')}catch(x){}draw()});p.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();try{NSL.set(b.dataset.p)}catch(x){}draw()})};
+// ===== NORTHSTAR · test panel, second version (Dec 23). A tab in the corner. Every button restarts the app, asks for one tap (phones hold
+// sound back until there is one) and lands in that place: no title, no end-of-day card, no warning card. Not shown under ?nons (the tests) =====
+if(!Q.has('nons')){
+ const KEY='ns_go',FL={apt0:1,tx:1,env:1,inv:1,packed:1,boxed:1,horn:1,lobbyIn:1},MET={key:1,room:1,pc:1,tom:1,harold:1,ruth:1,peter:1,june:1},GM={m_ski:1,m_gifts:1,m_shoot:1,m_lights:1},
+  EVE={2:{ski:1,gifts:1,shoot:1,lights:1,all:1},3:{card:'snow',posted:1},4:{gone:1,askH:1,askR:1,made:1},5:{desk:1,aP:1,aR:1,aH:1,sat:1}},
+  NAME={start:n=>'DAY '+n,eve:n=>`DAY ${n}, EVENING`,dream:n=>`DAY ${n}, DREAM`,last:()=>'DAY 6, LAST LOBBY',table:()=>'DAY 7, THE KING',win:()=>'DAY 7, WIN',lose:()=>'DAY 7, LOSE'},
+  // a save as it stands on day n with every earlier day played
+  mk=(n,step,d,pos)=>{const g=NS.st().guest,s=NS.def();if(g)s.guest=g;Object.assign(s.f,FL);s.v2={n:1};s.day=n;s.step=step;s.pos=pos||null;s.d=Object.assign({},MET,n>2||(n===2&&step==='v2end')?GM:{},d||{});s.keep=Object.assign({},MET,n>2?GM:{});s.best={};return s},
+  bed={map:'r207',x:8,y:6,dir:0},
+  save=(n,part)=>{if(part==='start')return n<2?Object.assign(NS.def(),{guest:NS.st().guest}):mk(n-1,'v2end');
+   if(part==='eve'||part==='dream'){if(n===3&&part==='dream')return mk(3,'v2dream',Object.assign({up:1},EVE[3]));const s=mk(n,'hotel',Object.assign({up:1},EVE[n]),bed);if(n>1)s.f.eve=1;return s}
+   if(part==='last')return mk(6,'hotel',{up:1,out:1,L:4},{map:'drive',x:15,y:9,dir:1});
+   const s=mk(7,'hotel',{up:1},{map:'kgate',x:7,y:7,dir:3});s.back7=JSON.stringify(mk(6,'v2end'));s.x7=part==='win'?{won:1,res:'w'}:{};return s},
+  go=(n,part)=>{PROF.d.ns=save(n,part);PROF.save();try{sessionStorage.setItem(KEY,JSON.stringify({n,part}))}catch(e){}location.reload()};
+ // after the restart: one tap, then straight in
+ NSD.testGo=()=>{let g=null;try{g=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch(e){}if(!g||!NAME[g.part])return false;NS._booted=1;
+  const o=document.createElement('div');o.id='nsGo';o.style.cssText='position:fixed;inset:0;z-index:99998;background:#000;color:#ffd36a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 24px monospace;text-align:center';o.innerHTML=`<div>${NAME[g.part](g.n)}</div><div style="font-size:15px;color:#cfc6ae">Tap to start</div>`;document.body.appendChild(o);
+  o.onclick=async()=>{o.onclick=null;try{AU.init()}catch(e){}HUB.show('home');const V=NSD.V2;o.remove();
+   try{if(g.part==='lose')return await V.lose7();
+    if(g.part==='start'&&g.n>1){const en=V.ended,cd=NS.card;V.ended=function(){V.ended=en;return this.startDay(g.n)};NS.card=function(h){if(/Before you play Day/.test(h)){NS.card=cd;return Promise.resolve('go')}return cd.apply(this,arguments)};setTimeout(()=>{NS.card=cd},6000)}
+    NSD.enter();if(g.part==='dream'&&g.n>3){NSW.busy=true;await NS.wait(400);await NS.fade(1,300);NSW.busy=false;await(g.n===4?V.dream2():V.dream3())}}catch(e){console.warn('test panel',e)}};return true};
+ const p=document.createElement('div');p.className='ns-dev';let open=false,sure=0;const css=document.createElement('style');css.textContent=`.ns-dev{position:fixed;right:4px;bottom:calc(4px + env(safe-area-inset-bottom));z-index:99999;font:13px monospace;color:#fff;display:flex;flex-direction:column;align-items:flex-end}
+.ns-dev .tab{background:rgba(0,0,0,.7);border:1px solid #6b5a2c;color:#d9bb62;border-radius:6px;padding:7px 10px;font:700 12px monospace}
+.ns-dev .pn{background:rgba(0,0,0,.95);border:1px solid #ffd36a;border-radius:10px;padding:12px;margin-bottom:6px;width:min(350px,calc(100vw - 34px));max-height:calc(100vh - 80px);overflow:auto}.ns-dev .pn b{color:#ffd36a;display:block;margin:10px 0 6px}.ns-dev .pn b:first-child{margin-top:0}
+.ns-dev .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ns-dev .g.two{grid-template-columns:1fr 1fr}.ns-dev .pn button{background:#222;color:#fff;border:1px solid #555;border-radius:6px;min-height:42px;padding:4px;font:700 13px monospace}
+.ns-dev .pn button.on{background:#ffd36a;color:#000;border-color:#ffd36a}.ns-dev .pn button:active{background:#8a6a2a}`;document.head.appendChild(css);
+ const B=(n,part,t,on)=>`<button data-n="${n}" data-t="${part}" class="${on?'on':''}">${t}</button>`,
+  draw=()=>{let s;try{s=NS.st()}catch(e){return}const day=s.day||1,crt=typeof NSK!=='undefined'&&NSK.crtOn();
+   p.innerHTML=(open?`<div class="pn"><b>START OF A DAY</b><div class="g">${[1,2,3,4,5,6,7].map(n=>B(n,'start','DAY '+n)).join('')}</div>
+  <b>EVENING</b><div class="g">${[1,2,3,4,5].map(n=>B(n,'eve','DAY '+n)).join('')}</div>
+  <b>DREAM</b><div class="g">${[3,4,5].map(n=>B(n,'dream','DAY '+n)).join('')}</div>
+  <b>ENDINGS</b><div class="g two">${B(6,'last','D6 LAST LOBBY')}${B(7,'table','D7 KING’S DOOR')}${B(7,'win','WIN')}${B(7,'lose','LOSE')}</div>
+  <b>OTHER</b><div class="g two"><button data-v>${crt?'CRT IS ON':'CRT IS OFF'}</button><button data-r>${sure?'SURE? TAP AGAIN':'RESET EVENT'}</button></div></div>`:'')+`<button class="tab">${open?'CLOSE':'TEST'}</button>`;
+   const on=(q,fn)=>p.querySelectorAll(q).forEach(b=>b.onclick=e=>{e.stopPropagation();fn(b)});
+   on('.tab',()=>{open=!open;sure=0;draw()});on('[data-t]',b=>go(+b.dataset.n,b.dataset.t));on('[data-v]',()=>{try{NSK.setCrt(!crt)}catch(e){}draw()});on('[data-r]',()=>{if(!sure){sure=1;draw();return}delete PROF.d.ns;PROF.save();location.reload()})};
  for(const ev of['pointerdown','pointerup','click'])p.addEventListener(ev,e=>e.stopPropagation());
- let tries=0;const iv=setInterval(()=>{try{if(++tries>240){clearInterval(iv);return}if(!NS.live()||$('splash'))return;clearInterval(iv);document.body.appendChild(p);draw();setInterval(()=>{if(!open)draw()},5000)}catch(e){}},500)}
+ const iv=setInterval(()=>{try{if(!NS.live()||$('splash')||$('nsGo'))return;clearInterval(iv);document.body.appendChild(p);draw()}catch(e){}},400)}
 
 // <<< NORTHSTAR MODULE
 // ===== boot =====
@@ -22599,6 +22609,6 @@ window.__T={get S(){return S},DECKS,V,UI,AI,EFF,newGame,total,cardValue,canPlayU
 window.onerror=(m,s,l,c,e)=>{window.__ERR=String(e&&e.stack||m)};
 // hold-to-read: highlight the card being held, and keep the choice bar out of the way of the big card
 {const st=document.createElement('style');st.textContent='.cd.holding{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,213,138,.6))}body:has(#inspect.on) #prompt{visibility:hidden}';document.head.appendChild(st)}
-$('title').classList.remove('on');HUB.build();if(AUTO||Q.has('go'))start();else if(Q.has('tut'))TUT.brief();else if(Q.has('nosplash')||FAST)HUB.show('home');else SPLASH.show();
+$('title').classList.remove('on');HUB.build();if(AUTO||Q.has('go'))start();else if(Q.has('tut'))TUT.brief();else if(typeof NSD!=='undefined'&&NSD.testGo&&NSD.testGo()){}else if(Q.has('nosplash')||FAST)HUB.show('home');else SPLASH.show();
 </script>
 </body></html>
