@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1092">
+<meta name="c75-build" content="1093">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -21425,10 +21425,10 @@ const NSPAPER={
    if(k==='cal')return NS.note('The calendar says Friday, December 19.');
    // packing is one step: the suitcase, the closet or the computer all do it
    if(k==='case'||k==='closet'||k==='pc'){
-    if(!f.inv)return NS.note(k==='case'?'Your suitcase is on the floor by the closet.':k==='closet'?'Your coats are in the closet.':'You play Compleat on this computer.');
+    if(!f.inv)return NS.note(k==='case'?'Your suitcase is on the floor by the closet.':k==='closet'?'Your coats are in the closet.':'This is the computer Q reaches you on.');
     if(f.packed&&f.boxed)return NS.note('You are packed. The suitcase and the computer case are ready to go.');
     f.packed=1;f.boxed=1;NS.save();NS.redraw();
-    await NS.say([['*','You pack a week of clothes in the suitcase.'],['*','You pack the computer and its cables into their case.'],['YOU','Q is away until after Christmas, so nobody will be on the line. I can still play Compleat.']]);return this.ready()}
+    await NS.say([['*','You pack a week of clothes in the suitcase.'],['*','You pack the computer and its cables into their case.'],['YOU','Q says the line will be quiet until after Christmas.'],['YOU','I’m still not leaving this machine in an empty apartment for a week.']]);return this.ready()}
    if(k==='door'){if(!f.tx)return NS.note('This door goes out to the hall.');
     if(!d.open&&!f.env){NSD._dr={open:1,k:.16};f.dopen=1;NS.save();NS.redraw();return NS.note('Nobody is in the hall. A green envelope is lying on the mat.')}
     if(!f.env)return NS.note('The envelope is still on the mat.');
@@ -21464,9 +21464,9 @@ const NSPAPER={
    if(s.day===3){s.step='v2dream';NS.save();await NS.fade(1,900);return V2.dream1()}
    if(s.day===4){await NS.fade(1,900);return V2.dream2()}
    if(s.day===5){await NS.fade(1,900);return V2.dream3()}
-   await NS.fade(1,700);await NS.note('You sleep through the night.');return this.dayEnd('Good night')},
+   await NS.fade(1,700);try{NSW.stop()}catch(e){}NS.el.classList.add('still');NS.mode='still';NS.obj('');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';await NS.fade(0,200);return this.dayEnd('Good night','You sleep through the night.')},
   DATE:['','Friday, December 19','Saturday, December 20','Sunday, December 21','Monday, December 22','Tuesday, December 23','Wednesday, December 24','Thursday, December 25'],
-  async dayEnd(btn){const s=NS.st();await NS.card(`<div style="text-align:center"><p style="margin:0"><b>${this.DATE[s.day]}</b></p></div>`,[['ok',btn]]);
+  async dayEnd(btn,line){const s=NS.st();await NS.card(`<div style="text-align:center"><p style="margin:0"><b>${this.DATE[s.day]}</b></p>${line?`<p style="margin:8px 0 0">${line}</p>`:''}</div>`,[['ok',btn]]);
    s.step='v2end';NS.save();await NS.fade(0,300);return this.ended()},
   async ended(){NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');
    const n=NS.st().day,last=n>=7,k=await NS.card(`<div style="text-align:center"><p style="margin:0 0 8px"><b>That is the end of Day ${n}.</b></p><p style="margin:0">${last?`Day ${n+1} is being rebuilt and is not in this build yet.`:`Day ${n+1} is ${this.DATE[n+1]}.`}</p></div>`,
@@ -21515,8 +21515,8 @@ const NSPAPER={
   // upstairs
   urn:N('The coffee and cocoa are free for guests.'),d201:N('The door to room 201 is shut.'),d203:N('The door to room 203 is shut.'),d205:N('The door to room 205 is shut.'),enddoor:N('The door to room 209 is shut.'),
   // room 207
-  rdesk:async()=>{const D=d();if(!D.pc){D.pc=1;NS.save();try{NSW.build(NSW.m)}catch(e){}return NS.say([['*','You set the computer up on the desk and plug it in.'],['YOU','Now I can play Compleat whenever I like.']])}
-   const k=await NS.ask([['use','Play Compleat'],['x','Leave it']],'','The computer is ready.');if(k==='use')NS.exit()},
+  rdesk:async()=>{const D=d();if(!D.pc){D.pc=1;NS.save();try{NSW.build(NSW.m)}catch(e){}return NS.say([['*','You set the computer up on the desk and plug it in.'],['YOU','If somebody goes after the records this week, I can stop them from here.']])}
+   const k=await NS.ask([['use','Connect'],['x','Leave it']],'','The computer is ready.');if(k==='use')NS.exit()},
   rbed:()=>V2.sleep(),rwin:N('It is snowing on the mountains. The carnival grounds are dark until tomorrow.'),rtree:()=>V2.tree(),rchair:N('This chair goes with the desk.'),rcase:N('Your clothes are still folded in your suitcase.')};
  V2.X.desk=V2.X.haw;V2.X.shopk=V2.X.shop;
 
@@ -22394,7 +22394,7 @@ const NSPAPER={
  const N=t=>()=>NS.note(t),W=(a,...b)=>()=>{const n=L();if(!n)return typeof a==='function'?a():NS.note(a);return NS.note(b[Math.min(b.length,n)-1])},shut=N('The door is locked.');
  V2.X6=Object.assign({},V2.X5,{
   haw:async()=>{if(L())return NS.note('There is nobody at the front desk.');if(d().out)return NS.say([[H,'The road starts at the front drive, on the left. Have a safe trip.']]);
-   await NS.say([['YOU','I’d like to check out. I’m going home today.'],[H,'I’m sorry to see you go. Walt has taken the car into town, but he’ll be back for supper.'],['YOU','I can’t wait that long. I’ll walk.'],[H,'It’s four miles to town. Take the road on the left of the front drive and stay on it.'],['YOU','Could you send my computer on? It’s too heavy to carry.'],[H,'Of course. Have a safe trip.']]);d().out=1;NS.save()},
+   await NS.say([['YOU','I’d like to check out. I’m going home today.'],[H,'I’m sorry to see you go. Walt has taken the car into town, but he’ll be back for supper.'],['YOU','I can’t wait that long. I’ll walk.'],[H,'It’s four miles to town. Take the road on the left of the front drive and stay on it.'],['YOU','I have to leave my computer upstairs. Please keep the room locked until I send for it.'],[H,'Of course. Have a safe trip.']]);d().out=1;NS.save()},
   register:W('Your name is in the guest register.','Your name is the only one in the guest register.','Your name is on every line of the guest register.','The guest register is empty.','The guest register is empty.'),
   hearth:W('The fire is lit. The lobby is warm.','The fire is still burning.','The fire is out.'),sleeper:N('A man is asleep in the armchair.'),fchair:N('The chair is empty.'),
   xtree:W('The lobby Christmas tree reaches the ceiling.','The lights on the tree are blinking.','The lights on the tree are out.'),
@@ -22476,7 +22476,7 @@ const NSPAPER={
 
  // ---------- his table. You sit down, and that is all ----------
  let CV=null;const cover=()=>{if(!CV){CV=document.createElement('div');CV.id='v2cov';CV.style.cssText='position:fixed;inset:0;z-index:99990;background:#000';document.body.appendChild(CV)}return CV},bare=()=>{if(CV){CV.remove();CV=null}};
- let stats=null;V2.table7=async function(){NSW.busy=true;NSW.held=-1;NSW.path=null;NS.sfx('door');const s=s_();s.pos={map:'kgate',x:7,y:5,dir:3};await NS.fade(1,900);await NS.note('There is a table behind the door. Your deck is already on it.');NSW.busy=false;const p=Object.assign({},s.pos);
+ let stats=null;V2.table7=async function(){NSW.busy=true;NSW.held=-1;NSW.path=null;NS.sfx('door');const s=s_();s.pos={map:'kgate',x:7,y:5,dir:3};await NS.note('There is a table behind the door. Your three Directives are laid out on it as cards.');await NS.fade(1,900);NSW.busy=false;const p=Object.assign({},s.pos);
   s.pos=p;s.x7={};NS.save();stats=JSON.stringify(PROF.d);return NSD.kingScreen()};
  {const v0=NSD.victory,l0=NSD.defeat;NSD.victory=function(){return on7()?V2.win7():v0.apply(this,arguments)};NSD.defeat=function(){return on7()?V2.lose7():l0.apply(this,arguments)}}
  // the menu must not be seen between the match and what comes after it, and a loss that was cut short is still a loss
@@ -22512,13 +22512,13 @@ const NSPAPER={
  // ---------- a win: home ----------
  V2.win7=async function(){cover();try{K7.close();MUS.play('none')}catch(e){}stats=null;const s=s_();s.step='v2home';s.pos=null;s.d={};s.f.boxed=0;s.f.inv=0;s.f.packed=0;NS.save();if(NS.el)NS.exit();NS.open();NS.guest();return V2.home7(1)};
  V2.home7=function(first){NSD._dr={open:0,k:1};NS.back('',null);const s=s_();try{WARP.stop();NSM.stop()}catch(e){}V2.pad();
-  NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:1400,think:['I’m home.','I left that computer at the hotel. Now it’s back on my desk.','I’ll open Compleat.'],
+  NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:1400,think:['I’m home.','I left that computer at the hotel. Now it’s back on my desk.','I’ll see what’s on it.'],
    body:()=>NSD.aptBody()+'<rect x="1034" y="318" width="76" height="74" fill="#f1ead6"/><text x="1072" y="366" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#2a2018">25</text><text x="1072" y="385" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#6a5a4a">THURSDAY</text>',
    hots:()=>[['win',490,210,360,440,'Window'],['pc',1300,526,220,170,'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['closet',1680,232,280,580,'Closet'],['case',1690,820,180,130,'Suitcase'],['door',112,236,300,640,'Front door']],
    on:async k=>{if(V2.ab)return;V2.ab=true;try{await V2.home7On(k)}catch(e){console.warn('northstar v2 end',k,e)}V2.ab=false}});NS.obj('');
   (async()=>{if(first){V2.ab=true;await NS.fade(1,1);bare();await NS.wait(1600);await NS.fade(0,2600);await NS.say([['*','You wake up on the floor of your apartment.'],['YOU','I’m home.'],['YOU','I hope none of that was real.']]);V2.ab=false}})()};
  V2.home7On=async function(k){const T={win:'Snow is falling on the rooftops.',tv:'The television is off.',cal:'The calendar says Thursday, December 25.',closet:'All your clothes are hanging in the closet.',case:'Your suitcase is empty.',door:'The front door is locked from the inside.'}[k];if(T)return NS.note(T);
-  if(k==='pc'){const a=await NS.ask([['use','Open Compleat'],['x','Not yet']],'','Your computer is on.');if(a==='use')return V2.fin7()}};
+  if(k==='pc'){const a=await NS.ask([['use','Connect'],['x','Not yet']],'','Your computer is on.');if(a==='use')return V2.fin7()}};
  // his mark, the directive, and that is the end
  {const st=document.createElement('style');st.textContent=`#v2fin{position:fixed;inset:0;z-index:99991;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e9dfc4;opacity:1;transition:opacity 1.6s}
 #v2fin>div{opacity:0;transition:opacity 2s;display:flex;flex-direction:column;align-items:center;padding:0 22px}#v2fin>div.on{opacity:1}#v2fin.off{opacity:0}
@@ -22530,10 +22530,11 @@ const NSPAPER={
  V2.fin7=async function(){const s=s_();await NS.fade(1,700);cover();NSD.pay();PROF.d.kiy7=1;s.step='v2fin';s.pos=null;s.done=s.done||{};s.done[7]=1;delete s.back7;NS.save();NS.exit();HUB.show('home');try{MUS.play('none')}catch(e){}
   const o=document.createElement('div');o.id='v2fin';document.body.appendChild(o);bare();
   const page=async(h,snd)=>{o.innerHTML='<div>'+h+'</div>';await sleep(80);o.firstChild.classList.add('on');try{snd&&snd()}catch(e){}await sleep(1500);await new Promise(r=>{o.onclick=()=>{o.onclick=null;r()}});o.firstChild.classList.remove('on');await sleep(900)};
-  await sleep(700);await page('<img class="sg" src="art/hol/sign.png" alt="The Yellow Sign"><p>The King in Yellow has left his mark in Compleat.</p><small>Card back: The Yellow Sign</small>',()=>DS.low(58,32,1.6,.4));
+  await sleep(700);await page('<img class="sg" src="art/hol/sign.png" alt="The Yellow Sign"><p>The King in Yellow has left his mark on your machine.</p><small>Card back: The Yellow Sign</small>',()=>DS.low(58,32,1.6,.4));
   await page(`<div class="fn">${[1,2,3,4,5].map((i,j)=>{const q=CARDS.MADNESS[i]||CARDS.MADNESS[0];return`<div class="cd" style="transform:translateX(-50%) rotate(${(j-2)*13}deg)">${faceHTML({proto:'MADNESS',v:q[0],top:q[1],mid:q[2],bot:q[3],up:true,owner:'me'})}</div>`}).join('')}</div><p>You have the Madness directive.</p><small>You also have the title Mad Wizard of Absurdity and the Carcosa table.</small>`,()=>DS.low(52,30,1.6,.35));
   await page('<b class="f">Fin.</b>');o.classList.add('off');try{MUS.play('menu')}catch(e){}await sleep(1600);o.remove()};
 
+ {const c0=NS.card;NS.card=function(){const r=c0.apply(this,arguments),m=$('nsModal'),f=$('nsFade');if(m)m.style.zIndex=f&&+f.style.opacity>.5?51:'';return r}}
  // ---------- coming back in ----------
  {const e0=NSD.enter;NSD.enter=function(){if(on7()){const s=NS.st(),x=s.x7||{};if(x.res==='l'&&!LC){V2.undo7();return e0.apply(this,arguments)}
    if(s.step==='v2home'||s.step==='v2fin'||(s.step==='hotel'&&x.won)){NS.open();NS.guest();NS.obj('');V2.pad();if(s.step==='v2fin')return V2.ended();if(s.step==='hotel')return V2.win7();return V2.home7()}ART()}return e0.apply(this,arguments)}}
