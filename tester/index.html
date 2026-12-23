@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1089">
+<meta name="c75-build" content="1090">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -6948,7 +6948,7 @@ const UPD={has:()=>!!window.C75,
   for(const[b,fn,cls]of btns){const e=document.createElement('button');e.className=cls||'ghost2';e.textContent=b;e.onclick=()=>{try{AU.ui()}catch(x){}fn(o)};o.querySelector('.upd-b').appendChild(e)}
   document.body.appendChild(o);return o},
  inMatch(){try{return S&&!S.winner&&!($('hub')&&$('hub').classList.contains('on'))}catch(e){return false}},
- ready(b,notes){const show=()=>this.bar(`<b>UPDATE READY · BUILD ${b}</b>${notes?`<small>${esc(notes)}</small>`:'<small>Restart the game to load it.</small>'}`,[['RESTART NOW',()=>{try{PROF.save()}catch(e){}C75.reload()},'big-btn sm'],['LATER',o=>o.remove()]]);
+ ready(b,notes){if(!notes&&!this.asked)return;const show=()=>this.bar(`<b>UPDATE READY · BUILD ${b}</b>${notes?`<small>${esc(notes)}</small>`:'<small>Restart the game to load it.</small>'}`,[['RESTART NOW',()=>{try{PROF.save()}catch(e){}C75.reload()},'big-btn sm'],['LATER',o=>o.remove()]]);
   if(this.inMatch()){const t=setInterval(()=>{if(!this.inMatch()){clearInterval(t);show()}},3000)}else show()},
  apk(code,name,url,required){this.bar(`<b>NEW APP VERSION ${esc(name||'')}</b><small>${required?'Install it to keep getting game updates.':'Download and install it over this one. Your progress stays.'}</small>`,
   [['DOWNLOAD',o=>{C75.open(url);o.remove()},'big-btn sm'],['LATER',o=>o.remove()]])}};
@@ -6961,7 +6961,7 @@ if(UPD.has())setTimeout(()=>{try{C75.ok()}catch(e){}},1500);
 {const st=PRG.settings.bind(PRG);PRG.settings=function(){st();if(!UPD.has())return;const o=[...document.querySelectorAll('.evm')].pop();if(!o)return;
   const add=()=>{const box=o.querySelector('.evm-b');if(!box||box.querySelector('#updRow'))return;const r=document.createElement('div');r.id='updRow';r.className='upd-row';
    r.innerHTML=`<button class="ghost2 pro-opt" id="updChk">CHECK FOR UPDATES</button><small>Game build ${UPD.build()} · App ${(()=>{try{return C75.app()}catch(e){return '?'}})()}</small><small id="updProg"></small>`;
-   const done=box.querySelector('[data-k="x"]');box.insertBefore(r,done);r.querySelector('#updChk').onclick=e=>{e.stopPropagation();AU.ui();$('updProg').textContent='Checking…';C75.check()}};
+   const done=box.querySelector('[data-k="x"]');box.insertBefore(r,done);r.querySelector('#updChk').onclick=e=>{e.stopPropagation();AU.ui();$('updProg').textContent='Checking…';UPD.asked=1;C75.check()}};
   add();new MutationObserver(add).observe(o,{childList:true})}}
 {const st=document.createElement('style');st.textContent=`.upd-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9000;width:min(560px,94vw);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(20,16,10,.97);border:1px solid #8a6a2a;box-shadow:0 8px 30px rgba(0,0,0,.7);font:12px var(--type);color:#e8dcc4}
 .upd-bar b{display:block;font:700 12px var(--disp);letter-spacing:.14em;color:#ffd58a}.upd-bar small{display:block;margin-top:2px;color:#a89c7c}
@@ -6978,7 +6978,7 @@ const PWA={b:+((document.querySelector('meta[name="c75-build"]')||{}).content||0
  async sw(){try{return(await navigator.serviceWorker.ready).active}catch(e){return null}},
  async check(force,manual){if(!this.on)return;const now=Date.now();if(!force&&now-this.last<60000)return;this.last=now;
   try{const r=await fetch('version.json?t='+now,{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json();const w=await this.sw();if(w)w.postMessage({t:'files',files:v.files||{}});
-   if(v.build>this.b){if(!this.shown||manual){this.shown=1;this.offer(v.build,v.notes)}}else if(manual)toast2(`You're on the latest build (${this.b}).`)}
+   if(v.build>this.b){if(manual||(v.notes&&!this.shown)){this.shown=1;this.offer(v.build,v.notes)}}else if(manual)toast2(`You're on the latest build (${this.b}).`)}
   catch(e){if(manual)toast2('Could not reach the update server.')}},
  offer(b,notes){const show=()=>UPD.bar(`<b>UPDATE READY · BUILD ${b}</b><small>${notes?esc(notes):'Restart to load it. Your progress stays.'}</small>`,[['RESTART NOW',()=>{try{PROF.save()}catch(e){}location.reload()},'big-btn sm'],['LATER',o=>o.remove()]]);
   if(UPD.inMatch()){const t=setInterval(()=>{if(!UPD.inMatch()){clearInterval(t);show()}},3000)}else show()},
@@ -8752,7 +8752,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // After an update the game opens the notes for every build the player hasn't seen yet. They're also on the home screen
 // and in Settings.
 const CLOG=[
- {b:35,d:'2026-12-06',t:'Wish You Were Here!',i:[['NEW','Limited event: Wish You Were Here! · Winter Holiday ’75. A free weeklong holiday, December 18–24. Play one short solo challenge a day, collect seven postcards and bring home a snow-covered board. Check in from Home.']]},
  {b:34,d:'2026-12-04',t:'War Room',i:[
   ['CHANGE','War Room matches no longer count toward your win/loss record.']]},
  {b:32,d:'2026-12-02',t:'War Room',i:[
@@ -8861,7 +8860,7 @@ const NOTES={
   o.onclick=e=>{if(e.target===o)o.remove()}},
  // first time a build runs: show what's new since the last build this player saw (nothing on a brand new save)
  check(){const d=PROF.d,cur=this.cur();if(d.seenB==null){const fresh=!(d.stats&&d.stats.games)&&!Object.keys((d.story&&d.story.done)||{}).length;d.seenB=fresh?cur:cur-1;PROF.save();if(fresh)return}
-  if(cur<=d.seenB)return;const from=d.seenB;d.seenB=cur;PROF.save();const go=()=>{if(UPD.inMatch()||document.querySelector('.cl-ov,.evm')){setTimeout(go,3000);return}this.open(from,true)};setTimeout(go,1200)}};
+  if(cur<=d.seenB)return;const from=d.seenB;d.seenB=cur;PROF.save();if(!CLOG.some(e=>e.b>from&&e.b<=cur))return;const go=()=>{if(UPD.inMatch()||document.querySelector('.cl-ov,.evm')){setTimeout(go,3000);return}this.open(from,true)};setTimeout(go,1200)}};
 // check once the player reaches the hub
 {const hs=HUB.show.bind(HUB);HUB.show=function(...a){const r=hs(...a);if(!NOTES.ran){NOTES.ran=1;try{NOTES.check()}catch(e){}}return r}}
 // a NOTES button on the home screen, and a button in Settings
