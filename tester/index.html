@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Compleat">
-<meta name="c75-build" content="1088">
+<meta name="c75-build" content="1089">
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2')}
@@ -18518,7 +18518,7 @@ const NSX={lv:0,orig:new WeakMap(),taps:0,t:0,n:0,
  rm(){try{return!!CFX.opt().rm}catch(e){return false}},
  zal(n){let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(0x300+Math.floor(Math.random()*0x6f));return s},
  rotStr(src,lv){const p=[0,.012,.04,.09,.18,.34,.85][lv],z=[0,0,0,.03,.1,.22,.75][lv],sw=[0,0,0,0,.05,.14,.3][lv];let s=src;const t=src.trim();
-  if(sw&&t.length>=4&&t.length<=26&&Math.random()<sw){const Q=(()=>{try{return NS.st().v2?['CLOSE THE BOOK','THERE WAS A DOOR HERE','TWO SUNS','CARCOSA','FOUR MILES','GO BACK INSIDE','NOBODY BY THAT NAME','STILL HERE']:this.W}catch(x){return this.W}})(),w=Q[Math.floor(Math.random()*Q.length)];s=src.replace(t,t===t.toUpperCase()?w:w.charAt(0)+w.slice(1).toLowerCase())}
+  if(sw&&t.length>=4&&t.length<=26&&Math.random()<sw){const Q=(()=>{try{return NS.st().v2?['CLOSE THE BOOK','THERE WAS A DOOR HERE','TWO SUNS','CARCOSA',...(NS.st().day>=6?['FOUR MILES']:[]),'GO BACK INSIDE','NOBODY BY THAT NAME','STILL HERE']:this.W}catch(x){return this.W}})(),w=Q[Math.floor(Math.random()*Q.length)];s=src.replace(t,t===t.toUpperCase()?w:w.charAt(0)+w.slice(1).toLowerCase())}
   let o='';for(const ch of s){if(/\s/.test(ch)){o+=ch;continue}let c=ch;if(Math.random()<p){if(/\d/.test(ch))c=String(Math.floor(Math.random()*10));else{const k=this.LK[ch.toUpperCase()];if(k)c=k;else if(lv>=5&&Math.random()<.3)c=''}}o+=c;if(c&&/[A-Za-z0-9]/.test(ch)&&Math.random()<z)o+=this.zal(lv>=6?2+Math.floor(Math.random()*5):1+Math.floor(Math.random()*(lv-2)))}return o},
  nodes(root){const L=[];if(!root)return L;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!/[A-Za-z0-9]/.test(n.nodeValue))continue;const p=n.parentNode;if(!p||!p.closest||p.closest('.nsxv,.ns-fab b,script,style,svg,input,textarea,select'))continue;L.push(n)}return L},
  rot(root,frac,lv){lv=lv||this.lv;if(!lv)return;for(const n of this.nodes(root)){if(frac<1&&Math.random()>frac)continue;let o=this.orig.get(n);if(!o||o.out!==n.nodeValue){o={src:n.nodeValue,out:''};this.orig.set(n,o)}o.out=this.rotStr(o.src,lv);n.nodeValue=o.out}},
@@ -21417,8 +21417,8 @@ const NSPAPER={
    this.goal();
    if(!f.apt0){NS.flag('apt0');(async()=>{await NS.say([['*','Friday, December 19, 1975.']]);if(!NS.el)return;await NS.wait(600);NS.sfx('knock');await NS.note('Somebody knocks at the front door.');NS.flag('tx');NS.redraw();V2.goal()})()}},
   async aptOn(k){const s=NS.st(),f=s.f,d=NSD._dr;
-   if(k==='win')return NS.note('Snow is coming down over the street.');
-   if(k==='tv')return NS.note('The television is showing a Christmas parade.');
+   if(k==='win')return NS.note('Snow is falling on the rooftops.');
+   if(k==='tv')return NS.note('The television is off. There’s nothing on until this evening.');
    if(k==='ticket')return this.letter();
    if(k==='env'){f.env=1;f.inv=1;NSD._dr={open:0,k:1};NS.save();NS.sfx('paper');NS.redraw();await NS.note('You pick up the envelope and shut the door.');await this.letter();
     await NS.say([['YOU','I don’t remember entering anything.'],['YOU','I’ve never heard of the Northstar Grand, either.'],['YOU','It’s a free week. I’ll go.']]);
@@ -21426,11 +21426,11 @@ const NSPAPER={
    if(k==='cal')return NS.note('The calendar says Friday, December 19.');
    // packing is one step: the suitcase, the closet or the computer all do it
    if(k==='case'||k==='closet'||k==='pc'){
-    if(!f.inv)return NS.note(k==='case'?'Your suitcase is on the floor by the closet.':k==='closet'?'Your coats are in the closet.':'Your computer. You play Compleat on it.');
+    if(!f.inv)return NS.note(k==='case'?'Your suitcase is on the floor by the closet.':k==='closet'?'Your coats are in the closet.':'You play Compleat on this computer.');
     if(f.packed&&f.boxed)return NS.note('You are packed. The suitcase and the computer case are ready to go.');
     f.packed=1;f.boxed=1;NS.save();NS.redraw();
     await NS.say([['*','You pack a week of clothes in the suitcase.'],['*','You pack the computer and its cables into their case.'],['YOU','Q is away until after Christmas, so nobody will be on the line. I can still play Compleat.']]);return this.ready()}
-   if(k==='door'){if(!f.tx)return NS.note('The front door.');
+   if(k==='door'){if(!f.tx)return NS.note('This door goes out to the hall.');
     if(!d.open&&!f.env){NSD._dr={open:1,k:.16};f.dopen=1;NS.save();NS.redraw();return NS.note('Nobody is in the hall. A green envelope is lying on the mat.')}
     if(!f.env)return NS.note('The envelope is still on the mat.');
     if(!f.packed||!f.boxed)return NS.note('You aren’t packed yet. Your suitcase is by the closet.');
@@ -21441,21 +21441,21 @@ const NSPAPER={
   async journey(){const s=NS.st();if(!s.guest||s.guest.auto){const ok=await NS.register();NS.unmodal();if(!ok)return}
    const CAP=['A suitcase beside a station wagon.','A snowy highway.','A roadside diner with Christmas lights.','A winding mountain road.','WELCOME TO NORTHSTAR.','The hotel, between tall pine trees.'],
     L=[[['DRIVER','Afternoon. I’m Walt. I drive for the Northstar Grand.']],[['YOU','How far is it?'],[W,'About three hours. Most of it is uphill.']],[['*','You stop once for coffee.']],
-     [[W,'You’ll like it up there. A lot of our guests come back every year.']],[['*','A sign at the side of the road says WELCOME TO NORTHSTAR.']],[['*','Walt pulls up at the front steps of the hotel.']]];
+     [[W,'You’ll like it up there. A lot of our guests come back every year.']],[[W,'That’s our sign. The hotel is around the next bend.']],[['*','Walt pulls up at the front steps of the hotel.']]];
    await NS.fade(1);NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#17272d"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');await NS.fade(0);
-   for(let i=0;i<6;i++){$('nsModal').className='on';$('nsModal').innerHTML=`<div class="ns-card photo" style="transform:rotate(${[-2,1.5,-1,2,-1.5,1][i]}deg)"><img src="${NS.src('j'+(i+1))}" alt="${CAP[i]}"><p style="text-align:center;margin:8px 0 0;font-size:13px">${CAP[i]}</p></div>`;NS.sfx('paper');await NS.say(L[i])}
+   for(let i=0;i<6;i++){$('nsModal').className='on';$('nsModal').innerHTML=`<div class="ns-card photo" style="transform:rotate(${[-2,1.5,-1,2,-1.5,1][i]}deg)"><img src="${NS.src('j'+(i+1))}" alt="${CAP[i]}"></div>`;NS.sfx('paper');await NS.say(L[i])}
    $('nsModal').className='';$('nsModal').innerHTML='';
    s.step='hotel';s.day=1;s.d={};s.inRoom=0;NS.save();await NS.fade(1,300);NSW.go('drive',5,9,0);await NS.fade(0,400);this.goal()},
 
   // ---------- doors that are not open today ----------
-  async shut(which){const P={court:['drive',14,7,2,'A sign on the path says the winter carnival opens tomorrow at noon.'],over:['court',14,7,2,'The path to the overlook is buried in snow.'],fair:['court',9,3,0,'The carnival has closed for the night. It opens again at noon tomorrow.'],east:['lobby',45,20,2,'This door leads to the east passage. There is nothing down there for guests tonight.']}[which];
+  async shut(which){const P={court:['drive',14,7,2,'A sign on the path says the winter carnival opens tomorrow at noon.'],over:['court',14,7,2,'The path to the overlook is buried in snow.'],fair:['court',9,3,0,'The carnival has closed for the night. It opens again at noon tomorrow.'],east:['lobby',45,20,2,'This door leads to the east passage. It is locked.']}[which];
    await NS.note(P[4]);if(NSW.p.x!==P[1]||NSW.p.y!==P[2]){try{NSL._raw=1;NSW.go(P[0],P[1],P[2],P[3])}finally{NSL._raw=0}}},
   async door207(){const d=this.d();if(!d.key){await NS.note('Room 207 is locked. The key is at the front desk.');return NSW.go('hall',16,6,3)}
    await NS.cut(async()=>NSW.go('r207',7,10,3),200);if(!d.room){d.room=1;NS.save();await NS.note('This is room 207. Your suitcase is already at the foot of the bed.')}this.goal()},
 
   // ---------- the tree in your room ----------
-  async tree(){const s=NS.st(),t=s.room.tree,J=[['lights','String the lights','You wind the string of lights round the tree and plug it in.'],['orn','Hang the ornaments','You hang the glass ornaments one at a time.'],['top','Put the star on top','You stand on your toes and fit the star on the top.']];
-   let first=true;for(;;){const left=J.filter(j=>!t[j[0]]);if(!left.length)return NS.note(first?'Your Christmas tree. You decorated it yourself.':'The tree is finished. It looks good.');
+  async tree(){const s=NS.st(),t=s.room.tree,J=[['lights','String the lights','You wind the string of lights around the tree and plug it in.'],['orn','Hang the ornaments','You hang the glass ornaments one at a time.'],['top','Put the star on top','You stand on your toes and fit the star on the top.']];
+   let first=true;for(;;){const left=J.filter(j=>!t[j[0]]);if(!left.length)return NS.note(first?'You decorated this tree yourself.':'The tree is finished. It looks good.');
     const k=await NS.ask([...left.map(j=>[j[0],j[1]]),['x','Leave it']],'',first?'A small Christmas tree stands in the corner. A box of decorations is beside it.':'');first=false;if(k==='x')return;
     const j=J.find(q=>q[0]===k);if(!j)return;t[k]='y';NS.save();try{NSW.build(NSW.m)}catch(e){}await NS.note(j[2])}},
 
@@ -21467,7 +21467,7 @@ const NSPAPER={
    if(s.day===5){await NS.fade(1,900);return V2.dream3()}
    await NS.fade(1,700);await NS.note('You sleep through the night.');return this.dayEnd('Good night')},
   DATE:['','Friday, December 19','Saturday, December 20','Sunday, December 21','Monday, December 22','Tuesday, December 23','Wednesday, December 24','Thursday, December 25'],
-  async dayEnd(btn){const s=NS.st();await NS.card(`<div style="text-align:center"><p style="margin:0 0 8px">${this.DATE[s.day]}</p><p style="margin:0"><b>End of Day ${s.day}</b></p></div>`,[['ok',btn]]);
+  async dayEnd(btn){const s=NS.st();await NS.card(`<div style="text-align:center"><p style="margin:0"><b>${this.DATE[s.day]}</b></p></div>`,[['ok',btn]]);
    s.step='v2end';NS.save();await NS.fade(0,300);return this.ended()},
   async ended(){NS.el.classList.add('still');$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';NS.mode='still';NS.back('',null);NS.obj('');
    const n=NS.st().day,last=n>=7,k=await NS.card(`<div style="text-align:center"><p style="margin:0 0 8px"><b>That is the end of Day ${n}.</b></p><p style="margin:0">${last?`Day ${n+1} is being rebuilt and is not in this build yet.`:`Day ${n+1} is ${this.DATE[n+1]}.`}</p></div>`,
@@ -21482,8 +21482,8 @@ const NSPAPER={
   walt:()=>NS.say([[W,d().key?'Enjoy your week.':'The front desk is straight through those doors. Enjoy your week.']]),
   bell:async()=>{const D=d();if(!D.tom){D.tom=1;NS.save();return NS.say([['*','The bellhop’s badge says TOM.'],[T,'Welcome to the Northstar Grand. I’ll take your case up to your room.'],['YOU','Thank you.']])}
    return NS.say([[T,D.key?'Your case is in 207.':'You check in at the front desk. It’s straight through the doors.']])},
-  hsign:N('The sign says NORTHSTAR GRAND HOTEL.'),snowman:N('Somebody has built a snowman beside the drive.'),wagon:N('Walt’s station wagon.'),auto:N('A guest’s car with snow on the roof.'),
-  wreath:N('A Christmas wreath.'),bank:N('Snow, shovelled off the drive.'),road:N('The road back down the mountain.'),
+  hsign:N('The sign says NORTHSTAR GRAND HOTEL.'),snowman:N('Somebody has built a snowman beside the drive.'),wagon:N('This is Walt’s station wagon. The engine is still ticking.'),auto:N('This car belongs to another guest. There is snow on the roof.'),
+  wreath:N('A Christmas wreath is hanging beside the doors.'),bank:N('Somebody has shoveled the drive and piled the snow here.'),road:N('This road goes back down the mountain.'),
   // the lobby
   haw:async()=>{const D=d();if(D.key)return NS.say([[H,'Room 207 is up the stairs at the far end of the lobby. The carnival opens tomorrow at noon.']]);
    await NS.say([['*','The name plate on the desk says MRS. HAWBERK.'],[H,'Welcome to the Northstar Grand. You must be our prize winner.'],['YOU','That’s me. I have the letter here.'],
@@ -21491,34 +21491,34 @@ const NSPAPER={
    await NS.say([[H,'Supper is on in the dining room until eight. The lounge and the gift shop are off the lobby too.'],[H,'The winter carnival opens tomorrow at noon, out past the courtyard. There are four games this year.'],['YOU','Thank you.']])},
   news:async()=>{const D=d();if(!D.harold){D.harold=1;NS.save();return NS.say([['MAN','Good evening. I’m Harold. That’s my wife Ruth with the knitting.'],['HAROLD','We come up every Christmas. You’ll enjoy the carnival tomorrow.']])}
    return NS.say([['HAROLD','Ruth never misses the shooting gallery.']])},
-  knit:async()=>{const D=d();if(!D.ruth){D.ruth=1;NS.save();return NS.say([['WOMAN','Hello. I’m Ruth. Is this your first time here?'],['YOU','Yes. I won the week in a drawing.'],['RUTH','Then you’re lucky. It’s a lovely hotel.']])}
+  knit:async()=>{const D=d();if(!D.ruth){D.ruth=1;NS.save();return NS.say([['WOMAN','Hello. I’m Ruth. Is this your first time here?'],['YOU','Yes. A letter came today. It said I’d won a week here.'],['RUTH','Then you’re lucky. It’s a lovely hotel.']])}
    return NS.say([['RUTH','Harold and I will be at the carnival tomorrow. Come and say hello.']])},
   child:async()=>{const D=d();if(!D.peter){D.peter=1;NS.save();return NS.say([['BOY','I’m Peter. Are you going to the carnival tomorrow?'],['YOU','I think so.'],['PETER','There’s a ski game. I’m going to win it.']])}
    return NS.say([['PETER','It opens at noon. I asked.']])},
   pianist:N('The pianist is playing carols. He nods at you.'),pianist0:N('The pianist is playing carols. He nods at you.'),
-  hearth:N('The fire is lit. The lobby is warm.'),sleeper:N('A man is asleep in the armchair.'),rack:N('A rack of brochures about the hotel.'),clock:N('The lobby clock.'),
-  mailbox:N('A red mailbox for guests’ letters.'),trolley:N('A luggage trolley.'),piano:N('A grand piano.'),cigs:N('A cigarette machine.'),
-  register:()=>NS.note(d().key?'The guest register. Your name is the last one in it.':'The guest register is open on the desk.'),
-  dish:async()=>{const D=d();if(D.mint)return NS.note('A dish of peppermints.');D.mint=1;NS.save();return NS.note('A dish of peppermints. You take one.')},
-  xtree:N('The lobby Christmas tree. It reaches the ceiling.'),dshop:N('The gift shop.'),ddine:N('The dining room.'),dlounge:N('The lounge.'),
+  hearth:N('The fire is lit. The lobby is warm.'),sleeper:N('A man is asleep in the armchair.'),rack:N('The brochures in this rack are all about the hotel.'),clock:N('The lobby clock is ticking.'),
+  mailbox:N('Guests drop their letters in this red mailbox.'),trolley:N('Somebody has left a luggage cart here.'),piano:N('The piano is so polished that you can see your face in it.'),cigs:N('The cigarette machine takes quarters.'),
+  register:()=>NS.note(d().key?'Your name is the last one in the guest register.':'The guest register is open on the desk.'),
+  dish:async()=>{const D=d();if(D.mint)return NS.note('There is a dish of peppermints on the desk.');D.mint=1;NS.save();return NS.note('You take a peppermint from the dish.')},
+  xtree:N('The lobby Christmas tree reaches the ceiling.'),dshop:N('The gift shop is through here.'),ddine:N('The dining room is through here.'),dlounge:N('The lounge is through here.'),
   // the lounge
-  lphone:N('A house telephone.'),lbooks:N('Paperbacks left behind by other guests.'),lradio:N('The radio is playing Christmas carols.'),
+  lphone:N('The house telephone only calls the front desk.'),lbooks:N('Other guests have left their paperbacks here.'),lradio:N('The radio is playing Christmas carols.'),
   lboard:()=>NSPAPER.notice(),
   // the dining room
   host:()=>NS.say([['HOSTESS','Good evening. Supper is served until eight. Sit anywhere you like.']]),
   wait:async()=>{const D=d();if(D.ate)return NS.say([['WAITER','I hope you enjoyed your supper.']]);await NS.say([['WAITER','Tonight it’s pot roast. Would you like supper?']]);
    const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);await NS.fade(0,300);return NS.note('You eat supper. The pot roast is good.')},
-  din1:N('A couple is eating supper.'),din2:N('A man is eating alone.'),wtable:N('A table by the window. It is snowing outside.'),kitchen:N('The kitchen door. It is for staff.'),
+  din1:N('A couple is eating supper.'),din2:N('A man is eating alone.'),wtable:N('This table is by the window. It is snowing outside.'),kitchen:N('This door goes to the kitchen. It is for staff.'),
   // the gift shop
   shop:async()=>{const D=d();if(!D.june){D.june=1;NS.save();return NS.say([['SHOPKEEPER','Hello. I’m June, and this is my shop. Have a look around.']])}return NS.say([['JUNE','We’re open until nine every night.']])},
-  souv:N('Mugs, key rings and little pine trees in jars.'),globes:N('Snow globes with the hotel inside.'),
-  cards:N('A rack of Christmas cards. There are snowmen, reindeer and a church in the snow.'),
+  souv:N('The shelves are full of mugs, key rings and little pine trees in jars.'),globes:N('There is a tiny hotel inside each snow globe.'),
+  cards:N('The Christmas cards have snowmen, reindeer and a church in the snow on them.'),
   // upstairs
-  urn:N('Coffee and cocoa, free for guests.'),d201:N('Room 201. The door is shut.'),d203:N('Room 203. The door is shut.'),d205:N('Room 205. The door is shut.'),enddoor:N('Room 209. The door is shut.'),
+  urn:N('The coffee and cocoa are free for guests.'),d201:N('The door to room 201 is shut.'),d203:N('The door to room 203 is shut.'),d205:N('The door to room 205 is shut.'),enddoor:N('The door to room 209 is shut.'),
   // room 207
   rdesk:async()=>{const D=d();if(!D.pc){D.pc=1;NS.save();try{NSW.build(NSW.m)}catch(e){}return NS.say([['*','You set the computer up on the desk and plug it in.'],['YOU','Now I can play Compleat whenever I like.']])}
    const k=await NS.ask([['use','Play Compleat'],['x','Leave it']],'','The computer is ready.');if(k==='use')NS.exit()},
-  rbed:()=>V2.sleep(),rwin:N('It is snowing on the mountains. The carnival grounds are dark until tomorrow.'),rtree:()=>V2.tree(),rchair:N('The desk chair.'),rcase:N('Your suitcase. Your clothes are still folded inside.')};
+  rbed:()=>V2.sleep(),rwin:N('It is snowing on the mountains. The carnival grounds are dark until tomorrow.'),rtree:()=>V2.tree(),rchair:N('This chair goes with the desk.'),rcase:N('Your clothes are still folded in your suitcase.')};
  V2.X.desk=V2.X.haw;V2.X.shopk=V2.X.shop;
 
  // ---------- room 207 as a room you walk around ----------
@@ -21644,7 +21644,7 @@ const NSPAPER={
  // ==================== 3. SHOOTING GALLERY ====================
  const STAR=['..Y..','YYYYY','.YYY.','YY.YY'],BELL=['..R..','.RRR.','.RRR.','RRRRR','..R..'],GOOSE=['WW...','.W..W','.WWWW','.WWW.','..W..'],BOX=['OOOOO','O.O.O','O.O.O','OOOOO'],SLED=['...R....','R..RR..R','RRRRRRRR','.RRRRRR.'],GUN=['..W..','..W..','.AAA.','AAAAA'],YR=[46,78,110];
  const shoot=()=>{const G=base('shoot',{per:5,x:128,shots:36,time:60,wave:0,b:[],r:[],dive:[],dt:4,cool:0,sled:null,st:7,tri:0,show:'',shT:0,sh:0,hits:0,
-   text(){return[[`GALLERY  ${this.pts}`,'#FFFF55'],[`Streak ${this.streak}  x${this.mult()}`,this.mult()>1?'#FFFF55':'#FFFFFF'],[`Shots ${this.shots}   Time ${Math.max(0,Math.ceil(this.time))}`,this.shots<8||this.time<10?'#FF5555':'#FFFFFF'],[this.hint("Don't miss. Streaks pay."),'#55FFFF']]},
+   text(){return[[`GALLERY  ${this.pts}`,'#FFFF55'],[`Streak ${this.streak}  x${this.mult()}`,this.mult()>1?'#FFFF55':'#FFFFFF'],[`Shots ${this.shots}   Time ${Math.max(0,Math.ceil(this.time))}`,this.shots<8||this.time<10?'#FF5555':'#FFFFFF'],[this.hint("Hits in a row pay more."),'#55FFFF']]},
    say(s,t){this.tell(s,t||1.4)},y(q){return YR[q.i]+(this.wave>1?Math.sin(this.t*(1.6+q.i*.5)+q.ph)*(this.wave>2?9:5):0)},
    fill(){this.wave++;this.r=[];for(let i=0;i<3;i++)for(let j=0;j<5;j++){const box=j===2&&i===1;this.r.push({k:box?'box':['star','bell','goose'][i],i,x:j*54+i*18,ph:j*1.3,v:(i%2?-1:1)*([50,36,26][i]+this.wave*8),p:box?20:[30,20,10][i]})}},
    kill(q,x,y,p,cols){this.hits++;this.hit();this.add(p,x,y-10,'');this.boom(x,y,cols,12);S('hit',q.k==='star'?0:q.k==='bell'?1:2,x)},
@@ -21674,7 +21674,7 @@ const NSPAPER={
  const lights=()=>{const seg=[];let LEN=0;for(let i=1;i<WIRE.length;i++){const[a,b]=WIRE[i-1],[c,d]=WIRE[i],l=Math.abs(c-a)+Math.abs(d-b);seg.push([LEN,l,a,b,Math.sign(c-a),Math.sign(d-b)]);LEN+=l}
   const G=base('lights',{per:3,ang:-90,ox:128,oy:122,fuse:2,lev:0,b:[],left:0,shot:null,cur:0,nx:0,cool:0,slow:0,rev:0,comb:0,hold:0,out:0,LEN,
    at(p){let q=seg[0];for(const z of seg)if(p>=z[0])q=z;const u=p-q[0];return[(this.lev%2?q[2]+q[4]*u:256-(q[2]+q[4]*u)),q[3]+q[5]*u,this.lev%2?q[4]:-q[4],q[5]]},
-   text(){return[[`LIGHTS  ${this.pts}`,'#FFFF55'],[`Streak ${this.streak}  x${this.mult()}`,this.mult()>1?'#FFFF55':'#FFFFFF'],[`String ${this.lev}   Fuses ${Math.max(0,this.fuse)}`,this.fuse<2?'#FF5555':'#FFFFFF'],[this.hint('Match three. Down swaps.'),'#55FFFF']]},
+   text(){return[[`LIGHTS  ${this.pts}`,'#FFFF55'],[`Streak ${this.streak}  x${this.mult()}`,this.mult()>1?'#FFFF55':'#FFFFFF'],[`String ${this.lev}   Fuses ${Math.max(0,this.fuse)}`,this.fuse<2?'#FF5555':'#FFFFFF'],[this.hint('Match 3. Down swaps bulbs.'),'#55FFFF']]},
    cols(){return Math.min(5,2+this.lev)},
    fill(next){if(next)this.lev++;this.b=[];this.left=26+this.lev*8;this.roll=1;this.slow=this.rev=0;this.shot=null;this.mk=[];for(let i=0;i<this.left;i++){const c=i&&Math.random()<.42?this.mk[i-1].c:Math.floor(Math.random()*this.cols()),u=Math.random();this.mk.push({c,k:i>4&&u<.035?'slow':i>4&&u<.07?'back':i>4&&u<.1?'blast':''})}this.b.push(Object.assign({p:0},this.mk.shift()));this.cur=this.pick();this.nx=this.pick()},
    pick(){const L=[...new Set([...this.b,...this.mk].map(q=>q.c))];return L.length?L[Math.floor(Math.random()*L.length)]:0},
@@ -21763,28 +21763,28 @@ const NSPAPER={
  // ---------- what every person and thing says on Day 2 ----------
  const N=t=>()=>NS.note(t),d=()=>V2.d(),E=(a,b)=>()=>NS.say(eve()?b:a),meet=async(k,L)=>{const D=d();if(D[k])return false;D[k]=1;NS.save();await NS.say(L);return true};
  V2.X2=Object.assign({},V2.X,{
-  walt:()=>NS.say([['WALT','Good evening. The road is clear, if you were wondering.']]),
+  walt:()=>NS.say([['WALT','Good evening. It’s too cold to stand around. Go in and get your supper.']]),
   bell:()=>NS.say([['TOM','Good evening. I hope you liked the carnival.']]),
-  wagon:N('Walt’s station wagon. The hood is covered in snow.'),road:N('The road back down the mountain.'),
+  wagon:N('This is Walt’s station wagon. The hood is covered in snow.'),road:N('This road goes back down the mountain.'),
   haw:E([['MRS. HAWBERK','Good afternoon. The carnival is open now.'],['MRS. HAWBERK','Go out the front doors and follow the path on the right. It’s past the courtyard.']],[['MRS. HAWBERK','Good evening. Did you enjoy the carnival?'],['YOU','I did. I played all four games.'],['MRS. HAWBERK','I’m glad. It will be open again tomorrow.']]),
-  register:N('The guest register. Your name is in it.'),
-  news:async()=>{if(!d().harold)return meet('harold',[['MAN','We haven’t met. I’m Harold. My wife Ruth and I come up every Christmas.']]);return NS.say(eve()?[['HAROLD',best('lights')>HAROLD?`You scored ${best('lights')} on the lights. I’ve got some work to do.`:'I’m too slow for the presents game. The lights are more my speed.']]:[['HAROLD',`Ruth likes the gallery. I’d rather untangle the lights. I scored ${HAROLD}.`],['HAROLD','Leave a gap between two bulbs of the same colour and the string pulls itself together.']])},
-  knit:async()=>{if(!d().ruth)return meet('ruth',[['WOMAN','Hello. I’m Ruth. I’m here with my husband Harold.']]);return NS.say(eve()?[['RUTH',best('shoot')>RUTH?`You scored ${best('shoot')} at the gallery. I’ll have to practise.`:`I scored ${RUTH} at the gallery today. I was very pleased.`]]:[['RUTH',`I scored ${RUTH} points at the gallery. Every shot that hits adds to your streak, so take your time.`],['RUTH','Shoot the geese when they fly down. They take five of your shots if they reach you.']])},
+  register:N('Your name is in the guest register.'),
+  news:async()=>{if(!d().harold)return meet('harold',[['MAN','We haven’t met. I’m Harold. My wife Ruth and I come up every Christmas.']]);return NS.say(eve()?[['HAROLD',best('lights')>HAROLD?`You scored ${best('lights')} on the lights. I’ve got some work to do.`:'I’m too slow for the presents game. The lights are more my speed.']]:[['HAROLD',`Ruth likes the gallery. I’d rather untangle the lights. I scored ${HAROLD}.`],['HAROLD','Leave a gap between two bulbs of the same color and the string pulls itself together.']])},
+  knit:async()=>{if(!d().ruth)return meet('ruth',[['WOMAN','Hello. I’m Ruth. I’m here with my husband Harold.']]);return NS.say(eve()?[['RUTH',best('shoot')>RUTH?`You scored ${best('shoot')} at the gallery. I’ll have to practice.`:`I scored ${RUTH} at the gallery today. I was very pleased.`]]:[['RUTH',`I scored ${RUTH} points at the gallery. Every shot that hits adds to your streak, so take your time.`],['RUTH','Shoot the geese when they fly down. They take five of your shots if they reach you.']])},
   child:async()=>{if(!d().peter&&await meet('peter',[['BOY','I’m Peter. I’ve been on the ski run four times.']]))return;return NS.say(eve()?[['PETER',best('ski')>PETER?`I’m going to beat your ${best('ski')} points tomorrow.`:`I got ${PETER} points on the ski run. Nobody has beaten me yet.`]]:[['PETER',`I got ${PETER} points. You go faster if you hold down.`]])},
   shop:async()=>{if(await meet('june',[['SHOPKEEPER','Hello. I’m June, and this is my shop. Have a look around.']]))return;return NS.say([['JUNE',eve()?'You came back in one piece. That ski run is harder than it looks.':'Everyone is out at the carnival. You should go and see it.']])},
-  globes:N('Snow globes with the hotel inside.'),
+  globes:N('There is a tiny hotel inside each snow globe.'),
   host:()=>NS.say([['HOSTESS','Good evening. Sit anywhere you like.']]),
   wait:async()=>{if(!eve())return NS.say([['WAITER','We’re setting the tables. Supper starts when the carnival closes.']]);const D=d();if(D.ate)return NS.say([['WAITER','I hope you enjoyed your supper.']]);await NS.say([['WAITER','Tonight it’s roast chicken. Would you like supper?']]);
    const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);await NS.fade(0,300);return NS.note('You eat supper. You were hungry after the carnival.')},
   din1:N('A couple is eating supper.'),din2:N('A man is eating alone.'),
   rwin:()=>NS.note(eve()?'The lamps at the carnival are still lit. It is snowing again.':'You can see the carnival from here. There are people at the booths.'),
   // outside
-  george:N('A snowman with coal buttons and a scarf.'),bench:N('A bench. Somebody has brushed the snow off it.'),osign:N('The sign says WINTER CARNIVAL and points to the gate in the fence.'),
+  george:N('This snowman has coal buttons and a scarf.'),bench:N('Somebody has brushed the snow off this bench.'),osign:N('The sign says WINTER CARNIVAL and points to the gate in the fence.'),
   // the carnival
   ski:()=>V2.booth('ski','WALT',['Afternoon. They’ve got me running the ski run today.'],'Steer between the flags and jump the logs. Three falls and you’re out.','Play the ski run'),
   gifts:()=>V2.booth('gifts','HOSTESS',['Welcome to the carnival. This one is called Catch the Presents.'],'Catch every present and leave the coal. Each mistake costs you a sack.','Play Catch the Presents'),
   shoot:()=>V2.booth('shoot','TOM',[d().tom?'Hello again. I have the shooting gallery this afternoon.':'Hello. I’m Tom. I have the shooting gallery this afternoon.'],'You have one minute. Hit without missing and your points go up.','Play the shooting gallery'),
-  lights:()=>V2.booth('lights','GUS',['I’m Gus. I look after the lights here, and this string is in a terrible tangle.'],'Shoot bulbs into the string. Three of a colour go out. Don’t let it reach the fuse box.','Play Tangled Lights')});
+  lights:()=>V2.booth('lights','GUS',['I’m Gus. I look after the lights here, and this string is in a terrible tangle.'],'Shoot bulbs into the string. Three of a color go out. Don’t let it reach the fuse box.','Play Tangled Lights')});
  V2.X2.desk=V2.X2.haw;V2.X2.shopk=V2.X2.shop;
 
  // ---------- the booths ----------
@@ -21815,11 +21815,11 @@ const NSPAPER={
 
 // ===== NORTHSTAR · the rebuilt story, Day 3 (Sunday, December 21): another good day, a yellow card in the gift shop, and the first dream =====
 {const V2=NSD.V2,eve=()=>!!NS.st().f.eve,d=()=>V2.d(),best=k=>(NS.st().best||{})[k]||0;
- V2.WAKE[3]=[['*','Sunday, December 21.'],['*','You slept until noon again.'],['YOU','I should send a Christmas card home. The gift shop had a whole rack of them.']];
- V2.goal3=function(){const D=d();if(eve())return'It’s a free evening. Go to bed in 207 when you’re done.';if(!D.card)return'Pick out a Christmas card in the gift shop.';return'Post the card in the lobby.'};
+ V2.WAKE[3]=[['*','Sunday, December 21.'],['*','You slept until noon again.'],['YOU','I should send a Christmas card home. The gift shop will have some.']];
+ V2.goal3=function(){const D=d();if(eve())return'It’s a free evening. Go to bed in 207 when you’re done.';if(!D.card)return'Pick out a Christmas card in the gift shop.';return'Mail the card in the lobby.'};
  V2.plan3=function(){const D=d();if(eve())return{t:['I don’t feel quite right.','Supper is on in the dining room.','When I’m done I’ll go to bed in 207.'],go:{map:'r207',thing:'rbed',pick:'s'}};
   if(!D.card)return{t:['I want to send a card home. The carnival is open too, if I feel like it.','The Christmas cards are on a rack in the gift shop, off the lobby.','I’ll look through the rack.'],go:{map:'shop',thing:'cards'}};
-  return{t:['The card is ready to send.','There’s a red mailbox in the lobby, near the front doors.','I’ll post the card.'],go:{map:'lobby',thing:'mailbox',pick:'post'}}};
+  return{t:['I’ve bought a card.','There’s a red mailbox in the lobby, near the front doors.','I’ll mail the card.'],go:{map:'lobby',thing:'mailbox',pick:'post'}}};
 
  // ---------- the rack: three ordinary cards, and one more ----------
  const PIC={snow:'<rect width="80" height="104" fill="#2c48b8"/><rect y="78" width="80" height="26" fill="#ececec"/><circle cx="40" cy="70" r="17" fill="#ececec"/><circle cx="40" cy="45" r="12" fill="#ececec"/><rect x="29" y="30" width="22" height="4" fill="#17202c"/><rect x="33" y="18" width="14" height="13" fill="#17202c"/><rect x="28" y="55" width="24" height="5" fill="#c03428"/><rect x="46" y="58" width="5" height="13" fill="#c03428"/><circle cx="36" cy="43" r="1.6" fill="#17202c"/><circle cx="44" cy="43" r="1.6" fill="#17202c"/><path d="M40 46l9 2-9 2z" fill="#d0702c"/><g fill="#ececec"><circle cx="12" cy="16" r="1.6"/><circle cx="66" cy="22" r="1.6"/><circle cx="16" cy="44" r="1.6"/><circle cx="64" cy="52" r="1.6"/><circle cx="58" cy="9" r="1.6"/></g>',
@@ -21836,25 +21836,25 @@ const NSPAPER={
  // ---------- what every person and thing says on Day 3 ----------
  const N=t=>()=>NS.note(t),E=(a,b)=>()=>NS.say(eve()?b:a),meet=async(k,L)=>{if(d()[k])return false;d()[k]=1;NS.save();await NS.say(L);return true};
  V2.X3=Object.assign({},V2.X2,{
-  haw:E([['MRS. HAWBERK','Good afternoon. The carnival is open again if you want another go at the games.'],['MRS. HAWBERK','The mailbox by the front doors is emptied first thing tomorrow, so there’s still time for a card.']],[['MRS. HAWBERK','Good evening. Did you have a nice day?'],['YOU','I felt a bit sick earlier. I’m all right now.'],['MRS. HAWBERK','I’m sorry to hear that. Try to get some rest.']]),
+  haw:E([['MRS. HAWBERK','Good afternoon. The carnival is open again if you’d like to play some more.'],['MRS. HAWBERK','The mailbox by the front doors is emptied first thing tomorrow, so there’s still time for a card.']],[['MRS. HAWBERK','Good evening. Did you have a nice day?'],['YOU','I felt a little sick earlier. I’m all right now.'],['MRS. HAWBERK','I’m sorry to hear that. Try to get some rest.']]),
   walt:()=>NS.say([['WALT','Evening. More snow on the way tonight.']]),bell:()=>NS.say([['TOM','Good evening. The gallery is shut until tomorrow.']]),
   news:async()=>{if(await meet('harold',[['MAN','We haven’t met. I’m Harold. My wife Ruth and I come up every Christmas.']]))return;return NS.say(eve()?[['HAROLD','We go home on Friday. This week always goes by too fast.']]:[['HAROLD','Ruth and I send our daughter a card from here every year.'],['HAROLD','June keeps them on a rack in the gift shop.']])},
   knit:async()=>{if(await meet('ruth',[['WOMAN','Hello. I’m Ruth. I’m here with my husband Harold.']]))return;return NS.say(eve()?[['RUTH','The scarf is nearly finished. Do you think Peter will like red?'],['YOU','I think he will.']]:[['RUTH','I’m knitting a scarf for Peter. He lost his on the ski run.']])},
   child:async()=>{if(await meet('peter',[['BOY','I’m Peter. I’ve been on the ski run all day.']]))return;return NS.say(eve()?[['PETER','Ruth is making me a scarf. It’s supposed to be a surprise.']]:[['PETER','I’m going to play until they close.'],['PETER',best('ski')>V2.BOARD.ski[0][1]?'I still haven’t beaten your score on the ski run.':'I’m still first on the ski run.']])},
-  shop:async()=>{if(await meet('june',[['SHOPKEEPER','Hello. I’m June, and this is my shop. The Christmas cards are on the rack.']]))return;const D=d();return NS.say(eve()?[['JUNE','You’ve got some colour back in your face.']]:D.card?[['JUNE','The mailbox is in the lobby, by the front doors.']]:[['JUNE','Good afternoon. The Christmas cards are on the rack if you want to send one.']])},
+  shop:async()=>{if(await meet('june',[['SHOPKEEPER','Hello. I’m June, and this is my shop. The Christmas cards are on the rack.']]))return;const D=d();return NS.say(eve()?[['JUNE','You’ve got some color back in your face.']]:D.card?[['JUNE','The mailbox is in the lobby, by the front doors.']]:[['JUNE','Good afternoon. The Christmas cards are on the rack if you want to send one.']])},
   cards:async()=>{const D=d();if(D.card)return NS.note('The yellow card is at the back of the rack. You leave it alone.');
    await NS.note('You look through the rack for a card to send home.');const k=await V2.rack();if(k==='x'||!NM[k])return;
    await NS.note(`You take the card with ${NM[k]} on it. There is a yellow card behind it.`);await NS.wait(500);try{NSM.stop()}catch(e){}await V2.yellow();
-   await NS.say([['*','There is a sign on the front. The inside is blank.'],['YOU','I don’t know what that’s supposed to be.'],['YOU','I feel a bit sick.']]);try{NSM.play(NSM.forMap('shop'))}catch(e){}
-   await NS.say([['*',`You put the yellow card back and take the one with ${NM[k]} to the counter.`],['JUNE','That’s thirty cents. The stamp is on me.'],['JUNE','Are you all right? You look pale.'],['YOU','I’m fine, thank you.'],['JUNE','There’s a red mailbox in the lobby, by the front doors.']]);D.card=k;NS.save()},
-  mailbox:async()=>{const D=d();if(!D.card)return NS.note('A red mailbox for guests’ letters.');if(D.posted)return NS.note('Your card is in the mailbox.');
-   const k=await NS.ask([['post','Post the card'],['x','Not yet']],'','You could sit by the fire for the rest of the afternoon once the card is posted.');if(k!=='post')return;D.posted=1;NS.sfx('paper');
-   await NS.note('You write the card at the front desk and drop it in the mailbox.');await NS.fade(1,500);NS.st().f.eve=1;NS.save();try{NSL._raw=1;NSW.go('lobby',8,8,3)}finally{NSL._raw=0}await NS.wait(500);await NS.fade(0,600);
+   await NS.say([['*','A black sign is painted on the front. The inside is blank.'],['YOU','I don’t know what that’s supposed to be.'],['YOU','I feel a little sick.']]);try{NSM.play(NSM.forMap('shop'))}catch(e){}
+   await NS.say([['*',`You put the yellow card back and take the one with ${NM[k]} to the counter.`],...(D.june?[['JUNE','That’s thirty cents. The stamp is on me.']]:[['SHOPKEEPER','I’m June. That’s thirty cents, and the stamp is on me.']]),['JUNE','Are you all right? You look pale.'],['YOU','I’m fine, thank you.'],['JUNE','There’s a red mailbox in the lobby, by the front doors.']]);D.card=k;D.june=1;NS.save()},
+  mailbox:async()=>{const D=d();if(!D.card)return NS.note('Guests drop their letters in this red mailbox.');if(D.posted)return NS.note('Your card is in the mailbox.');
+   const k=await NS.ask([['post','Mail the card'],['x','Not yet']],'','Once you mail the card you can sit by the fire until dark.');if(k!=='post')return;D.posted=1;NS.sfx('paper');
+   await NS.note('You borrow a pen at the front desk, write the card and drop it in the mailbox.');await NS.fade(1,500);NS.st().f.eve=1;NS.save();try{NSL._raw=1;NSW.go('lobby',8,8,3)}finally{NSL._raw=0}await NS.wait(500);await NS.fade(0,600);
    await NS.say([['*','You sit by the fire until it gets dark. The sick feeling comes and goes.'],['YOU','I’ll have supper and get an early night.']])},
   host:()=>NS.say([['HOSTESS','Good evening. Sit anywhere you like.']]),
   wait:async()=>{if(!eve())return NS.say([['WAITER','We’re setting the tables. Supper starts when it gets dark.']]);const D=d();if(D.ate)return NS.say([['WAITER','I hope you feel better in the morning.']]);await NS.say([['WAITER','Tonight it’s beef stew. Would you like supper?']]);
    const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);await NS.fade(0,300);return NS.note('You manage half the stew. You aren’t very hungry.')},
-  rwin:()=>NS.note(eve()?'It is snowing hard. You can’t see the mountains.':'It is a clear day. You can see the carnival from here.')});
+  rwin:()=>NS.note(eve()?'It is snowing hard. You can’t see the mountains.':'You can see the carnival from here. There are people at the booths.')});
  V2.X3.desk=V2.X3.haw;V2.X3.shopk=V2.X3.shop;
  {const M=NSD.DM[2];NSD.DM[3]=Object.assign({},M,{lobby:Object.assign({},M.lobby,{npcs:b=>eve()?b:b.filter(n=>n.k!=='child')}),fair:Object.assign({},M.fair,{npcs:()=>M.fair.npcs().filter(n=>n.k!=='knit'&&n.k!=='news')})})}
  NSD.DX[3]=Object.assign({},V2.X3);NSD.DR[3]={};NSD.TH[3]=function(){return V2.think()};NSD.GOAL[3]=function(){return V2.goalText()};if(NSD.MORN)delete NSD.MORN[3];
@@ -21915,12 +21915,12 @@ const NSPAPER={
  V2.goal4=function(){const D=d();if(dr())return'';if(eve())return'It’s a free evening. Go to bed in 207 when you’re done.';if(!D.gone)return'Ask June about the yellow card in the gift shop.';
   if(!D.askH&&!D.askR)return'Find out what happened to the gift shop.';if(!D.askH)return'Ask Mrs. Hawberk about the gift shop.';if(!D.askR)return'Ask Harold and Ruth about the gift shop.';return'Go back to where the shop was.'};
  V2.plan4=function(){const D=d();
-  if(dr())return NSW.m&&NSW.m.id==='klib'?{t:['This is a library.','There’s a book at the far end.','I’ll open the book.'],go:{map:'klib',thing:'kbook',pick:'open'}}:{t:['I’m dreaming again, but I can walk this time.','There’s a lit doorway in the long building with the pillars.','I’ll go inside.'],go:{map:'klib'}};
+  if(dr())return NSW.m&&NSW.m.id==='klib'?{t:['This is a library.','There’s a yellow book at the far end.','I’ll go and read it.'],go:{map:'klib',thing:'kbook',pick:'open'}}:{t:['I’m dreaming again, but I can walk this time.','There’s a lit doorway in the long building with the pillars.','I’ll go inside.'],go:{map:'klib'}};
   if(eve())return{t:['I made a scene in front of everybody.','Supper is on in the dining room.','When I’m done I’ll go to bed in 207.'],go:{map:'r207',thing:'rbed',pick:'s'}};
-  if(!D.gone)return{t:['I want to ask June where the yellow card came from.','Her shop is off the lobby. The door is just to the left of the Christmas tree.','I’ll go to the gift shop.'],go:{map:'lobby',thing:'swall'}};
+  if(!D.gone)return{t:['I want to ask June where the yellow card came from.','Her shop is off the lobby. The door is to the left of the Christmas tree.','I’ll go to the gift shop.'],go:{map:'lobby',thing:'swall'}};
   if(!D.askH)return{t:['The door to the shop is gone.','Mrs. Hawberk runs the front desk. She knows this hotel.','I’ll ask Mrs. Hawberk.'],go:{map:'lobby',thing:'haw'}};
   if(!D.askR)return{t:['Mrs. Hawberk says there is no gift shop.','Harold and Ruth come here every year. They’re by the fire in the lobby.','I’ll ask them.'],go:{map:'lobby',thing:'knit'}};
-  return{t:['Nobody remembers the shop.','The door was in the lobby, just to the left of the Christmas tree.','I’ll go back to the wall.'],go:{map:'lobby',thing:'swall',pick:'knock'}}};
+  return{t:['Nobody remembers the shop.','The door was in the lobby, to the left of the Christmas tree.','I’ll go back to the wall.'],go:{map:'lobby',thing:'swall',pick:'knock'}}};
 
  // said once, before the day starts. The calmer version keeps the words and drops the rushing and shaking
  {const sd=V2.startDay;V2.startDay=async function(n){if(n===4){const k=await NS.card('<div style="text-align:center"><p style="margin:0 0 8px"><b>Before you play Day 4</b></p><p style="margin:0">The end of this day has loud screaming, blood-red images and fast flashing text. It could affect people with photosensitive epilepsy.</p></div>',[['go','Play it as it is'],['calm','Play a calmer version'],['x','Not now',1]]);if(k==='x')return this.ended();s_().calm=k==='calm'?1:0;NS.save()}return sd.apply(this,arguments)}}
@@ -21931,9 +21931,9 @@ const NSPAPER={
  // ---------- the scene at the wall ----------
  V2.people=function(L){for(const[k,x,y,dir]of L){let n=NSW.npcs.find(q=>q.k===k);if(!n)continue;n.x=x;n.y=y;n.fx=x;n.fy=y;n.dir=dir;n.walk=null;n.mv=0}try{NSW.tgt()}catch(e){}};
  V2.wall=async function(){const D=d();
-  if(eve())return NS.note('There is only wall here.');
-  if(!D.gone){await NS.say([['*','There is only wall where the gift shop door was.'],['YOU','The door was right here. I walked through it yesterday.'],['*','You run your hand along the wall. There is no gap in it.'],['YOU','Mrs. Hawberk will know what happened.']]);D.gone=1;NS.save();return}
-  if(!D.askH||!D.askR)return NS.note('There is only wall where the gift shop door was.');
+  if(eve())return NS.note('There is only a wall here.');
+  if(!D.gone){await NS.say([['*','There is only a wall where the gift shop door was.'],['YOU','The door was right here. I walked through it yesterday.'],['*','You run your hand along the wall. There is no gap in it.'],['YOU','Mrs. Hawberk will know what happened.']]);D.gone=1;NS.save();return}
+  if(!D.askH||!D.askR)return NS.note('There is only a wall where the gift shop door was.');
   const k=await NS.ask([['knock','Knock on the wall'],['x','Step back']],'','You know the door was here.');if(k!=='knock')return;
   NS.sfx('knock');await NS.say([['*','You knock on the wall. It sounds solid.'],['YOU','June! Are you in there?']]);
   NS.sfx('knock');await NS.wait(350);NS.sfx('knock');try{NSM.stop()}catch(e){}
@@ -21953,7 +21953,7 @@ const NSPAPER={
   if(!D.harold||!D.ruth){D.harold=D.ruth=1;NS.save();await NS.say([['MAN','We haven’t met. I’m Harold, and this is my wife Ruth. We come up every Christmas.']])}
   await NS.say([['YOU','Do you know what happened to the gift shop?'],['HAROLD','I didn’t know there was one. Ruth, is there a gift shop here?'],['RUTH','I’ve never seen one, and we’ve been coming here for eleven years.'],['YOU','You must have seen it. It’s next to the Christmas tree. June sells cards there.'],['RUTH','I don’t know anybody called June.'],['YOU','I was in there yesterday! I bought a card from her!'],['*','You are shouting. Ruth puts her knitting down and looks at Harold.'],['HAROLD','Are you feeling all right?'],['YOU',D.askH?'I’ll show you. It was right over there.':'I’m going to ask at the front desk.']]);D.askR=1;NS.save()};
  V2.X4=Object.assign({},V2.X3,{
-  haw:async()=>{const D=d();if(eve())return NS.say([[H,'Good evening. Are you feeling better?'],['YOU','Yes. I’m sorry about this afternoon.'],[H,'There’s no need to apologise. Try to get some rest.']]);
+  haw:async()=>{const D=d();if(eve())return NS.say([[H,'Good evening. Are you feeling better?'],['YOU','Yes. I’m sorry about this afternoon.'],[H,'There’s no need to apologize. Try to get some rest.']]);
    if(!D.gone)return NS.say([[H,'Good afternoon. The carnival is open until it gets dark, the same as yesterday.']]);
    if(D.askH)return NS.say([[H,'I’m sorry I couldn’t help you with the shop.']]);
    await NS.say([['YOU','What happened to the gift shop?'],[H,'I’m sorry, which shop do you mean?'],['YOU','The one in this lobby, next to the Christmas tree. A woman called June runs it.'],[H,'There isn’t a gift shop in the hotel, and nobody called June works here.'],['YOU','She sold me a Christmas card yesterday. I put it in that mailbox.'],[H,'The mail went out first thing this morning, so I can’t check for you.'],
@@ -21963,8 +21963,8 @@ const NSPAPER={
    return NS.say(D.gone?[['YOU','Peter, do you know where the gift shop is?'],['PETER','There isn’t one. I’ve been all over the hotel.']]:[['PETER','I’m going back out to the ski run when I’ve warmed up.']])},
   walt:()=>NS.say([['WALT','Evening. Mrs. Hawberk said you had a bad afternoon. I hope you feel better.']]),bell:()=>NS.say([['TOM','Good evening. Can I get you anything?'],['YOU','No, thank you.']]),
   pianist0:()=>NS.note(eve()?'The pianist is playing carols. He doesn’t look at you.':'The pianist is playing carols. He nods at you.'),
-  mailbox:()=>NS.note('A red mailbox for guests’ letters. The mail went out this morning.'),
-  rack:()=>NS.note(d().gone?'A rack of brochures about the hotel. None of them mention a gift shop.':'A rack of brochures about the hotel.'),
+  mailbox:()=>NS.note('Guests drop their letters in this red mailbox. The mail went out this morning.'),
+  rack:()=>NS.note(d().gone?'The brochures in this rack are all about the hotel. None of them mention a gift shop.':'The brochures in this rack are all about the hotel.'),
   host:()=>NS.say([['HOSTESS','Good evening. There’s a table by the window if you’d like some quiet.']]),
   wait:async()=>{const D=d();if(!eve())return NS.say(D.gone?[['YOU','Is there a gift shop in this hotel?'],['WAITER','No, I’m sorry. There never has been.']]:[['WAITER','We’re setting the tables. Supper starts when it gets dark.']]);
    if(D.ate)return NS.say([['WAITER','Good night.']]);await NS.say([['WAITER','Tonight it’s baked ham. Would you like supper?']]);
@@ -21973,7 +21973,7 @@ const NSPAPER={
   rwin:()=>NS.note(eve()?'It is dark, and it is snowing again.':'You can see the carnival from here. There are people at the booths.'),
   // Dream 2
   cwall:N('There are two black suns over the city.'),cedge:N('This is the carpet from the hotel. It ends here.'),cboat:N('A white boat is tied to the end of the jetty. There is nobody in it.'),clake:N('You can’t see the bottom of the lake.'),
-  cfount:N('The fountain is running, but you can’t hear the water.'),ctree:N('There is a Christmas tree in the window. It is the one from your room.'),studio:N('There is a rack of Christmas cards in the window. All of them are yellow.'),cstand:N('A small stand with nothing on it.'),
+  cfount:N('The fountain is running, but you can’t hear the water.'),ctree:N('There is a Christmas tree in the window. It is the one from your room.'),studio:N('There is a rack of Christmas cards in the window. All of them are yellow.'),cstand:N('There is nothing on this small stand.'),
   kshelf:N('The shelves are empty.'),kbook:()=>V2.book()});
  V2.X4.desk=V2.X4.haw;for(const k of['shop','shopk','cards','souv','globes','dshop','csit','cdoor','resto'])delete V2.X4[k];
 
@@ -21997,7 +21997,7 @@ const NSPAPER={
  {const mb=NSK.mapBtn;NSK.mapBtn=async function(){let on=false;try{on=dr()&&s_().step==='hotel'&&s_().v2}catch(e){}if(on){if(this.canMap())await NS.note('This place isn’t on the map.');return}return mb.apply(this,arguments)}}
  V2.dream2=async function(){const s=s_();s.f.dream=1;NS.save();try{NSM.stop();for(const n of['terrace','jetty','square','arcade','klib'])NSA.load('k7_'+n)}catch(e){}
   for(let i=0;i<40&&!NSA.of(NSW.maps.terrace);i++)await NS.wait(100);NSW.go('terrace',11,10,3);await NS.wait(500);await NS.fade(0,1400);await NS.say([['YOU','I’m dreaming again. I can walk this time.']]);V2.goal()};
- V2.book=async function(){const k=await NS.ask([['open','Open the book'],['x','Leave it']],'','There is one book in the library, and it is yellow.');if(k!=='open')return;
+ V2.book=async function(){const k=await NS.ask([['open','Read the book'],['x','Leave it']],'','There is one book in the library, and it is yellow.');if(k!=='open')return;
   try{WARP.stop()}catch(e){}try{NSM.stop()}catch(e){}NS.sfx('paper');await V2.flood();
   const s=s_();delete s.f.dream;s.step='v2dream';s.pos=null;NS.save();NS.el.classList.add('still');NS.mode='still';$('nsStill').innerHTML='<svg viewBox="0 0 10 10" preserveAspectRatio="none"><rect width="10" height="10" fill="#0b1114"/></svg>';try{NSW.stop()}catch(e){}
   const f=$('v2fl');if(f)f.remove();return V2.dayEnd('Wake up')};
@@ -22196,19 +22196,19 @@ const NSPAPER={
  // ---------- the carnival: you ask, they send you to the board, and the board has no name on it ----------
  const booth=(id,who,key,before,again,after)=>async()=>{const D=d();if(D['g_'+id])return NS.say(again);
    if(!D['b_'+id]){await NS.say(before);D['b_'+id]=1;NS.save()}
-   const k=await NS.ask([['play',{ski:'Play the ski run',gifts:'Play Catch the Presents',shoot:'Play the shooting gallery',lights:'Play Tangled Lights'}[id]],['x','Not now']],who,{ski:'Steer between the flags and jump the logs.',gifts:'Catch every present and leave the coal.',shoot:'You have one minute. Hit without missing and your points go up.',lights:'Three of a colour go out. Don’t let the string reach the fuse box.'}[id]);if(k!=='play')return;
+   const k=await NS.ask([['play',{ski:'Play the ski run',gifts:'Play Catch the Presents',shoot:'Play the shooting gallery',lights:'Play Tangled Lights'}[id]],['x','Not now']],who,{ski:'Steer between the flags and jump the logs.',gifts:'Catch every present and leave the coal.',shoot:'You have one minute. Hit without missing and your points go up.',lights:'Three of a color go out. Don’t let the string reach the fuse box.'}[id]);if(k!=='play')return;
    await V2.play5(id);await NS.say(after);if(key){D[key]=1;NS.save();if(!left().length)await NS.say([['YOU','All three of them were here yesterday. I’ll ask Mrs. Hawberk.']])}V2.goal()};
  const N=t=>()=>NS.note(t);
  // the picture breaks up for a moment
  let st0=0;V2.fuzz=ms=>{st0=performance.now()+ms;DS.hit('highpass',1800,0,ms/1000,.2);DS.low(70,40,.5,.2)};
  V2.fire=async function(){V2.fuzz(calm()?180:420);await NS.wait(calm()?120:260);NSW.npcs=NSW.npcs.filter(n=>n.k!=='news'&&n.k!=='knit');d().sat=1;NS.save();try{NSM.stop()}catch(e){}await NS.wait(500);
-  await NS.say([['*','There is nobody here.'],['*','You put your hand on the seat of the chair. It is cold.'],['YOU','They were standing right here. I saw them.'],['*','The man in the other armchair is still asleep.'],['YOU','I don’t know what I’m seeing anymore.']]);
+  await NS.say([['*','The chair by the fire is empty.'],['*','You put your hand on the seat. It is cold.'],['YOU','They were right here. I saw them.'],['*','The man in the other armchair is still asleep.'],['YOU','I don’t know what I’m seeing anymore.']]);
   await NS.fade(1,900);s_().f.eve=1;NS.save();NSW.go('r207',8,6,0);await NS.wait(700);await NS.fade(0,700);
   await NS.say([['*','You go up to your room and sit on the bed until it gets dark.'],['YOU','I’m not telling anybody about this.'],['YOU','I’ll eat something and go to sleep.']])};
  V2.X5=Object.assign({},V2.X4,{
-  ski:booth('ski','WALT','aP',[['YOU','Is Peter here today?'],['WALT','Who’s Peter?'],['YOU','The boy who’s been on your ski run all week. He has the best score. His name’s at the top of the board.'],['WALT','I don’t remember a boy. The board comes up when you finish a run, if you want to look.']],[['WALT','The run’s open if you want another go.'],['YOU','No, thank you.']],
+  ski:booth('ski','WALT','aP',[['YOU','Is Peter here today?'],['WALT','Who’s Peter?'],['YOU','The boy who’s been on your ski run all week. He has the best score. His name’s at the top of the board.'],['WALT','I don’t remember a boy. The board comes up when you finish a run, if you want to look.']],[['WALT','The run’s open if you want to try again.'],['YOU','No, thank you.']],
    [['YOU','It wouldn’t stop. I kept going past the finish line.'],['WALT','You were on there for about a minute. It looked fine to me.'],['YOU','And Peter’s name is gone from the board.'],['WALT','That top score has been there all week. I don’t know who set it.']]),
-  shoot:booth('shoot','TOM','aR',[['YOU','Have you seen Ruth? She plays this every afternoon.'],['TOM','I don’t know anybody called Ruth.'],['YOU','She’s here with her husband. She has the best score on this game.'],['TOM','Nobody has told me their name. Have a go, and we’ll look at the board after.']],[['TOM','Do you want another go?'],['YOU','No. I’ve had enough of that one.']],
+  shoot:booth('shoot','TOM','aR',[['YOU','Have you seen Ruth? She plays this every afternoon.'],['TOM','I don’t know anybody called Ruth.'],['YOU','She’s here with her husband. She has the best score on this game.'],['TOM','Nobody has told me their name. Play a round and we’ll look at the board after.']],[['TOM','Do you want to play again?'],['YOU','No. I’ve had enough of that one.']],
    [['YOU','The targets changed. They all turned into the sign from that yellow card.'],['TOM','I was watching. They were stars and bells, the same as always.'],['YOU','Ruth’s name isn’t on the board.'],['TOM','I’m sorry. I don’t know who that is.']]),
   lights:booth('lights','GUS','aH',[['YOU','Has Harold been by? He’s good at this one.'],['GUS','I don’t know a Harold.'],['YOU','He’s an older man with a newspaper. He has the best score.'],['GUS','You’re the first person I’ve seen today. Go ahead, the lights are on.']],[['GUS','The lights are still on if you want them.'],['YOU','Not today.']],
    [['YOU','The bulbs came off the wire.'],['GUS','They’re all still on it. I’m looking at them.'],['YOU','Harold’s name was at the top of that board.'],['GUS','That line has been blank as long as I’ve been here.']]),
@@ -22220,11 +22220,11 @@ const NSPAPER={
     ['YOU','You told me I was frightening him! That was yesterday, right over there!'],[H,'You were upset about a shop yesterday. It was only you and me in the lobby.'],['*','She turns the register around so you can read it. Their names aren’t there.'],['YOU','I’m sorry. I haven’t been sleeping well.']]);D.desk=1;NS.save();
    for(const q of V2._pair||[])if(!NSW.npcs.some(n=>n.k===q.k)){const w=((NSL.D||{}).who||{})[q.k]||[q.x,q.y,q.dir];NSW.npcs.push({...q,x:w[0],y:w[1],fx:w[0],fy:w[1],dir:w[2],fr:0})}},
   news:()=>V2.fire(),knit:()=>V2.fire(),fchair:()=>NS.note(d().sat?'The chair is empty.':'Harold and Ruth aren’t here.'),
-  register:()=>NS.note(d().desk?'There is no Harold, Ruth or Peter in the guest register.':'The guest register. Your name is in it.'),swall:N('There is only wall where the gift shop door was.'),
-  mailbox:N('A red mailbox for guests’ letters.'),rack:N('A rack of brochures about the hotel.'),pianist0:()=>NS.note(eve()?'The pianist is playing the same carol he played this afternoon.':'The pianist is playing carols. He nods at you.'),
-  walt:()=>NS.say([['WALT','Evening. They’ve ploughed the road down the mountain, if anybody needs to get home early.']]),bell:()=>NS.say([['TOM','Good evening. I’ve shut the gallery for tonight.']]),
+  register:()=>NS.note(d().desk?'There is no Harold, Ruth or Peter in the guest register.':'Your name is in the guest register.'),swall:N('There is only a wall where the gift shop door was.'),
+  mailbox:N('Guests drop their letters in this red mailbox.'),rack:N('The brochures in this rack are all about the hotel.'),pianist0:()=>NS.note(eve()?'The pianist is playing the same carol he played this afternoon.':'The pianist is playing carols. He nods at you.'),
+  walt:()=>NS.say([['WALT','Evening. They’ve plowed the road down the mountain, if anybody needs to get home early.']]),bell:()=>NS.say([['TOM','Good evening. I’ve shut the gallery for tonight.']]),
   host:()=>NS.say([['HOSTESS','Good evening. Sit anywhere you like.']]),
-  wait:async()=>{const D=d();if(!eve())return NS.say([['WAITER','We’re setting the tables. Supper starts when it gets dark.']]);if(D.ate)return NS.say([['WAITER','Good night.']]);await NS.say([['WAITER','Tonight it’s fish pie. Would you like supper?']]);
+  wait:async()=>{const D=d();if(!eve())return NS.say([['WAITER','We’re setting the tables. Supper starts when it gets dark.']]);if(D.ate)return NS.say([['WAITER','Good night.']]);await NS.say([['WAITER','Tonight it’s baked trout. Would you like supper?']]);
    const k=await NS.ask([['y','Have supper'],['n','Not now']],'WAITER','');if(k!=='y')return;D.ate=1;NS.save();await NS.fade(1,300);await NS.wait(400);NSW.npcs=NSW.npcs.filter(n=>n.k!=='din2');await NS.fade(0,300);return NS.note('You eat supper. When you look up, the man who was eating alone is gone. You didn’t see him leave.')},
   din1:N('A couple is eating supper. For a second you think it’s Harold and Ruth.'),din2:N('A man is eating alone.'),
   rwin:()=>NS.note(eve()?'It is dark. All the lamps at the carnival are out.':'You can see the carnival from here. There is nobody walking around.'),
@@ -22309,7 +22309,7 @@ const NSPAPER={
 // the only way is forward, and each time the hotel is worse. After the fourth there is no hotel =====
 {const V2=NSD.V2,DS=V2.DS,s_=()=>NS.st(),d=()=>V2.d(),H='MRS. HAWBERK',L=()=>{try{const s=s_();return s.v2&&s.day===6&&s.step==='hotel'?(s.d||{}).L||0:0}catch(e){return 0}},six=()=>{try{const s=s_();return!!s.v2&&s.day===6}catch(e){return false}},at=()=>NSW.m&&NSW.m.id,
  calm=()=>{try{return!!s_().calm||NSCRT.still||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};V2.L6=L;
- V2.WAKE[6]=[['*','Wednesday, December 24.'],['YOU','I was running down a hallway, and something was right behind me.'],['YOU','I can’t stay here. I’m going home today.'],['*','You pack your suitcase. The computer is too heavy to carry, so you leave it on the desk.']];
+ V2.WAKE[6]=[['*','Wednesday, December 24.'],['YOU','I was running down a hallway, and something was right behind me.'],['YOU','I can’t stay here. I’m going home today.'],['*','You pack your suitcase. You leave the computer on the desk for now.']];
  V2.goal6=function(){const n=L(),m=at();if(m==='terrace')return'';if(!n)return!d().out?'Check out at the front desk.':'Walk down the road to town.';return m==='drive'?'Go inside.':m==='mroad'?'Keep walking.':m==='pass'?'Go out the door at the end.':'Find another way out.'};
  V2.plan6=function(){const n=L(),m=at();if(m==='terrace')return{t:null,go:null};
   if(!d().out)return{t:['I’m going home.','I should tell Mrs. Hawberk I’m leaving.','I’ll go down to the front desk.'],go:{map:'lobby',thing:'haw'}};
@@ -22340,7 +22340,7 @@ const NSPAPER={
  // ---------- coming in ----------
  const once=k=>{const D=d(),q='i'+L()+k;if(D[q])return false;D[q]=1;NS.save();return true},
   IN={drive1:[['YOU','That’s the hotel. I walked straight down the road.'],['YOU','How did I get back here?']],lobby1:[['*','The front doors shut behind you. They won’t open.'],['YOU','Hello? Is anybody here?']],pass1:[['*','You can feel cold air coming from the other end.']],
-   drive2:[['YOU','I went the other way this time. I’m sure I did.']],mroad2:[['*','There are footprints on the road. They match your shoes.']],drive3:[['YOU','No. I left. I keep leaving.']],pass3:[['*','The lights are going out behind you.']],drive4:[['*','You don’t remember walking here.']],lobby4:[['*','The front doors shut behind you.']]};
+   drive2:[['YOU','I came out the side door this time. The road should have gone somewhere else.']],mroad2:[['*','There are footprints on the road. They match your shoes.']],drive3:[['YOU','No. I left. I keep leaving.']],pass3:[['*','The lights are going out behind you.']],drive4:[['*','You don’t remember walking here.']],lobby4:[['*','The front doors shut behind you.']]};
  V2.in6=function(){V2.goal();const n=L(),m=at(),T=IN[m+n];if(!six()||!T||!once(m))return;(async()=>{for(let i=0;i<80&&(NSW.busy||NS.talking);i++)await NS.wait(60);if(at()!==m||L()!==n)return;NSW.busy=true;NSW.held=-1;NSW.path=null;try{await NS.say(T)}finally{NSW.busy=false}V2.goal()})()};
 
  // ---------- what is standing in the lobby the third time. It is made of the same static the dreams were ----------
@@ -22395,30 +22395,30 @@ const NSPAPER={
  const N=t=>()=>NS.note(t),W=(a,...b)=>()=>{const n=L();if(!n)return typeof a==='function'?a():NS.note(a);return NS.note(b[Math.min(b.length,n)-1])},shut=N('The door is locked.');
  V2.X6=Object.assign({},V2.X5,{
   haw:async()=>{if(L())return NS.note('There is nobody at the front desk.');if(d().out)return NS.say([[H,'The road starts at the front drive, on the left. Have a safe trip.']]);
-   await NS.say([['YOU','I’d like to check out. I’m going home today.'],[H,'I’m sorry to see you go. Walt has taken the car into town, but he’ll be back for supper.'],['YOU','I can’t wait that long. I’ll walk.'],[H,'It’s four miles to town. Take the road on the left of the front drive and stay on it.'],['YOU','Thank you.']]);d().out=1;NS.save()},
-  register:W('The guest register. Your name is in it.','Your name is the only one in the guest register.','Your name is on every line of the guest register.','The guest register is empty.','The guest register is empty.'),
+   await NS.say([['YOU','I’d like to check out. I’m going home today.'],[H,'I’m sorry to see you go. Walt has taken the car into town, but he’ll be back for supper.'],['YOU','I can’t wait that long. I’ll walk.'],[H,'It’s four miles to town. Take the road on the left of the front drive and stay on it.'],['YOU','Could you send my computer on? It’s too heavy to carry.'],[H,'Of course. Have a safe trip.']]);d().out=1;NS.save()},
+  register:W('Your name is in the guest register.','Your name is the only one in the guest register.','Your name is on every line of the guest register.','The guest register is empty.','The guest register is empty.'),
   hearth:W('The fire is lit. The lobby is warm.','The fire is still burning.','The fire is out.'),sleeper:N('A man is asleep in the armchair.'),fchair:N('The chair is empty.'),
-  xtree:W('The lobby Christmas tree. It reaches the ceiling.','The lobby Christmas tree. The lights are blinking.','The lights on the tree are out.'),
+  xtree:W('The lobby Christmas tree reaches the ceiling.','The lights on the tree are blinking.','The lights on the tree are out.'),
   clock:W('The clock says twelve o’clock.','The clock says twelve o’clock.','The clock still says twelve o’clock.'),
-  swall:W('There is only wall where the gift shop door was.','There is only wall where the gift shop door was.','The sign from the yellow card is painted on the wall where the shop was.'),
-  piano:W('A grand piano.','The piano is open. There is nobody playing it.'),mailbox:W('A red mailbox for guests’ letters.','A red mailbox for guests’ letters.','There is a yellow card in the slot of the mailbox. You leave it there.'),
-  rack:W('A rack of brochures about the hotel.','A rack of brochures about the hotel.','All the brochures are blank.'),dish:W('A dish of peppermints.','A dish of peppermints.','The dish is empty.'),trolley:N('A luggage trolley.'),cigs:N('A cigarette machine.'),
-  ddine:W('The dining room.','The dining room door is locked.'),dlounge:W('The lounge.','The lounge door is locked.'),pianist0:N('The pianist is playing carols. He nods at you.'),
+  swall:W('There is only a wall where the gift shop door was.','There is only a wall where the gift shop door was.','The sign from the yellow card is painted on the wall where the shop was.'),
+  piano:W('The piano is so polished that you can see your face in it.','The piano is open. There is nobody playing it.'),mailbox:W('Guests drop their letters in this red mailbox.','Guests drop their letters in this red mailbox.','There is a yellow card in the slot of the mailbox. You leave it there.'),
+  rack:W('The brochures in this rack are all about the hotel.','The brochures in this rack are all about the hotel.','All the brochures are blank.'),dish:W('There is a dish of peppermints on the desk.','There is a dish of peppermints on the desk.','The dish is empty.'),trolley:N('Somebody has left a luggage cart here.'),cigs:N('The cigarette machine takes quarters.'),
+  ddine:W('The dining room is through here.','The dining room door is locked.'),dlounge:W('The lounge is through here.','The lounge door is locked.'),pianist0:N('The pianist is playing carols. He nods at you.'),
   wait:()=>NS.say([['WAITER','We’re setting up for Christmas Eve supper.']]),
   // outside
   hsign:W('The sign says NORTHSTAR GRAND HOTEL.','The sign says NORTHSTAR GRAND HOTEL.','The sign says NORTHSTAR GRAND HOTEL.','There is nothing written on the sign.'),snowman:W('Somebody has built a snowman beside the drive.','The snowman is beside the drive.','The snowman is closer to the door than it was.','The snowman is standing by the door.'),
-  auto:N('A guest’s car with snow on the roof. It is locked.'),bank:N('Snow, shovelled off the drive.'),wreath:N('A Christmas wreath.'),
-  road:W(()=>NS.note(d().out?'The road to town. It starts on the left.':'The road back down the mountain.'),'The snow has covered the road.'),
+  auto:N('This car belongs to another guest. It is locked.'),bank:N('Somebody has shoveled the drive and piled the snow here.'),wreath:N('A Christmas wreath is hanging beside the doors.'),
+  road:W(()=>NS.note(d().out?'The road to town starts on the left.':'This road goes back down the mountain.'),'The snow has covered the road.'),
   rsign:()=>NS.note(['The sign says TOWN 4 MILES.','The sign says TOWN 4 MILES.','The sign says NORTHSTAR GRAND HOTEL 4 MILES.','The sign from the yellow card is painted on the road sign.'][Math.min(3,L())]),
   pdoor:W('The door is locked.','The door is locked.','It says 207. The door is locked.','It says 207. You can hear somebody breathing on the other side.'),
-  rwin:N('The sky is clear. You can see the road going down the mountain.'),lradio:N('The radio is playing Christmas carols.')});
+  rwin:N('It is snowing. You can see the road going down the mountain.'),lradio:N('The radio is playing Christmas carols.')});
  V2.X6.desk=V2.X6.haw;for(const k of['news','knit','walt','bell','rcase','ski','gifts','shoot','lights'])delete V2.X6[k];
  {const M=NSD.DM[5],back=(t,m,x,y,dir)=>async()=>{await NS.note(t);if(NSW.p.x!==x||NSW.p.y!==y)try{NSL._raw=1;NSW.go(m,x,y,dir)}finally{NSL._raw=0}},SNOW='The snow has covered the road and the paths. You can only see the hotel.';
   NSD.DM[6]=Object.assign({},M,{
    r207:Object.assign({},M.r207,{objs:b=>(M.r207&&M.r207.objs?M.r207.objs(b):b).filter(o=>o[0]!=='vcase')}),
    lobby:Object.assign({},M.lobby,{npcs:b=>L()?[]:M.lobby.npcs(b).filter(n=>n.k==='haw'||n.k==='pianist0'||n.k==='pianist'),objs:b=>{const o=M.lobby.objs?M.lobby.objs(b):b;return L()?o.map(q=>q[3]&&q[3].k==='sleeper'?['chair',q[1],q[2],{k:'fchair',name:'Chair'}]:q):o},
      exits:b=>{const n=L(),X=M.lobby.exits(b);if(!n)return X.map(e=>e[2]==='drive'&&!d().out?[e[0],e[1],back('You should tell Mrs. Hawberk you’re leaving.','lobby',e[0],e[1]-1,3)]:e);
-       return[...X.filter(e=>!(e[0]===46)).map(e=>[e[0],e[1],e[2]==='drive'?back('The front doors won’t open.','lobby',e[0],e[1]-1,3):e[2]==='hall'?back('You can’t go back up there. There is only one way left to go.','lobby',e[0],e[1]+1,0):e[0]<2?back('The door is locked.','lobby',2,e[1],2):back('The door is locked.','lobby',e[0],e[1]+1,0)]),...(n>3?[[46,19,()=>V2.end6()],[46,20,()=>V2.end6()]]:[[46,20,'pass',1,7,2]])]},onEnter(){V2.in6()}}),
+       return[...X.filter(e=>!(e[0]===46)).map(e=>[e[0],e[1],e[2]==='drive'?back('The front doors won’t open.','lobby',e[0],e[1]-1,3):e[2]==='hall'?back('You aren’t going back up there. You want to get out.','lobby',e[0],e[1]+1,0):e[0]<2?back('The door is locked.','lobby',2,e[1],2):back('The door is locked.','lobby',e[0],e[1]+1,0)]),...(n>3?[[46,19,()=>V2.end6()],[46,20,()=>V2.end6()]]:[[46,20,'pass',1,7,2]])]},onEnter(){V2.in6()}}),
    drive:Object.assign({},M.drive,{npcs:()=>[],objs:b=>{const n=L();return(M.drive&&M.drive.objs?M.drive.objs(b):b).filter(o=>!(o[3]&&o[3].k==='wagon')&&!(n>=4&&o[0]==='snowman')&&!(n>=2&&o[0]==='lights')).map(o=>o[0]==='snowman'&&n>1?['snowman',n===2?9:6,n===2?6:5,o[3]]:o[0]==='lamp'&&n>2?[o[0],o[1],o[2],{on:false}]:o)},
      exits:b=>{const n=L();return[...b.filter(e=>e[2]==='lobby'),...(n?[[15,7,back(SNOW,'drive',14,7,1)],[0,9,back(SNOW,'drive',1,9,2)]]:[[15,7,back('It is Christmas Eve. The carnival is closed today.','drive',14,7,1)],[0,9,d().out?'mroad':back('You should tell Mrs. Hawberk you’re leaving.','drive',1,9,2),47,9,1]])]},onEnter(){V2.in6()}})})}
  NSD.DX[6]=Object.assign({},V2.X6);NSD.DR[6]={};NSD.TH[6]=function(){return V2.think()};NSD.GOAL[6]=function(){return V2.goalText()};if(NSD.MORN)delete NSD.MORN[6];
@@ -22513,12 +22513,12 @@ const NSPAPER={
  // ---------- a win: home ----------
  V2.win7=async function(){cover();try{K7.close();MUS.play('none')}catch(e){}stats=null;const s=s_();s.step='v2home';s.pos=null;s.d={};s.f.boxed=0;s.f.inv=0;s.f.packed=0;NS.save();if(NS.el)NS.exit();NS.open();NS.guest();return V2.home7(1)};
  V2.home7=function(first){NSD._dr={open:0,k:1};NS.back('',null);const s=s_();try{WARP.stop();NSM.stop()}catch(e){}V2.pad();
-  NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:1400,think:['I’m home.','I packed that computer a week ago. Now it’s back on my desk.','I’ll open Compleat.'],
+  NS.still({W:2000,zoom:.8,band:['#402f20','#68503b'],at:1400,think:['I’m home.','I left that computer at the hotel. Now it’s back on my desk.','I’ll open Compleat.'],
    body:()=>NSD.aptBody()+'<rect x="1034" y="318" width="76" height="74" fill="#f1ead6"/><text x="1072" y="366" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#2a2018">25</text><text x="1072" y="385" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#6a5a4a">THURSDAY</text>',
    hots:()=>[['win',490,210,360,440,'Window'],['pc',1300,526,220,170,'Computer'],['tv',836,580,200,316,'Television'],['cal',1020,280,104,124,'Calendar'],['closet',1680,232,280,580,'Closet'],['case',1690,820,180,130,'Suitcase'],['door',112,236,300,640,'Front door']],
    on:async k=>{if(V2.ab)return;V2.ab=true;try{await V2.home7On(k)}catch(e){console.warn('northstar v2 end',k,e)}V2.ab=false}});NS.obj('');
   (async()=>{if(first){V2.ab=true;await NS.fade(1,1);bare();await NS.wait(1600);await NS.fade(0,2600);await NS.say([['*','You wake up on the floor of your apartment.'],['YOU','I’m home.'],['YOU','I hope none of that was real.']]);V2.ab=false}})()};
- V2.home7On=async function(k){const T={win:'It is snowing. There are people walking home with presents.',tv:'The television is off.',cal:'The calendar says Thursday, December 25.',closet:'All your clothes are hanging in the closet.',case:'Your suitcase is empty.',door:'The front door is locked from the inside.'}[k];if(T)return NS.note(T);
+ V2.home7On=async function(k){const T={win:'Snow is falling on the rooftops.',tv:'The television is off.',cal:'The calendar says Thursday, December 25.',closet:'All your clothes are hanging in the closet.',case:'Your suitcase is empty.',door:'The front door is locked from the inside.'}[k];if(T)return NS.note(T);
   if(k==='pc'){const a=await NS.ask([['use','Open Compleat'],['x','Not yet']],'','Your computer is on.');if(a==='use')return V2.fin7()}};
  // his mark, the directive, and that is the end
  {const st=document.createElement('style');st.textContent=`#v2fin{position:fixed;inset:0;z-index:99991;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e9dfc4;opacity:1;transition:opacity 1.6s}
@@ -22531,7 +22531,7 @@ const NSPAPER={
  V2.fin7=async function(){const s=s_();await NS.fade(1,700);cover();NSD.pay();PROF.d.kiy7=1;s.step='v2fin';s.pos=null;s.done=s.done||{};s.done[7]=1;delete s.back7;NS.save();NS.exit();HUB.show('home');try{MUS.play('none')}catch(e){}
   const o=document.createElement('div');o.id='v2fin';document.body.appendChild(o);bare();
   const page=async(h,snd)=>{o.innerHTML='<div>'+h+'</div>';await sleep(80);o.firstChild.classList.add('on');try{snd&&snd()}catch(e){}await sleep(1500);await new Promise(r=>{o.onclick=()=>{o.onclick=null;r()}});o.firstChild.classList.remove('on');await sleep(900)};
-  await sleep(700);await page('<img class="sg" src="art/hol/sign.png" alt="The Yellow Sign"><p>His mark is in Compleat.</p><small>Card back: The Yellow Sign</small>',()=>DS.low(58,32,1.6,.4));
+  await sleep(700);await page('<img class="sg" src="art/hol/sign.png" alt="The Yellow Sign"><p>The King in Yellow has left his mark in Compleat.</p><small>Card back: The Yellow Sign</small>',()=>DS.low(58,32,1.6,.4));
   await page(`<div class="fn">${[1,2,3,4,5].map((i,j)=>{const q=CARDS.MADNESS[i]||CARDS.MADNESS[0];return`<div class="cd" style="transform:translateX(-50%) rotate(${(j-2)*13}deg)">${faceHTML({proto:'MADNESS',v:q[0],top:q[1],mid:q[2],bot:q[3],up:true,owner:'me'})}</div>`}).join('')}</div><p>You have the Madness directive.</p><small>You also have the title Mad Wizard of Absurdity and the Carcosa table.</small>`,()=>DS.low(52,30,1.6,.35));
   await page('<b class="f">Fin.</b>');o.classList.add('off');try{MUS.play('menu')}catch(e){}await sleep(1600);o.remove()};
 
